@@ -72,9 +72,13 @@ def metti_in_playlist(P, vid, titolo, tok):
 
 def carica_youtube(P, path, titolo, descr, tags, cop, lingua):
     tok = token()
-    status = {'privacyStatus': P.get('privacy') or 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': False}   # AI = No
+    status = {'privacyStatus': P.get('privacy') or 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}   # 27 nov (Giorgio, tassativo): video fatti con AI = "Utilizzo dell'AI" Si
     if P.get('pubblica_il') and status['privacyStatus'] == 'public':
-        status['privacyStatus'] = 'private'; status['publishAt'] = P['pubblica_il']
+        import datetime as _dt
+        q = _dt.datetime.fromisoformat(str(P['pubblica_il']).replace('Z', '+00:00'))
+        adesso = _dt.datetime.now(_dt.timezone.utc)
+        if q > adesso + _dt.timedelta(minutes=5):   # 28 nov: video lanciato in ritardo con orario gia' passato -> esce subito (YouTube rifiuta un orario nel passato)
+            status['privacyStatus'] = 'private'; status['publishAt'] = P['pubblica_il']
     snip = {'title': titolo[:100], 'description': descr, 'tags': tags, 'categoryId': str(P.get('youtube_category_id') or '27'),
             'defaultLanguage': lingua, 'defaultAudioLanguage': lingua}
     hd = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': str(os.path.getsize(path)), 'X-Upload-Content-Type': 'video/mp4'}
