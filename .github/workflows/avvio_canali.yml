@@ -65,6 +65,9 @@ jobs:
           FORZA: ${{ inputs.forza }}
           RIFAI_RIGA: ${{ inputs.rifai_riga }}
           COPIONE_DA: ${{ inputs.copione_da }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}   # 28 nov: KAO senza righe Pronto -> si riempie da solo dal competitor (solo lettura YouTube)
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
         run: pip install -q google-auth requests && python3 strumenti/avvio_canali.py
       - name: Video notizie del giorno (se GitHub non ha fatto partire il loro orario)
         # 17 nov: gli orari di notizie_giorno.yml non sono partiti; questo avvio (affidabile) dalle 05:07 italiane li lancia se oggi non sono ancora partiti.

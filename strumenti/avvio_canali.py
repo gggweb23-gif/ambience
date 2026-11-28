@@ -43,6 +43,31 @@ def kao_pronto(prod, quota, nome=''):
     return altre[0] if altre else (gem[0] if quota > 0 and gem else None)
 
 
+def kao_riempi(cfg, fid, quanti=10):
+    """28 nov: KAO copia al 100% il competitor (scout_youtube_channel_ids): aggiunge come Pronto i suoi video lunghi piu' visti non ancora fatti."""
+    import re as _re
+    import coda_competitor as CC
+    S = CC.S
+    sch, h, prod = righe(fid)
+    c_link, c_stato = S.colonna(h, 'Link video', 'video_originale'), S.colonna(h, 'status', 'stato')
+    gia = {m.group(1) for r in prod for m in [_re.search(r'(?:v=|youtu\.be/)([\w-]{11})', str(r.get(c_link) or ''))] if m}
+    tit = {S.norm(r.get('titolo_originale') or '') for r in prod} - {''}
+    cand = []
+    for l in [x for x in _re.split(r'[;,\s]+', str(cfg.get('scout_youtube_channel_ids') or '')) if x.strip()]:
+        _, vids = S.video_canale(S.id_canale(l), 10)
+        cand += [v for v in vids if v['sec'] >= 300 and v['id'] not in gia and S.norm(v['titolo']) not in tit]
+    cand = sorted(cand, key=lambda v: v['views'], reverse=True)[:quanti]
+    adesso = dt.datetime.now(ZoneInfo('Europe/Rome')).strftime('%Y-%m-%d %H:%M')
+    nuove = []
+    for v in cand:
+        val = {c_link: f"https://www.youtube.com/watch?v={v['id']}", c_stato: 'Pronto', 'titolo_originale': v['titolo'], 'views_at_discovery': v['views'],
+               'nome_canale': v['canale'], 'competitor_category_id': v['cat'], 'data_scoperta': adesso}
+        nuove.append([val.get(x, '') for x in h])
+    if nuove:
+        api(fid, 'POST', f"/values/{urllib.parse.quote(chr(39) + sch + chr(39) + '!A1')}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", {'values': nuove})
+    return len(nuove)
+
+
 def primo_pronto(prod):
     """12 nov (Giorgio): se lo scout ha trovato un video del filone che sta funzionando da un competitor (riga con data_scoperta),
     si fa prima quello (solo gancio e struttura, testo nostro); altrimenti la prima riga Pronto (titoli creati da noi). KAO escluso: ha un solo competitor."""
@@ -240,6 +265,15 @@ def main():
             api(fid, 'POST', '/values:batchUpdate', {'valueInputOption': 'RAW', 'data': [{'range': f"'{sch}'!{lettera(h.index('status') + 1)}{k + 2}", 'values': [['Scartato (fuori filone)']]}]})
             prod[k]['status'] = 'Scartato (fuori filone)'
             k = primo_pronto(prod) if not cid.upper().startswith('KAO') else kao_pronto(prod, num(cfg.get('quota_gemelli')), str(cfg.get('channel_name') or cid))
+        if k is None and cid.upper().startswith('KAO'):   # 28 nov (Giorgio: "tutti i giorni deve essere fatto"): finite le righe, si riempie da solo con i video piu' visti del competitor non ancora fatti
+            try:
+                n_ag = kao_riempi(cfg, fid)
+                print(cid, ': righe Pronto finite, aggiunti dal competitor', n_ag)
+                if n_ag:
+                    sch, h, prod, gid = righe(fid, con_gid=True)
+                    k = kao_pronto(prod, num(cfg.get('quota_gemelli')), str(cfg.get('channel_name') or cid))
+            except Exception as e:
+                print(cid, ': riempimento dal competitor non riuscito', str(e)[:200])
         if k is None:
             print(cid, ': nessuna riga Pronto'); continue
         if RIFAI_RIGA:
