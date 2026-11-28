@@ -19,7 +19,7 @@ jobs:
         run: |
           K=$(jq -r '.inputs.chiave' "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"; printf '%s' "$K" > /tmp/k
           mkdir -p /tmp/in && openssl enc -d -aes-256-cbc -pbkdf2 -in privato/viaggi/in_${{ inputs.nome }}.tar.enc -pass file:/tmp/k | tar x -C /tmp/in
-          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; pip install -q modal requests
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; pip install -q modal requests numpy
       - name: Voci, battute e immagini con i volti
         env: {FAL_KEY: '${{ secrets.FAL_KEY }}', ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', EPISODIO: '${{ inputs.nome }}'}
         run: python3 strumenti/viaggio_tempo.py prepara
@@ -34,7 +34,7 @@ jobs:
       - name: Risultato cifrato nel repository
         if: ${{ always() }}
         run: |
-          cd /tmp/lav && tar cf /tmp/out.tar fin/episodio.mp4 spesa.json clip/tempi_gpu_wan.json 2>/dev/null; cd - >/dev/null
+          cd /tmp/lav && tar cf /tmp/out.tar fin/episodio.mp4 fin/controllo.json img spesa.json clip/tempi_gpu_wan.json 2>/dev/null; cd - >/dev/null
           openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.tar -out privato/viaggi/out_${{ inputs.nome }}.tar.enc -pass file:/tmp/k
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
           git add privato/viaggi && git commit -qm "Viaggi nel tempo: episodio ${{ inputs.nome }} (cifrato)" || exit 0
