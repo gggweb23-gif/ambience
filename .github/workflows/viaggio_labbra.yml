@@ -1,0 +1,30 @@
+name: Viaggi nel tempo - prova persona che parla
+# 29 nov 2026 (Giorgio: le labbra devono essere allineate; prova su 2 scene). Materiale e risultato cifrati.
+on:
+  workflow_dispatch:
+    inputs:
+      chiave: {description: 'chiave di cifratura', required: true, type: string}
+      da: {description: 'pacchetto cifrato con le immagini (privato/viaggi/...)', required: true, type: string}
+      prove: {description: 'JSON delle scene', required: true, type: string}
+      nome: {description: 'nome uscita', required: true, type: string}
+permissions:
+  contents: write
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          K=$(jq -r '.inputs.chiave' "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"; printf '%s' "$K" > /tmp/k
+          mkdir -p /tmp/lav && openssl enc -d -aes-256-cbc -pbkdf2 -in "${{ inputs.da }}" -pass file:/tmp/k | tar x -C /tmp/lav
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; pip install -q requests
+      - env: {FAL_KEY: '${{ secrets.FAL_KEY }}', ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', PROVE: '${{ inputs.prove }}'}
+        run: python3 strumenti/viaggio_labbra.py
+      - if: ${{ always() }}
+        run: |
+          cd /tmp/lav && tar cf /tmp/out.tar fin spesa.json 2>/dev/null; cd - >/dev/null
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.tar -out privato/viaggi/out_${{ inputs.nome }}.tar.enc -pass file:/tmp/k
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add privato/viaggi && git commit -qm "Viaggi nel tempo: prova labbra (cifrata)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
