@@ -1,0 +1,40 @@
+name: Viaggi nel tempo (serie GALZOT) - episodio
+# 28 nov 2026 (Giorgio, OK spesa ~3 $ per il test da 1 minuto). Foto e voci arrivano CIFRATE (privato/viaggi/in_<nome>.tar.enc),
+# il risultato esce CIFRATO (privato/viaggi/out_<nome>.tar.enc): il repository e' pubblico. La chiave arriva come input e viene mascherata nei log.
+on:
+  workflow_dispatch:
+    inputs:
+      nome: {description: 'nome episodio (es. firenze)', required: true, type: string}
+      chiave: {description: 'chiave di cifratura', required: true, type: string}
+permissions:
+  contents: write
+jobs:
+  episodio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chiave nascosta e materiale in chiaro solo nella macchina
+        run: |
+          K=$(jq -r '.inputs.chiave' "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"; printf '%s' "$K" > /tmp/k
+          mkdir -p /tmp/in && openssl enc -d -aes-256-cbc -pbkdf2 -in privato/viaggi/in_${{ inputs.nome }}.tar.enc -pass file:/tmp/k | tar x -C /tmp/in
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null; pip install -q modal requests
+      - name: Voci, battute e immagini con i volti
+        env: {FAL_KEY: '${{ secrets.FAL_KEY }}', ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}'}
+        run: python3 strumenti/viaggio_tempo.py prepara
+      - name: Clip animate sulla GPU in affitto (Modal Wan 2.2 480p)
+        env: {MODAL_TOKEN_ID: '${{ secrets.MODAL_TOKEN_ID }}', MODAL_TOKEN_SECRET: '${{ secrets.MODAL_TOKEN_SECRET }}', GPU_MODAL: H100}
+        run: |
+          export MODAL_TOKEN_ID="$(printf '%s' "$MODAL_TOKEN_ID" | tr -d '[:space:]')"; export MODAL_TOKEN_SECRET="$(printf '%s' "$MODAL_TOKEN_SECRET" | tr -d '[:space:]')"
+          modal run strumenti/gpu/modal_wan.py --scene "$(cat /tmp/lav/scene_modal.json)" --uscita /tmp/lav/clip
+      - name: Suoni, labbra sincronizzate e montaggio
+        env: {FAL_KEY: '${{ secrets.FAL_KEY }}'}
+        run: python3 strumenti/viaggio_tempo.py monta
+      - name: Risultato cifrato nel repository
+        if: ${{ always() }}
+        run: |
+          cd /tmp/lav && tar cf /tmp/out.tar fin/episodio.mp4 fin/fotogrammi.jpg img spesa.json clip/tempi_gpu_wan.json 2>/dev/null; cd - >/dev/null
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.tar -out privato/viaggi/out_${{ inputs.nome }}.tar.enc -pass file:/tmp/k
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add privato/viaggi && git commit -qm "Viaggi nel tempo: episodio ${{ inputs.nome }} (cifrato)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
