@@ -16,6 +16,7 @@ for d in ('img', 'voce', 'clip', 'suoni', 'fin'):
 FAL = {'Authorization': 'Key ' + E('FAL_KEY', ''), 'Content-Type': 'application/json'}
 EL = {'xi-api-key': E('ELEVENLABS_API_KEY', '')}
 FONT = 'ctr_test/Anton.ttf'
+TIT = E('TITOLO') or 'Episodio 1 - Firenze 1504'
 spesa = json.load(open(f'{LAV}/spesa.json')) if os.path.exists(f'{LAV}/spesa.json') else []
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 
@@ -117,13 +118,17 @@ def voci():
 
 def tts(vid, testo, out):
     r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128', headers=dict(EL, **{'Content-Type': 'application/json'}),
-                      json={'text': testo, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': 0.4, 'similarity_boost': 0.9, 'style': 0.35}}, timeout=180)
+                      json={'text': testo, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': 0.5, 'similarity_boost': 1.0, 'style': 0.0, 'use_speaker_boost': True}}, timeout=180)
     r.raise_for_status(); open(out, 'wb').write(r.content)
 
 
 def prepara():
+    global SCENE
+    ep = f"strumenti/viaggi/{E('EPISODIO', '')}.json"
+    if os.path.exists(ep):   # 28 nov: ogni episodio ha il suo copione (scene, battute, suoni) in strumenti/viaggi/<nome>.json
+        SCENE = json.load(open(ep))
     v = voci()
-    refs = [uri(f'{IN}/foto_1.jpg', 'image/jpeg'), uri(f'{IN}/foto_2.jpg', 'image/jpeg')]
+    refs = [uri(f'{IN}/{f}', 'image/jpeg') for f in sorted(os.listdir(IN)) if f.startswith('foto_')][:4]
     modal = []
     for s in SCENE:
         if s.get('battuta'):
@@ -150,10 +155,10 @@ def prepara():
 def monta():
     sc = json.load(open(f'{LAV}/scene_pronte.json'))
     for s in sc:   # tempi: chi parla = battuta + respiro; il resto ritmo veloce
-        s['dur'] = round(min(5.0, max(3.0, s['sec_voce'] + 0.9)), 2) if s.get('battuta') else (2.6 if s['id'] in ('s02', 's14') else 3.4)
+        s['dur'] = round(min(5.0, max(3.0, s['sec_voce'] + 0.9)), 2) if s.get('battuta') else (2.6 if s.get('lampo') == 'fine' else float(s.get('sec') or 3.4))
         raw = f"{LAV}/clip/wan480_{s['id']}.mp4"
         s['base'] = f"{LAV}/fin/base_{s['id']}.mp4"
-        sh('ffmpeg', '-y', '-v', 'error', '-i', raw, '-t', str(s['dur']), '-vf', 'fps=25,setsar=1', '-an', '-c:v', 'libx264', '-crf', '18', s['base'])
+        sh('ffmpeg', '-y', '-v', 'error', '-i', raw, '-t', str(s['dur']), '-vf', "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,setsar=1", '-an', '-c:v', 'libx264', '-crf', '17', s['base'])   # 28 nov (Giorgio: piu' fluido): 16 -> 30 fps con interpolazione
         try:   # suoni sincronizzati con la clip (0,001 $/s)
             a = fal('fal-ai/mmaudio-v2', {'video_url': uri(raw, 'video/mp4'), 'prompt': s['suoni'], 'negative_prompt': 'music, speech, voice, singing',
                                           'duration': 5, 'num_steps': 25}, attesa=600)
@@ -175,17 +180,24 @@ def monta():
             parti.append(p_)
         sh('ffmpeg', '-y', '-v', 'error', *sum([['-i', p] for p in parti], []), '-filter_complex', ''.join(f'[{i}:a]' for i in range(len(parti))) + f'concat=n={len(parti)}:v=0:a=1', aa)
         try:
-            r = fal('fal-ai/latentsync', {'video_url': uri(vv, 'video/mp4'), 'audio_url': uri(aa, 'audio/wav'), 'guidance_scale': 1.5}, attesa=1500)
-            out = f'{LAV}/fin/labbra_{chi}.mp4'; urllib.request.urlretrieve(r['video']['url'], out); spesa.append(['labbra sincronizzate latentsync', chi, 0.20])
+            tot_l = durata(vv)
+            try:   # 28 nov (Giorgio: le labbra devono muoversi correttamente): sync lipsync-2, 3 $ al minuto; riserva latentsync
+                r = fal('fal-ai/sync-lipsync/v2', {'video_url': uri(vv, 'video/mp4'), 'audio_url': uri(aa, 'audio/wav'), 'model': 'lipsync-2', 'sync_mode': 'cut_off'}, attesa=1800)
+                costo_l = round(tot_l / 60 * 3, 2); nome_l = 'labbra sincronizzate sync lipsync-2'
+            except Exception as e:
+                log('sync non riuscito, uso latentsync', str(e)[:100])
+                r = fal('fal-ai/latentsync', {'video_url': uri(vv, 'video/mp4'), 'audio_url': uri(aa, 'audio/wav'), 'guidance_scale': 1.5}, attesa=1500)
+                costo_l = 0.20; nome_l = 'labbra sincronizzate latentsync'
+            out = f'{LAV}/fin/labbra_{chi}.mp4'; urllib.request.urlretrieve(r['video']['url'], out); spesa.append([nome_l, chi, costo_l])
             t = 0.0
             for s in pr:
-                sh('ffmpeg', '-y', '-v', 'error', '-ss', str(t), '-i', out, '-t', str(s['dur']), '-vf', 'fps=25,setsar=1', '-an', '-c:v', 'libx264', '-crf', '18', s['base'] + '.ls.mp4')
+                sh('ffmpeg', '-y', '-v', 'error', '-ss', str(t), '-i', out, '-t', str(s['dur']), '-vf', 'fps=30,setsar=1', '-an', '-c:v', 'libx264', '-crf', '17', s['base'] + '.ls.mp4')
                 os.replace(s['base'] + '.ls.mp4', s['base']); t += s['dur']
             log('labbra ok', chi)
         except Exception as e:
             log('labbra non riuscite, resta la clip senza sincronia', chi, str(e)[:120])
     # ogni inquadratura: 1080p + suoni + battuta
-    pezzi = []
+    pezzi = []; s_ult = sc[-1]['id']
     for s in sc:
         out = f"{LAV}/fin/pezzo_{s['id']}.mp4"
         sfx = f"{LAV}/suoni/{s['id']}.mp4"
@@ -199,13 +211,13 @@ def monta():
             filt += f";[2:a]adelay=300|300,volume=1.0,aresample=44100,aformat=channel_layouts=stereo[v];[s][v]amix=inputs=2:duration=first:normalize=0[m]"
             mix = '[m]'
         vf = 'scale=1920:1080:flags=lanczos,unsharp=5:5:0.6,eq=contrast=1.04:saturation=1.06,fps=30'
-        if s['id'] in ('s02', 's14'):   # lampo dorato del viaggio nel tempo alla fine dello schiocco
+        if s.get('lampo') == 'fine' or (not s.get('lampo') and s['id'] in ('s02', 's14')):   # lampo dorato del viaggio nel tempo alla fine dello schiocco
             vf += f",fade=t=out:st={s['dur'] - 0.5}:d=0.5:color=0xFFF4D6"
-        if s['id'] in ('s03', 's15'):
+        if s.get('lampo') == 'inizio' or (not s.get('lampo') and s['id'] in ('s03', 's15')):
             vf += ',fade=t=in:st=0:d=0.5:color=0xFFF4D6'
-        if s['id'] == 's16':
+        if s.get('titolo') or s['id'] == s_ult:
             vf += (f",drawtext=fontfile={FONT}:text='GALZOT':fontsize=120:fontcolor=white:borderw=6:bordercolor=black@0.6:x=(w-tw)/2:y=h*0.62:enable='gte(t,{s['dur'] - 1.6})',"
-                   f"drawtext=fontfile={FONT}:text='Episodio 1 - Firenze 1504':fontsize=54:fontcolor=0xFFE7A8:borderw=4:bordercolor=black@0.6:x=(w-tw)/2:y=h*0.62+140:enable='gte(t,{s['dur'] - 1.6})'")
+                   f"drawtext=fontfile={FONT}:text='{TIT}':fontsize=54:fontcolor=0xFFE7A8:borderw=4:bordercolor=black@0.6:x=(w-tw)/2:y=h*0.62+140:enable='gte(t,{s['dur'] - 1.6})'")
         sh('ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', filt + f';[0:v]{vf}[vo]', '-map', '[vo]', '-map', mix, '-t', str(s['dur']),
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', out)
         pezzi.append(out)
