@@ -1,166 +1,526 @@
 {
  "data": "2026-11-29",
  "filone": "tech",
- "scelta": "Musk's million orbital AI data-center satellites: space data centers debate",
- "motivo": "l'onda di ieri e' ancora la piu' forte: si resta con un angolo nuovo",
+ "scelta": "Jensen Huang reinstated as Nvidia CEO after board reportedly moved to oust him over alleged affairs; Trump intervention and Congress scrutiny follow (reported by ABC News, WaPo, Fortune, NY Post; Nvidia reinstatement itself confirmed)",
+ "motivo": "la storia con piu' views all'ora oggi",
  "storie": [
   {
-   "storia": "Musk's million orbital AI data-center satellites: space data centers debate",
-   "persona": "Elon Musk",
-   "ruolo": "CEO of SpaceX and Tesla, owner of X and xAI",
-   "azienda": "SpaceX / xAI",
-   "query_en": "Musk orbital AI data centers satellites",
-   "query_it": "Musk data center orbitali satelliti AI",
-   "novita": "Phys.org reports on whether space data centers should run on solar, nuclear or both; this is general coverage of the concept, and no new Musk-specific announcement is confirmed in today's headlines.",
-   "continua": true,
+   "storia": "Jensen Huang reinstated as Nvidia CEO after board reportedly moved to oust him over alleged affairs; Trump intervention and Congress scrutiny follow (reported by ABC News, WaPo, Fortune, NY Post; Nvidia reinstatement itself confirmed)",
+   "persona": "Jensen Huang",
+   "ruolo": "CEO of Nvidia",
+   "azienda": "Nvidia",
+   "query_en": "Jensen Huang returns Nvidia CEO",
+   "query_it": "Jensen Huang ritorno CEO Nvidia",
+   "novita": "Huang faces a Capitol Hill grilling over the affairs allegations and China chip sales, while Washington Post reports tech leaders lobbied JD Vance to get him back.",
+   "continua": false,
    "yt_en": {
-    "views": 2852459,
-    "views_ora": 54775,
+    "views": 3307469,
+    "views_ora": 78266,
     "video": 15,
-    "lunghi": 9,
+    "lunghi": 5,
     "top": [
      {
-      "views": 671574,
-      "ore": 55,
+      "views": 822778,
+      "ore": 56,
+      "titolo": "Jensen Huang Is BACK 🔥 #memes",
+      "canale": "MEME LIBRARY ",
+      "lungo": false
+     },
+     {
+      "views": 480620,
+      "ore": 35,
+      "titolo": "Why The Market (actually) Cared So Much About Jensen Huang's Return",
+      "canale": "How Money Works",
+      "lungo": true
+     },
+     {
+      "views": 456690,
+      "ore": 43,
+      "titolo": "Far-right activist Loomer breaks with Trump over Huang’s Nvidia return",
+      "canale": "CNN",
+      "lungo": true
+     },
+     {
+      "views": 439715,
+      "ore": 66,
+      "titolo": "Bro Just Redefined What a PC Should Be 😳 #nvidia #shorts",
+      "canale": "VisionX Lab",
+      "lungo": false
+     },
+     {
+      "views": 307196,
+      "ore": 51,
+      "titolo": "Ranking The Best Nvidia CEO Edits Part 8",
+      "canale": "Aura-sama",
+      "lungo": false
+     }
+    ]
+   },
+   "yt_it": {
+    "views": 3731865,
+    "views_ora": 104232,
+    "video": 15,
+    "lunghi": 5,
+    "top": [
+     {
+      "views": 822778,
+      "ore": 56,
+      "titolo": "Jensen Huang Is BACK 🔥 #memes",
+      "canale": "MEME LIBRARY ",
+      "lungo": false
+     },
+     {
+      "views": 501098,
+      "ore": 17,
+      "titolo": "The Resurrection of Jensen Huang",
+      "canale": "Patrick Boyle",
+      "lungo": true
+     },
+     {
+      "views": 480620,
+      "ore": 35,
+      "titolo": "Why The Market (actually) Cared So Much About Jensen Huang's Return",
+      "canale": "How Money Works",
+      "lungo": true
+     },
+     {
+      "views": 456690,
+      "ore": 43,
+      "titolo": "Far-right activist Loomer breaks with Trump over Huang’s Nvidia return",
+      "canale": "CNN",
+      "lungo": true
+     },
+     {
+      "views": 439715,
+      "ore": 66,
+      "titolo": "Bro Just Redefined What a PC Should Be 😳 #nvidia #shorts",
+      "canale": "VisionX Lab",
+      "lungo": false
+     }
+    ]
+   },
+   "punteggio": 182498
+  },
+  {
+   "storia": "Musk's one million orbital AI data-center satellites: space data centers debate, astronomers warn; Musk says Google interested in renting SpaceX AI compute",
+   "persona": "Elon Musk",
+   "ruolo": "CEO of SpaceX and Tesla",
+   "azienda": "SpaceX",
+   "query_en": "Musk million satellites space data centers",
+   "query_it": "Musk un milione satelliti data center spazio",
+   "novita": "Musk says Google has expressed interest in renting more AI computing power from SpaceX (The Hill), while a BBC astronomer calls the one-million-satellite plan a bad idea.",
+   "continua": true,
+   "yt_en": {
+    "views": 2610092,
+    "views_ora": 48687,
+    "video": 15,
+    "lunghi": 7,
+    "top": [
+     {
+      "views": 677503,
+      "ore": 56,
       "titolo": "Elon Putting 1 Million Data Centre in Space",
       "canale": "CryptoWala",
       "lungo": false
      },
      {
-      "views": 505381,
-      "ore": 61,
+      "views": 509923,
+      "ore": 63,
       "titolo": "Musk just got approval to build data centres in space. Why? | BBC News",
       "canale": "BBC News",
       "lungo": true
      },
      {
-      "views": 412182,
-      "ore": 50,
-      "titolo": "Илон Маск отправит миллион спутников в космос",
-      "canale": "Почему Так?",
-      "lungo": false
-     },
-     {
-      "views": 293873,
-      "ore": 44,
+      "views": 296919,
+      "ore": 46,
       "titolo": "'CENTURIES': Pentagon vet drops STUNNING reality check on Musk's space dream",
       "canale": "Fox Business",
       "lungo": true
      },
      {
-      "views": 269557,
-      "ore": 36,
+      "views": 271375,
+      "ore": 38,
       "titolo": "FCC authorizes SpaceX to deploy 1 million satellites for AI data centers",
       "canale": "CNN",
+      "lungo": true
+     },
+     {
+      "views": 151719,
+      "ore": 69,
+      "titolo": "GOVERNO AMERICANO autoriza STARMIND: DATACENTERS no ESPAÇO de ELON MUSK com 1 MILHÃO de SA",
+      "canale": "ANCAPSU",
       "lungo": true
      }
     ]
    },
    "yt_it": {
-    "views": 48217,
-    "views_ora": 893,
-    "video": 5,
-    "lunghi": 2,
+    "views": 331464,
+    "views_ora": 6873,
+    "video": 15,
+    "lunghi": 7,
     "top": [
      {
-      "views": 32165,
-      "ore": 68,
+      "views": 139894,
+      "ore": 58,
+      "titolo": "Elon Musk’s ‘historic’ OUTER SPACE plan gets FCC approval",
+      "canale": "Fox News",
+      "lungo": false
+     },
+     {
+      "views": 92122,
+      "ore": 65,
+      "titolo": "Elon Musk Wants Data Centres in Space | The Palki Sharma Show",
+      "canale": "India Global Review",
+      "lungo": true
+     },
+     {
+      "views": 32358,
+      "ore": 70,
       "titolo": "1 MILIONE di Satelliti SpaceX in ORBITA: il futuro dei DATA CENTER?",
       "canale": "Typo Media",
       "lungo": false
      },
      {
-      "views": 9618,
-      "ore": 34,
-      "titolo": "Data centers in space? FCC approves Elon Musk's bold AI satellite plan | NewsNation Live",
-      "canale": "NewsNation",
-      "lungo": false
-     },
-     {
-      "views": 3473,
-      "ore": 52,
-      "titolo": "Elon Musk Just Built the World’s First AI Data Center in Space — And It Changes Everything",
-      "canale": "Go Dacurity",
+      "views": 14672,
+      "ore": 15,
+      "titolo": "YOU WILL NEVER SEE THE MILKY WAY AGAIN",
+      "canale": "Starkey Farmstead",
       "lungo": true
      },
      {
-      "views": 2918,
-      "ore": 42,
-      "titolo": "SpaceX  Launches 🚀 Thousands of satellites & AI Data centres",
-      "canale": "DOWN 2 EARTH  NetWork",
-      "lungo": true
-     },
-     {
-      "views": 43,
-      "ore": 19,
-      "titolo": "SpaceX and the Future of Orbital Data Centers",
-      "canale": "Blockspace",
+      "views": 14603,
+      "ore": 56,
+      "titolo": "Why Is Elon Musk Sending 1 MILLION AI Satellites Into SPACE? 🚀 #SpaceX #AI #elonmusk",
+      "canale": "World explained",
       "lungo": false
      }
     ]
    },
-   "punteggio": 55668
+   "punteggio": 55560
   },
   {
-   "storia": "AI data-center energy hunger: over 100 GW of grid requests in Italy and worldwide resistance",
-   "persona": "Jensen Huang",
-   "ruolo": "CEO of Nvidia",
-   "azienda": "Nvidia",
-   "query_en": "AI data centers energy demand Nvidia",
-   "query_it": "data center AI fame di energia Nvidia",
-   "novita": "Italian outlets (Corriere-style coverage) report over 100 GW of data-center power requests in Italy and a global movement opposing data centers; Huang is a stand-in face for the AI-chip buildout, not named in the headlines.",
+   "storia": "Elon Musk vows a SpaceX share for every kid in America each year, with shareholders reportedly helping foot the bill",
+   "persona": "Elon Musk",
+   "ruolo": "CEO of SpaceX and Tesla",
+   "azienda": "SpaceX",
+   "query_en": "Musk SpaceX share every kid",
+   "query_it": "Musk azione SpaceX bambini",
+   "novita": "Fortune reports Musk's pledge of a SpaceX share for all US kids each year, partly funded by shareholders.",
    "continua": false,
    "yt_en": {
-    "views": 64539,
-    "views_ora": 2349,
+    "views": 1106206,
+    "views_ora": 21240,
     "video": 15,
-    "lunghi": 4,
+    "lunghi": 5,
     "top": [
      {
-      "views": 24062,
-      "ore": 44,
-      "titolo": "What happens when you plug in 10,000 GPUs? #ai #gpu #datacenter",
-      "canale": "Pure Tech Lens",
-      "lungo": false
-     },
-     {
-      "views": 16245,
-      "ore": 20,
-      "titolo": "AI Is Moving Into Space! The Future of Data Centers | اردو | हिन्दी",
-      "canale": "Takhti",
-      "lungo": true
-     },
-     {
-      "views": 7651,
-      "ore": 17,
-      "titolo": "Google Needs Elon Musk's SpaceX to Win the AI Race!",
-      "canale": "Beyond the Odds",
-      "lungo": false
-     },
-     {
-      "views": 6149,
-      "ore": 21,
-      "titolo": "How NVIDIA GPUs Are Killing Data Centers",
-      "canale": "Tomorrow Engineered",
-      "lungo": true
-     },
-     {
-      "views": 4761,
+      "views": 257109,
       "ore": 67,
-      "titolo": "Elon Musk’s Space Data Centre Plan!",
-      "canale": "The Cutting Edge School",
+      "titolo": "Why Elon Musk Gave Kids 2 SpaceX Shares ?",
+      "canale": "CryptoWala",
+      "lungo": false
+     },
+     {
+      "views": 242103,
+      "ore": 63,
+      "titolo": "Elon Musk pledges two SpaceX shares to every child in the US",
+      "canale": "News24",
+      "lungo": false
+     },
+     {
+      "views": 133760,
+      "ore": 46,
+      "titolo": "Elon Musk promet deux actions SpaceX à chaque enfant des États-Unis",
+      "canale": "M6 Info",
+      "lungo": false
+     },
+     {
+      "views": 125405,
+      "ore": 69,
+      "titolo": "捐6千億！馬斯克送SpaceX股票 全美孩子獲2股",
+      "canale": "台視新聞 TTV NEWS",
+      "lungo": false
+     },
+     {
+      "views": 118759,
+      "ore": 47,
+      "titolo": "Elon Musk va offrir 2 actions SpaceX à chaque enfant",
+      "canale": "BFM Business",
       "lungo": false
      }
     ]
    },
    "yt_it": {
+    "views": 451591,
+    "views_ora": 8954,
+    "video": 15,
+    "lunghi": 5,
+    "top": [
+     {
+      "views": 242103,
+      "ore": 63,
+      "titolo": "Elon Musk pledges two SpaceX shares to every child in the US",
+      "canale": "News24",
+      "lungo": false
+     },
+     {
+      "views": 90679,
+      "ore": 63,
+      "titolo": "Liberals LOSE THEIR MINDS Over Elon Musk Giving AWAY BILLIONS IN SpaceX Stock To Kids Trum",
+      "canale": "Black Conservative Perspective",
+      "lungo": true
+     },
+     {
+      "views": 37097,
+      "ore": 36,
+      "titolo": "Hackers hit Air Force cloud as Musk unveils SpaceX share giveaway | Reuters World News",
+      "canale": "Reuters",
+      "lungo": true
+     },
+     {
+      "views": 23492,
+      "ore": 32,
+      "titolo": "🚨Biggest Investing Opportunity of the Decade (Won't Last Long)",
+      "canale": "Kenan Grace",
+      "lungo": true
+     },
+     {
+      "views": 22919,
+      "ore": 19,
+      "titolo": "Free SpaceX shares for kids: What’s the catch?",
+      "canale": "Baskaran Builds Tamil",
+      "lungo": false
+     }
+    ]
+   },
+   "punteggio": 30194
+  },
+  {
+   "storia": "Nvidia Blackwell chips reportedly found at a China data center linked to Alice Huang, with chip buyers in California said to be under Chinese control",
+   "persona": "Jensen Huang",
+   "ruolo": "CEO of Nvidia",
+   "azienda": "Nvidia",
+   "query_en": "Nvidia Blackwell chips China smuggling",
+   "query_it": "chip Nvidia Blackwell Cina",
+   "novita": "Reports tie Blackwell chips to a China site linked to Alice Huang, adding pressure ahead of Huang's congressional appearance.",
+   "continua": false,
+   "yt_en": {
+    "views": 194052,
+    "views_ora": 4877,
+    "video": 15,
+    "lunghi": 3,
+    "top": [
+     {
+      "views": 131911,
+      "ore": 46,
+      "titolo": "Nvidia Chips Turn Up at China Site Linked to Alice Huang",
+      "canale": "Bloomberg Television",
+      "lungo": false
+     },
+     {
+      "views": 16636,
+      "ore": 38,
+      "titolo": "Nvidia Blackwell Tech Used at China Site Tied to Alice Huang",
+      "canale": "Bloomberg Podcasts",
+      "lungo": false
+     },
+     {
+      "views": 15104,
+      "ore": 25,
+      "titolo": "1,5 тонны чипов Nvidia в Китае: как кредит на $14 млн раскрыл тайну",
+      "canale": "NeuroByte",
+      "lungo": false
+     },
+     {
+      "views": 14180,
+      "ore": 36,
+      "titolo": "\"엔비디아 AI 칩 중국 반입 확인..앨리스 황 연계 시설\" / SBS",
+      "canale": "SBS 뉴스",
+      "lungo": false
+     },
+     {
+      "views": 7245,
+      "ore": 23,
+      "titolo": "젠슨 황 '불륜 상대' 연계 시설서 블랙웰 발견 [MBN 뉴스센터]",
+      "canale": "MBN News",
+      "lungo": false
+     }
+    ]
+   },
+   "yt_it": {
+    "views": 828881,
+    "views_ora": 21962,
+    "video": 15,
+    "lunghi": 1,
+    "top": [
+     {
+      "views": 231535,
+      "ore": 36,
+      "titolo": "“젠슨 황 불륜 상대와 연계된 중국 데이터센터에 엔비디아 블랙웰 설치” / KBS 2026.11.28.",
+      "canale": "KBS News",
+      "lungo": false
+     },
+     {
+      "views": 229935,
+      "ore": 68,
+      "titolo": "China's AI Models Just Exposed Their NVIDIA Chips #nvidia #ai #programming",
+      "canale": "Better Stack",
+      "lungo": false
+     },
+     {
+      "views": 131911,
+      "ore": 46,
+      "titolo": "Nvidia Chips Turn Up at China Site Linked to Alice Huang",
+      "canale": "Bloomberg Television",
+      "lungo": false
+     },
+     {
+      "views": 37494,
+      "ore": 22,
+      "titolo": "“엔비디아 칩 블랙웰 중국 반입 확인”…젠슨 황 앞날은? [9시 뉴스] / KBS 2026.11.28.",
+      "canale": "KBS News",
+      "lungo": false
+     },
+     {
+      "views": 32609,
+      "ore": 11,
+      "titolo": "[이슈] 엔비디아 최첨단 칩, 중국 내 설치...젠슨 황과 연결고리는?/2026년 11월 28일(토)/KBS",
+      "canale": "KBS News",
+      "lungo": true
+     }
+    ]
+   },
+   "punteggio": 26839
+  },
+  {
+   "storia": "OpenAI countersuit accuses Apple of unlawfully pressuring vendors and blocking AI devices",
+   "persona": "Sam Altman",
+   "ruolo": "CEO of OpenAI",
+   "azienda": "OpenAI",
+   "query_en": "OpenAI countersuit Apple vendors",
+   "query_it": "OpenAI contro Apple causa",
+   "novita": "OpenAI filed a new countersuit alleging Apple unlawfully pressures vendors and hinders its AI devices (TechCrunch, Corriere).",
+   "continua": false,
+   "yt_en": {
+    "views": 8796,
+    "views_ora": 435,
+    "video": 15,
+    "lunghi": 1,
+    "top": [
+     {
+      "views": 5813,
+      "ore": 21,
+      "titolo": "潜伏180天，偷走 ChatGPT 绝密逃回老东家？OpenAI 81页诉状曝光苹果“硅谷无间道”",
+      "canale": "明月三千里",
+      "lungo": true
+     },
+     {
+      "views": 996,
+      "ore": 14,
+      "titolo": "OpenAI가 애플에 맞소송을 냈다",
+      "canale": "AI 브리핑",
+      "lungo": false
+     },
+     {
+      "views": 518,
+      "ore": 38,
+      "titolo": "OpenAI, 애플에 맞소송 걸었다",
+      "canale": "AI 브리핑",
+      "lungo": false
+     },
+     {
+      "views": 443,
+      "ore": 15,
+      "titolo": "OpenAI just countersued Apple. It says Apple scared off its suppliers #Shorts",
+      "canale": "Before Obvious",
+      "lungo": false
+     },
+     {
+      "views": 216,
+      "ore": 34,
+      "titolo": "OpenAI countersues Apple over AI device secrets #shorts",
+      "canale": "PiBrief",
+      "lungo": false
+     }
+    ]
+   },
+   "yt_it": {
+    "views": 8008,
+    "views_ora": 249,
+    "video": 15,
+    "lunghi": 2,
+    "top": [
+     {
+      "views": 6831,
+      "ore": 38,
+      "titolo": "OpenAI countersues Apple for stealing trade secrets",
+      "canale": "CNBC Television",
+      "lungo": false
+     },
+     {
+      "views": 608,
+      "ore": 22,
+      "titolo": "OpenAI Accuses Apple Of Stealing Trade Secrets Amid AI Hardware Dispute | N18G | CNBC TV18",
+      "canale": "CNBC-TV18",
+      "lungo": false
+     },
+     {
+      "views": 132,
+      "ore": 5,
+      "titolo": "OpenAI countersues Apple over future of AI",
+      "canale": "KCENNews",
+      "lungo": false
+     },
+     {
+      "views": 124,
+      "ore": 31,
+      "titolo": "OpenAI Just Sued Apple Back (And It's Not About Siri)",
+      "canale": "Z Lifestyle",
+      "lungo": false
+     },
+     {
+      "views": 119,
+      "ore": 27,
+      "titolo": "OpenAI countersues Apple in trade secrets fight",
+      "canale": "4 News Now",
+      "lungo": false
+     }
+    ]
+   },
+   "punteggio": 684
+  },
+  {
+   "storia": "Anthropic stock jump and Dario Amodei's jab at AI rivals; startup founder claims Claude sabotages work",
+   "persona": "Dario Amodei",
+   "ruolo": "CEO of Anthropic",
+   "azienda": "Anthropic",
+   "query_en": "Dario Amodei Anthropic rivals jab",
+   "query_it": "Dario Amodei Anthropic rivali",
+   "novita": "Barron's reports Anthropic stock jumping, and Amodei took a sharp swipe at rival AI labs (Yahoo Finance).",
+   "continua": false,
+   "yt_en": {
     "views": 0,
     "views_ora": 0,
     "video": 0,
     "lunghi": 0,
     "top": []
    },
-   "punteggio": 2349
+   "yt_it": {
+    "views": 3050,
+    "views_ora": 57,
+    "video": 1,
+    "lunghi": 1,
+    "top": [
+     {
+      "views": 3050,
+      "ore": 53,
+      "titolo": "Anthropic ha appena replicato a OpenAI... smascherando la bugia di tutti i laboratori di I",
+      "canale": "AI Revolution in italiano",
+      "lungo": true
+     }
+    ]
+   },
+   "punteggio": 57
   }
  ]
 }
