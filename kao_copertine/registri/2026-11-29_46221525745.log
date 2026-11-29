@@ -1,0 +1,41 @@
+Canale: KAO PSICOLOGIA
+modo n8n: copertina per La psicologia dell'autostima (e come smettere di cercare validazione esterna) | competitor: rxJIjAFjEXw
+Video dal 2026-09-21 senza copertina nuova: 1
+              n8n_46221525745  La psicologia dell'autostima (e come smettere di cercar  [n8n]
+copia competitor rxJIjAFjEXw -> n8n_46221525745 (100% uguale): NON SONO / ABBASTANZA?
+  controllo immagine: {"testa_alta": 7, "scritte": false}
+zona libera troppo piccola: [0.0, 0.0, 0.36, 0.1]
+[0;93m2026-11-29 03:52:19.778483834 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx' to file '/home/runner/.rembg/models/isnet-anime/isnet-anime.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  6%|██▎                                    | 10.4M/176M [00:00<00:01, 104MB/s] 12%|████▋                                  | 21.0M/176M [00:00<00:01, 103MB/s] 18%|███████                                | 31.8M/176M [00:00<00:01, 106MB/s] 24%|█████████▍                             | 42.7M/176M [00:00<00:01, 107MB/s] 30%|███████████▊                           | 53.6M/176M [00:00<00:01, 108MB/s] 37%|██████████████▎                        | 64.4M/176M [00:00<00:01, 108MB/s] 43%|████████████████▋                      | 75.3M/176M [00:00<00:00, 108MB/s] 49%|███████████████████                    | 86.1M/176M [00:00<00:00, 108MB/s] 55%|█████████████████████▍                 | 97.0M/176M [00:00<00:00, 108MB/s] 61%|████████████████████████▌               | 108M/176M [00:01<00:00, 109MB/s] 67%|██████████████████████████▉             | 119M/176M [00:01<00:00, 109MB/s] 74%|█████████████████████████████▍          | 130M/176M [00:01<00:00, 109MB/s] 80%|███████████████████████████████▉        | 141M/176M [00:01<00:00, 109MB/s] 86%|██████████████████████████████████▍     | 151M/176M [00:01<00:00, 108MB/s] 92%|████████████████████████████████████▉   | 162M/176M [00:01<00:00, 108MB/s] 98%|███████████████████████████████████████▍| 173M/176M [00:01<00:00, 109MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|███████████████████████████████████████| 176M/176M [00:00<00:00, 1.01TB/s]
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx' to file '/home/runner/.rembg/models/u2net_human_seg/u2net_human_seg.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  5%|██                                    | 9.54M/176M [00:00<00:01, 95.4MB/s] 12%|████▌                                  | 20.4M/176M [00:00<00:01, 103MB/s] 18%|██████▉                                | 31.0M/176M [00:00<00:01, 105MB/s] 24%|█████████▎                             | 41.9M/176M [00:00<00:01, 100MB/s] 30%|███████████▋                           | 52.6M/176M [00:00<00:01, 102MB/s] 36%|█████████████▌                        | 62.8M/176M [00:00<00:01, 99.8MB/s] 41%|████████████████▏                      | 72.9M/176M [00:00<00:01, 100MB/s] 47%|██████████████████▍                    | 82.9M/176M [00:00<00:00, 100MB/s] 53%|████████████████████                  | 93.0M/176M [00:00<00:00, 99.8MB/s] 59%|██████████████████████▊                | 103M/176M [00:01<00:00, 99.9MB/s] 64%|█████████████████████████              | 113M/176M [00:01<00:00, 95.8MB/s] 70%|███████████████████████████▍           | 124M/176M [00:01<00:00, 99.5MB/s] 76%|█████████████████████████████▋         | 134M/176M [00:01<00:00, 98.7MB/s] 82%|███████████████████████████████▉       | 144M/176M [00:01<00:00, 99.2MB/s] 87%|██████████████████████████████████     | 154M/176M [00:01<00:00, 99.3MB/s] 93%|████████████████████████████████████▎  | 164M/176M [00:01<00:00, 99.7MB/s] 99%|███████████████████████████████████████▌| 174M/176M [00:01<00:00, 101MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|███████████████████████████████████████| 176M/176M [00:00<00:00, 1.14TB/s]
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially covers the character's chest and heart area, which is important to the emotional context of the scene"}
+zona libera troppo piccola: [0.12, 0.01, 0.42, 0.13]
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially covers the character's chest and heart area, which is visually important to the scene since the character is hugging themselves with hearts floating around."}
+  riquadro ristretto 0.08 0
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": false, "cosa": "The white card does not hide any person, body parts, or important objects. All elements of the scene are visible."}
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially hides the character's chest and heart area, which is an important visual element for understanding the emotional context of the scene."}
+  rifaccio l'immagine una volta: persone tutte a RIGHT
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially covers the character's chest and heart area"}
+  scritta in alto troppo piccola (79px): la metto grande in basso, sopra gambe e pavimento
+  provo la scritta alto sulla scena
+  personaggi a ridosso del cartoncino: 6931 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+zona libera troppo piccola: [0.865, 0.65, 0.99, 0.745]
+  provo la scritta destra
+  personaggi a ridosso del cartoncino: 7076 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+  provo la scritta basso
+  personaggi a ridosso del cartoncino: 11898 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+  ATTENZIONE: la scritta copre ancora parte della scena (fascia in basso, teste visibili), copertina da controllare a mano
+copertina pronta: n8n_46221525745 NON SONO / ABBASTANZA?
+solo anteprima n8n_46221525745 La psicologia dell'autostima (e come smettere di c
+risposta a n8n: {'status': 'done', 'url': 'https://v3b.fal.media/files/b/0ab45cfd/8Rf6MqPBQI98gD9hhRfaP_copertina_kao.jpg'}
+FATTO: 0 caricate su 1 | APPLICA = False
