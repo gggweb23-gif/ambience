@@ -1,12 +1,12 @@
-# Radar notizie guerra — 2026-11-29
+# Radar notizie guerra — 2026-11-30
 
-**Scelta:** Ukraine plans to destroy the Crimean Bridge; Zelensky reportedly orders it, with a report that Israeli tech was used in a major strike amid the Starlink speed limit (Volodymyr Zelensky) — l'onda di ieri e' ancora la piu' forte: si resta con un angolo nuovo
+**Scelta:** Ukraine reportedly planning to destroy the Crimean (Kerch) Bridge; Ukrainian deep strikes continue despite Starlink throttling (Volodymyr Zelensky) — l'onda di ieri e' ancora forte: si resta con un angolo nuovo
 
 | # | Storia | Persona | Views all'ora (EN+IT) | Views 3 gg EN | Views 3 gg IT | Video lunghi EN |
 |---|---|---|---|---|---|---|
-| 1 | Ukraine plans to destroy the Crimean Bridge; Zelensky reportedly orders it, with a report that Israeli tech was used in a major strike amid the Starlink speed limit | Volodymyr Zelensky | 82,221 | 1,106,134 | 137,780 | 11 |
-| 2 | Washington Post reports Iran used Elon Musk's Starlink in attacks on US forces | Elon Musk | 62,137 | 328,191 | 709 | 10 |
-| 3 | US blockade of Iran bites: US disables ship leaving Iran, tankers hit mines in Hormuz, rial at record low | Donald Trump | 46,664 | 948,908 | 49,240 | 10 |
-| 4 | Netanyahu proposes rotating premiership to Eisenkot in unity government talks | Benjamin Netanyahu | 36,031 | 242,395 | 246,094 | 9 |
-| 5 | Ukraine sinks Russian warship off Libya; Meloni warns Zelensky to keep the war out of the Mediterranean | Giorgia Meloni | 13,464 | 274,278 | 145,331 | 8 |
-| 6 | Zelensky offers ceasefire along current front line, rejects Trump deal and questions Trump calling Putin a 'friend' | Volodymyr Zelensky | 151 | 151 | 0 | 0 |
+| 1 | Netanyahu-Eisenkot unity government talks collapse without agreement | Benjamin Netanyahu | 25,541 | 310,667 | 45,956 | 3 |
+| 2 | Ukraine reportedly planning to destroy the Crimean (Kerch) Bridge; Ukrainian deep strikes continue despite Starlink throttling | Volodymyr Zelensky | 24,675 | 347,529 | 220,291 | 13 |
+| 3 | Zelensky rejects US-mediated peace deal that 'makes Ukraine pay' but says Kyiv is ready for a ceasefire along the current front line | Volodymyr Zelensky | 11,767 | 18,565 | 41,469 | 6 |
+| 4 | Trump says it's 'possible' Iran used Musk's Starlink against US forces after SpaceX denial | Elon Musk | 6,890 | 30,283 | 1 | 4 |
+| 5 | Third tanker hits mine in Strait of Hormuz as Iran threatens US data centers if war resumes | Mohsen Rezaei | 1,338 | 29,616 | 1,497 | 9 |
+| 6 | Israel approves initial international stabilization force deployment in Gaza under US pressure | Donald Trump | 561 | 1,558 | 0 | 4 |
