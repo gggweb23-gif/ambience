@@ -134,6 +134,13 @@ def views_youtube(q, lingua, giorni=3):
 
 
 def main():
+    # 30 nov (Giorgio: ridurre la spesa Anthropic): se nessun canale di questo filone e' attivo e non e' un giro a mano, niente radar (0,066 $ a giro, 6 giri al giorno)
+    try:
+        c = json.load(open(os.path.join(ROOT, 'notizie', 'canali.json')))
+        if not E('PRODUCI_A_MANO') and not any(str((c.get(f'{FILONE}_{l}') or {}).get('attivo')).upper() == 'SI' for l in ('en', 'it')):
+            log(f'filone {FILONE}: nessun canale attivo, radar saltato (nessuna spesa)'); return
+    except Exception as e:
+        log('controllo canali attivi non riuscito', str(e)[:80])
     log('chiave YouTube usata:', 'NOTIZIE (dedicata)' if E('YT_API_KEY_NOTIZIE') else 'RADAR (condivisa)')
     f = FILONI[FILONE]
     news = []
