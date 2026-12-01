@@ -50,9 +50,9 @@ Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, And
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.
 1 dic (Giorgio): chi compra non cerca un libro per passare il tempo, compra un MIGLIORAMENTO: passare dal punto A (il problema di chi ha visto il video)
 al punto B (il risultato concreto). Il titolo dice COSA OTTIENE il lettore (il punto B), in modo concreto e desiderabile, non poetico ne' astratto;
-il sottotitolo dice in quanto tempo e con quale strumento (esercizi, piano), il libro poi spiega il COME. Quando possibile metti NUMERI e TEMPI
+il sottotitolo approfondisce il titolo descrivendo meglio il risultato (senza ripetere capitoli, esercizi o giorni, gia' in copertina), il libro poi spiega il COME. Quando possibile metti NUMERI e TEMPI
 (es. 'in 2 settimane', '7 giorni', '8 esercizi'): chi soffre vuole sapere entro quando vedra' i primi risultati. I titoli dei capitoli sono tappe verso il risultato.
-Rispondi SOLO con JSON: {{"titolo": "il risultato che ottiene il lettore (punto B), max 6 parole, concreto e positivo", "sottotitolo": "dal problema al risultato: come e in quanto tempo, max 14 parole, deve stare su 2 righe", "promessa": "2 frasi: da dove parte il lettore e dove arriva",
+Rispondi SOLO con JSON: {{"titolo": "il risultato che ottiene il lettore (punto B), max 6 parole, concreto e positivo", "sottotitolo": "approfondisce il titolo: descrive il punto B, cio' che il lettore ottiene (da ... a ...), max 14 parole, su 2 righe; NON ripetere numeri di capitoli, esercizi o giorni, sono gia' nei riquadri della copertina", "promessa": "2 frasi: da dove parte il lettore e dove arriva",
 "capitoli": [{{"titolo": "una tappa verso il risultato, formulata come conquista", "contenuto": "cosa spiega e cosa ottiene il lettore in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
 "illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo"]}}
 Dentro i testi non usare mai le virgolette doppie ": usa «».""", 6000)

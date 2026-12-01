@@ -4,7 +4,8 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 ## Angolo d'attacco
 - Chi compra vuole risolvere un dolore o un problema e passare dal **punto A** (il problema del video) al **punto B** (il risultato). Compra un miglioramento, non un libro per passare il tempo.
 - **Titolo = cosa ottiene** il lettore (punto B), concreto e positivo, mai poetico o astratto.
-- **Sottotitolo = come e in quanto tempo**. Quando possibile numeri e tempi (in 2 settimane, 7 giorni, 8 esercizi).
+- **Sottotitolo = approfondimento del titolo**: descrive meglio il punto B (da ... a ...). Non ripete capitoli, esercizi e giorni, che sono già nei 3 riquadri della copertina.
+- Numeri e tempi (in 2 settimane, 7 giorni) quando possibile nel titolo e nei riquadri.
 - Il libro spiega il **come**: capitoli come tappe verso il risultato, ognuno apre dicendo cosa si ottiene e chiude con un esercizio.
 - È **l'approfondimento del video su YouTube**, mai una ripetizione: in copertina e in pagina "L'approfondimento del video su YouTube «titolo»". Nel video il perché, nel manuale il come.
 
