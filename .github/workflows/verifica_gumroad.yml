@@ -1,0 +1,21 @@
+name: Verifica chiave Gumroad
+# 1 dic 2026: controlla che il segreto GUMROAD_TOKEN funzioni (non stampa mai il codice)
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GUMROAD_TOKEN: '${{ secrets.GUMROAD_TOKEN }}'}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          t = os.environ.get('GUMROAD_TOKEN', '')
+          if not t: raise SystemExit('GUMROAD_TOKEN vuoto')
+          for p in ('user', 'products'):
+              try:
+                  r = json.load(urllib.request.urlopen(urllib.request.Request('https://api.gumroad.com/v2/' + p, headers={'Authorization': 'Bearer ' + t}), timeout=60))
+                  print(p, 'OK', r.get('user', {}).get('url', '') if p == 'user' else len(r.get('products', [])), 'prodotti' if p == 'products' else '')
+              except urllib.error.HTTPError as e:
+                  print(p, 'ERRORE', e.code, e.read()[:200]); raise SystemExit(1)
+          PY
