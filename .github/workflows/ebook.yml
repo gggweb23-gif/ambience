@@ -9,6 +9,7 @@ on:
       chiave: {description: 'chiave di cifratura', required: true, type: string}
       canale: {description: 'nome del canale', default: 'KAO Psicologia', type: string}
       link_canale: {description: 'link del canale', default: '', type: string}
+      personaggio: {description: 'descrizione in inglese del personaggio/stile delle illustrazioni (vuoto = KAO)', default: '', type: string}
 permissions:
   contents: write
 jobs:
@@ -28,6 +29,7 @@ jobs:
           RIF: ${{ inputs.rif }}
           CANALE: ${{ inputs.canale }}
           LINK_CANALE: ${{ inputs.link_canale }}
+          PERSONAGGIO: ${{ inputs.personaggio }}
         run: python3 strumenti/ebook.py
       - if: ${{ always() }}
         run: |

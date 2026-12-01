@@ -76,9 +76,9 @@ capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
 
 # immagini: copertina verticale + 3 illustrazioni, sempre lo stesso personaggio del canale
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
-STILE = ('Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, '
-         'thick clean black outlines, flat warm colors, cozy soft lighting, same 2D cartoon style as the reference. Exactly two arms, two hands, '
-         'no text, no letters, no watermark. ')
+# 1 dic (Giorgio): illustrazioni in ogni ebook di ogni canale (piu' piacevole, meno impegnativo): il personaggio/stile cambia per canale con PERSONAGGIO
+STILE = (E('PERSONAGGIO') or 'Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, '
+         'thick clean black outlines, flat warm colors, cozy soft lighting, same 2D cartoon style as the reference.') + ' Exactly two arms, two hands, no text, no letters, no watermark. '
 def immagine(prompt, nome, ar):
     for _ in range(2):
         try:
