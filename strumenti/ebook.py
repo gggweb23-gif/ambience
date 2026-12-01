@@ -20,9 +20,10 @@ log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 # CAMBIAMENTO = chi guarda vuole cambiare o migliorare qualcosa -> manuale dal punto A al punto B, con tempi ed esercizi
 # APPROFONDIMENTO = il video racconta un tratto bello o neutro, un dato di fatto (chi ama i gatti, chi ama stare a casa, perche' si resta in
 # amori sbagliati): l'ebook riprende GLI ARGOMENTI DEL VIDEO e li approfondisce, spiega il perche', senza toni da cura
-TIPO = (E('TIPO') or 'CAMBIAMENTO').upper()
+TIPO = (E('TIPO') or 'AUTO').upper()
 AP = TIPO.startswith('APPROF')
 VID_TXT = ''
+TESTO_VIDEO = ''
 if E('VIDEO_ID') and E('YT_CLIENT_ID'):
     try:
         import urllib.parse
@@ -33,6 +34,17 @@ if E('VIDEO_ID') and E('YT_CLIENT_ID'):
                                                                      headers={'Authorization': 'Bearer ' + _tk}), timeout=60))
         VID_TXT = re.sub(r'https?://\S+', '', _v['items'][0]['snippet'].get('description', ''))[:6000]
         log('descrizione del video letta:', len(VID_TXT), 'caratteri')
+        # 1 dic (Giorgio): va letto il TESTO del video (sottotitoli) per capire se parla di qualcosa da cambiare o di un tema da approfondire
+        _H = {'Authorization': 'Bearer ' + _tk}
+        _cs = json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/captions?part=snippet&videoId=' + E('VIDEO_ID'), headers=_H), timeout=60)).get('items', [])
+        _cs.sort(key=lambda c: (c['snippet'].get('language', '')[:2] != 'it', c['snippet'].get('trackKind') == 'asr'))
+        for _c in _cs:
+            try:
+                _srt = urllib.request.urlopen(urllib.request.Request(f"https://www.googleapis.com/youtube/v3/captions/{_c['id']}?tfmt=srt", headers=_H), timeout=60).read().decode('utf-8', 'ignore')
+                TESTO_VIDEO = ' '.join(r for r in _srt.splitlines() if r.strip() and not r.strip().isdigit() and '-->' not in r)
+                log('testo del video letto dai sottotitoli:', len(TESTO_VIDEO), 'caratteri'); break
+            except Exception as e:
+                log('sottotitoli non scaricati:', str(e)[:60])
     except Exception as e:
         log('descrizione del video non letta:', str(e)[:80])
 
@@ -63,6 +75,23 @@ def fal(ep, dati, attesa=600):
 
 
 TIT = E('TITOLO_VIDEO', '')
+
+# 1 dic (Giorgio): FONDAMENTALE per la credibilita' e le vendite: prima di tutto si legge il testo del video e si decide il tipo.
+# Un tema bello o un dato di fatto venduto come problema fa perdere credibilita'. TIPO=AUTO (o vuoto) -> decide Claude dal testo.
+if TIPO in ('', 'AUTO') and (TESTO_VIDEO or VID_TXT):
+    _d = claude(f"""Leggi il testo di questo video di psicologia (titolo: "{E('TITOLO_VIDEO', '')}") e decidi di che tipo e'.
+CAMBIAMENTO = il video parla di qualcosa che chi guarda vive come un peso e vuole cambiare o migliorare (es. accumulo, litigi, genitori narcisisti, riaccendere l'intimita').
+APPROFONDIMENTO = il video racconta un tratto bello o neutro, un dato di fatto, e spiega perche' accade (es. chi ama i gatti, chi ama stare a casa, perche' si resta in matrimoni senza amore): chi guarda vuole capire, non risolvere.
+Rispondi SOLO con una riga: CAMBIAMENTO o APPROFONDIMENTO, poi due punti e il motivo in 1 frase.
+TESTO:
+{(TESTO_VIDEO or VID_TXT)[:15000]}""", 300)
+    TIPO = 'APPROFONDIMENTO' if _d.strip().upper().startswith('APPROF') else 'CAMBIAMENTO'
+    log('TIPO deciso dal testo del video:', _d.strip()[:200])
+TIPO = 'CAMBIAMENTO' if TIPO in ('', 'AUTO') else TIPO
+AP = TIPO.startswith('APPROF')
+# il testo del video guida gli argomenti dei capitoli (riscritti da zero, mai copiati)
+if TESTO_VIDEO:
+    VID_TXT = (VID_TXT + '\nTESTO DEL VIDEO (solo per capire gli argomenti, non copiarlo):\n' + TESTO_VIDEO[:12000])
 CAN = E('CANALE') or 'KAO Psicologia'
 
 PROMPT_AP = f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
@@ -83,6 +112,9 @@ Dentro i testi non usare mai le virgolette doppie ": usa «»."""
 piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi si riconosce nel tema e per chi vive accanto a queste persone.
+Parti dagli argomenti del video (qui sotto descrizione e testo) e portali dal perche' al come.
+VIDEO:
+{VID_TXT or '(non disponibile: parti dal titolo)'}
 Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute della psicologia
 (cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.

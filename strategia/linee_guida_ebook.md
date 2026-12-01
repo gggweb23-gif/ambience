@@ -2,7 +2,7 @@
 Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e testo di vendita.
 
 ## Angolo d'attacco
-- **Prima capire il tipo di video** (1 dic, Giorgio): non sempre c'è un dolore.
+- **Prima capire il tipo di video** (1 dic, Giorgio): non sempre c'è un dolore. FONDAMENTALE per credibilità e vendite: si legge il TESTO del video (sottotitoli) e si decide se parla di qualcosa da cambiare o di un tema/dato di fatto da approfondire; un tema bello venduto come problema fa perdere credibilità. Il generatore lo fa in automatico (tipo=AUTO). Parole sempre coerenti con il tipo.
   - **Cambiamento**: il tema è qualcosa che chi guarda vuole cambiare o migliorare (es. accumulo, litigi, genitori narcisisti, matrimonio senza sesso = riaccendere la fiamma). Vale lo schema dal punto A al punto B, con tempi e numeri.
   - **Approfondimento**: il tema è un tratto bello o neutro, o un racconto (es. chi ama i gatti, chi ama stare a casa, matrimoni senza amore = le dinamiche dietro, perché si accettano amori che non fanno bene). Non c'è niente da risolvere: il manuale spiega il PERCHÉ e aiuta a viverlo ancora meglio o a capirlo. Titolo = cosa scopre o cosa si gode chi legge (es. "Il bello di stare a casa", "Perché restiamo in amori sbagliati"), senza tempi forzati; sottotitolo senza toni da cura.
   - Generatore: `ebook.yml` con `tipo=APPROFONDIMENTO`: legge la descrizione e i capitoli del video, un capitolo per argomento del video, riquadro «Riflessione» al posto di «Esercizio», copertina con 8 CAPITOLI / 8 RIFLESSIONI GUIDATE / 7 GIORNI PER CONOSCERTI, sigillo «Guida pratica», piede «Un viaggio per conoscerti meglio».
