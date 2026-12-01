@@ -53,7 +53,7 @@ for c in coda:
 Sotto il video «{L['video']}» una persona ha scritto il commento qui sotto. Scrivi la RISPOSTA del canale.
 Regole:
 - Riprendi in modo naturale una parola, un'immagine o un concetto preciso del suo commento: deve capire che l'abbiamo letto davvero, mai frasi fatte.
-- 1-3 frasi, italiano semplice, dai del tu, niente giudizi, niente diagnosi, mai la parola «problema».
+- Breve: massimo 2-3 frasi e 280 caratteri in tutto. Apri ogni volta in modo diverso (non iniziare quasi mai con «Hai ragione» o «Grazie»). Italiano semplice, dai del tu, niente giudizi, niente diagnosi, mai la parola «problema».
 - Poi invitala ad approfondire: nel commento fissato trova {'la guida' if tipo == 'guida' else 'il manuale'} «{L['titolo']}» ({L['tema']}). Niente link. Formula l'invito ogni volta in modo diverso e legato a cio' che ha scritto.
 - Tipo di libro: {L['tipo']} ({'spiega il perche, non c e niente da risolvere: niente toni da cura' if tipo == 'guida' else 'aiuta a cambiare, con esercizi'}).
 - Emoji: al massimo una, solo se aggiunge valore ed e' in sintonia con il commento (es. 🤍 per un dolore, 😄 per una battuta); spesso meglio nessuna.
