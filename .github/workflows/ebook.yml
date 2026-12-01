@@ -44,4 +44,4 @@ jobs:
           openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/out.tar -out privato/ebook/${{ inputs.nome }}.tar.enc -pass file:/tmp/k
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
           git add privato/ebook && git commit -qm "Ebook ${{ inputs.nome }} (cifrato)" || exit 0
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
+          for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
