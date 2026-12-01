@@ -1,0 +1,27 @@
+name: Modifica immagine (fal)
+# 1 dic 2026: rifare la base di una copertina con spazio libero per la scritta grande (1 immagine, pochi centesimi)
+on:
+  workflow_dispatch:
+    inputs:
+      sorgente: {description: 'immagine di partenza (percorso nel repository)', required: true, type: string}
+      uscita: {description: 'immagine da scrivere (percorso nel repository)', required: true, type: string}
+      prompt: {description: 'cosa cambiare (inglese)', required: true, type: string}
+      formato: {description: 'proporzioni', default: '16:9', type: string}
+permissions:
+  contents: write
+jobs:
+  modifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SORGENTE: ${{ inputs.sorgente }}
+          USCITA: ${{ inputs.uscita }}
+          PROMPT: ${{ inputs.prompt }}
+          FORMATO: ${{ inputs.formato }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: python3 strumenti/fal_modifica.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add "${{ inputs.uscita }}" && git commit -qm "Immagine modificata: ${{ inputs.uscita }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
