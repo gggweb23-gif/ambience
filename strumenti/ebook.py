@@ -79,7 +79,7 @@ TIT = E('TITOLO_VIDEO', '')
 # 1 dic (Giorgio): FONDAMENTALE per la credibilita' e le vendite: prima di tutto si legge il testo del video e si decide il tipo.
 # Un tema bello o un dato di fatto venduto come problema fa perdere credibilita'. TIPO=AUTO (o vuoto) -> decide Claude dal testo.
 if TIPO in ('', 'AUTO') and (TESTO_VIDEO or VID_TXT):
-    _d = claude(f"""Leggi il testo di questo video di psicologia (titolo: "{E('TITOLO_VIDEO', '')}") e decidi di che tipo e'.
+    _d = claude(f"""Sei uno psicologo professionista. Leggi il testo di questo video di psicologia (titolo: "{E('TITOLO_VIDEO', '')}") e decidi di che tipo e'.
 CAMBIAMENTO = il video parla di qualcosa che chi guarda vive come un peso e vuole cambiare o migliorare (es. accumulo, litigi, genitori narcisisti, riaccendere l'intimita').
 APPROFONDIMENTO = il video racconta un tratto bello o neutro, un dato di fatto, e spiega perche' accade (es. chi ama i gatti, chi ama stare a casa, perche' si resta in matrimoni senza amore): chi guarda vuole capire, non risolvere.
 Rispondi SOLO con una riga: CAMBIAMENTO o APPROFONDIMENTO, poi due punti e il motivo in 1 frase.
@@ -94,7 +94,7 @@ if TESTO_VIDEO:
     VID_TXT = (VID_TXT + '\nTESTO DEL VIDEO (solo per capire gli argomenti, non copiarlo):\n' + TESTO_VIDEO[:12000])
 CAN = E('CANALE') or 'KAO Psicologia'
 
-PROMPT_AP = f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
+PROMPT_AP = f"""Sei uno psicologo professionista italiano che scrive divulgazione, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Il video NON parla di un problema: racconta un tratto bello o neutro, un dato di fatto, e spiega perche' accade. L'ebook va sulla stessa linea:
 riprende GLI ARGOMENTI DEL VIDEO (qui sotto la sua descrizione, con i capitoli se ci sono) e li approfondisce, uno per capitolo, spiegando il PERCHE'
@@ -109,7 +109,7 @@ Rispondi SOLO con JSON: {{"titolo": "cosa scopre o si gode chi legge, max 6 paro
 "capitoli": [{{"titolo": "un argomento del video, formulato come una scoperta (es. «Perche' il silenzio ti ricarica»)", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea di una breve riflessione o attivita' di scoperta di se' (10 minuti)"}}] (8 capitoli, che seguono gli argomenti del video),
 "illustrazioni": ["3 descrizioni in inglese di scene serene e positive da illustrare, ciascuna con il personaggio che vive un momento legato a un capitolo"]}}
 Dentro i testi non usare mai le virgolette doppie ": usa «»."""
-piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
+piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei uno psicologo professionista italiano che scrive divulgazione, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi si riconosce nel tema e per chi vive accanto a queste persone.
 Parti dagli argomenti del video (qui sotto descrizione e testo) e portali dal perche' al come.
