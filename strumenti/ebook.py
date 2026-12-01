@@ -99,12 +99,12 @@ if E('VIDEO_ID'):
             urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{E('VIDEO_ID')}/{q}.jpg", MV); break
         except Exception:
             pass
-DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Wide 16:9 composition.')
+DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Composition centered, main subject in the middle (it will be cropped into an arch shape).')
 if os.path.exists(MV):
     _r = rif; rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MV, 'rb').read()).decode()
-    immagine(DOPO.format(t=TIT), 'copertina', '16:9'); rif = _r
+    immagine(DOPO.format(t=TIT), 'copertina', '4:3'); rif = _r
 else:
-    immagine(f'Book cover illustration, wide 16:9 composition, the character in a positive, solved scene after applying the advice about: {TIT}.', 'copertina', '16:9')
+    immagine(f'Book cover illustration, centered composition, the character in a positive, solved scene after applying the advice about: {TIT}.', 'copertina', '4:3')
 for k, d in enumerate(P['illustrazioni'][:3], 1):
     immagine(d, f'illustrazione_{k}', '4:3')
 

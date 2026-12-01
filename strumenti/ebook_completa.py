@@ -18,9 +18,9 @@ _LIT = ''.join(f"@font-face{{font-family:Literata;font-weight:{w};font-style:{st
 H = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '', H)
 if '/literata/files/' not in H:
     H = H.replace('<style>', '<style>' + _LIT, 1)
+S = json.load(open(f'{OUT}/scheda.json'))
 if E('SOTTOTITOLO'):
     S['sottotitolo'] = E('SOTTOTITOLO')
-S = json.load(open(f'{OUT}/scheda.json'))
 CAN = E('CANALE') or 'KAO Psicologia'
 caps = [c for c in (html.unescape(re.sub('<[^>]+>', '', m)).strip() for m in re.findall(r'<section class="cap">.*?<h2>(.*?)</h2>', H, re.S))
         if c != 'Il tuo piano di 7 giorni']   # in copertina contano solo i capitoli con esercizio
@@ -119,7 +119,7 @@ TIT_COP = html.escape(_t[0].strip()) + (',<br><i>' + html.escape(_t[1].strip()) 
 cb = open('strumenti/modelli/copertina_ebook_b.html').read()
 # 1 dic (Giorgio): in copertina la miniatura del video (se il video ha funzionato e' merito anche della sua copertina) + "approfondimento del video"
 # 1 dic (Giorgio, soluzione B): niente miniatura con la sua scritta; la stessa scena del video ma a problema risolto ("il dopo"): si riconosce e vende il risultato
-DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Wide 16:9 composition.')
+DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Composition centered, main subject in the middle (it will be cropped into an arch shape).')
 def fal(ep, dati, attesa=600):
     hd = {'Authorization': 'Key ' + E('FAL_KEY', ''), 'Content-Type': 'application/json'}
     r = lambda u, d=None: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(d).encode() if d is not None else None, headers=hd), timeout=120))
@@ -135,7 +135,7 @@ def fal(ep, dati, attesa=600):
 MINI = f'{OUT}/miniatura_video.jpg'
 if E('COPERTINA_DOPO') == 'SI' and os.path.exists(MINI):
     rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MINI, 'rb').read()).decode()
-    r = fal('fal-ai/nano-banana-2/edit', {'prompt': DOPO.format(t=S.get('video', '')), 'image_urls': [rif], 'aspect_ratio': '16:9',
+    r = fal('fal-ai/nano-banana-2/edit', {'prompt': DOPO.format(t=S.get('video', '')), 'image_urls': [rif], 'aspect_ratio': '4:3',
                                           'resolution': '2K', 'output_format': 'jpeg', 'num_images': 1})
     urllib.request.urlretrieve(r['images'][0]['url'], f'{OUT}/copertina_dopo.jpg')
     S.setdefault('spesa', []).append(['immagine', 'copertina_dopo', 0.12]); log('copertina "dopo" creata')
