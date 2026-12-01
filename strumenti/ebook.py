@@ -172,7 +172,7 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 .pag{{page-break-before:always}} .piccolo{{font-size:8.5pt;color:#666}}
 </style></head><body>
 <div class="cover"><div class="img"></div><div class="top"><div class="marchio">{html.escape(CAN.upper())} · EBOOK</div><div class="linea"></div>
-<h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div><div class="pill"><span>{N_CAP} CAPITOLI</span><span>{N_CAP} ESERCIZI PRATICI</span><span>PIANO DI 7 GIORNI</span><span>RISULTATI IN 2 SETTIMANE</span></div></div>
+<h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div><div class="pill"><span>{N_CAP} CAPITOLI</span><span>{N_CAP} ESERCIZI PRATICI</span><span>PIANO DI 7 GIORNI</span><span>PRIMI RISULTATI IN 2 SETTIMANE</span></div></div>
 <div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">PRIMI CAMBIAMENTI GIÀ DALLA PRIMA SETTIMANA</div></div>
 <section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:6mm"><i>{html.escape(P['promessa'])}</i></p>
 <div class="box"><h4>Il tuo percorso, con i tempi</h4><ol>
