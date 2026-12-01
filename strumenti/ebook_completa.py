@@ -106,6 +106,32 @@ if 'Il tuo percorso, con i tempi' not in H:
 for k in ('Il tuo piano di 7 giorni', 'Il tuo percorso, con i tempi', 'cosa aspettarti'):
     if k.lower() not in H.lower():
         sys.exit('MANCA nel libro: ' + k)
+# 1 dic 2026 (Giorgio): i numeri in copertina (capitoli, esercizi) devono essere VERI. AGGIUNGI_ESERCIZIO=n -> scrive il riquadro
+# mancante (esercizio o riflessione + In breve) in fondo al capitolo n. SOSTITUISCI="vecchio=>nuovo||vecchio2=>nuovo2" corregge frasi del testo.
+if E('AGGIUNGI_ESERCIZIO'):
+    _n = int(E('AGGIUNGI_ESERCIZIO')); _secs = list(re.finditer(r'<section class="cap"><div class="num">Capitolo (\d+)</div>(.*?)</section>', H, flags=re.S))
+    _m = next(m for m in _secs if int(m.group(1)) == _n)
+    _box = 'Riflessione' if S.get('tipo') == 'APPROFONDIMENTO' else 'Esercizio'
+    _txt = re.sub(r'<[^>]+>', ' ', _m.group(2))
+    _es = claude(f"""Sei uno psicologo professionista. Questo e' il capitolo {_n} dell'ebook italiano "{S['titolo']}": manca il riquadro finale.
+Scrivi SOLO il riquadro, in italiano semplice, seconda persona: una riga "### {_box}: <nome breve>" con istruzioni pratiche numerate (righe "1. ", "2. "...), fattibile in 10-20 minuti,
+legato a cio' che spiega il capitolo; poi una riga "### In breve" con 3 punti (righe "- "). Niente altro testo.
+CAPITOLO:
+{_txt[:9000]}""", 2000)
+    if f'### {_box}' not in _es:
+        sys.exit('riquadro non valido')
+    H = H[:_m.end() - len('</section>')] + corpo(_es.strip()) + H[_m.end() - len('</section>'):]
+    log('riquadro aggiunto al capitolo', _n)
+for _c in filter(None, (E('SOSTITUISCI') or '').split('||')):
+    _a, _b = _c.split('=>', 1)
+    if _a.strip() not in H:
+        sys.exit('frase da sostituire non trovata: ' + _a[:60])
+    H = H.replace(_a.strip(), _b.strip()); log('sostituito:', _a[:50])
+_caps = [m for m in re.finditer(r'<section class="cap"><div class="num">Capitolo \d+</div><h2>(.*?)</h2>(.*?)</section>', H, flags=re.S) if m.group(1) != 'Il tuo piano di 7 giorni']
+_box = 'Riflessione' if S.get('tipo') == 'APPROFONDIMENTO' else 'Esercizio'
+_senza = [i + 1 for i, m in enumerate(_caps) if not re.search('<h4>' + _box, m.group(2))]
+if _senza:
+    sys.exit(f'capitoli senza {_box}: {_senza} -> in copertina il numero non sarebbe vero')
 open(f'{OUT}/ebook.html', 'w').write(H)
 
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();

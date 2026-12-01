@@ -12,6 +12,8 @@ on:
       sottotitolo: {description: 'sottotitolo nuovo (vuoto = invariato)', default: '', type: string}
       copertina_dopo: {description: 'SI = nuova immagine di copertina: scena del video a problema risolto', default: 'NO', type: string}
       prompt_copertina: {description: 'scena della copertina in inglese (con copertina_dopo=SI; vuoto = scena standard)', default: '', type: string}
+      aggiungi_esercizio: {description: 'numero del capitolo a cui manca il riquadro esercizio/riflessione', default: '', type: string}
+      sostituisci: {description: 'frasi da correggere: vecchio=>nuovo||vecchio2=>nuovo2', default: '', type: string}
       rifai_piano: {description: 'SI = riscrive il piano di 7 giorni', default: 'NO', type: string}
 permissions:
   contents: write
@@ -31,6 +33,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CANALE: ${{ inputs.canale }}
           RIFAI_PIANO: ${{ inputs.rifai_piano }}
+          AGGIUNGI_ESERCIZIO: ${{ inputs.aggiungi_esercizio }}
+          SOSTITUISCI: ${{ inputs.sostituisci }}
           SOTTOTITOLO: ${{ inputs.sottotitolo }}
           TITOLO: ${{ inputs.titolo }}
           COPERTINA_DOPO: ${{ inputs.copertina_dopo }}
