@@ -49,6 +49,11 @@ Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, And
 (cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.
 1 dic (Giorgio): non chiamarlo mai "problema" (per molti non lo e', lo fanno perche' li fa stare meglio): parla di "questa abitudine", "cio' che vuoi cambiare", "da dove sei oggi a dove vuoi arrivare"; chi compra vuole cambiare quella parte di se'.
+1 dic (Giorgio): PRIMA capisci il TIPO di video. CAMBIAMENTO = qualcosa che chi guarda vuole cambiare o migliorare (accumulo, litigi,
+genitori narcisisti, riaccendere l'intimita'): vale lo schema dal punto A al punto B qui sotto, con tempi e numeri. APPROFONDIMENTO = un tratto
+bello o neutro o un racconto (chi ama i gatti, chi ama stare a casa, le dinamiche dei matrimoni senza amore): niente da risolvere, il manuale
+spiega il PERCHE' e aiuta a viverlo meglio o a capirlo; titolo = cosa scopre o si gode chi legge (es. «Il bello di stare a casa», «Perche'
+restiamo in amori sbagliati»), senza tempi forzati e senza toni da cura. Mai parole d'ansia nel titolo (es. «allerta»).
 1 dic (Giorgio): chi compra non cerca un libro per passare il tempo, compra un MIGLIORAMENTO: passare dal punto A (il problema di chi ha visto il video)
 al punto B (il risultato concreto). Il titolo dice COSA OTTIENE il lettore (il punto B), in modo concreto e desiderabile, non poetico ne' astratto;
 il sottotitolo approfondisce il titolo descrivendo meglio il risultato (senza ripetere capitoli, esercizi o giorni, gia' in copertina), il libro poi spiega il COME. Quando possibile metti NUMERI e TEMPI

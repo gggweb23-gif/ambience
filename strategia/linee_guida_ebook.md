@@ -2,6 +2,10 @@
 Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e testo di vendita.
 
 ## Angolo d'attacco
+- **Prima capire il tipo di video** (1 dic, Giorgio): non sempre c'è un dolore.
+  - **Cambiamento**: il tema è qualcosa che chi guarda vuole cambiare o migliorare (es. accumulo, litigi, genitori narcisisti, matrimonio senza sesso = riaccendere la fiamma). Vale lo schema dal punto A al punto B, con tempi e numeri.
+  - **Approfondimento**: il tema è un tratto bello o neutro, o un racconto (es. chi ama i gatti, chi ama stare a casa, matrimoni senza amore = le dinamiche dietro, perché si accettano amori che non fanno bene). Non c'è niente da risolvere: il manuale spiega il PERCHÉ e aiuta a viverlo ancora meglio o a capirlo. Titolo = cosa scopre o cosa si gode chi legge (es. "Il bello di stare a casa", "Perché restiamo in amori sbagliati"), senza tempi forzati; sottotitolo senza toni da cura.
+  - Nel titolo evitare parole che suonano d'ansia (es. "allerta").
 - Terminologia: non chiamarlo "problema" (per molti non lo è: lo fanno perché li fa stare meglio o per altre ragioni). Usare: "questa abitudine", "ciò che vuoi cambiare", "da dove sei oggi a dove vuoi arrivare". Si dà per inteso che il manuale lo compra chi vuole cambiare quella parte del suo comportamento.
 - Chi compra vuole risolvere un dolore o un problema e passare dal **punto A** (il problema del video) al **punto B** (il risultato). Compra un miglioramento, non un libro per passare il tempo.
 - **Titolo = cosa ottiene** il lettore (punto B), concreto e positivo, mai poetico o astratto.
