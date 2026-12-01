@@ -48,6 +48,7 @@ Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi s
 Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute della psicologia
 (cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.
+1 dic (Giorgio): non chiamarlo mai "problema" (per molti non lo e', lo fanno perche' li fa stare meglio): parla di "questa abitudine", "cio' che vuoi cambiare", "da dove sei oggi a dove vuoi arrivare"; chi compra vuole cambiare quella parte di se'.
 1 dic (Giorgio): chi compra non cerca un libro per passare il tempo, compra un MIGLIORAMENTO: passare dal punto A (il problema di chi ha visto il video)
 al punto B (il risultato concreto). Il titolo dice COSA OTTIENE il lettore (il punto B), in modo concreto e desiderabile, non poetico ne' astratto;
 il sottotitolo approfondisce il titolo descrivendo meglio il risultato (senza ripetere capitoli, esercizi o giorni, gia' in copertina), il libro poi spiega il COME. Quando possibile metti NUMERI e TEMPI

@@ -2,6 +2,7 @@
 Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e testo di vendita.
 
 ## Angolo d'attacco
+- Terminologia: non chiamarlo "problema" (per molti non lo è: lo fanno perché li fa stare meglio o per altre ragioni). Usare: "questa abitudine", "ciò che vuoi cambiare", "da dove sei oggi a dove vuoi arrivare". Si dà per inteso che il manuale lo compra chi vuole cambiare quella parte del suo comportamento.
 - Chi compra vuole risolvere un dolore o un problema e passare dal **punto A** (il problema del video) al **punto B** (il risultato). Compra un miglioramento, non un libro per passare il tempo.
 - **Titolo = cosa ottiene** il lettore (punto B), concreto e positivo, mai poetico o astratto.
 - La persona più importante è **chi compra** e vuole risolvere il suo problema (può anche vivere da solo): titolo e sottotitolo parlano a lui; familiari e partner si citano solo quando il tema riguarda loro (coppia, genitori…), altrimenti vengono dopo, nel testo.
