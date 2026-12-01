@@ -70,7 +70,7 @@ def corpo(img):
   <p class="center lead narrow">È l'approfondimento del video di KAO Psicologia «{e(T["video"])}». {T["video_nota"]}</p>
   <div class="two" style="margin-top:22px">
     <div class="card"><h3 class="serif" style="font-size:22px">Nel video</h3><ul class="check">{li(T["nel_video"])}</ul></div>
-    <div class="card" style="border-color:var(--acc)"><h3 class="serif" style="font-size:22px">Nel manuale, in più</h3><ul class="check">{li(T["nel_manuale"])}</ul></div>
+    <div class="card" style="border-color:var(--acc)"><h3 class="serif" style="font-size:22px">{e(T.get("nel_manuale_titolo", "Nel manuale, in più"))}</h3><ul class="check">{li(T["nel_manuale"])}</ul></div>
   </div>
 </div></section>
 <section><div class="wrap">
