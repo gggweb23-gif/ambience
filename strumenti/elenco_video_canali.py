@@ -21,6 +21,24 @@ for cfg in canali:
     up = g('channels', part='contentDetails', mine='true')['items'][0]['contentDetails']['relatedPlaylists']['uploads']
     ids = [x['contentDetails']['videoId'] for x in g('playlistItems', part='contentDetails', playlistId=up, maxResults=min(int(E('QUANTI', '25')), 50)).get('items', [])]
     print('=====', cid)
+    if str(E('DETTAGLI') or '').upper() == 'PIU_VISTI':   # 1 dic (Giorgio, ebook): tutti i video lunghi del canale ordinati per visualizzazioni (solo lettura)
+        tutti, tok = [], None
+        while True:
+            q = dict(part='contentDetails', playlistId=up, maxResults=50) | ({'pageToken': tok} if tok else {})
+            r = g('playlistItems', **q); tutti += [x['contentDetails']['videoId'] for x in r.get('items', [])]
+            tok = r.get('nextPageToken')
+            if not tok:
+                break
+        vv = []
+        for i in range(0, len(tutti), 50):
+            vv += g('videos', part='snippet,contentDetails,statistics', id=','.join(tutti[i:i + 50])).get('items', [])
+        def _sec(v):
+            m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', v['contentDetails'].get('duration', ''))
+            return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+        lunghi = sorted([v for v in vv if _sec(v) >= 180], key=lambda v: -int(v['statistics'].get('viewCount') or 0))
+        for v in lunghi[:int(E('QUANTI', '25'))]:
+            print(f"  TOP {int(v['statistics'].get('viewCount') or 0):>8} | {v['id']} | {v['snippet']['publishedAt'][:10]} | {v['snippet']['title']}")
+        continue
     if str(E('DETTAGLI') or '').upper() == 'PLAYLIST':   # 13 nov: nomi delle playlist del canale (1 unita' di quota), per riparare i video rimasti fuori
         for pl in g('playlists', part='snippet,contentDetails', mine='true', maxResults=50).get('items', []):
             print('   PLAYLIST', pl['snippet']['title'], '|', pl['contentDetails'].get('itemCount'))
