@@ -141,9 +141,11 @@ FN = os.path.abspath('node_modules/@fontsource')
 FONTI = ''.join(f"@font-face{{font-family:{a};font-weight:{w};font-style:{st};src:url(file://{FN}/{d}/files/{d}-latin-{w}-{st}.woff2)}}"
                 for a, d, w, st in (('PF', 'playfair-display', 700, 'normal'), ('PF', 'playfair-display', 400, 'italic'), ('MS', 'montserrat', 300, 'normal'), ('MS', 'montserrat', 600, 'normal')))
 T = S['titolo']
-T = T[:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in T[1:].split(' '))  # titolo all'italiana: solo la prima maiuscola
+T = T if '«' in T else T[:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in T[1:].split(' '))  # titolo all'italiana: solo la prima maiuscola
 _t = T.split(',', 1) if ',' in T else T.rsplit(' ', 2)[0:1] + [' '.join(T.split()[-2:])] if len(T.split()) > 3 else [T]
 def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola solo se c'e' davvero
+    if '«' in t and t.index('«') > 3:
+        i = t.index('«'); return html.escape(t[:i].strip()) + '<br><i>' + html.escape(t[i:].strip()) + '</i>'
     if ',' in t:
         a, b = t.split(',', 1); return html.escape(a.strip()) + ',<br><i>' + html.escape(b.strip()) + '</i>'
     m = None

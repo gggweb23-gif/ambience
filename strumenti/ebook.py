@@ -94,6 +94,8 @@ if TESTO_VIDEO:
     VID_TXT = (VID_TXT + '\nTESTO DEL VIDEO (solo per capire gli argomenti, non copiarlo):\n' + TESTO_VIDEO[:12000])
 CAN = E('CANALE') or 'KAO Psicologia'
 
+PARTE_CAMB = ('IMPORTANTE: l\'ultimo capitolo (l\'8) e\' dedicato a chi invece ne soffre e vuole cambiare: spiega con delicatezza come riconoscere quando diventa un peso, '
+              'passi pratici per migliorare e quando rivolgersi a un professionista; il suo riquadro e\' un esercizio pratico.\n') if (E('PARTE_CAMBIAMENTO') or '').upper() == 'SI' else ''
 PROMPT_AP = f"""Sei uno psicologo professionista italiano che scrive divulgazione, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Il video NON parla di un problema: racconta un tratto bello o neutro, un dato di fatto, e spiega perche' accade. L'ebook va sulla stessa linea:
@@ -103,7 +105,7 @@ Mai toni da cura: niente "problema", "risolvere", "guarire", "cambiare", "punto 
 Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea), basato su idee riconosciute della psicologia
 (cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso e valorizzante, niente diagnosi.
 Se un argomento tocca anche un lato doloroso (es. relazioni che fanno male), spiegalo con delicatezza e indica quando e' utile un professionista.
-DESCRIZIONE DEL VIDEO:
+{PARTE_CAMB}DESCRIZIONE DEL VIDEO:
 {VID_TXT or '(non disponibile: parti dal titolo)'}
 Rispondi SOLO con JSON: {{"titolo": "cosa scopre o si gode chi legge, max 6 parole, chiaro e invitante, senza toni da cura (es. «Il bello di stare a casa», «Perche' restiamo in amori sbagliati»)", "sottotitolo": "approfondisce il titolo, max 16 parole, su 2 righe, frase fluida: cosa scopri + cosa capisci di te + cosa ti godi o scegli meglio; NON ripetere numeri di capitoli o giorni", "promessa": "2 frasi: cosa scoprira' il lettore e come si sentira' dopo",
 "capitoli": [{{"titolo": "un argomento del video, formulato come una scoperta (es. «Perche' il silenzio ti ricarica»)", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea di una breve riflessione o attivita' di scoperta di se' (10 minuti)"}}] (8 capitoli, che seguono gli argomenti del video),
@@ -139,6 +141,8 @@ try:
 except Exception as e:  # testo con virgolette non valide: chiedo di riscriverlo come JSON valido (costo minimo)
     log('piano JSON non valido, lo faccio correggere:', str(e)[:80])
     P = _json(claude('Correggi questo testo in JSON valido (usa le virgolette «» dentro i testi, mai "), rispondi SOLO con il JSON:\n' + piano, 6000))
+if E('TITOLO_EBOOK'):
+    P['titolo'] = E('TITOLO_EBOOK')   # 1 dic (Giorgio): titolo scelto da lui
 log('piano:', P['titolo'])
 
 REG_CAP = ("Il riquadro finale e' una breve riflessione o attivita' di scoperta di se' (10 minuti) legata all'argomento: aiuta il lettore a riconoscersi "
@@ -252,10 +256,12 @@ FN = os.path.abspath('node_modules/@fontsource')
 FONTI = ''.join(f"@font-face{{font-family:{a};font-weight:{w};font-style:{st};src:url(file://{FN}/{d}/files/{d}-latin-{w}-{st}.woff2)}}"
                 for a, d, w, st in (('PF', 'playfair-display', 700, 'normal'), ('PF', 'playfair-display', 400, 'italic'), ('MS', 'montserrat', 300, 'normal'), ('MS', 'montserrat', 600, 'normal'),
                                       ('Literata', 'literata', 400, 'normal'), ('Literata', 'literata', 600, 'normal'), ('Literata', 'literata', 400, 'italic'), ('Literata', 'literata', 600, 'italic')))
-P['titolo'] = P['titolo'][:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in P['titolo'][1:].split(' '))  # solo la prima maiuscola
+P['titolo'] = P['titolo'] if E('TITOLO_EBOOK') else P['titolo'][:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in P['titolo'][1:].split(' '))  # solo la prima maiuscola
 _t = P['titolo'].split(',', 1) if ',' in P['titolo'] else P['titolo'].rsplit(' ', 2)[0:1] + [' '.join(P['titolo'].split()[-2:])] if len(P['titolo'].split()) > 3 else [P['titolo']]
 N_CAP = len(P['capitoli'])   # 1 dic (Giorgio): capitoli ed esercizi sempre in evidenza in copertina
 def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola solo se c'e' davvero
+    if '«' in t and t.index('«') > 3:
+        i = t.index('«'); return html.escape(t[:i].strip()) + '<br><i>' + html.escape(t[i:].strip()) + '</i>'
     if ',' in t:
         a, b = t.split(',', 1); return html.escape(a.strip()) + ',<br><i>' + html.escape(b.strip()) + '</i>'
     m = None
