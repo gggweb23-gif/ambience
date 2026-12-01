@@ -38,3 +38,13 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 - Landing page personalizzata chiara (tendente al bianco), pulsante d'acquisto, sezioni: ti riconosci, nel video il perché / nel manuale il come, cosa ottieni, dentro il manuale, percorso con i tempi, pagine vere, per chi è, FAQ.
 - Pagine vere mostrate: sempre 4, in alta qualità e ingrandibili al tocco: l'indice (prima), una pagina con illustrazione, un esercizio, l'inizio di un capitolo senza immagine (più testo da leggere).
 - Link nella descrizione del video e nel commento fissato; risposte ai commenti per annunciare il manuale.
+
+## Immagine di copertina (1 dic 2026, Giorgio) — vale per TUTTE le copertine, presenti e future, di TUTTI i canali
+1. **Trasmette lo stato d'animo del punto B**: come ci si sente quando si è raggiunto il risultato (per gli approfondimenti: la serenità e la chiarezza di chi ha capito). Mai la scena del punto A (il problema).
+2. **Metafora chiara del tema**, capibile al primo sguardo (es. uscire dall'ombra dei genitori, la tempesta che si apre). Niente scene generiche (personaggio in piedi in una stanza, vassoio, panchina senza senso) e niente simboli poco leggibili (es. fili di marionetta che non si capiscono).
+3. **Colori vivi, saturi, con carattere**: mai sbiaditi, sfocati o pastello slavato; linee nette.
+4. **Collana**: la stessa qualità di colore e lo stesso stile su tutti gli ebook, così il cliente capisce che è una collana.
+5. **Ogni copertina diversa**: mai due scene o oggetti ripetuti (es. due panchine), ambienti e composizioni sempre diversi.
+6. **Personaggio grande e fedele** (KAO: testa tonda calva, maglia magenta, pantaloni neri; 2 braccia, 2 mani).
+7. Tutto coerente con copertina, argomento e psicologia del canale e dell'ebook.
+8. Titolo: punto B stimolante (es. «Finalmente ti senti amato», non «Sentirti abbastanza»).
