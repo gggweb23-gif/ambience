@@ -48,8 +48,11 @@ Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi s
 Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute della psicologia
 (cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.
-Rispondi SOLO con JSON: {{"titolo": "titolo del libro (max 7 parole, forte e positivo)", "sottotitolo": "max 14 parole, deve stare su 2 righe", "promessa": "2 frasi per la quarta di copertina",
-"capitoli": [{{"titolo": "...", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
+1 dic (Giorgio): chi compra non cerca un libro per passare il tempo, compra un MIGLIORAMENTO: passare dal punto A (il problema di chi ha visto il video)
+al punto B (il risultato concreto). Il titolo dice COSA OTTIENE il lettore (il punto B), in modo concreto e desiderabile, non poetico ne' astratto;
+il sottotitolo dice in quanto tempo e con quale strumento (esercizi, piano), il libro poi spiega il COME. I titoli dei capitoli sono tappe verso il risultato.
+Rispondi SOLO con JSON: {{"titolo": "il risultato che ottiene il lettore (punto B), max 6 parole, concreto e positivo", "sottotitolo": "dal problema al risultato: come e in quanto tempo, max 14 parole, deve stare su 2 righe", "promessa": "2 frasi: da dove parte il lettore e dove arriva",
+"capitoli": [{{"titolo": "una tappa verso il risultato, formulata come conquista", "contenuto": "cosa spiega e cosa ottiene il lettore in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
 "illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo"]}}""", 4000)
 P = json.loads(piano[piano.find('{'): piano.rfind('}') + 1])
 log('piano:', P['titolo'])
@@ -59,7 +62,7 @@ for i, c in enumerate(P['capitoli'], 1):
     t = claude(f"""Stai scrivendo il capitolo {i} di 8 dell'ebook italiano "{P['titolo']}" ({P['sottotitolo']}), tema: "{TIT}".
 Indice completo: {json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)}.
 Capitolo {i}: "{c['titolo']}" - {c['contenuto']}. Esercizio: {c['esercizio']}.
-L'esercizio e' la parte che il lettore paga: deve essere concreto, fattibile in 10-20 minuti, legato al miglioramento del tema del capitolo, con un risultato che si nota. Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
+L'esercizio e' la parte che il lettore paga: deve essere concreto, fattibile in 10-20 minuti, legato al miglioramento del tema del capitolo, con un risultato che si nota. Apri il capitolo dicendo in 1-2 frasi cosa otterra' il lettore alla fine (il passo avanti concreto). Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
 nessun dato o citazione inventati. Formato: paragrafi separati da una riga vuota; sottotitoli che iniziano con "## " (2 o 3 nel capitolo);
 alla fine un riquadro che inizia con "### Esercizio" con istruzioni pratiche numerate (righe che iniziano con "1. ", "2. "...),
 poi una riga "### In breve" con 3 punti (righe che iniziano con "- "). Niente titolo del capitolo in cima, niente altro testo fuori dal capitolo.""", 4500)
