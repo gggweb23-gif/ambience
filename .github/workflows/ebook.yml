@@ -10,6 +10,7 @@ on:
       canale: {description: 'nome del canale', default: 'KAO Psicologia', type: string}
       link_canale: {description: 'link del canale', default: '', type: string}
       video_id: {description: 'id YouTube del video (la sua miniatura va in copertina)', default: '', type: string}
+      tipo: {description: 'CAMBIAMENTO (manuale dal punto A al punto B) o APPROFONDIMENTO (spiega il perche, tema bello o neutro)', default: 'CAMBIAMENTO', type: string}
       personaggio: {description: 'descrizione in inglese del personaggio/stile delle illustrazioni (vuoto = KAO)', default: '', type: string}
 permissions:
   contents: write
@@ -32,6 +33,10 @@ jobs:
           LINK_CANALE: ${{ inputs.link_canale }}
           PERSONAGGIO: ${{ inputs.personaggio }}
           VIDEO_ID: ${{ inputs.video_id }}
+          TIPO: ${{ inputs.tipo }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
         run: python3 strumenti/ebook.py
       - if: ${{ always() }}
         run: |

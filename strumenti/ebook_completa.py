@@ -128,6 +128,7 @@ def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola
     w = t.split()
     return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>' if len(w) > 3 else html.escape(t)
 TIT_COP = _divid(T)
+sys.path.insert(0, 'strumenti'); from etichette_ebook import ETICHETTE
 cb = open('strumenti/modelli/copertina_ebook_b.html').read()
 # 1 dic (Giorgio): in copertina la miniatura del video (se il video ha funzionato e' merito anche della sua copertina) + "approfondimento del video"
 # 1 dic (Giorgio, soluzione B): niente miniatura con la sua scritta; la stessa scena del video ma a problema risolto ("il dopo"): si riconosce e vende il risultato
@@ -153,7 +154,7 @@ if E('COPERTINA_DOPO') == 'SI' and os.path.exists(MINI):
     S.setdefault('spesa', []).append(['immagine', 'copertina_dopo', 0.12]); log('copertina "dopo" creata')
 IMGV = next((f for f in (f'{OUT}/copertina_dopo.jpg', f'{OUT}/copertina.jpg') if os.path.exists(f)))
 for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': 'file://' + IMGV, '{{VIDEO}}': html.escape(S.get('video', '')), '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(S['sottotitolo']),
-             '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(len(caps))}.items():
+             '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(len(caps))}.items() | ETICHETTE(S.get('tipo') == 'APPROFONDIMENTO').items():
     cb = cb.replace(k, v)
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();

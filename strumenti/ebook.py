@@ -5,7 +5,8 @@
 - immagini: copertina + 3 illustrazioni con il personaggio del canale (fal nano-banana-2/edit, dalla copertina del video)
 - impaginazione: HTML -> PDF A5 (Playwright)
 Uscita in /tmp/ebook (il workflow la cifra: il repository e' pubblico e l'ebook e' un prodotto in vendita).
-Variabili: TITOLO_VIDEO, RIF (immagine di riferimento del personaggio), CANALE, LINK_CANALE"""
+Variabili: TITOLO_VIDEO, RIF (immagine di riferimento del personaggio), CANALE, LINK_CANALE,
+TIPO (CAMBIAMENTO | APPROFONDIMENTO), VIDEO_ID (+ YT_* per leggere la descrizione e i capitoli del video)"""
 import base64, html, json, os, re, subprocess, sys, time, urllib.request
 
 E = os.environ.get
@@ -13,6 +14,27 @@ OUT = '/tmp/ebook'; os.makedirs(OUT, exist_ok=True)
 MODELLO = E('MODELLO_TESTO') or 'claude-sonnet-5-5'
 spesa = []
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+# 1 dic 2026 (Giorgio): non tutto e' un problema. Due tipi di ebook:
+# CAMBIAMENTO = chi guarda vuole cambiare o migliorare qualcosa -> manuale dal punto A al punto B, con tempi ed esercizi
+# APPROFONDIMENTO = il video racconta un tratto bello o neutro, un dato di fatto (chi ama i gatti, chi ama stare a casa, perche' si resta in
+# amori sbagliati): l'ebook riprende GLI ARGOMENTI DEL VIDEO e li approfondisce, spiega il perche', senza toni da cura
+TIPO = (E('TIPO') or 'CAMBIAMENTO').upper()
+AP = TIPO.startswith('APPROF')
+VID_TXT = ''
+if E('VIDEO_ID') and E('YT_CLIENT_ID'):
+    try:
+        import urllib.parse
+        _tk = json.load(urllib.request.urlopen(urllib.request.Request('https://oauth2.googleapis.com/token', data=urllib.parse.urlencode({
+            'client_id': E('YT_CLIENT_ID'), 'client_secret': E('YT_CLIENT_SECRET'), 'refresh_token': E('YT_REFRESH_TOKEN_KAO'),
+            'grant_type': 'refresh_token'}).encode()), timeout=60))['access_token']
+        _v = json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + E('VIDEO_ID'),
+                                                                     headers={'Authorization': 'Bearer ' + _tk}), timeout=60))
+        VID_TXT = re.sub(r'https?://\S+', '', _v['items'][0]['snippet'].get('description', ''))[:6000]
+        log('descrizione del video letta:', len(VID_TXT), 'caratteri')
+    except Exception as e:
+        log('descrizione del video non letta:', str(e)[:80])
 
 
 def claude(prompt, max_tokens=9000):
@@ -42,7 +64,23 @@ def fal(ep, dati, attesa=600):
 
 TIT = E('TITOLO_VIDEO', '')
 CAN = E('CANALE') or 'KAO Psicologia'
-piano = claude(f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
+
+PROMPT_AP = f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
+(circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
+Il video NON parla di un problema: racconta un tratto bello o neutro, un dato di fatto, e spiega perche' accade. L'ebook va sulla stessa linea:
+riprende GLI ARGOMENTI DEL VIDEO (qui sotto la sua descrizione, con i capitoli se ci sono) e li approfondisce, uno per capitolo, spiegando il PERCHE'
+con la psicologia e con esempi di vita, per chi si riconosce in quel tratto e vuole capirsi meglio e goderselo ancora di piu'.
+Mai toni da cura: niente "problema", "risolvere", "guarire", "cambiare", "punto A e punto B", niente tempi da risultato forzati.
+Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea), basato su idee riconosciute della psicologia
+(cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso e valorizzante, niente diagnosi.
+Se un argomento tocca anche un lato doloroso (es. relazioni che fanno male), spiegalo con delicatezza e indica quando e' utile un professionista.
+DESCRIZIONE DEL VIDEO:
+{VID_TXT or '(non disponibile: parti dal titolo)'}
+Rispondi SOLO con JSON: {{"titolo": "cosa scopre o si gode chi legge, max 6 parole, chiaro e invitante, senza toni da cura (es. «Il bello di stare a casa», «Perche' restiamo in amori sbagliati»)", "sottotitolo": "approfondisce il titolo, max 16 parole, su 2 righe, frase fluida: cosa scopri + cosa capisci di te + cosa ti godi o scegli meglio; NON ripetere numeri di capitoli o giorni", "promessa": "2 frasi: cosa scoprira' il lettore e come si sentira' dopo",
+"capitoli": [{{"titolo": "un argomento del video, formulato come una scoperta (es. «Perche' il silenzio ti ricarica»)", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea di una breve riflessione o attivita' di scoperta di se' (10 minuti)"}}] (8 capitoli, che seguono gli argomenti del video),
+"illustrazioni": ["3 descrizioni in inglese di scene serene e positive da illustrare, ciascuna con il personaggio che vive un momento legato a un capitolo"]}}
+Dentro i testi non usare mai le virgolette doppie ": usa «»."""
+piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei un autore italiano di divulgazione psicologica, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi si riconosce nel tema e per chi vive accanto a queste persone.
 Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute della psicologia
@@ -71,24 +109,33 @@ except Exception as e:  # testo con virgolette non valide: chiedo di riscriverlo
     P = _json(claude('Correggi questo testo in JSON valido (usa le virgolette «» dentro i testi, mai "), rispondi SOLO con il JSON:\n' + piano, 6000))
 log('piano:', P['titolo'])
 
+REG_CAP = ("Il riquadro finale e' una breve riflessione o attivita' di scoperta di se' (10 minuti) legata all'argomento: aiuta il lettore a riconoscersi "
+           "e a godersi ancora di piu' questo suo modo di essere. Apri il capitolo con una scena o una domanda in cui il lettore si riconosce, poi spiega "
+           "il perche' con la psicologia e con esempi. Mai toni da cura: non parlare di problemi da risolvere o di cambiare, e' un tratto da capire e valorizzare."
+           if AP else "L'esercizio e' la parte che il lettore paga: deve essere concreto, fattibile in 10-20 minuti, legato al miglioramento del tema del capitolo, "
+           "con un risultato che si nota. Apri il capitolo dicendo in 1-2 frasi cosa otterra' il lettore alla fine (il passo avanti concreto).")
+BOX = '### Riflessione' if AP else '### Esercizio'
 capitoli = []
 for i, c in enumerate(P['capitoli'], 1):
     t = claude(f"""Stai scrivendo il capitolo {i} di 8 dell'ebook italiano "{P['titolo']}" ({P['sottotitolo']}), tema: "{TIT}".
 Indice completo: {json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)}.
-Capitolo {i}: "{c['titolo']}" - {c['contenuto']}. Esercizio: {c['esercizio']}.
-L'esercizio e' la parte che il lettore paga: deve essere concreto, fattibile in 10-20 minuti, legato al miglioramento del tema del capitolo, con un risultato che si nota. Apri il capitolo dicendo in 1-2 frasi cosa otterra' il lettore alla fine (il passo avanti concreto). Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
+Capitolo {i}: "{c['titolo']}" - {c['contenuto']}. {BOX[4:]}: {c['esercizio']}.
+{REG_CAP} Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
 nessun dato o citazione inventati. Formato: paragrafi separati da una riga vuota; sottotitoli che iniziano con "## " (2 o 3 nel capitolo);
-alla fine un riquadro che inizia con "### Esercizio" con istruzioni pratiche numerate (righe che iniziano con "1. ", "2. "...),
+alla fine un riquadro che inizia con "{BOX}" con istruzioni pratiche numerate (righe che iniziano con "1. ", "2. "...),
 poi una riga "### In breve" con 3 punti (righe che iniziano con "- "). Niente titolo del capitolo in cima, niente altro testo fuori dal capitolo.""", 4500)
     capitoli.append((c['titolo'], t.strip())); log('capitolo', i)
 
+P7A = (f"una piccola attivita' di scoperta di se' al giorno (10-15 minuti), piacevole, che riprende i capitoli ({json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)}) "
+       "e aiuta a conoscersi meglio e a godersi ancora di piu' questo tratto (niente toni da cura)." if AP else
+       f"un esercizio pratico al giorno (10-20 minuti), in progressione, che riprende i capitoli ({json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)})\ne porta a un miglioramento concreto e visibile.")
+P7B = "scoperte realistiche su di se' e su come vivere meglio questo tratto, senza promesse esagerate." if AP else 'cambiamenti realistici e concreti, senza promesse esagerate.'
 # 1 dic (Giorgio): esercizi sempre al centro -> in fondo un piano pratico di 7 giorni che mette insieme gli esercizi
 piano7 = claude(f"""Per l'ebook italiano "{P['titolo']}" sul tema "{TIT}" scrivi la sezione finale "Il tuo piano di 7 giorni":
-un esercizio pratico al giorno (10-20 minuti), in progressione, che riprende i capitoli ({json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)})
-e porta a un miglioramento concreto e visibile. Formato: una breve introduzione (2 frasi), poi per ogni giorno una riga "## Giorno N - titolo"
+{P7A} Formato: una breve introduzione (2 frasi), poi per ogni giorno una riga "## Giorno N - titolo"
 seguita da istruzioni numerate (righe "1. ", "2. ") e una riga "- Come capisci che funziona: ...".
 In fondo una riga "### Cosa aspettarti e quando" con 3 punti (righe "- "): "Dopo 3 giorni: ...", "Dopo 7 giorni: ...", "Dopo 30 giorni (se continui): ...",
-cambiamenti realistici e concreti, senza promesse esagerate. Italiano semplice, tu, niente altro testo.""", 8000)
+{P7B} Italiano semplice, tu, niente altro testo.""", 8000)
 if len(re.findall(r'^## Giorno \d', piano7, flags=re.M)) < 7 or 'aspettarti' not in piano7.lower():
     sys.exit('piano di 7 giorni incompleto: ebook non generato')
 capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
@@ -117,9 +164,12 @@ if E('VIDEO_ID'):
         except Exception:
             pass
 DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Composition centered, main subject in the middle (it will be cropped into an arch shape).')
+DOPO_AP = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). '
+           'Show a bright, serene, happy moment that celebrates the theme: "{t}". Nothing to fix, no problem shown: the character enjoys it, relaxed, gentle smile. '
+           'Brighter, airier daylight, light pastel tones. No text, no letters, no logos.')
 if os.path.exists(MV):
     _r = rif; rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MV, 'rb').read()).decode()
-    immagine(DOPO.format(t=TIT), 'copertina', '4:3'); rif = _r
+    immagine((DOPO_AP if AP else DOPO).format(t=TIT), 'copertina', '4:3'); rif = _r
 else:
     immagine(f'Book cover illustration, centered composition, the character in a positive, solved scene after applying the advice about: {TIT}.', 'copertina', '4:3')
 for k, d in enumerate(P['illustrazioni'][:3], 1):
@@ -184,6 +234,14 @@ def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola
     w = t.split()
     return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>' if len(w) > 3 else html.escape(t)
 TIT_COP = _divid(P['titolo'])
+PERCORSO = ("<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai la sua riflessione.</li>\n"
+            "<li><b>Giorni 8-14:</b> segui il piano di 7 giorni in fondo al libro, una piccola attività al giorno.</li>\n"
+            "<li><b>Dopo 2 settimane:</b> rileggi i tuoi appunti: guarda quante cose hai scoperto di te.</li>\n"
+            "<li><b>Dopo 30 giorni:</b> rifai la riflessione del capitolo 1 e confronta: ti accorgerai di quanto ti conosci meglio.</li>") if AP else (
+            "<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio.</li>\n"
+            "<li><b>Giorni 8-14:</b> segui il Piano di 7 giorni in fondo al libro, un esercizio al giorno (10-20 minuti).</li>\n"
+            "<li><b>Dopo 2 settimane:</b> rileggi gli appunti degli esercizi e guarda cosa è già cambiato.</li>\n"
+            "<li><b>Dopo 30 giorni:</b> rifai l'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande.</li>")
 HTML = f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
 <style>
 @font-face{{font-family:Anton;src:url(file://{anton})}}
@@ -220,10 +278,7 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 <div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">UN MANUALE PER MIGLIORARE, PASSO DOPO PASSO</div></div>
 <section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:6mm"><i>{html.escape(P['promessa'])}</i></p>
 <div class="box"><h4>Il tuo percorso, con i tempi</h4><ol>
-<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio.</li>
-<li><b>Giorni 8-14:</b> segui il Piano di 7 giorni in fondo al libro, un esercizio al giorno (10-20 minuti).</li>
-<li><b>Dopo 2 settimane:</b> rileggi gli appunti degli esercizi e guarda cosa è già cambiato.</li>
-<li><b>Dopo 30 giorni:</b> rifai l'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande.</li></ol></div></section>
+{PERCORSO}</ol></div></section>
 {cap_html}
 <section class="pag"><h2>Prima di salutarci</h2><p>Questo libro nasce dal canale YouTube {html.escape(CAN)}: se ti è stato utile, lì trovi ogni giorno un nuovo video su come funziona la nostra mente.</p>
 {('<p>' + html.escape(E('LINK_CANALE')) + '</p>') if E('LINK_CANALE') else ''}
@@ -234,16 +289,17 @@ open(f'{OUT}/ebook.html', 'w').write(HTML)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/ebook.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/ebook.pdf',format:'A5',printBackground:true,preferCSSPageSize:true}});await b.close();}})()"""], check=True)
 # 1 dic (Giorgio): copertina fissa "Avorio editoriale" (versione B) per tutti gli ebook della linea: pagina a parte, poi unita al libro
+from etichette_ebook import ETICHETTE
 cb = open('strumenti/modelli/copertina_ebook_b.html').read()
 for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': cop, '{{VIDEO}}': html.escape(TIT), '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(P['sottotitolo']),
-             '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(N_CAP)}.items():
+             '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(N_CAP), **ETICHETTE(AP)}.items():
     cb = cb.replace(k, v)
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
 subprocess.run(f"cd {OUT} && pdfseparate -f 2 ebook.pdf r_%03d.pdf && pdfunite copertina.pdf r_*.pdf libro.pdf && rm r_*.pdf && mv libro.pdf ebook.pdf", shell=True, check=True)
 pag = subprocess.run(['pdfinfo', f'{OUT}/ebook.pdf'], capture_output=True, text=True).stdout
-json.dump({'titolo': P['titolo'], 'sottotitolo': P['sottotitolo'], 'promessa': P['promessa'], 'video': TIT, 'spesa': spesa,
+json.dump({'tipo': 'APPROFONDIMENTO' if AP else 'CAMBIAMENTO', 'titolo': P['titolo'], 'sottotitolo': P['sottotitolo'], 'promessa': P['promessa'], 'video': TIT, 'spesa': spesa,
            'totale_dollari': round(sum(x[2] for x in spesa), 2), 'pagine': re.search(r'Pages:\s+(\d+)', pag).group(1) if 'Pages' in pag else '?'},
           open(f'{OUT}/scheda.json', 'w'), ensure_ascii=False, indent=1)
 log('EBOOK PRONTO', P['titolo'], '| pagine', re.search(r'Pages:\s+(\d+)', pag).group(1) if 'Pages' in pag else '?', '| spesa $', round(sum(x[2] for x in spesa), 2))
