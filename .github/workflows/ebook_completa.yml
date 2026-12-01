@@ -7,6 +7,9 @@ on:
       nome: {description: 'nome del file (privato/ebook/<nome>.tar.enc)', required: true, type: string}
       chiave: {description: 'chiave di cifratura', required: true, type: string}
       canale: {description: 'nome del canale', default: 'KAO Psicologia', type: string}
+      video_id: {description: 'id YouTube del video (la sua miniatura va in copertina)', default: '', type: string}
+      sottotitolo: {description: 'sottotitolo nuovo (vuoto = invariato)', default: '', type: string}
+      copertina_dopo: {description: 'SI = nuova immagine di copertina: scena del video a problema risolto', default: 'NO', type: string}
       rifai_piano: {description: 'SI = riscrive il piano di 7 giorni', default: 'NO', type: string}
 permissions:
   contents: write
@@ -19,12 +22,16 @@ jobs:
       - run: |
           K=$(jq -r '.inputs.chiave' "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"; printf '%s' "$K" > /tmp/k
           mkdir -p /tmp/ebook && openssl enc -d -aes-256-cbc -pbkdf2 -in privato/ebook/${{ inputs.nome }}.tar.enc -pass file:/tmp/k | tar x -C /tmp/ebook
+          V='${{ inputs.video_id }}'; if [ -n "$V" ]; then curl -fsSL "https://i.ytimg.com/vi/$V/maxresdefault.jpg" -o /tmp/ebook/miniatura_video.jpg || curl -fsSL "https://i.ytimg.com/vi/$V/hqdefault.jpg" -o /tmp/ebook/miniatura_video.jpg || true; fi
           sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils >/dev/null
-          npm i -s playwright@1.49.1 @fontsource/playfair-display@5.1.0 @fontsource/montserrat@5.1.0 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          npm i -s playwright@1.49.1 @fontsource/playfair-display@5.1.0 @fontsource/montserrat@5.1.0 @fontsource/literata@5.1.0 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CANALE: ${{ inputs.canale }}
           RIFAI_PIANO: ${{ inputs.rifai_piano }}
+          SOTTOTITOLO: ${{ inputs.sottotitolo }}
+          COPERTINA_DOPO: ${{ inputs.copertina_dopo }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
         run: python3 strumenti/ebook_completa.py
       - run: |
           cd /tmp/ebook && tar cf /tmp/out.tar . ; cd - >/dev/null

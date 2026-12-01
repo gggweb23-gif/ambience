@@ -48,7 +48,7 @@ Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi s
 Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute della psicologia
 (cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.
-Rispondi SOLO con JSON: {{"titolo": "titolo del libro (max 7 parole, forte e positivo)", "sottotitolo": "...", "promessa": "2 frasi per la quarta di copertina",
+Rispondi SOLO con JSON: {{"titolo": "titolo del libro (max 7 parole, forte e positivo)", "sottotitolo": "max 14 parole, deve stare su 2 righe", "promessa": "2 frasi per la quarta di copertina",
 "capitoli": [{{"titolo": "...", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
 "illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo"]}}""", 4000)
 P = json.loads(piano[piano.find('{'): piano.rfind('}') + 1])
@@ -91,7 +91,20 @@ def immagine(prompt, nome, ar):
         except Exception as e:
             log('immagine non riuscita', nome, str(e)[:80])
     return False
-immagine(f'Book cover illustration, vertical composition, the character in a meaningful scene about: {TIT}. Leave the top 40% of the image as calm simple background for the title.', 'copertina', '2:3')
+# 1 dic (Giorgio, soluzione B): copertina = stessa scena della miniatura del video ma a problema risolto ("il dopo"), senza la sua scritta
+MV = f'{OUT}/miniatura_video.jpg'
+if E('VIDEO_ID'):
+    for q in ('maxresdefault', 'hqdefault'):
+        try:
+            urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{E('VIDEO_ID')}/{q}.jpg", MV); break
+        except Exception:
+            pass
+DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Wide 16:9 composition.')
+if os.path.exists(MV):
+    _r = rif; rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MV, 'rb').read()).decode()
+    immagine(DOPO.format(t=TIT), 'copertina', '16:9'); rif = _r
+else:
+    immagine(f'Book cover illustration, wide 16:9 composition, the character in a positive, solved scene after applying the advice about: {TIT}.', 'copertina', '16:9')
 for k, d in enumerate(P['illustrazioni'][:3], 1):
     immagine(d, f'illustrazione_{k}', '4:3')
 
@@ -138,13 +151,13 @@ indice = ''.join(f'<li><span>{i}.</span> {html.escape(t)}</li>' for i, (t, _) in
 cop = f'file://{OUT}/copertina.jpg'
 FN = os.path.abspath('node_modules/@fontsource')
 FONTI = ''.join(f"@font-face{{font-family:{a};font-weight:{w};font-style:{st};src:url(file://{FN}/{d}/files/{d}-latin-{w}-{st}.woff2)}}"
-                for a, d, w, st in (('PF', 'playfair-display', 700, 'normal'), ('PF', 'playfair-display', 400, 'italic'), ('MS', 'montserrat', 300, 'normal'), ('MS', 'montserrat', 600, 'normal')))
+                for a, d, w, st in (('PF', 'playfair-display', 700, 'normal'), ('PF', 'playfair-display', 400, 'italic'), ('MS', 'montserrat', 300, 'normal'), ('MS', 'montserrat', 600, 'normal'),
+                                      ('Literata', 'literata', 400, 'normal'), ('Literata', 'literata', 600, 'normal'), ('Literata', 'literata', 400, 'italic'), ('Literata', 'literata', 600, 'italic')))
 P['titolo'] = P['titolo'][:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in P['titolo'][1:].split(' '))  # solo la prima maiuscola
 _t = P['titolo'].split(',', 1) if ',' in P['titolo'] else P['titolo'].rsplit(' ', 2)[0:1] + [' '.join(P['titolo'].split()[-2:])] if len(P['titolo'].split()) > 3 else [P['titolo']]
 N_CAP = len(P['capitoli'])   # 1 dic (Giorgio): capitoli ed esercizi sempre in evidenza in copertina
 TIT_COP = html.escape(_t[0].strip()) + (',<br><i>' + html.escape(_t[1].strip()) + '</i>' if len(_t) > 1 else '')
 HTML = f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 @font-face{{font-family:Anton;src:url(file://{anton})}}
 {FONTI}
@@ -195,7 +208,7 @@ subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(asyn
 await p.goto('file://{OUT}/ebook.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/ebook.pdf',format:'A5',printBackground:true,preferCSSPageSize:true}});await b.close();}})()"""], check=True)
 # 1 dic (Giorgio): copertina fissa "Avorio editoriale" (versione B) per tutti gli ebook della linea: pagina a parte, poi unita al libro
 cb = open('strumenti/modelli/copertina_ebook_b.html').read()
-for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': cop, '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(P['sottotitolo']),
+for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': cop, '{{VIDEO}}': html.escape(TIT), '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(P['sottotitolo']),
              '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(N_CAP)}.items():
     cb = cb.replace(k, v)
 open(f'{OUT}/copertina.html', 'w').write(cb)

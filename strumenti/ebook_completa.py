@@ -5,12 +5,21 @@
 - copertina fissa versione B "Avorio editoriale" come prima pagina
 Testo, capitoli e illustrazioni restano IDENTICI. Unica spesa: 1 chiamata Claude per il piano (~0,05-0,10 $).
 Lavora su /tmp/ebook (archivio gia' decifrato dal workflow)."""
-import html, json, os, re, subprocess, sys, time, urllib.request
+import base64, html, json, os, re, subprocess, sys, time, urllib.request
 OUT = '/tmp/ebook'
 E = os.environ.get
 MODELLO = 'claude-sonnet-5-5'
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 H = open(f'{OUT}/ebook.html').read()
+# font del testo dal pacchetto locale (mai da Google Fonts: se la rete salta il libro cambia carattere e numero di pagine)
+_FN = os.path.abspath('node_modules/@fontsource')
+_LIT = ''.join(f"@font-face{{font-family:Literata;font-weight:{w};font-style:{st};src:url(file://{_FN}/literata/files/literata-latin-{w}-{st}.woff2)}}"
+               for w, st in ((400, 'normal'), (600, 'normal'), (400, 'italic'), (600, 'italic')))
+H = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '', H)
+if '/literata/files/' not in H:
+    H = H.replace('<style>', '<style>' + _LIT, 1)
+if E('SOTTOTITOLO'):
+    S['sottotitolo'] = E('SOTTOTITOLO')
 S = json.load(open(f'{OUT}/scheda.json'))
 CAN = E('CANALE') or 'KAO Psicologia'
 caps = [c for c in (html.unescape(re.sub('<[^>]+>', '', m)).strip() for m in re.findall(r'<section class="cap">.*?<h2>(.*?)</h2>', H, re.S))
@@ -108,7 +117,30 @@ T = T[:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in T[1
 _t = T.split(',', 1) if ',' in T else T.rsplit(' ', 2)[0:1] + [' '.join(T.split()[-2:])] if len(T.split()) > 3 else [T]
 TIT_COP = html.escape(_t[0].strip()) + (',<br><i>' + html.escape(_t[1].strip()) + '</i>' if len(_t) > 1 else '')
 cb = open('strumenti/modelli/copertina_ebook_b.html').read()
-for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': f'file://{OUT}/copertina.jpg', '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(S['sottotitolo']),
+# 1 dic (Giorgio): in copertina la miniatura del video (se il video ha funzionato e' merito anche della sua copertina) + "approfondimento del video"
+# 1 dic (Giorgio, soluzione B): niente miniatura con la sua scritta; la stessa scena del video ma a problema risolto ("il dopo"): si riconosce e vende il risultato
+DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Wide 16:9 composition.')
+def fal(ep, dati, attesa=600):
+    hd = {'Authorization': 'Key ' + E('FAL_KEY', ''), 'Content-Type': 'application/json'}
+    r = lambda u, d=None: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(d).encode() if d is not None else None, headers=hd), timeout=120))
+    inv = r('https://queue.fal.run/' + ep, dati)
+    for _ in range(attesa // 3):
+        time.sleep(3)
+        st = r(inv['status_url']).get('status')
+        if st == 'COMPLETED':
+            return r(inv['response_url'])
+        if st in ('FAILED', 'ERROR'):
+            raise RuntimeError(ep)
+    raise TimeoutError(ep)
+MINI = f'{OUT}/miniatura_video.jpg'
+if E('COPERTINA_DOPO') == 'SI' and os.path.exists(MINI):
+    rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MINI, 'rb').read()).decode()
+    r = fal('fal-ai/nano-banana-2/edit', {'prompt': DOPO.format(t=S.get('video', '')), 'image_urls': [rif], 'aspect_ratio': '16:9',
+                                          'resolution': '2K', 'output_format': 'jpeg', 'num_images': 1})
+    urllib.request.urlretrieve(r['images'][0]['url'], f'{OUT}/copertina_dopo.jpg')
+    S.setdefault('spesa', []).append(['immagine', 'copertina_dopo', 0.12]); log('copertina "dopo" creata')
+IMGV = next((f for f in (f'{OUT}/copertina_dopo.jpg', f'{OUT}/copertina.jpg') if os.path.exists(f)))
+for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': 'file://' + IMGV, '{{VIDEO}}': html.escape(S.get('video', '')), '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(S['sottotitolo']),
              '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(len(caps))}.items():
     cb = cb.replace(k, v)
 open(f'{OUT}/copertina.html', 'w').write(cb)
