@@ -69,7 +69,9 @@ poi una riga "### In breve" con 3 punti (righe che iniziano con "- "). Niente ti
 piano7 = claude(f"""Per l'ebook italiano "{P['titolo']}" sul tema "{TIT}" scrivi la sezione finale "Il tuo piano di 7 giorni":
 un esercizio pratico al giorno (10-20 minuti), in progressione, che riprende i capitoli ({json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)})
 e porta a un miglioramento concreto e visibile. Formato: una breve introduzione (2 frasi), poi per ogni giorno una riga "## Giorno N - titolo"
-seguita da istruzioni numerate (righe "1. ", "2. ") e una riga "- Come capisci che funziona: ...". Italiano semplice, tu, niente altro testo.""", 3000)
+seguita da istruzioni numerate (righe "1. ", "2. ") e una riga "- Come capisci che funziona: ...".
+In fondo una riga "### Cosa aspettarti e quando" con 3 punti (righe "- "): "Dopo 3 giorni: ...", "Dopo 7 giorni: ...", "Dopo 30 giorni (se continui): ...",
+cambiamenti realistici e concreti, senza promesse esagerate. Italiano semplice, tu, niente altro testo.""", 3000)
 capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
 
 # immagini: copertina verticale + 3 illustrazioni, sempre lo stesso personaggio del canale
@@ -153,7 +155,7 @@ body{{font-family:Literata,Georgia,serif;font-size:10.6pt;line-height:1.62;color
 .cover h1{{font-family:PF;font-weight:700;font-size:27pt;line-height:1.08;color:#1f1a17;margin:0}}
 .cover h1 i{{font-weight:400;color:#C2129F}}
 .cover .sub{{font-family:MS;font-weight:300;font-size:8.6pt;line-height:1.5;color:#4a423c;margin:4mm auto 0;max-width:108mm}}
-.cover .pill{{display:flex;justify-content:center;gap:2.5mm;margin-top:5mm}}
+.cover .pill{{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm;margin:5mm auto 0;max-width:112mm}}
 .cover .pill span{{background:#C2129F;color:#fff;font-family:MS;font-weight:600;font-size:7.6pt;letter-spacing:1px;padding:1.8mm 3mm;border-radius:10mm}}
 .cover .sigillo{{position:absolute;top:84mm;right:7mm;width:30mm;height:30mm;border-radius:50%;background:#1f1a17;color:#f7efe3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:MS;font-weight:600;font-size:6.6pt;letter-spacing:1px;line-height:1.25;border:1.2mm solid #C2129F;transform:rotate(-8deg);box-shadow:0 1mm 3mm rgba(0,0,0,.3)}}
 .cover .sigillo b{{font-family:PF;font-size:15pt;letter-spacing:0;color:#ff5ad9;display:block}}
@@ -170,9 +172,14 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 .pag{{page-break-before:always}} .piccolo{{font-size:8.5pt;color:#666}}
 </style></head><body>
 <div class="cover"><div class="img"></div><div class="top"><div class="marchio">{html.escape(CAN.upper())} · EBOOK</div><div class="linea"></div>
-<h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div><div class="pill"><span>{N_CAP} CAPITOLI</span><span>{N_CAP} ESERCIZI PRATICI</span><span>PIANO DI 7 GIORNI</span></div></div>
-<div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">UN MANUALE PER MIGLIORARE, PASSO DOPO PASSO</div></div>
-<section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:8mm"><i>{html.escape(P['promessa'])}</i></p></section>
+<h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div><div class="pill"><span>{N_CAP} CAPITOLI</span><span>{N_CAP} ESERCIZI PRATICI</span><span>PIANO DI 7 GIORNI</span><span>RISULTATI IN 2 SETTIMANE</span></div></div>
+<div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">PRIMI CAMBIAMENTI GIÀ DALLA PRIMA SETTIMANA</div></div>
+<section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:6mm"><i>{html.escape(P['promessa'])}</i></p>
+<div class="box"><h4>Il tuo percorso, con i tempi</h4><ol>
+<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio.</li>
+<li><b>Giorni 8-14:</b> segui il Piano di 7 giorni in fondo al libro, un esercizio al giorno (10-20 minuti).</li>
+<li><b>Dopo 2 settimane:</b> rileggi gli appunti degli esercizi e guarda cosa è già cambiato.</li>
+<li><b>Dopo 30 giorni:</b> rifai l'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande.</li></ol></div></section>
 {cap_html}
 <section class="pag"><h2>Prima di salutarci</h2><p>Questo libro nasce dal canale YouTube {html.escape(CAN)}: se ti è stato utile, lì trovi ogni giorno un nuovo video su come funziona la nostra mente.</p>
 {('<p>' + html.escape(E('LINK_CANALE')) + '</p>') if E('LINK_CANALE') else ''}
