@@ -11,8 +11,7 @@ on:
       link_canale: {description: 'link del canale', default: '', type: string}
       video_id: {description: 'id YouTube del video (la sua miniatura va in copertina)', default: '', type: string}
       tipo: {description: 'AUTO (deciso leggendo il testo del video) | CAMBIAMENTO | APPROFONDIMENTO', default: 'AUTO', type: string}
-      titolo_ebook: {description: 'titolo del libro scelto (vuoto = lo propone Claude)', default: '', type: string}
-      parte_cambiamento: {description: 'SI = in un approfondimento, ultimo capitolo per chi ne soffre e vuole cambiare', default: 'NO', type: string}
+      opzioni: {description: 'JSON facoltativo: {"TITOLO_EBOOK":..., "PARTE_CAMBIAMENTO":"SI", "PROMPT_COPERTINA":...}', default: '{}', type: string}
       personaggio: {description: 'descrizione in inglese del personaggio/stile delle illustrazioni (vuoto = KAO)', default: '', type: string}
 permissions:
   contents: write
@@ -36,8 +35,7 @@ jobs:
           PERSONAGGIO: ${{ inputs.personaggio }}
           VIDEO_ID: ${{ inputs.video_id }}
           TIPO: ${{ inputs.tipo }}
-          TITOLO_EBOOK: ${{ inputs.titolo_ebook }}
-          PARTE_CAMBIAMENTO: ${{ inputs.parte_cambiamento }}
+          OPZIONI: ${{ inputs.opzioni }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}

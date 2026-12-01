@@ -10,6 +10,8 @@ TIPO (CAMBIAMENTO | APPROFONDIMENTO), VIDEO_ID (+ YT_* per leggere la descrizion
 import base64, html, json, os, re, subprocess, sys, time, urllib.request
 
 E = os.environ.get
+for _k, _v in json.loads(os.environ.get('OPZIONI') or '{}').items():   # opzioni facoltative passate in un solo campo
+    os.environ[_k] = str(_v)
 OUT = '/tmp/ebook'; os.makedirs(OUT, exist_ok=True)
 MODELLO = E('MODELLO_TESTO') or 'claude-sonnet-5-5'
 spesa = []
@@ -205,7 +207,15 @@ DOPO_AP = ('Same character, same room, same drawing style and same colors as the
            'Brighter, airier daylight, light pastel tones. No text, no letters, no logos.')
 if os.path.exists(MV):
     _r = rif; rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MV, 'rb').read()).decode()
-    immagine((DOPO_AP if AP else DOPO).format(t=TIT), 'copertina', '4:3'); rif = _r
+    _pc = E('PROMPT_COPERTINA')
+    _st = ('Same character as the reference image, exactly on model: bald round head, MAGENTA long-sleeve sweater, BLACK trousers, thick clean black outlines, same 2D cartoon style, '
+           'same TALL adult proportions (thin neck, long torso, long legs, head about a quarter of body height). Vivid, saturated, warm colors with strong contrast, crisp lines, bright daylight. '
+           'The image shows the emotional state of point B with a clear metaphor. Scene: ')
+    if _pc:
+        _s0 = STILE; STILE = ''; immagine(_st + _pc + ' Exactly two arms, two hands. No text, no letters, no logos.', 'copertina', '4:3'); STILE = _s0
+    else:
+        immagine((DOPO_AP if AP else DOPO).format(t=TIT), 'copertina', '4:3')
+    rif = _r
 else:
     immagine(f'Book cover illustration, centered composition, the character in a positive, solved scene after applying the advice about: {TIT}.', 'copertina', '4:3')
 for k, d in enumerate(P['illustrazioni'][:3], 1):
