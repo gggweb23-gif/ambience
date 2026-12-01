@@ -11,6 +11,7 @@ on:
       titolo: {description: 'titolo nuovo del libro (vuoto = invariato)', default: '', type: string}
       sottotitolo: {description: 'sottotitolo nuovo (vuoto = invariato)', default: '', type: string}
       copertina_dopo: {description: 'SI = nuova immagine di copertina: scena del video a problema risolto', default: 'NO', type: string}
+      prompt_copertina: {description: 'scena della copertina in inglese (con copertina_dopo=SI; vuoto = scena standard)', default: '', type: string}
       rifai_piano: {description: 'SI = riscrive il piano di 7 giorni', default: 'NO', type: string}
 permissions:
   contents: write
@@ -33,6 +34,7 @@ jobs:
           SOTTOTITOLO: ${{ inputs.sottotitolo }}
           TITOLO: ${{ inputs.titolo }}
           COPERTINA_DOPO: ${{ inputs.copertina_dopo }}
+          PROMPT_COPERTINA: ${{ inputs.prompt_copertina }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
         run: python3 strumenti/ebook_completa.py
       - run: |

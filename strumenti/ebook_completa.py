@@ -148,7 +148,11 @@ def fal(ep, dati, attesa=600):
 MINI = f'{OUT}/miniatura_video.jpg'
 if E('COPERTINA_DOPO') == 'SI' and os.path.exists(MINI):
     rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MINI, 'rb').read()).decode()
-    r = fal('fal-ai/nano-banana-2/edit', {'prompt': DOPO.format(t=S.get('video', '')), 'image_urls': [rif], 'aspect_ratio': '4:3',
+    # 1 dic (Giorgio): l'immagine deve raccontare il tema del libro con una metafora chiara; PROMPT_COPERTINA = scena scelta per quel libro
+    _pr = (('Same character, same drawing style and same colors as the reference image. Bright, airy, light pastel palette, lots of white and soft cream, '
+            'daylight: psychology book cover, clean, professional, trustworthy. Scene: ' + E('PROMPT_COPERTINA') +
+            ' Exactly two arms, two hands. No text, no letters, no logos, no watermark.') if E('PROMPT_COPERTINA') else DOPO.format(t=S.get('video', '')))
+    r = fal('fal-ai/nano-banana-2/edit', {'prompt': _pr, 'image_urls': [rif], 'aspect_ratio': '4:3',
                                           'resolution': '2K', 'output_format': 'jpeg', 'num_images': 1})
     urllib.request.urlretrieve(r['images'][0]['url'], f'{OUT}/copertina_dopo.jpg')
     S.setdefault('spesa', []).append(['immagine', 'copertina_dopo', 0.12]); log('copertina "dopo" creata')
