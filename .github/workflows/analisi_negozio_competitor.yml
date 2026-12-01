@@ -1,0 +1,13 @@
+name: Analisi negozio competitor (solo lettura)
+on:
+  workflow_dispatch:
+    inputs:
+      canale_id: {default: 'UCAUv6KvqEEXpriK9sNC63dA', type: string}
+      quanti: {default: '60', type: string}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {YT_API_KEY_RADAR: '${{ secrets.YT_API_KEY_RADAR }}', YT_API_KEY_NOTIZIE: '${{ secrets.YT_API_KEY_NOTIZIE }}', CANALE_ID: '${{ inputs.canale_id }}', QUANTI: '${{ inputs.quanti }}'}
+        run: python3 strumenti/analisi_negozio_competitor.py
