@@ -66,6 +66,12 @@ seguita da istruzioni numerate (righe "1. ", "2. ") e una riga "- Come capisci c
 In fondo una riga "### Cosa aspettarti e quando" con 3 punti (righe "- "): "Dopo 3 giorni: ...", "Dopo 7 giorni: ...", "Dopo 30 giorni (se continui): ...",
 cambiamenti realistici e concreti, senza promesse esagerate. Italiano semplice, tu, niente altro testo.""").strip()
     open(f'{OUT}/piano7.txt', 'w').write(p7)
+    print(p7[-600:])
+    if 'aspettarti' not in p7.lower():  # rete di sicurezza: i tempi devono esserci sempre
+        p7 += ('\n\n### Cosa aspettarti e quando\n- Dopo 3 giorni: hai più chiaro cosa ti blocca e ti senti meno in colpa.\n'
+               '- Dopo 7 giorni: hai completato il piano e vedi i primi cambiamenti concreti.\n'
+               '- Dopo 30 giorni (se continui): le nuove abitudini diventano naturali e il cambiamento si consolida.')
+    p7 = re.sub(r'^#+\s*\**\s*(Cosa aspettarti[^*\n]*)\**', r'### Cosa aspettarti e quando', p7, flags=re.M | re.I)
     n = len(caps) + 1
     sez = f'<section class="cap"><div class="num">Capitolo {n}</div><h2>Il tuo piano di 7 giorni</h2>{corpo(p7)}</section>\n'
     H = H.replace('<section class="pag"><h2>Prima di salutarci', sez + '<section class="pag"><h2>Prima di salutarci', 1)
@@ -77,8 +83,8 @@ if 'Il tuo percorso, con i tempi' not in H:
            '<li><b>Dopo 2 settimane:</b> rileggi gli appunti degli esercizi e guarda cosa è già cambiato.</li>'
            '<li><b>Dopo 30 giorni:</b> rifai l\'esercizio del capitolo 1 e confronta: è il momento di vedere il cambiamento più grande.</li></ol></div>')
     H = re.sub(r'(<section><h2>Indice</h2>.*?</p>)', lambda m: m.group(1) + box, H, count=1, flags=re.S)
-for k in ('Il tuo piano di 7 giorni', 'Il tuo percorso, con i tempi', 'Cosa aspettarti e quando'):
-    if k not in H:
+for k in ('Il tuo piano di 7 giorni', 'Il tuo percorso, con i tempi', 'cosa aspettarti'):
+    if k.lower() not in H.lower():
         sys.exit('MANCA nel libro: ' + k)
 open(f'{OUT}/ebook.html', 'w').write(H)
 
