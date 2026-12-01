@@ -26,19 +26,18 @@ v = yt('videos', part='snippet', id=VID)['items'][0]
 sn = v['snippet']
 desc = sn.get('description', '')
 print('TITOLO:', sn['title'])
-if LINK in desc:
-    print('descrizione: link gia presente, non la tocco')
-    nuova = desc
-else:
-    righe = desc.split('\n')
-    # il link va nella 2a riga: si vede senza aprire la descrizione (prima riga = titolo, regola del canale)
-    resto = '\n'.join(righe[1:]).lstrip('\n')
-    nuova = righe[0] + '\n' + E('BLOCCO').strip() + '\n\n' + resto
+# 1 dic 2026 (Giorgio): riga vuota tra titolo e riga del manuale, icone piu' visibili. Se la riga del manuale c'e' gia'
+# (LINK o VECCHIO_LINK) viene sostituita con il BLOCCO nuovo, il resto della descrizione resta identico.
+VECCHIO = E('VECCHIO_LINK') or LINK
+righe = [r for r in desc.split('\n') if LINK not in r and VECCHIO not in r]
+resto = '\n'.join(righe[1:]).lstrip('\n')
+nuova = righe[0] + '\n\n' + E('BLOCCO').strip() + '\n\n' + resto
 print('--- DESCRIZIONE (inizio) ---\n' + nuova[:900] + '\n---')
 me = yt('channels', part='id', mine='true')['items'][0]['id']
-gia = any(LINK in t['snippet']['topLevelComment']['snippet'].get('textOriginal', '') and
-          t['snippet']['topLevelComment']['snippet'].get('authorChannelId', {}).get('value') == me
-          for t in yt('commentThreads', part='snippet', videoId=VID, maxResults=100, order='time').get('items', []))
+mio = [t for t in yt('commentThreads', part='snippet', videoId=VID, maxResults=100, order='time').get('items', [])
+       if t['snippet']['topLevelComment']['snippet'].get('authorChannelId', {}).get('value') == me
+       and (LINK in t['snippet']['topLevelComment']['snippet'].get('textOriginal', '') or VECCHIO in t['snippet']['topLevelComment']['snippet'].get('textOriginal', ''))]
+gia = bool(mio)
 print('--- COMMENTO ---\n' + E('COMMENTO').strip() + '\n--- gia presente:', gia)
 if MODO != 'APPLICA':
     print('ANTEPRIMA: nulla scritto'); sys.exit(0)
@@ -50,3 +49,9 @@ if not gia:
     r = http('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', {'snippet': {'videoId': VID, 'topLevelComment': {
         'snippet': {'textOriginal': E('COMMENTO').strip()}}}}, headers=H, metodo='POST')
     print('COMMENTO PUBBLICATO', r.get('id'))
+elif mio[0]['snippet']['topLevelComment']['snippet'].get('textOriginal', '').strip() != E('COMMENTO').strip():
+    # modifica il commento esistente (resta fissato)
+    cid = mio[0]['snippet']['topLevelComment']['id']
+    http('https://www.googleapis.com/youtube/v3/comments?part=snippet', {'id': cid, 'snippet': {'textOriginal': E('COMMENTO').strip()}},
+         headers=H, metodo='PUT')
+    print('COMMENTO MODIFICATO', cid)

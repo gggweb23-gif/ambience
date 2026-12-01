@@ -8,6 +8,7 @@ on:
       link: {description: 'link del manuale', required: true, type: string}
       blocco: {description: 'testo da inserire in descrizione dopo la prima riga', required: true, type: string}
       commento: {description: 'testo del commento', required: true, type: string}
+      vecchio_link: {description: 'link precedente da sostituire (vuoto = nessuno)', default: '', type: string}
       modo: {description: 'ANTEPRIMA o APPLICA', default: 'ANTEPRIMA', type: string}
 permissions:
   contents: read
@@ -23,6 +24,7 @@ jobs:
           BLOCCO: ${{ inputs.blocco }}
           COMMENTO: ${{ inputs.commento }}
           MODO: ${{ inputs.modo }}
+          VECCHIO_LINK: ${{ inputs.vecchio_link }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
