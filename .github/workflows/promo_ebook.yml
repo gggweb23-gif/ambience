@@ -1,0 +1,29 @@
+name: Promo ebook sotto un video (descrizione + commento)
+# 1 dic 2026 (Giorgio): link al manuale nella descrizione e nel commento (da fissare a mano). MODO=ANTEPRIMA non scrive nulla.
+on:
+  workflow_dispatch:
+    inputs:
+      canale: {description: 'canale (es. KAO)', default: 'KAO', type: string}
+      video_id: {description: 'id del video', required: true, type: string}
+      link: {description: 'link del manuale', required: true, type: string}
+      blocco: {description: 'testo da inserire in descrizione dopo la prima riga', required: true, type: string}
+      commento: {description: 'testo del commento', required: true, type: string}
+      modo: {description: 'ANTEPRIMA o APPLICA', default: 'ANTEPRIMA', type: string}
+permissions:
+  contents: read
+jobs:
+  promo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CANALE: ${{ inputs.canale }}
+          VIDEO_ID: ${{ inputs.video_id }}
+          LINK: ${{ inputs.link }}
+          BLOCCO: ${{ inputs.blocco }}
+          COMMENTO: ${{ inputs.commento }}
+          MODO: ${{ inputs.modo }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+        run: python3 strumenti/promo_ebook.py
