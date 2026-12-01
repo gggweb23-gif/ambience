@@ -31,7 +31,9 @@ if LINK in desc:
     nuova = desc
 else:
     righe = desc.split('\n')
-    nuova = '\n'.join(righe[:1] + [''] + E('BLOCCO').strip().split('\n') + [''] + righe[1:]).replace('\n\n\n', '\n\n')
+    # il link va nella 2a riga: si vede senza aprire la descrizione (prima riga = titolo, regola del canale)
+    resto = '\n'.join(righe[1:]).lstrip('\n')
+    nuova = righe[0] + '\n' + E('BLOCCO').strip() + '\n\n' + resto
 print('--- DESCRIZIONE (inizio) ---\n' + nuova[:900] + '\n---')
 me = yt('channels', part='id', mine='true')['items'][0]['id']
 gia = any(LINK in t['snippet']['topLevelComment']['snippet'].get('textOriginal', '') and
