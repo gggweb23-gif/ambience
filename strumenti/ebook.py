@@ -54,8 +54,15 @@ il sottotitolo dice in quanto tempo e con quale strumento (esercizi, piano), il 
 (es. 'in 2 settimane', '7 giorni', '8 esercizi'): chi soffre vuole sapere entro quando vedra' i primi risultati. I titoli dei capitoli sono tappe verso il risultato.
 Rispondi SOLO con JSON: {{"titolo": "il risultato che ottiene il lettore (punto B), max 6 parole, concreto e positivo", "sottotitolo": "dal problema al risultato: come e in quanto tempo, max 14 parole, deve stare su 2 righe", "promessa": "2 frasi: da dove parte il lettore e dove arriva",
 "capitoli": [{{"titolo": "una tappa verso il risultato, formulata come conquista", "contenuto": "cosa spiega e cosa ottiene il lettore in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
-"illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo"]}}""", 4000)
-P = json.loads(piano[piano.find('{'): piano.rfind('}') + 1])
+"illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo"]}}
+Dentro i testi non usare mai le virgolette doppie ": usa «».""", 6000)
+def _json(t):
+    return json.loads(t[t.find('{'): t.rfind('}') + 1])
+try:
+    P = _json(piano)
+except Exception as e:  # testo con virgolette non valide: chiedo di riscriverlo come JSON valido (costo minimo)
+    log('piano JSON non valido, lo faccio correggere:', str(e)[:80])
+    P = _json(claude('Correggi questo testo in JSON valido (usa le virgolette «» dentro i testi, mai "), rispondi SOLO con il JSON:\n' + piano, 6000))
 log('piano:', P['titolo'])
 
 capitoli = []
