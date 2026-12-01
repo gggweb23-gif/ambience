@@ -176,8 +176,8 @@ capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
 # 1 dic (Giorgio): illustrazioni in ogni ebook di ogni canale (piu' piacevole, meno impegnativo): il personaggio/stile cambia per canale con PERSONAGGIO
 STILE = (E('PERSONAGGIO') or 'Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, '
-         'thick clean black outlines, same 2D cartoon style as the reference. Bright, airy, clean look: light pastel palette, lots of white and soft cream, '
-         'daylight, nothing dark or heavy (psychology/wellbeing book: must feel clean, professional, trustworthy).') + ' Exactly two arms, two hands, no text, no letters, no watermark. '
+         'thick clean black outlines, same 2D cartoon style as the reference. Vivid, saturated, warm colors with strong contrast and character, crisp sharp lines, '
+         'bright daylight; never washed-out, faded, blurry or pale pastel (1 dic, Giorgio). Clean and professional psychology/wellbeing book, emotionally strong.') + ' Exactly two arms, two hands, no text, no letters, no watermark. '
 def immagine(prompt, nome, ar):
     for _ in range(2):
         try:
@@ -195,7 +195,7 @@ if E('VIDEO_ID'):
             urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{E('VIDEO_ID')}/{q}.jpg", MV); break
         except Exception:
             pass
-DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Composition centered, main subject in the middle (it will be cropped into an arch shape).')
+DOPO = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). The image must tell the theme of the book with a clear visual metaphor, character large, vivid saturated colors. Show the POSITIVE OUTCOME after reading a practical self-help manual about: "{t}". The problem shown in the reference is now solved: the place is tidy, calm and spacious, the character looks relieved and serene with a gentle smile, keeping only one meaningful object. Bright, airy, clean look: light pastel palette, soft daylight, lots of white and cream, nothing dark or heavy. REMOVE every text, letter, caption box, frame and logo from the reference. No text at all. Exactly two arms, two hands. Composition centered, main subject in the middle (it will be cropped into an arch shape).')
 DOPO_AP = ('Same character, same room, same drawing style and same colors as the reference image (a frame from a YouTube video thumbnail). '
            'Show a bright, serene, happy moment that celebrates the theme: "{t}". Nothing to fix, no problem shown: the character enjoys it, relaxed, gentle smile. '
            'Brighter, airier daylight, light pastel tones. No text, no letters, no logos.')
