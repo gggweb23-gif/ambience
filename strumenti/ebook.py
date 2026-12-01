@@ -189,6 +189,15 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 open(f'{OUT}/ebook.html', 'w').write(HTML)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/ebook.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/ebook.pdf',format:'A5',printBackground:true,preferCSSPageSize:true}});await b.close();}})()"""], check=True)
+# 1 dic (Giorgio): copertina fissa "Avorio editoriale" (versione B) per tutti gli ebook della linea: pagina a parte, poi unita al libro
+cb = open('strumenti/modelli/copertina_ebook_b.html').read()
+for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': cop, '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(P['sottotitolo']),
+             '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(N_CAP)}.items():
+    cb = cb.replace(k, v)
+open(f'{OUT}/copertina.html', 'w').write(cb)
+subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
+subprocess.run(f"cd {OUT} && pdfseparate -f 2 ebook.pdf r_%03d.pdf && pdfunite copertina.pdf r_*.pdf libro.pdf && rm r_*.pdf && mv libro.pdf ebook.pdf", shell=True, check=True)
 pag = subprocess.run(['pdfinfo', f'{OUT}/ebook.pdf'], capture_output=True, text=True).stdout
 json.dump({'titolo': P['titolo'], 'sottotitolo': P['sottotitolo'], 'promessa': P['promessa'], 'video': TIT, 'spesa': spesa,
            'totale_dollari': round(sum(x[2] for x in spesa), 2), 'pagine': re.search(r'Pages:\s+(\d+)', pag).group(1) if 'Pages' in pag else '?'},
