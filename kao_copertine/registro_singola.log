@@ -1,14 +1,17 @@
 Canale: KAO PSICOLOGIA
 Competitor letti dal foglio: 48 video
-nessun competitor: uso come modello la vecchia copertina del video stesso xbDx8yQzOYQ
-nessun competitor: uso come modello la vecchia copertina del video stesso L5rugNUqU1I
-Video dal 2026-09-21 senza copertina nuova: 2
-              xbDx8yQzOYQ  Perché le idee migliori arrivano sotto la doccia?  [nuovo stile]
-              L5rugNUqU1I  Perché al volante ci arrabbiamo così tanto?  [nuovo stile]
-copia competitor xbDx8yQzOYQ -> xbDx8yQzOYQ (100% uguale): IDEE SOTTO LA / DOCCIA
-copia competitor L5rugNUqU1I -> L5rugNUqU1I (100% uguale): AL / VOLANTE
-copertina approvata in prova: xbDx8yQzOYQ
-copertina approvata in prova: L5rugNUqU1I
-CARICATA xbDx8yQzOYQ Perché le idee migliori arrivano sotto la doccia?
-CARICATA L5rugNUqU1I Perché al volante ci arrabbiamo così tanto?
-FATTO: 2 caricate su 2 | APPLICA = True
+nessun competitor: uso come modello la vecchia copertina del video stesso RJZOdUn63RU
+Video dal 2026-09-21 senza copertina nuova: 1
+              RJZOdUn63RU  Perché a 47 anni siamo meno felici che a 70?  [nuovo stile]
+copia competitor RJZOdUn63RU -> RJZOdUn63RU (100% uguale): A 47 ANNI / TRISTI?
+  controllo immagine: {"testa_alta": 10, "scritte": false}
+[0;93m2026-12-01 10:48:56.185003343 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx' to file '/home/runner/.rembg/models/isnet-anime/isnet-anime.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  6%|██▎                                   | 10.9M/176M [00:00<00:01, 98.7MB/s] 12%|████▍                                 | 20.8M/176M [00:00<00:07, 19.5MB/s] 19%|███████▎                              | 33.8M/176M [00:01<00:04, 34.6MB/s] 27%|██████████▎                           | 48.0M/176M [00:01<00:02, 52.2MB/s] 35%|█████████████▍                        | 62.4M/176M [00:01<00:01, 69.6MB/s] 44%|████████████████▌                     | 76.8M/176M [00:01<00:01, 85.4MB/s] 52%|███████████████████▋                  | 91.1M/176M [00:01<00:00, 99.0MB/s] 60%|███████████████████████▉                | 105M/176M [00:01<00:00, 110MB/s] 68%|███████████████████████████▏            | 120M/176M [00:01<00:00, 118MB/s] 76%|██████████████████████████████▍         | 134M/176M [00:01<00:00, 125MB/s] 84%|█████████████████████████████████▌      | 148M/176M [00:01<00:00, 130MB/s] 92%|███████████████████████████████████▊   | 162M/176M [00:02<00:00, 75.3MB/s] 98%|██████████████████████████████████████▎| 173M/176M [00:02<00:00, 50.1MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|███████████████████████████████████████| 176M/176M [00:00<00:00, 1.18TB/s]
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx' to file '/home/runner/.rembg/models/u2net_human_seg/u2net_human_seg.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  7%|██▌                                    | 11.5M/176M [00:00<00:01, 115MB/s] 15%|█████▋                                 | 25.5M/176M [00:00<00:01, 130MB/s] 23%|████████▊                              | 39.6M/176M [00:00<00:01, 135MB/s] 30%|███████████▉                           | 53.6M/176M [00:00<00:00, 137MB/s] 38%|██████████████▉                        | 67.5M/176M [00:00<00:00, 137MB/s] 46%|██████████████████                     | 81.5M/176M [00:00<00:00, 138MB/s] 54%|█████████████████████▏                 | 95.6M/176M [00:00<00:00, 139MB/s] 62%|████████████████████████▉               | 110M/176M [00:00<00:00, 140MB/s] 70%|████████████████████████████▏           | 124M/176M [00:00<00:00, 140MB/s] 78%|███████████████████████████████▎        | 138M/176M [00:01<00:00, 140MB/s] 86%|██████████████████████████████████▌     | 152M/176M [00:01<00:00, 141MB/s] 94%|█████████████████████████████████████▋  | 166M/176M [00:01<00:00, 140MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|████████████████████████████████████████| 176M/176M [00:00<00:00, 992GB/s]
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": false, "cosa": "The white card is positioned in the upper right area and does not hide or cut any person, important objects, or graphic elements. All elements in the scene remain fully visible."}
+copertina pronta: RJZOdUn63RU A 47 ANNI / TRISTI?
+solo anteprima RJZOdUn63RU Perché a 47 anni siamo meno felici che a 70?
+FATTO: 0 caricate su 1 | APPLICA = False
