@@ -259,6 +259,7 @@ def copia_competitor(i):
 TESTO: {('il testo della copertina gia\' tradotto in italiano e\' "' + k['copy'] + '": usa ESATTAMENTE queste parole, stesso ordine') if k['copy'] else 'traduci in italiano ESATTAMENTE il testo scritto nella copertina, parola per parola'}.
 TRADUZIONE NATURALE: stesso significato al 100% e stessa forza, ma in italiano CORRETTO e NATURALE, come lo direbbe un italiano. Mai parola per parola: le espressioni idiomatiche si traducono con l'equivalente italiano (es. "POR SI ACASO" = "NON SI SA MAI" / "PER OGNI EVENIENZA", mai "PER SICUREZZA SE MAI"; "GUARDAN TODO POR SI ACASO" = "TENGONO TUTTO, NON SI SA MAI"). Rileggi: la frase deve suonare giusta a un italiano. MAI togliere articoli, preposizioni o parole che servono all'italiano corretto, anche se l'originale e' piu' corto (es. "NO VEN EL MUNDIAL" = "NON GUARDANO IL MONDIALE", MAI "NON GUARDANO MONDIALE").
 CONTROLLO: confronta con il testo SCRITTO nell'immagine. Se la traduzione data e' incompleta (mancano parole, es. "HAZLO AUNQUE NO QUIERAS" tradotto solo "FALLO ANCHE SE", oppure manca una data tra parentesi), usa la traduzione COMPLETA di tutte le parole dell'immagine (es. "FALLO ANCHE SE NON VUOI"). Date e numeri tra parentesi vanno in riga2 insieme all'ultima parola.
+LEGGIBILITA' DA TELEFONO (1 dic, Giorgio: scritte piccole = budget buttato): la frase intera deve stare in MASSIMO 22 caratteri spazi compresi; se la traduzione e' piu' lunga, ACCORCIALA tenendo lo stesso significato e la stessa forza (es. "MENTE A PROVA DI PROIETTILE" -> "MENTE BLINDATA", "COSI' RISULTI SIMPATICO" -> "PIACI SUBITO").
 Dividilo in due righe SENZA cambiare, togliere o aggiungere parole: "riga1" = la prima parte, "riga2" = SOLO l'ultima parola (la parola chiave, andra' su un'etichetta colorata; 2 parole solo se l'ultima ha meno di 3 lettere; se la frase finisce con un'espressione fissa, es. NON SI SA MAI, riga2 e' l'intera espressione). MAIUSCOLO.
 {('VARIANTE: questa e\' la copertina numero ' + str(len(c.get('gia') or []) + 1) + ' (le precedenti hanno avuto CTR basso). Il TESTO resta identico. '
    'L\'IMMAGINE deve essere diversa per circa il ' + str(perc) + '% dall\'originale: cambia ' + ('UN solo elemento visivo forte' if perc <= 20 else 'DUE elementi visivi forti') +
@@ -568,7 +569,9 @@ def scritta_cartoncino(im, frase, lato='destra', zona=None, limite=None):
     y0, y1 = int(Hh * .04), (int(Hh * .90) if lato == 'sinistra' else int(Hh * .76))   # in basso a destra c'e' la durata del video
     if lato in ('alto', 'basso'):   # fascia come il competitor: larga e bassa, la scena sotto resta visibile
         x0, x1 = int(W * .05), int(W * .95)
-        y0, y1 = (int(Hh * .025), int(Hh * .27)) if lato == 'alto' else (int(Hh * .64), int(Hh * .84))   # 27 nov (Giorgio): fascia bassa piu' sottile e piu' in basso: sopra la durata del video ma senza coprire cosa fa il personaggio
+        y0, y1 = (int(Hh * .025), int(Hh * .27)) if lato == 'alto' else (int(Hh * .64), int(Hh * .84))
+        if lato == 'basso' and limite:   # 1 dic: fascia bassa allargata (limite = inizio in altezza) quando la scritta verrebbe piccola
+            y0 = int(Hh * limite)   # 27 nov (Giorgio): fascia bassa piu' sottile e piu' in basso: sopra la durata del video ma senza coprire cosa fa il personaggio
         if lato == 'alto' and limite:   # mai sopra le teste: il fondo del riquadro (ombra compresa) resta sopra la testa piu' alta
             y1 = min(y1, int(Hh * limite) - 12)
         # 27 nov: da telefono la durata del video copre circa l'ultimo 20% in basso e il 35% a destra: la fascia sta tutta sopra, larga e grande
@@ -607,6 +610,9 @@ def scritta_cartoncino(im, frase, lato='destra', zona=None, limite=None):
     if lato == 'alto' and k < Hh * .13:   # 24 nov (Giorgio: "scritta nettamente piu' grande, da mobile non si vede niente"): se sopra le teste
         log(f'  scritta in alto troppo piccola ({k}px): la metto grande in basso, sopra gambe e pavimento')   # c'e' poco spazio, va in basso grande
         return scritta_cartoncino(im, frase, 'basso', None, None)
+    if lato == 'basso' and k < Hh * .14 and not limite:   # 1 dic (Giorgio: "scritte cosi' piccole non funzionano e buttiamo budget"):
+        log(f'  scritta in basso troppo piccola ({k}px): allargo la fascia verso l\'alto, su 2-3 righe grandi')   # fascia piu' alta, sopra gambe/pavimento
+        return scritta_cartoncino(im, frase, 'basso', None, 0.50)
     senza = lambda r: ''.join(ch for ch in unicodedata.normalize('NFD', r) if unicodedata.category(ch) != 'Mn')
 
     def misure(k):   # centratura in altezza sul CORPO delle lettere: l'accento di É/À sta nel margine sopra, che resta uguale a quello sotto
