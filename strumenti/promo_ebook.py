@@ -39,6 +39,20 @@ mio = [t for t in yt('commentThreads', part='snippet', videoId=VID, maxResults=1
        and (LINK in t['snippet']['topLevelComment']['snippet'].get('textOriginal', '') or VECCHIO in t['snippet']['topLevelComment']['snippet'].get('textOriginal', ''))]
 gia = bool(mio)
 print('--- COMMENTO ---\n' + E('COMMENTO').strip() + '\n--- gia presente:', gia)
+# 1 dic 2026 (Giorgio): il link va sotto il video SUBITO appena il manuale e' pubblicato. Con ATTESA=SI il lavoro parte prima
+# e aspetta (max 60 minuti) che la pagina Gumroad risulti pubblicata, poi scrive in pochi secondi.
+if MODO == 'APPLICA' and (E('ATTESA') or '').upper() == 'SI':
+    import time
+    for _ in range(180):
+        try:
+            pag = urllib.request.urlopen(urllib.request.Request(LINK, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode('utf-8', 'ignore')
+            if 'is_published&quot;:false' not in pag and '"is_published":false' not in pag:
+                print('manuale pubblicato: scrivo sotto il video'); break
+        except Exception as e:
+            print('pagina non letta', str(e)[:60])
+        time.sleep(20)
+    else:
+        print('manuale non pubblicato entro 60 minuti: non scrivo nulla'); sys.exit(1)
 if MODO != 'APPLICA':
     print('ANTEPRIMA: nulla scritto'); sys.exit(0)
 if nuova != desc:

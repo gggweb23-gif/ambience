@@ -9,12 +9,14 @@ on:
       blocco: {description: 'testo da inserire in descrizione dopo la prima riga', required: true, type: string}
       commento: {description: 'testo del commento', required: true, type: string}
       vecchio_link: {description: 'link precedente da sostituire (vuoto = nessuno)', default: '', type: string}
+      attesa: {description: 'SI = aspetta che il manuale sia pubblicato su Gumroad e poi scrive subito', default: 'NO', type: string}
       modo: {description: 'ANTEPRIMA o APPLICA', default: 'ANTEPRIMA', type: string}
 permissions:
   contents: read
 jobs:
   promo:
     runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - env:
@@ -25,6 +27,7 @@ jobs:
           COMMENTO: ${{ inputs.commento }}
           MODO: ${{ inputs.modo }}
           VECCHIO_LINK: ${{ inputs.vecchio_link }}
+          ATTESA: ${{ inputs.attesa }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
