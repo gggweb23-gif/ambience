@@ -6,7 +6,7 @@
 - impaginazione: HTML -> PDF A5 (Playwright)
 Uscita in /tmp/ebook (il workflow la cifra: il repository e' pubblico e l'ebook e' un prodotto in vendita).
 Variabili: TITOLO_VIDEO, RIF (immagine di riferimento del personaggio), CANALE, LINK_CANALE"""
-import base64, html, json, os, re, subprocess, time, urllib.request
+import base64, html, json, os, re, subprocess, sys, time, urllib.request
 
 E = os.environ.get
 OUT = '/tmp/ebook'; os.makedirs(OUT, exist_ok=True)
@@ -71,7 +71,9 @@ un esercizio pratico al giorno (10-20 minuti), in progressione, che riprende i c
 e porta a un miglioramento concreto e visibile. Formato: una breve introduzione (2 frasi), poi per ogni giorno una riga "## Giorno N - titolo"
 seguita da istruzioni numerate (righe "1. ", "2. ") e una riga "- Come capisci che funziona: ...".
 In fondo una riga "### Cosa aspettarti e quando" con 3 punti (righe "- "): "Dopo 3 giorni: ...", "Dopo 7 giorni: ...", "Dopo 30 giorni (se continui): ...",
-cambiamenti realistici e concreti, senza promesse esagerate. Italiano semplice, tu, niente altro testo.""", 3000)
+cambiamenti realistici e concreti, senza promesse esagerate. Italiano semplice, tu, niente altro testo.""", 8000)
+if len(re.findall(r'^## Giorno \d', piano7, flags=re.M)) < 7 or 'aspettarti' not in piano7.lower():
+    sys.exit('piano di 7 giorni incompleto: ebook non generato')
 capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
 
 # immagini: copertina verticale + 3 illustrazioni, sempre lo stesso personaggio del canale

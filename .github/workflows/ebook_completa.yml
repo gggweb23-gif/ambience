@@ -7,6 +7,7 @@ on:
       nome: {description: 'nome del file (privato/ebook/<nome>.tar.enc)', required: true, type: string}
       chiave: {description: 'chiave di cifratura', required: true, type: string}
       canale: {description: 'nome del canale', default: 'KAO Psicologia', type: string}
+      rifai_piano: {description: 'SI = riscrive il piano di 7 giorni', default: 'NO', type: string}
 permissions:
   contents: write
 jobs:
@@ -23,6 +24,7 @@ jobs:
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CANALE: ${{ inputs.canale }}
+          RIFAI_PIANO: ${{ inputs.rifai_piano }}
         run: python3 strumenti/ebook_completa.py
       - run: |
           cd /tmp/ebook && tar cf /tmp/out.tar . ; cd - >/dev/null

@@ -17,7 +17,7 @@ caps = [html.unescape(re.sub('<[^>]+>', '', m)).strip() for m in re.findall(r'<s
 log('capitoli trovati:', len(caps))
 
 
-def claude(prompt, max_tokens=3000):
+def claude(prompt, max_tokens=8000):
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
         'model': MODELLO, 'max_tokens': max_tokens, 'messages': [{'role': 'user', 'content': prompt}]}).encode(),
         headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -25,6 +25,8 @@ def claude(prompt, max_tokens=3000):
     u = j.get('usage') or {}
     d = u.get('input_tokens', 0) * 3e-6 + u.get('output_tokens', 0) * 15e-6
     S.setdefault('spesa', []).append(['testo Claude (piano 7 giorni)', MODELLO, round(d, 4)]); log(f'Claude {d:.3f} $')
+    if j.get('stop_reason') == 'max_tokens':
+        sys.exit('testo del piano tagliato (max_tokens): non pubblico un piano incompleto')
     return ''.join(b.get('text', '') for b in j['content'] if b.get('type') == 'text')
 
 
@@ -58,6 +60,9 @@ def corpo(t):  # stessa resa di strumenti/ebook.py
     return '\n'.join(out)
 
 
+if E('RIFAI_PIANO') == 'SI':  # toglie il piano gia' inserito e lo riscrive
+    H = re.sub(r'<section class="cap"><div class="num">Capitolo \d+</div><h2>Il tuo piano di 7 giorni</h2>.*?</section>\n?', '', H, flags=re.S)
+    H = re.sub(r'<li><span>\d+\.</span> Il tuo piano di 7 giorni</li>', '', H)
 if 'Il tuo piano di 7 giorni' not in H:
     p7 = claude(f"""Per l'ebook italiano "{S['titolo']}" sul tema "{S.get('video', '')}" scrivi la sezione finale "Il tuo piano di 7 giorni":
 un esercizio pratico al giorno (10-20 minuti), in progressione, che riprende i capitoli ({json.dumps(caps, ensure_ascii=False)})
@@ -75,7 +80,10 @@ cambiamenti realistici e concreti, senza promesse esagerate. Italiano semplice, 
     n = len(caps) + 1
     sez = f'<section class="cap"><div class="num">Capitolo {n}</div><h2>Il tuo piano di 7 giorni</h2>{corpo(p7)}</section>\n'
     H = H.replace('<section class="pag"><h2>Prima di salutarci', sez + '<section class="pag"><h2>Prima di salutarci', 1)
-    H = H.replace('</ul><p style="margin-top:6mm">', f'<li><span>{n}.</span> Il tuo piano di 7 giorni</li></ul><p style="margin-top:6mm">', 1)
+    H = re.sub(r'(<ul class="indice">.*?)</ul>', lambda m: m.group(1) + f'<li><span>{n}.</span> Il tuo piano di 7 giorni</li></ul>', H, count=1, flags=re.S)
+    giorni = len(re.findall(r'^## Giorno \d', p7, flags=re.M))
+    if giorni < 7:
+        sys.exit(f'piano incompleto: {giorni} giorni su 7')
 if 'Il tuo percorso, con i tempi' not in H:
     box = ('<div class="box"><h4>Il tuo percorso, con i tempi</h4><ol>'
            '<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio.</li>'
