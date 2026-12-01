@@ -132,6 +132,8 @@ for c in (cand if SOLO else []):
             log('ricerca competitor non riuscita:', str(e)[:150])
     if m_:
         COMP[c['id']] = {'comp': m_.group(1), 'copy': ''}
+    elif str(E('COPIA_SE_STESSO', '') or '').upper() == 'SI':   # 1 dic (Giorgio): video nostri senza competitor -> si ridisegna la NOSTRA vecchia copertina nello stile attuale
+        COMP[c['id']] = {'comp': c['id'], 'copy': ''}; log('nessun competitor: uso come modello la vecchia copertina del video stesso', c['id'])
 # ---------- modo n8n: copertina del NUOVO video prima del caricamento (n8n la carica insieme al video, come sempre)
 N8N = json.loads(E('PAYLOAD', '') or '{}') if E('PAYLOAD', '') else {}
 if N8N:

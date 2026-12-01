@@ -9,6 +9,9 @@ on:
       link_competitor:
         description: "(facoltativo) link del video competitor da copiare; vuoto = cercato per titolo"
         default: ""
+      se_stesso:
+        description: "SI = se non c'e' competitor, ridisegna la vecchia copertina del video stesso nello stile attuale"
+        default: "NO"
       applica:
         description: "SI = carica su YouTube; NO = solo anteprima (kao_copertine/piatto_prova), da far vedere a Giorgio"
         default: "SI"
@@ -28,6 +31,7 @@ jobs:
           SOLO: ${{ inputs.video_id }}
           LINK_COMPETITOR: ${{ inputs.link_competitor }}
           APPLICA: ${{ inputs.applica || 'SI' }}
+          COPIA_SE_STESSO: ${{ inputs.se_stesso }}
           STILE: "piatto"
           SFONDO_TESTO: "fumetto"
           PROVA_SFONDI: "NO"
