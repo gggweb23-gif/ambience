@@ -1,0 +1,20 @@
+name: Verifica promo ebook sotto i video
+on:
+  workflow_dispatch:
+    inputs:
+      coppie: {description: 'video_id|link;video_id|link', required: true, type: string}
+      canale: {description: 'canale', default: 'KAO', type: string}
+permissions:
+  contents: read
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COPPIE: ${{ inputs.coppie }}
+          CANALE: ${{ inputs.canale }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+        run: python3 strumenti/verifica_promo.py
