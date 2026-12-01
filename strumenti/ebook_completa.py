@@ -175,7 +175,7 @@ MINI = f'{OUT}/miniatura_video.jpg'
 if E('COPERTINA_DOPO') == 'SI' and os.path.exists(MINI):
     rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MINI, 'rb').read()).decode()
     # 1 dic (Giorgio): l'immagine deve raccontare il tema del libro con una metafora chiara; PROMPT_COPERTINA = scena scelta per quel libro
-    _pr = (('Same character as the reference image, exactly on model: bald round head, MAGENTA long-sleeve sweater, BLACK trousers, thick clean black outlines, same 2D cartoon style. '
+    _pr = (('Same character as the reference image, exactly on model: bald round head, MAGENTA long-sleeve sweater, BLACK trousers, thick clean black outlines, same 2D cartoon style, same TALL adult proportions as the reference (visible thin neck, long torso, long legs, head about one quarter of the body height; never short, chibi or stubby). '
             'Vivid, saturated, warm colors with strong contrast and character (never washed-out, faded, blurry or pale pastel), crisp sharp lines, bright daylight: '
             'psychology book cover, clean, professional, emotionally strong. The character is LARGE in the frame. Scene: ' + E('PROMPT_COPERTINA') +
             ' Exactly two arms, two hands. No text, no letters, no logos, no watermark.') if E('PROMPT_COPERTINA') else DOPO.format(t=S.get('video', '')))
