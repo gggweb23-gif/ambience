@@ -160,7 +160,17 @@ FONTI = ''.join(f"@font-face{{font-family:{a};font-weight:{w};font-style:{st};sr
 P['titolo'] = P['titolo'][:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in P['titolo'][1:].split(' '))  # solo la prima maiuscola
 _t = P['titolo'].split(',', 1) if ',' in P['titolo'] else P['titolo'].rsplit(' ', 2)[0:1] + [' '.join(P['titolo'].split()[-2:])] if len(P['titolo'].split()) > 3 else [P['titolo']]
 N_CAP = len(P['capitoli'])   # 1 dic (Giorgio): capitoli ed esercizi sempre in evidenza in copertina
-TIT_COP = html.escape(_t[0].strip()) + (',<br><i>' + html.escape(_t[1].strip()) + '</i>' if len(_t) > 1 else '')
+def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola solo se c'e' davvero
+    if ',' in t:
+        a, b = t.split(',', 1); return html.escape(a.strip()) + ',<br><i>' + html.escape(b.strip()) + '</i>'
+    m = None
+    for m in re.finditer(r' (in|entro|per|senza|con|da|dopo) ', t):
+        pass
+    if m and m.start() > 3:
+        return html.escape(t[:m.start()]) + '<br><i>' + html.escape(t[m.start() + 1:]) + '</i>'
+    w = t.split()
+    return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>' if len(w) > 3 else html.escape(t)
+TIT_COP = _divid(P['titolo'])
 HTML = f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
 <style>
 @font-face{{font-family:Anton;src:url(file://{anton})}}

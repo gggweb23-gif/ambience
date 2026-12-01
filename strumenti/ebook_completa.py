@@ -117,7 +117,17 @@ FONTI = ''.join(f"@font-face{{font-family:{a};font-weight:{w};font-style:{st};sr
 T = S['titolo']
 T = T[:1] + ' '.join(w if w.isupper() and len(w) > 1 else w.lower() for w in T[1:].split(' '))  # titolo all'italiana: solo la prima maiuscola
 _t = T.split(',', 1) if ',' in T else T.rsplit(' ', 2)[0:1] + [' '.join(T.split()[-2:])] if len(T.split()) > 3 else [T]
-TIT_COP = html.escape(_t[0].strip()) + (',<br><i>' + html.escape(_t[1].strip()) + '</i>' if len(_t) > 1 else '')
+def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola solo se c'e' davvero
+    if ',' in t:
+        a, b = t.split(',', 1); return html.escape(a.strip()) + ',<br><i>' + html.escape(b.strip()) + '</i>'
+    m = None
+    for m in re.finditer(r' (in|entro|per|senza|con|da|dopo) ', t):
+        pass
+    if m and m.start() > 3:
+        return html.escape(t[:m.start()]) + '<br><i>' + html.escape(t[m.start() + 1:]) + '</i>'
+    w = t.split()
+    return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>' if len(w) > 3 else html.escape(t)
+TIT_COP = _divid(T)
 cb = open('strumenti/modelli/copertina_ebook_b.html').read()
 # 1 dic (Giorgio): in copertina la miniatura del video (se il video ha funzionato e' merito anche della sua copertina) + "approfondimento del video"
 # 1 dic (Giorgio, soluzione B): niente miniatura con la sua scritta; la stessa scena del video ma a problema risolto ("il dopo"): si riconosce e vende il risultato
