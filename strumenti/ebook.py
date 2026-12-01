@@ -155,8 +155,8 @@ body{{font-family:Literata,Georgia,serif;font-size:10.6pt;line-height:1.62;color
 .cover h1{{font-family:PF;font-weight:700;font-size:27pt;line-height:1.08;color:#1f1a17;margin:0}}
 .cover h1 i{{font-weight:400;color:#C2129F}}
 .cover .sub{{font-family:MS;font-weight:300;font-size:8.6pt;line-height:1.5;color:#4a423c;margin:4mm auto 0;max-width:108mm}}
-.cover .pill{{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm;margin:5mm auto 0;max-width:112mm}}
-.cover .pill span{{background:#C2129F;color:#fff;font-family:MS;font-weight:600;font-size:7.6pt;letter-spacing:1px;padding:1.8mm 3mm;border-radius:10mm}}
+.cover .pill{{display:flex;flex-wrap:nowrap;justify-content:center;gap:1.8mm;margin:5mm -4mm 0}}
+.cover .pill span{{background:#C2129F;color:#fff;font-family:MS;font-weight:600;font-size:6.6pt;letter-spacing:0.6px;padding:1.6mm 2.6mm;border-radius:10mm;white-space:nowrap}}
 .cover .sigillo{{position:absolute;top:84mm;right:7mm;width:30mm;height:30mm;border-radius:50%;background:#1f1a17;color:#f7efe3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:MS;font-weight:600;font-size:6.6pt;letter-spacing:1px;line-height:1.25;border:1.2mm solid #C2129F;transform:rotate(-8deg);box-shadow:0 1mm 3mm rgba(0,0,0,.3)}}
 .cover .sigillo b{{font-family:PF;font-size:15pt;letter-spacing:0;color:#ff5ad9;display:block}}
 .cover .piede{{position:absolute;bottom:0;left:0;right:0;height:13mm;background:#1f1a17;color:#f7efe3;font-family:MS;font-weight:600;font-size:7.5pt;letter-spacing:4px;display:flex;align-items:center;justify-content:center}}
@@ -173,7 +173,7 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 </style></head><body>
 <div class="cover"><div class="img"></div><div class="top"><div class="marchio">{html.escape(CAN.upper())} · EBOOK</div><div class="linea"></div>
 <h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div><div class="pill"><span>EBOOK · {N_CAP} CAPITOLI</span><span>{N_CAP} ESERCIZI PRATICI</span><span>PRIMI RISULTATI IN 2 SETTIMANE</span></div></div>
-<div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">PRIMI CAMBIAMENTI GIÀ DALLA PRIMA SETTIMANA</div></div>
+<div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">UN MANUALE PER MIGLIORARE, PASSO DOPO PASSO</div></div>
 <section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:6mm"><i>{html.escape(P['promessa'])}</i></p>
 <div class="box"><h4>Il tuo percorso, con i tempi</h4><ol>
 <li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai il suo esercizio.</li>
