@@ -11,6 +11,7 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 - È **l'approfondimento del video su YouTube**, mai una ripetizione: in copertina e in pagina "L'approfondimento del video su YouTube «titolo»". Nel video il perché, nel manuale il come.
 
 ## Contenuto
+- Non deve sembrare una raccolta di soli esercizi: ogni capitolo spiega il problema (da dove nasce) e come superarlo, con esempi; l'esercizio serve a metterlo in pratica. Copy di copertina, landing e Gumroad sempre coerenti con questo: spiegazione + metodo + pratica, dal punto A al punto B.
 - Testo originale, mai la trascrizione del video. 8 capitoli, un esercizio pratico (10-20 min) per capitolo, riassunto "In breve".
 - Riquadro "Il tuo percorso, con i tempi" dopo l'indice; "Il tuo piano di 7 giorni" in fondo con "Cosa aspettarti e quando" (3, 7, 30 giorni). Il piano deve avere sempre 7 giorni completi.
 - 3 illustrazioni chiare e luminose (stile pulito, professionale: ambito quasi medico).
@@ -28,5 +29,6 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 ## Vendita (Gumroad)
 - 9,99 € singolo; bundle fissi 3 = 24,99 €, 5 = 39,99 €, 10 = 79 €, collezione 20 = 139 €. Niente prezzo barrato né timer finti; urgenza solo con offerte vere a data reale.
 - Impostazioni uguali per tutti: e-publication IVA attivo, "No refunds allowed", categoria Self Improvement, 10 tag, Additional details di valore (pagine, capitoli, esercizi, piano, formato, lingua), ricevuta "Scarica il manuale".
-- Landing page personalizzata chiara (tendente al bianco), pulsante d'acquisto, sezioni: ti riconosci, cosa ottieni, dentro il manuale, percorso con i tempi, pagine vere, per chi è, FAQ.
+- Landing page personalizzata chiara (tendente al bianco), pulsante d'acquisto, sezioni: ti riconosci, nel video il perché / nel manuale il come, cosa ottieni, dentro il manuale, percorso con i tempi, pagine vere, per chi è, FAQ.
+- Pagine vere mostrate: sempre 4, in alta qualità e ingrandibili al tocco: l'indice (prima), una pagina con illustrazione, un esercizio, l'inizio di un capitolo senza immagine (più testo da leggere).
 - Link nella descrizione del video e nel commento fissato; risposte ai commenti per annunciare il manuale.
