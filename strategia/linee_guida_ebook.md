@@ -15,11 +15,15 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 - Riquadro "Il tuo percorso, con i tempi" dopo l'indice; "Il tuo piano di 7 giorni" in fondo con "Cosa aspettarti e quando" (3, 7, 30 giorni). Il piano deve avere sempre 7 giorni completi.
 - 3 illustrazioni chiare e luminose (stile pulito, professionale: ambito quasi medico).
 
-## Copertina "Cornice" (fissa)
-- Fondo chiaro, cornice dorata da libro, nome canale in alto (senza "EBOOK"), titolo, sottotitolo max 2 righe.
-- Immagine "dopo": la scena del video a problema risolto, senza la scritta della miniatura.
-- Tre riquadri grandi: N capitoli, N esercizi pratici, 2 settimane primi risultati. Bollino "Manuale pratico".
-- Frase "L'approfondimento del video su YouTube" con il titolo del video.
+## Copertina "Cornice" (fissa): cosa scrivere in ogni punto
+1. **In alto**: solo il nome del canale (KAO PSICOLOGIA), senza "EBOOK".
+2. **Titolo**: il punto B, cosa ottiene chi compra, con un tempo o un numero quando possibile (es. "Una casa leggera in 2 settimane"). Seconda riga in corsivo magenta.
+3. **Sottotitolo** (max 2 righe): approfondisce il titolo e parla solo a chi compra (anche se vive da solo). Schema: cosa fai + il blocco che togli + il risultato che senti (es. "Lascia andare ciò che non ti serve, senza sensi di colpa, e torna a respirare in casa tua"). Frase fluida, niente elenchi di cose simili, niente numeri già presenti nei riquadri, niente familiari/partner.
+4. **Immagine**: la scena del video a problema risolto (il "dopo"), chiara e luminosa, senza la scritta della miniatura.
+5. **Tre riquadri** (testo centrato): N capitoli · N esercizi pratici · 2 settimane primi risultati.
+6. **Bollino**: "Manuale pratico, non solo da leggere".
+7. **Sotto l'immagine**: "L'approfondimento del video su YouTube" + «titolo del video».
+8. **In fondo**: "Un manuale per migliorare, passo dopo passo".
 
 ## Vendita (Gumroad)
 - 9,99 € singolo; bundle fissi 3 = 24,99 €, 5 = 39,99 €, 10 = 79 €, collezione 20 = 139 €. Niente prezzo barrato né timer finti; urgenza solo con offerte vere a data reale.
