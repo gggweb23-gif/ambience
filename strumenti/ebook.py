@@ -59,11 +59,18 @@ for i, c in enumerate(P['capitoli'], 1):
     t = claude(f"""Stai scrivendo il capitolo {i} di 8 dell'ebook italiano "{P['titolo']}" ({P['sottotitolo']}), tema: "{TIT}".
 Indice completo: {json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)}.
 Capitolo {i}: "{c['titolo']}" - {c['contenuto']}. Esercizio: {c['esercizio']}.
-Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
+L'esercizio e' la parte che il lettore paga: deve essere concreto, fattibile in 10-20 minuti, legato al miglioramento del tema del capitolo, con un risultato che si nota. Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
 nessun dato o citazione inventati. Formato: paragrafi separati da una riga vuota; sottotitoli che iniziano con "## " (2 o 3 nel capitolo);
 alla fine un riquadro che inizia con "### Esercizio" con istruzioni pratiche numerate (righe che iniziano con "1. ", "2. "...),
 poi una riga "### In breve" con 3 punti (righe che iniziano con "- "). Niente titolo del capitolo in cima, niente altro testo fuori dal capitolo.""", 4500)
     capitoli.append((c['titolo'], t.strip())); log('capitolo', i)
+
+# 1 dic (Giorgio): esercizi sempre al centro -> in fondo un piano pratico di 7 giorni che mette insieme gli esercizi
+piano7 = claude(f"""Per l'ebook italiano "{P['titolo']}" sul tema "{TIT}" scrivi la sezione finale "Il tuo piano di 7 giorni":
+un esercizio pratico al giorno (10-20 minuti), in progressione, che riprende i capitoli ({json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)})
+e porta a un miglioramento concreto e visibile. Formato: una breve introduzione (2 frasi), poi per ogni giorno una riga "## Giorno N - titolo"
+seguita da istruzioni numerate (righe "1. ", "2. ") e una riga "- Come capisci che funziona: ...". Italiano semplice, tu, niente altro testo.""", 3000)
+capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
 
 # immagini: copertina verticale + 3 illustrazioni, sempre lo stesso personaggio del canale
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
@@ -124,17 +131,28 @@ for i, (titolo, testo) in enumerate(capitoli, 1):
     cap_html += f'<section class="cap"><div class="num">Capitolo {i}</div><h2>{html.escape(titolo)}</h2>{im}{corpo(testo)}</section>'
 indice = ''.join(f'<li><span>{i}.</span> {html.escape(t)}</li>' for i, (t, _) in enumerate(capitoli, 1))
 cop = f'file://{OUT}/copertina.jpg'
+FN = os.path.abspath('node_modules/@fontsource')
+FONTI = ''.join(f"@font-face{{font-family:{a};font-weight:{w};font-style:{st};src:url(file://{FN}/{d}/files/{d}-latin-{w}-{st}.woff2)}}"
+                for a, d, w, st in (('PF', 'playfair-display', 700, 'normal'), ('PF', 'playfair-display', 400, 'italic'), ('MS', 'montserrat', 300, 'normal'), ('MS', 'montserrat', 600, 'normal')))
+_t = P['titolo'].split(',', 1) if ',' in P['titolo'] else P['titolo'].rsplit(' ', 2)[0:1] + [' '.join(P['titolo'].split()[-2:])] if len(P['titolo'].split()) > 3 else [P['titolo']]
+TIT_COP = html.escape(_t[0].strip()) + (',<br><i>' + html.escape(_t[1].strip()) + '</i>' if len(_t) > 1 else '')
 HTML = f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 @font-face{{font-family:Anton;src:url(file://{anton})}}
+{FONTI}
 @page{{size:A5;margin:18mm 16mm 20mm}} @page:first{{margin:0}}
 body{{font-family:Literata,Georgia,serif;font-size:10.6pt;line-height:1.62;color:#222}}
-.cover{{width:148mm;height:210mm;position:relative;background:#fdf6ec url('{cop}') center/cover;page-break-after:always}}
-.cover .t{{position:absolute;top:12mm;left:9mm;right:9mm;background:#fff;border:2.2mm solid #111;border-radius:5mm;padding:6mm 5mm;text-align:center}}
-.cover h1{{font-family:Anton;color:#E010C8;font-size:30pt;line-height:1.05;margin:0;text-transform:uppercase}}
-.cover .s{{font-family:Literata;font-size:10.5pt;margin-top:3mm;color:#333}}
-.cover .a{{position:absolute;bottom:8mm;left:0;right:0;text-align:center;font-family:Anton;font-size:13pt;color:#fff;letter-spacing:1px;text-shadow:0 0 4px #000}}
+.cover{{width:148mm;height:210mm;position:relative;overflow:hidden;background:#f7efe3;page-break-after:always}}
+.cover .img{{position:absolute;left:0;right:0;bottom:0;height:150mm;background:url('{cop}') center 78%/cover}}
+.cover .img:before{{content:"";position:absolute;inset:0;background:linear-gradient(#f7efe3 0%,rgba(247,239,227,0) 28%)}}
+.cover .top{{position:absolute;top:13mm;left:12mm;right:12mm;text-align:center}}
+.cover .marchio{{font-family:MS;font-weight:600;font-size:7.5pt;letter-spacing:4px;color:#C2129F}}
+.cover .linea{{width:22mm;height:0.5mm;background:#C2129F;margin:4mm auto}}
+.cover h1{{font-family:PF;font-weight:700;font-size:27pt;line-height:1.08;color:#1f1a17;margin:0}}
+.cover h1 i{{font-weight:400;color:#C2129F}}
+.cover .sub{{font-family:MS;font-weight:300;font-size:8.6pt;line-height:1.5;color:#4a423c;margin:4mm auto 0;max-width:108mm}}
+.cover .piede{{position:absolute;bottom:0;left:0;right:0;height:13mm;background:#1f1a17;color:#f7efe3;font-family:MS;font-weight:600;font-size:7.5pt;letter-spacing:4px;display:flex;align-items:center;justify-content:center}}
 h2{{font-family:Anton;font-weight:normal;color:#E010C8;font-size:22pt;line-height:1.1;margin:2mm 0 5mm}}
 h3{{font-size:12pt;margin:6mm 0 2mm;color:#111}}
 .num{{font-family:Anton;color:#999;letter-spacing:2px;font-size:10pt;text-transform:uppercase}}
@@ -146,11 +164,12 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 .indice li{{list-style:none;margin:2mm 0;font-size:11pt}} .indice span{{color:#E010C8;font-family:Anton;margin-right:2mm}}
 .pag{{page-break-before:always}} .piccolo{{font-size:8.5pt;color:#666}}
 </style></head><body>
-<div class="cover"><div class="t"><h1>{html.escape(P['titolo'])}</h1><div class="s">{html.escape(P['sottotitolo'])}</div></div><div class="a">{html.escape(CAN.upper())}</div></div>
+<div class="cover"><div class="img"></div><div class="top"><div class="marchio">{html.escape(CAN.upper())} · EBOOK</div><div class="linea"></div>
+<h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div></div><div class="piede">8 CAPITOLI · ESERCIZI PRATICI · PIANO DI 7 GIORNI</div></div>
 <section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:8mm"><i>{html.escape(P['promessa'])}</i></p></section>
 {cap_html}
 <section class="pag"><h2>Prima di salutarci</h2><p>Questo libro nasce dal canale YouTube {html.escape(CAN)}: se ti è stato utile, lì trovi ogni giorno un nuovo video su come funziona la nostra mente.</p>
-<p>{html.escape(E('LINK_CANALE') or '')}</p>
+{('<p>' + html.escape(E('LINK_CANALE')) + '</p>') if E('LINK_CANALE') else ''}
 <p class="piccolo">Questo ebook ha scopo divulgativo e non sostituisce il parere di uno psicologo o di un medico. Se ti riconosci in una sofferenza che dura nel tempo, parlane con un professionista.<br>
 © {time.strftime('%Y')} {html.escape(CAN)}. Tutti i diritti riservati. Vietata la riproduzione e la condivisione del file.</p></section>
 </body></html>"""
