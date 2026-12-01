@@ -4,7 +4,7 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 ## Angolo d'attacco
 - Chi compra vuole risolvere un dolore o un problema e passare dal **punto A** (il problema del video) al **punto B** (il risultato). Compra un miglioramento, non un libro per passare il tempo.
 - **Titolo = cosa ottiene** il lettore (punto B), concreto e positivo, mai poetico o astratto.
-- La persona più importante è **chi compra** e vuole risolvere il suo problema (può anche vivere da solo): titolo e sottotitolo parlano a lui; familiari e partner vengono dopo, nel testo.
+- La persona più importante è **chi compra** e vuole risolvere il suo problema (può anche vivere da solo): titolo e sottotitolo parlano a lui; familiari e partner si citano solo quando il tema riguarda loro (coppia, genitori…), altrimenti vengono dopo, nel testo.
 - **Sottotitolo = approfondimento del titolo**: descrive meglio il punto B (da ... a ...). Non ripete capitoli, esercizi e giorni, che sono già nei 3 riquadri della copertina.
 - Numeri e tempi (in 2 settimane, 7 giorni) quando possibile nel titolo e nei riquadri.
 - Il libro spiega il **come**: capitoli come tappe verso il risultato, ognuno apre dicendo cosa si ottiene e chiude con un esercizio.
@@ -18,7 +18,7 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 ## Copertina "Cornice" (fissa): cosa scrivere in ogni punto
 1. **In alto**: solo il nome del canale (KAO PSICOLOGIA), senza "EBOOK".
 2. **Titolo**: il punto B, cosa ottiene chi compra, con un tempo o un numero quando possibile (es. "Una casa leggera in 2 settimane"). Seconda riga in corsivo magenta.
-3. **Sottotitolo** (max 2 righe): approfondisce il titolo e parla solo a chi compra (anche se vive da solo). Schema: cosa fai + il blocco che togli + il risultato che senti (es. "Lascia andare ciò che non ti serve, senza sensi di colpa, e torna a respirare in casa tua"). Frase fluida, niente elenchi di cose simili, niente numeri già presenti nei riquadri, niente familiari/partner.
+3. **Sottotitolo** (max 2 righe): approfondisce il titolo e parla solo a chi compra (anche se vive da solo). Schema: cosa fai + il blocco che togli + il risultato che senti (es. "Lascia andare ciò che non ti serve, senza sensi di colpa, e torna a respirare in casa tua"). Frase fluida, niente elenchi di cose simili, niente numeri già presenti nei riquadri. Partner, genitori o familiari si citano solo se il problema riguarda proprio loro (es. coppia, genitori); altrimenti no.
 4. **Immagine**: la scena del video a problema risolto (il "dopo"), chiara e luminosa, senza la scritta della miniatura.
 5. **Tre riquadri** (testo centrato): N capitoli · N esercizi pratici · 2 settimane primi risultati.
 6. **Bollino**: "Manuale pratico, non solo da leggere".
