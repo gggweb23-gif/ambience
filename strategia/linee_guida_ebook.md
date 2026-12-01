@@ -1,0 +1,26 @@
+# Linee guida ebook (KAO Psicologia e tutti i canali)
+Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e testo di vendita.
+
+## Angolo d'attacco
+- Chi compra vuole risolvere un dolore o un problema e passare dal **punto A** (il problema del video) al **punto B** (il risultato). Compra un miglioramento, non un libro per passare il tempo.
+- **Titolo = cosa ottiene** il lettore (punto B), concreto e positivo, mai poetico o astratto.
+- **Sottotitolo = come e in quanto tempo**. Quando possibile numeri e tempi (in 2 settimane, 7 giorni, 8 esercizi).
+- Il libro spiega il **come**: capitoli come tappe verso il risultato, ognuno apre dicendo cosa si ottiene e chiude con un esercizio.
+- È **l'approfondimento del video su YouTube**, mai una ripetizione: in copertina e in pagina "L'approfondimento del video su YouTube «titolo»". Nel video il perché, nel manuale il come.
+
+## Contenuto
+- Testo originale, mai la trascrizione del video. 8 capitoli, un esercizio pratico (10-20 min) per capitolo, riassunto "In breve".
+- Riquadro "Il tuo percorso, con i tempi" dopo l'indice; "Il tuo piano di 7 giorni" in fondo con "Cosa aspettarti e quando" (3, 7, 30 giorni). Il piano deve avere sempre 7 giorni completi.
+- 3 illustrazioni chiare e luminose (stile pulito, professionale: ambito quasi medico).
+
+## Copertina "Cornice" (fissa)
+- Fondo chiaro, cornice dorata da libro, nome canale in alto (senza "EBOOK"), titolo, sottotitolo max 2 righe.
+- Immagine "dopo": la scena del video a problema risolto, senza la scritta della miniatura.
+- Tre riquadri grandi: N capitoli, N esercizi pratici, 2 settimane primi risultati. Bollino "Manuale pratico".
+- Frase "L'approfondimento del video su YouTube" con il titolo del video.
+
+## Vendita (Gumroad)
+- 9,99 € singolo; bundle fissi 3 = 24,99 €, 5 = 39,99 €, 10 = 79 €, collezione 20 = 139 €. Niente prezzo barrato né timer finti; urgenza solo con offerte vere a data reale.
+- Impostazioni uguali per tutti: e-publication IVA attivo, "No refunds allowed", categoria Self Improvement, 10 tag, Additional details di valore (pagine, capitoli, esercizi, piano, formato, lingua), ricevuta "Scarica il manuale".
+- Landing page personalizzata chiara (tendente al bianco), pulsante d'acquisto, sezioni: ti riconosci, cosa ottieni, dentro il manuale, percorso con i tempi, pagine vere, per chi è, FAQ.
+- Link nella descrizione del video e nel commento fissato; risposte ai commenti per annunciare il manuale.
