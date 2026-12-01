@@ -21,6 +21,8 @@ if '/literata/files/' not in H:
 S = json.load(open(f'{OUT}/scheda.json'))
 if E('SOTTOTITOLO'):
     S['sottotitolo'] = E('SOTTOTITOLO')
+if E('TITOLO'):
+    S['titolo'] = E('TITOLO')
 CAN = E('CANALE') or 'KAO Psicologia'
 caps = [c for c in (html.unescape(re.sub('<[^>]+>', '', m)).strip() for m in re.findall(r'<section class="cap">.*?<h2>(.*?)</h2>', H, re.S))
         if c != 'Il tuo piano di 7 giorni']   # in copertina contano solo i capitoli con esercizio
