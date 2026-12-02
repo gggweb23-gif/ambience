@@ -50,6 +50,14 @@ FINE = re.compile(r'[.!?…»)\u2600-\u27BF\U0001F300-\U0001FAFF\u2B50\u2764]\s*
 finita = lambda t: bool(FINE.search(re.sub(r'[\uFE0F\u200D\U0001F3FB-\U0001F3FF\s]+$', '', t or '')))   # 2 dic: ❤️ e ✌️ finiscono con un carattere invisibile
 
 
+def virgolette(t):
+    # 2 dic: a volte la risposta inizia citando la persona ma perde la « iniziale (es. «Ogni cosa richiede qualcosa» è...)
+    i = t.find('»')
+    if i > 0 and '«' not in t[:i]:
+        t = '«' + t
+    return t
+
+
 def completa(t):
     # 2 dic (Giorgio): risposte tagliate a meta' («Nel commento fissato trov»): si pubblica SOLO una risposta finita e con il rimando giusto
     return claude.stop == 'end_turn' and 'fissato in alto' in t and finita(t) and len(t) <= 500
@@ -59,7 +67,7 @@ def risposta(L, autore, testo):
     tipo = 'guida' if L['tipo'] == 'APPROFONDIMENTO' else 'manuale'
     prompt = PROMPT(L, tipo, autore, testo)
     for _ in range(3):
-        r = claude(prompt).strip().strip('"«» ')
+        r = virgolette(claude(prompt).strip().strip('" '))   # 2 dic: non togliere la « iniziale di una citazione
         if r.upper().startswith('SALTA'):
             return 'SALTA'
         if completa(r):
