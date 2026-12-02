@@ -1,0 +1,8 @@
+{
+ "_nota": "2 dic 2026 (Giorgio): coda dei libri da caricare su Amazon KDP. Limite Amazon: 2 titoli nuovi a settimana per formato (ebook e cartaceo), si azzera la domenica alle 00:00 UTC. Ogni settimana: i primi 2 'da_caricare' -> ebook Kindle + cartaceo, poi 'pubblicato' con la data. Kit cifrati in privato/kdp/<nome>.tar.enc (impostazioni in strategia/linee_guida_ebook.md).",
+ "pubblicati": [
+  {"nome": "non_buttano_niente", "titolo": "Perché non butti niente, e cosa dice di te", "data": "2026-12-02", "kindle": "inviato", "cartaceo": "inviato"},
+  {"nome": "non_sentito_amato", "titolo": "Finalmente ti senti amato in 8 settimane", "data": "2026-12-02", "kindle": "inviato", "cartaceo": "inviato"}
+ ],
+ "da_caricare": ["litigi_continui", "genitori_narcisisti", "matrimonio_senza_sesso", "non_agio_gente", "restare_a_casa", "amano_i_gatti", "matrimoni_senza_amore", "passato_troppo", "taglia_rapporti_famiglia"]
+}
