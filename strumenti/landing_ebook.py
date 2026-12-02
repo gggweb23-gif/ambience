@@ -70,7 +70,7 @@ def corpo(img):
   <p class="center lead narrow">È l'approfondimento del video di KAO Psicologia «{e(T["video"])}». {T["video_nota"]}</p>
   <div class="two" style="margin-top:22px">
     <div class="card"><h3 class="serif" style="font-size:22px">Nel video</h3><ul class="check">{li(T["nel_video"])}</ul></div>
-    <div class="card" style="border-color:var(--acc)"><h3 class="serif" style="font-size:22px">{e(T.get("nel_manuale_titolo", "Nel manuale, in più"))}</h3><ul class="check">{li(T["nel_manuale"])}</ul></div>
+    <div class="card" style="border-color:var(--acc)"><h3 class="serif" style="font-size:22px">{e(T.get("nel_manuale_titolo", "Nell'ebook, in più"))}</h3><ul class="check">{li(T["nel_manuale"])}</ul></div>
   </div>
 </div></section>
 <section><div class="wrap">
@@ -78,7 +78,7 @@ def corpo(img):
   <div class="grid3" style="margin-top:26px">{''.join(f'<div class="card reveal"><div class="ico" aria-hidden="true">{o["ico"]}</div><h3>{e(o["h"])}</h3><p>{o["p"]}</p></div>' for o in T["ottieni"])}</div>
 </div></section>
 <section class="alt"><div class="wrap">
-  <h2 class="serif center">Dentro il manuale</h2>
+  <h2 class="serif center">Dentro l'ebook</h2>
   <p class="center lead narrow">{T["dentro"]}</p>
   <div class="chapters">{ch}</div>
 </div></section>
@@ -91,7 +91,7 @@ def corpo(img):
   <h2 class="serif center">Sfoglia qualche pagina</h2>
   <p class="center lead narrow">{N} pagine illustrate, comode da leggere anche sul telefono. Tocca una pagina per ingrandirla.</p>
   <div class="pages">
-    <figure class="reveal"><img src="{img['p0']}" alt="Indice del manuale con il percorso e i tempi"><figcaption>L'indice e il tuo percorso, con i tempi</figcaption></figure>
+    <figure class="reveal"><img src="{img['p0']}" alt="Indice dell'ebook con il percorso e i tempi"><figcaption>L'indice e il tuo percorso, con i tempi</figcaption></figure>
     <figure class="reveal"><img src="{img['p1']}" alt="Capitolo illustrato con KAO"><figcaption>Capitoli illustrati con KAO</figcaption></figure>
     <figure class="reveal"><img src="{img['p2']}" alt="Pagina con {BOX.lower()} guidata"><figcaption>{'Una riflessione guidata, passo per passo' if BOX == 'Riflessione' else 'Un esercizio guidato, passo per passo'}</figcaption></figure>
     <figure class="reveal"><img src="{img['p3']}" alt="Inizio di un capitolo"><figcaption>Testo chiaro, con esempi di vita vera</figcaption></figure>

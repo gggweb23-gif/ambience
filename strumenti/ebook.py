@@ -158,6 +158,7 @@ for i, c in enumerate(P['capitoli'], 1):
     t = claude(f"""Stai scrivendo il capitolo {i} di 8 dell'ebook italiano "{P['titolo']}" ({P['sottotitolo']}), tema: "{TIT}".
 Indice completo: {json.dumps([x['titolo'] for x in P['capitoli']], ensure_ascii=False)}.
 Capitolo {i}: "{c['titolo']}" - {c['contenuto']}. {BOX[4:]}: {c['esercizio']}.
+Quando nomini il libro chiamalo sempre "ebook" (questo ebook, nell'ebook), mai "manuale" o "guida" (2 dic, Giorgio: linguaggio unico).
 {REG_CAP} Scrivi 1.100-1.300 parole, testo originale (mai la trascrizione di un video), italiano semplice e caldo, seconda persona (tu), esempi di vita italiana,
 nessun dato o citazione inventati. Formato: paragrafi separati da una riga vuota; sottotitoli che iniziano con "## " (2 o 3 nel capitolo);
 alla fine un riquadro che inizia con "{BOX}" con istruzioni pratiche numerate (righe che iniziano con "1. ", "2. "...),
@@ -323,7 +324,7 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 </style></head><body>
 <div class="cover"><div class="img"></div><div class="top"><div class="marchio">{html.escape(CAN.upper())} · EBOOK</div><div class="linea"></div>
 <h1>{TIT_COP}</h1><div class="sub">{html.escape(P['sottotitolo'])}</div><div class="pill"><span>EBOOK · {N_CAP} CAPITOLI</span><span>{N_CAP} ESERCIZI PRATICI</span><span>PRIMI RISULTATI IN 2 SETTIMANE</span></div></div>
-<div class="sigillo">MANUALE<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">UN MANUALE PER MIGLIORARE, PASSO DOPO PASSO</div></div>
+<div class="sigillo">EBOOK<b>PRATICO</b>NON SOLO<br>DA LEGGERE</div><div class="piede">UN EBOOK PER MIGLIORARE, PASSO DOPO PASSO</div></div>
 <section><h2>Indice</h2><ul class="indice">{indice}</ul><p style="margin-top:6mm"><i>{html.escape(P['promessa'])}</i></p>
 <div class="box"><h4>Il tuo percorso, con i tempi</h4><ol>
 {PERCORSO}</ol></div></section>
