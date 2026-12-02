@@ -58,6 +58,7 @@ testa, corpo = h.split('<body', 1)
 inizio = corpo.index('<section')
 pezzi = re.split(r'(?=<section)', corpo[inizio:])
 tradotti = []
+pezzi = [p for p in pezzi if p.strip()]   # 2 dic: un pezzo vuoto faceva rispondere a Claude «manca il testo»
 for i, p in enumerate(pezzi, 1):
     tradotti.append(fragmento(p)); log('sezione', i, 'di', len(pezzi))
 h_en = testa.replace('lang="it"', 'lang="en"') + '<body' + corpo[:inizio] + ''.join(tradotti)
@@ -77,6 +78,7 @@ tutto = re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', ' ', ''.join(tradot
 err = []
 if re.search(r'\b(guide|manual|handbook)s?\b', tutto, re.I): err.append('guide/manual: ' + str(re.findall(r'.{30}\b(?:guide|manual|handbook)s?\b.{10}', tutto, re.I)[:3]))
 if re.search(r'\*\S|\S\*', tutto): err.append('asterischi')
+if re.search(r'paste the|HTML fragment|I\'ll return|Please provide', tutto): err.append('risposta di servizio di Claude dentro il testo')
 ita = re.findall(r'\b(perché|della|nella|questo|anche|sono|essere|capitolo|esercizio)\b', tutto, re.I)
 if len(ita) > 5: err.append(f'parole italiane rimaste: {ita[:8]}')
 json.dump({**sch, 'tipo_originale': s.get('titolo'), 'spesa_dollari': round(sum(spesa), 3), 'controlli': err}, open(f'{EN}/scheda_en.json', 'w'), ensure_ascii=False, indent=1)
