@@ -1,0 +1,21 @@
+name: KDP - ordina la coda per visualizzazioni
+# 2 dic 2026 (Giorgio): su Amazon si caricano prima i libri dei video con piu' views. Gratis (solo lettura YouTube).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ordina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+        run: python3 strumenti/kdp_ordina.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/kdp_coda.json && git commit -qm "KDP: coda ordinata per visualizzazioni" || exit 0
+          for i in $(seq 1 10); do git pull --rebase -q && git push -q && break; sleep $((i*3)); done
