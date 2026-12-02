@@ -236,6 +236,7 @@ def corpo(t):
             chiudi(); continue
         e = html.escape(r)
         e = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', e)
+        e = re.sub(r'(?<![\w*])\*(?!\s)([^*]+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', e)   # 2 dic: *corsivo* markdown -> corsivo vero (mai asterischi nel libro)
         if r.startswith('### '):
             chiudi()
             if box: out.append('</div>')
