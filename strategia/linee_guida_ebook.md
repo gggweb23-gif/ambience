@@ -91,3 +91,5 @@ Su Etsy non si vendono «manuali» fatti con l'IA, quindi ogni inserzione = **eb
 - **schede/worksheet** sul tema (es. mappa dei propri segnali, tracker dell'umore/della settimana, «cosa mi ricarica»);
 tutto self-improvement: domande per conoscersi, mai istruzioni passo passo. Stile grafico della collana (colori KAO, illustrazioni dell'ebook). Uso dell'IA sempre dichiarato.
 **Prezzo Etsy (Giorgio, 2 dic): 12,90 € a pacchetto (ebook + printables) = 14,99 $ nel negozio in dollari.**
+
+Sito (2 dic, Giorgio: «rimanere sempre aggiornato»): ogni ebook pubblicato su Gumroad entra SUBITO nel sito kaopsicologia.it (dati/ebook.json + img/<slug>.webp dalla copertina con «EBOOK PRATICO» + genera.py + push). Fa parte della catena automatica giornaliera.
