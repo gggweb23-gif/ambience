@@ -79,6 +79,8 @@ def main():
             mancano = (quando - ORA()).total_seconds() / 60
             programmato = st.get('privacyStatus') == 'private' and pub and 0 <= mancano <= FINESTRA
             appena_uscito = st.get('privacyStatus') == 'public' and -RECUPERO <= mancano <= 0   # uscito da poco (anche se il giro e' partito in ritardo)
+            if 'KAO' in nome.upper() and '#short' not in v['snippet']['title'].lower():
+                continue   # 2 dic (Giorgio): sotto i video lunghi KAO il primo commento e' SOLO quello dell'ebook (lo mette promo_ebook)
             if programmato or appena_uscito:
                 da_fare.append((quando, nome, refresh, cid, v))
     da_fare.sort(key=lambda x: x[0])

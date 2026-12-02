@@ -24,6 +24,7 @@ jobs:
           VIDEO: ${{ fromJSON(inputs.pulisci || '{}').video }}
           SCUSE: ${{ fromJSON(inputs.pulisci || '{}').scuse }}
           DOPPI: ${{ fromJSON(inputs.pulisci || '{}').doppi }}
+          PRIMO: ${{ fromJSON(inputs.pulisci || '{}').primo }}
           LIMITE: ${{ inputs.limite || '10' }}   # 10 x 3 giri = 30 risposte = 1.500 unita': resta quota per caricamenti e Short di tutti i canali
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

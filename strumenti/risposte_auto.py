@@ -94,6 +94,12 @@ if (E('MODO') or '').upper() == 'PULISCI':
                 n += 1; print('CANCELLATO', aut, '|', (x['snippet'].get('textOriginal') or '')[:80].replace('\n', ' '))
         tok = r.get('nextPageToken')
         if not tok: break
+    if (E('PRIMO') or '').upper() == 'SI':   # 2 dic (Giorgio): sotto i video lunghi resta solo il nostro commento con l'ebook
+        for t in yt('commentThreads', part='snippet', videoId=VID, maxResults=100, order='time', textFormat='plainText').get('items', []):
+            sn = t['snippet']['topLevelComment']['snippet']
+            if sn.get('authorChannelId', {}).get('value') == me and 'gumroad.com' not in (sn.get('textOriginal') or ''):
+                urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/comments?id=' + t['snippet']['topLevelComment']['id'], headers=H, method='DELETE'), timeout=60)
+                n += 1; print('CANCELLATO primo commento senza ebook |', (sn.get('textOriginal') or '')[:80])
     print('FATTO pulizia:', n, 'commenti cancellati'); sys.exit(0)
 
 
