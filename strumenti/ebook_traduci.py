@@ -51,6 +51,9 @@ log('titolo EN:', sch['titolo'])
 
 # 2) testo dell'ebook, una sezione alla volta (la copertina interna resta: la pagina 1 viene sostituita)
 h = open(f'{OUT}/ebook.html').read()
+# markdown rimasto nel testo italiano (*corsivo*, **grassetto**) -> tag veri prima di tradurre
+h = re.sub(r'\*\*(?!\s)(.+?)(?<!\s)\*\*', r'<b>\1</b>', h)
+h = re.sub(r'(?<![\w*])\*(?!\s)([^*<>]+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', h)
 testa, corpo = h.split('<body', 1)
 inizio = corpo.index('<section')
 pezzi = re.split(r'(?=<section)', corpo[inizio:])
@@ -73,7 +76,7 @@ open(f'{EN}/copertina.html', 'w').write(st + '</style>' + body)
 tutto = re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', ' ', ''.join(tradotti) + body, flags=re.S))
 err = []
 if re.search(r'\b(guide|manual|handbook)s?\b', tutto, re.I): err.append('guide/manual: ' + str(re.findall(r'.{30}\b(?:guide|manual|handbook)s?\b.{10}', tutto, re.I)[:3]))
-if '*' in tutto: err.append('asterischi')
+if re.search(r'\*\S|\S\*', tutto): err.append('asterischi')
 ita = re.findall(r'\b(perché|della|nella|questo|anche|sono|essere|capitolo|esercizio)\b', tutto, re.I)
 if len(ita) > 5: err.append(f'parole italiane rimaste: {ita[:8]}')
 json.dump({**sch, 'tipo_originale': s.get('titolo'), 'spesa_dollari': round(sum(spesa), 3), 'controlli': err}, open(f'{EN}/scheda_en.json', 'w'), ensure_ascii=False, indent=1)
