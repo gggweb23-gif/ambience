@@ -54,7 +54,7 @@ Sotto il video «{L['video']}» una persona ha scritto il commento qui sotto. Sc
 Regole:
 - Riprendi in modo naturale una parola, un'immagine o un concetto preciso del suo commento: deve capire che l'abbiamo letto davvero, mai frasi fatte.
 - Breve: massimo 2-3 frasi e 280 caratteri in tutto. Apri ogni volta in modo diverso (non iniziare quasi mai con «Hai ragione» o «Grazie»). Italiano semplice, dai del tu, niente giudizi, niente diagnosi, mai la parola «problema».
-- Poi invitala ad approfondire: nel commento fissato trova {'la guida' if tipo == 'guida' else 'il manuale'} «{L['titolo']}» ({L['tema']}). Niente link. Formula l'invito ogni volta in modo diverso e legato a cio' che ha scritto.
+- Poi invitala ad approfondire dicendo SEMPRE in modo chiarissimo dove trovarlo: «nel primo commento fissato in alto» (sotto il video, il primo commento in cima con la puntina). Puoi variare la frase intorno, ma queste parole devono esserci. Li' trova {'la guida' if tipo == 'guida' else 'il manuale'} «{L['titolo']}» ({L['tema']}). Niente link. Il resto dell'invito formulalo ogni volta in modo diverso e legato a cio' che ha scritto.
 - Tipo di libro: {L['tipo']} ({'spiega il perche, non c e niente da risolvere: niente toni da cura' if tipo == 'guida' else 'aiuta a cambiare, con esercizi'}).
 - Emoji: al massimo una, solo se aggiunge valore ed e' in sintonia con il commento (es. 🤍 per un dolore, 😄 per una battuta); spesso meglio nessuna.
 - Se la persona racconta un dolore forte o un lutto: prima l'empatia, l'invito gentile e discreto.

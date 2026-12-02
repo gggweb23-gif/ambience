@@ -48,3 +48,7 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 6. **Personaggio grande e fedele** (KAO: testa tonda calva, maglia magenta, pantaloni neri; 2 braccia, 2 mani).
 7. Tutto coerente con copertina, argomento e psicologia del canale e dell'ebook.
 8. Titolo: punto B stimolante (es. «Finalmente ti senti amato», non «Sentirti abbastanza»).
+
+## Risposte ai commenti (2 dic 2026, Giorgio) — KAO e tutti i canali futuri
+- Dire sempre in modo specifico dove si trova il manuale: «nel primo commento fissato in alto» (sotto il video, in cima, con la puntina). Mai un vago «nel commento fissato».
+- Risposte personalizzate: riprendere le parole della persona; emoji solo se aggiungono valore; niente link nelle risposte (anti-spam).
