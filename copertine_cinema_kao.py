@@ -607,10 +607,10 @@ def scritta_cartoncino(im, frase, lato='destra', zona=None, limite=None):
         if not best or lo > best[0]:
             best = (lo, righe)
     k, righe = best
-    if lato == 'alto' and k < Hh * .13:   # 24 nov (Giorgio: "scritta nettamente piu' grande, da mobile non si vede niente"): se sopra le teste
+    if lato == 'alto' and k < Hh * .18:   # 2 dic: soglia da 13% a 18% (Giorgio: «NON MI ADATTO» troppo piccola). 24 nov (Giorgio: "scritta nettamente piu' grande, da mobile non si vede niente"): se sopra le teste
         log(f'  scritta in alto troppo piccola ({k}px): la metto grande in basso, sopra gambe e pavimento')   # c'e' poco spazio, va in basso grande
         return scritta_cartoncino(im, frase, 'basso', None, None)
-    if lato == 'basso' and k < Hh * .16 and not limite:   # 1 dic (Giorgio: "scritte cosi' piccole non funzionano e buttiamo budget"):
+    if lato == 'basso' and k < Hh * .20 and not limite:   # 2 dic: soglia alzata da 16% a 20%   # 1 dic (Giorgio: "scritte cosi' piccole non funzionano e buttiamo budget"):
         log(f'  scritta in basso troppo piccola ({k}px): allargo la fascia verso l\'alto, su 2-3 righe grandi')   # fascia piu' alta, sopra gambe/pavimento
         return scritta_cartoncino(im, frase, 'basso', None, 0.50)
     senza = lambda r: ''.join(ch for ch in unicodedata.normalize('NFD', r) if unicodedata.category(ch) != 'Mn')
