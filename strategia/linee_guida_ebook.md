@@ -64,3 +64,10 @@ Categorie Kindle: Famiglia, salute e benessere › Self-help › Trasformazione 
 Categorie cartaceo (elenco in inglese): Self-Help › Emotions; Self-Help › Stress Management; Self-Help › Personal Transformation › Self Help.
 Descrizione cartaceo: «Questo libro…» (non «ebook»).
 Testi KDP (2 dic): copertina Kindle con bollino «EBOOK PRATICO»; copertina cartacea con bollino «LIBRO PRATICO», retro «KAO PSICOLOGIA · LIBRO PRATICO» e «Questo libro, scritto…»; ultima pagina dell'interno cartaceo «Questo libro ha scopo divulgativo…». Mai «guida» o «manuale», nel cartaceo mai «ebook».
+
+### CONTROLLO OBBLIGATORIO prima di dare a Giorgio i file KDP (2 dic, Giorgio: «non possiamo fare questi errori, perdiamo troppo tempo»)
+Claude controlla da solo TUTTI i file (interno, copertina Kindle, copertina cartacea) PRIMA di mandarli, mai far scoprire gli errori a Giorgio nell'anteprima Amazon:
+1. Parole: estrarre il testo (pdftotext) e cercare «guida», «manuale» (sempre vietati) e, nel cartaceo, «ebook» (lì si dice «libro»). Anche nelle immagini: bollini e scritte della copertina vanno guardati a occhio.
+2. Margini: ogni pagina rasterizzata e guardata; nessun testo oltre i margini di sicurezza KDP (frontespizio e pagina copyright comprese), testi centrati con larghezza ridotta.
+3. Niente asterischi o altri segni markdown nel testo.
+4. Numero di pagine invariato rispetto al dorso della copertina.
