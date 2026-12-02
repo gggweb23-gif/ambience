@@ -72,3 +72,8 @@ Claude controlla da solo TUTTI i file (interno, copertina Kindle, copertina cart
 3. Niente asterischi o altri segni markdown nel testo.
 4. Numero di pagine invariato rispetto al dorso della copertina.
 Limite Amazon (2 dic 2026, verificato sul nostro account): massimo **2 titoli nuovi a settimana per formato** (2 ebook Kindle + 2 cartacei), azzeramento domenica 00:00 UTC. Coda in strategia/kdp_coda.json, kit pronti e cifrati in privato/kdp/. Il caricamento lo fa Claude dal Chrome di Giorgio (KDP collegato); mercato principale Amazon.it anche per il cartaceo; categorie Kindle: Famiglia, salute e benessere › Self-help › (3 voci adatte); categorie cartaceo (albero italiano con Amazon.it): Self-help › Autostima, motivazione e capacità cognitive + Motivazionale (+ Famiglia e relazioni › Relazioni di coppia per i libri di coppia).
+
+## Lingue e canali (2 dic 2026, Giorgio)
+- **Italiano**: YouTube KAO, ebook su Gumroad, sito kaopsicologia.it. Su Amazon si finiscono i 9 libri italiani già pronti (2 a settimana, caricamento il **lunedì**: Giorgio apre Chrome con KDP il lunedì), poi Amazon passa all'**inglese**.
+- **Inglese**: Amazon KDP (dopo gli italiani), Etsy (all'inizio solo gli approfondimenti; IA dichiarata; «Pubblica» lo clicca Giorgio), Draft2Digital, sezione inglese del sito (kaopsicologia.it/en, stesso sito, versione IT ed EN). Nessun dominio nuovo per ora.
+- Parole: ebook digitale = «ebook», cartaceo = «libro», mai «guida» o «manuale» (in inglese: «ebook» / «book», mai «guide» o «manual»).
