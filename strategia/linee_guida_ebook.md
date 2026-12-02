@@ -90,3 +90,4 @@ Su Etsy non si vendono «manuali» fatti con l'IA, quindi ogni inserzione = **eb
 - **30 daily reflection cards** (una domanda al giorno, tipo calendario da ritagliare);
 - **schede/worksheet** sul tema (es. mappa dei propri segnali, tracker dell'umore/della settimana, «cosa mi ricarica»);
 tutto self-improvement: domande per conoscersi, mai istruzioni passo passo. Stile grafico della collana (colori KAO, illustrazioni dell'ebook). Uso dell'IA sempre dichiarato.
+**Prezzo Etsy (Giorgio, 2 dic): 12,90 € a pacchetto (ebook + printables) = 14,99 $ nel negozio in dollari.**
