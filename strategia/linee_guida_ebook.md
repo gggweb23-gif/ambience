@@ -83,3 +83,10 @@ Limite Amazon (2 dic 2026, verificato sul nostro account): massimo **2 titoli nu
 2. **Amazon**: si finiscono i libri **italiani** (ebook + cartaceo, 2 a settimana il lunedì). Poi **10 in inglese**.
 3. Arrivati a 10 italiani + 10 inglesi su Amazon: si alterna **1 italiano + 1 inglese** a settimana, finché una delle due lingue va molto meglio; da lì si prosegue solo su quella.
 4. Si guardano le vendite per lingua per decidere (Amazon report).
+
+## Etsy (2 dic 2026, Giorgio): «KAO Psychology», in inglese
+Su Etsy non si vendono «manuali» fatti con l'IA, quindi ogni inserzione = **ebook in inglese + printables** di valore, quelli che la gente cerca su Etsy:
+- **Reflection Journal** da stampare (domande per riflettere, spazio per scrivere), una pagina per capitolo;
+- **30 daily reflection cards** (una domanda al giorno, tipo calendario da ritagliare);
+- **schede/worksheet** sul tema (es. mappa dei propri segnali, tracker dell'umore/della settimana, «cosa mi ricarica»);
+tutto self-improvement: domande per conoscersi, mai istruzioni passo passo. Stile grafico della collana (colori KAO, illustrazioni dell'ebook). Uso dell'IA sempre dichiarato.
