@@ -7,7 +7,7 @@ on:
     inputs:
       limite: {description: 'risposte per giro', default: '40', type: string}
   schedule:
-    - cron: '20 8 * * *'   # 09:20 ora italiana, subito dopo l'azzeramento della quota YouTube (09:00)
+    - cron: '20 8,13,19 * * *'   # 2 dic (Giorgio: risposte veloci): 09:20, 14:20, 20:20 ora italiana, prima i commenti piu' nuovi
 permissions:
   contents: write
 concurrency: {group: risposte_auto, cancel-in-progress: false}
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
-          LIMITE: ${{ inputs.limite || '30' }}   # 30 risposte = 1.500 unita': resta quota per caricamenti e Short di tutti i canali
+          LIMITE: ${{ inputs.limite || '10' }}   # 10 x 3 giri = 30 risposte = 1.500 unita': resta quota per caricamenti e Short di tutti i canali
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

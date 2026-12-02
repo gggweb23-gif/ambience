@@ -52,3 +52,4 @@ Decise da Giorgio il 1 dicembre 2026. Valgono per ogni ebook, landing page e tes
 ## Risposte ai commenti (2 dic 2026, Giorgio) — KAO e tutti i canali futuri
 - Dire sempre in modo specifico dove si trova il manuale: «nel primo commento fissato in alto» (sotto il video, in cima, con la puntina). Mai un vago «nel commento fissato».
 - Risposte personalizzate: riprendere le parole della persona; emoji solo se aggiungono valore; niente link nelle risposte (anti-spam).
+- (2 dic, Giorgio) Nelle risposte ai commenti: voce da psicologo (una piccola osservazione vera sul perche' di cio' che la persona scrive), si riprende cio' che ha detto, e si chiama sempre «ebook» (non manuale/guida), dicendo che li' c'e' l'approfondimento e dove trovarlo («nel primo commento fissato in alto»). Obiettivo: vendere e far crescere il canale. Risposte veloci: 3 giri al giorno (09:20, 14:20, 20:20), prima i commenti piu' nuovi.
