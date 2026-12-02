@@ -46,7 +46,7 @@ sch = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', claude(REGOLE + """
 Adapt these book texts for English-language buyers on Etsy and Amazon. Title: max 7 words, the result or the insight the reader gets, inviting, no clickbait
 (if the Italian title has a number of days or weeks keep it). Subtitle: max 20 words, fluent. Also translate the YouTube video title.
 Reply ONLY with JSON: {"titolo": "...", "sottotitolo": "...", "promessa": "...", "video": "..."}
-""" + json.dumps({k: s[k] for k in ('titolo', 'sottotitolo', 'promessa', 'video')}, ensure_ascii=False), 3000))))
+""" + json.dumps({k: s[k] for k in ('titolo', 'sottotitolo', 'promessa', 'video')}, ensure_ascii=False), 3000)))
 log('titolo EN:', sch['titolo'])
 
 # 2) testo dell'ebook, una sezione alla volta (la copertina interna resta: la pagina 1 viene sostituita)
