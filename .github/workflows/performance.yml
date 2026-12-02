@@ -48,7 +48,7 @@ jobs:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
         run: python3 strumenti/analisi_performance.py
       - name: Foglio Excel del mattino (9 nov, Giorgio)
-        if: ${{ inputs.prova != 'SI' }}
+        if: ${{ false }}   # 2 dic (Giorgio): sospeso finche' c'e' un solo canale attivo (niente file Excel, niente email)
         run: python3 strumenti/report_excel.py || echo "foglio Excel non creato"
       - name: Video gemelli (15 nov, Giorgio, metodo 50-50)
         if: ${{ inputs.prova != 'SI' }}
@@ -60,7 +60,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
         run: python3 strumenti/gemelli.py || echo "gemelli non creati"
       - name: Foglio Excel anche per email (solo se ci sono i segreti GMAIL_UTENTE e GMAIL_PASSWORD_APP)
-        if: ${{ inputs.prova != 'SI' }}
+        if: ${{ false }}   # 2 dic (Giorgio): sospeso finche' c'e' un solo canale attivo (niente file Excel, niente email)
         env:
           GMAIL_UTENTE: ${{ secrets.GMAIL_UTENTE }}
           GMAIL_PASSWORD_APP: ${{ secrets.GMAIL_PASSWORD_APP }}
