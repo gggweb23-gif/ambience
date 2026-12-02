@@ -34,9 +34,13 @@ resto = '\n'.join(righe[1:]).lstrip('\n')
 nuova = righe[0] + '\n\n' + E('BLOCCO').strip() + '\n\n' + resto
 print('--- DESCRIZIONE (inizio) ---\n' + nuova[:900] + '\n---')
 me = yt('channels', part='id', mine='true')['items'][0]['id']
-mio = [t for t in yt('commentThreads', part='snippet', videoId=VID, maxResults=100, order='time').get('items', [])
-       if t['snippet']['topLevelComment']['snippet'].get('authorChannelId', {}).get('value') == me
-       and (LINK in t['snippet']['topLevelComment']['snippet'].get('textOriginal', '') or VECCHIO in t['snippet']['topLevelComment']['snippet'].get('textOriginal', ''))]
+stato = yt('videos', part='status', id=VID)['items'][0]['status']
+PRIVATO = stato.get('privacyStatus') != 'public'   # 2 dic: video programmato (privato fino all'uscita): YouTube non accetta commenti -> ora solo la descrizione
+mio = []
+if not PRIVATO:
+    mio = [t for t in yt('commentThreads', part='snippet', videoId=VID, maxResults=100, order='time').get('items', [])
+           if t['snippet']['topLevelComment']['snippet'].get('authorChannelId', {}).get('value') == me
+           and (LINK in t['snippet']['topLevelComment']['snippet'].get('textOriginal', '') or VECCHIO in t['snippet']['topLevelComment']['snippet'].get('textOriginal', ''))]
 gia = bool(mio)
 print('--- COMMENTO ---\n' + E('COMMENTO').strip() + '\n--- gia presente:', gia)
 # 1 dic 2026 (Giorgio): il link va sotto il video SUBITO appena il manuale e' pubblicato. Con ATTESA=SI il lavoro parte prima
@@ -59,6 +63,8 @@ if nuova != desc:
     body = {'id': VID, 'snippet': {k: sn[k] for k in ('title', 'categoryId', 'tags', 'defaultLanguage', 'defaultAudioLanguage') if k in sn}}
     body['snippet']['description'] = nuova
     http('https://www.googleapis.com/youtube/v3/videos?part=snippet', body, headers=H, metodo='PUT'); print('DESCRIZIONE AGGIORNATA')
+if PRIVATO:
+    print('VIDEO ANCORA PRIVATO/PROGRAMMATO (esce', stato.get('publishAt'), '): commento da mettere dopo l\'uscita'); sys.exit(0)
 if not gia:
     r = http('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', {'snippet': {'videoId': VID, 'topLevelComment': {
         'snippet': {'textOriginal': E('COMMENTO').strip()}}}}, headers=H, metodo='POST')
