@@ -70,8 +70,13 @@ st, body = c.split('</style>', 1)
 body = fragmento(body, "This is a book cover. Fixed wording: the brand line is «KAO PSYCHOLOGY»; the round seal must read exactly "
                        "PRACTICAL<b>EBOOK</b>NOT JUST<br>A READ (keep those tags); chapter labels stay short and in capitals. "
                        f"The title must become: {sch['titolo']} (keep the same <br><i> split: second part in italics). Subtitle: {sch['sottotitolo']}. "
-                       f"The YouTube video title in «» becomes: “{sch['video']}”. ")
+                       "The small label above the video title becomes «THE KAO PSYCHOLOGY COLLECTION» and the video title line becomes “Understand yourself. Enjoy who you are.” (English buyers do not watch the Italian channel). ")
 open(f'{EN}/copertina.html', 'w').write(st + '</style>' + body)
+# ultima pagina: niente rimando al canale italiano, marchio inglese
+h_en = open(f'{EN}/ebook.html').read()
+h_en = re.sub(r'<p>[^<]*(?:YouTube|youtube)[^<]*</p>', '<p>This ebook is part of the KAO Psychology collection: short, warm books that help you understand how your mind works and enjoy who you are.</p>', h_en, count=1)
+h_en = re.sub(r'<p>https?://www\.youtube\.com[^<]*</p>', '', h_en).replace('KAO Psicologia', 'KAO Psychology')
+open(f'{EN}/ebook.html', 'w').write(h_en)
 
 # 4) controlli: niente guide/manual, niente asterischi, niente italiano rimasto
 tutto = re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', ' ', ''.join(tradotti) + body, flags=re.S))
