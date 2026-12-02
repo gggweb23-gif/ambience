@@ -9,7 +9,7 @@ on:
       modo: {description: 'RIPARA = riscrive le risposte tagliate | PULISCI = cancella scuse/doppioni (VIDEO, SCUSE, DOPPI)', default: '', type: string}
       pulisci: {description: 'PULISCI: JSON {"video":..,"scuse":"a,b","doppi":"c"}', default: '{}', type: string}
   schedule:
-    - cron: '20 8,13,19 * * *'   # 2 dic (Giorgio: risposte veloci): 09:20, 14:20, 20:20 ora italiana, prima i commenti piu' nuovi
+    - cron: '20 8,13,17,21 * * *'   # 2 dic (Giorgio: risposte veloci, video freschi prima): 09:20, 14:20, 18:20 (1 ora dopo l'uscita delle 17:00), 22:20 ora italiana; prima i commenti piu' nuovi
 permissions:
   contents: write
 concurrency: {group: risposte_auto, cancel-in-progress: false}
@@ -25,7 +25,7 @@ jobs:
           SCUSE: ${{ fromJSON(inputs.pulisci || '{}').scuse }}
           DOPPI: ${{ fromJSON(inputs.pulisci || '{}').doppi }}
           PRIMO: ${{ fromJSON(inputs.pulisci || '{}').primo }}
-          LIMITE: ${{ inputs.limite || '10' }}   # 10 x 3 giri = 30 risposte = 1.500 unita': resta quota per caricamenti e Short di tutti i canali
+          LIMITE: ${{ inputs.limite || '10' }}   # 10 x 4 giri = 40 risposte = 2.000 unita': resta quota per caricamenti e Short di tutti i canali
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
