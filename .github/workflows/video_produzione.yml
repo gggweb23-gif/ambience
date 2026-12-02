@@ -228,3 +228,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
           compression-level: 0
+      - name: Short subito dopo il video lungo (2 dic, Giorgio - il cron orario degli Short su GitHub parte 1-2 volte al giorno e gli Short restavano indietro)
+        if: ${{ success() && inputs.prova != 'SI' && contains(inputs.payload, 'riga_produzione') && contains(inputs.payload, 'shorts_al_giorno') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANALE: ${{ fromJSON(inputs.payload || '{}').channel_id }}
+        run: sleep 60; gh workflow run shorts.yml --ref main -R "$GITHUB_REPOSITORY" -f canale="$CANALE" || true

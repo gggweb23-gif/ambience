@@ -330,9 +330,27 @@ def controlla(f):
 
 
 # ---------------------------------------------------------------- caricamento programmato
+PRESI_YT = None   # 2 dic (Giorgio): orari gia' occupati letti da YouTube (la verita'), non dal file di produzione
+
+
+def programmati_yt(tk):
+    """Orari (ora di Roma, 'AAAA-MM-GG HH:MM') degli Short gia' programmati sul canale, letti da YouTube.
+    Il file di produzione non sa degli spostamenti fatti a mano: per questo uscivano due Short alla stessa ora o ne mancava uno (1-2 dic)."""
+    g = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/' + u, headers={'Authorization': 'Bearer ' + tk}), timeout=60).read())
+    up = g('channels?part=contentDetails&mine=true')['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+    ids = [x['contentDetails']['videoId'] for x in g(f'playlistItems?part=contentDetails&maxResults=50&playlistId={up}').get('items', [])]
+    out = set()
+    for v in g('videos?part=status,contentDetails&id=' + ','.join(ids)).get('items', []) if ids else []:
+        q = v['status'].get('publishAt')
+        sec = sum(int(a or 0) * b for a, b in zip(re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', v['contentDetails']['duration']).groups(), (3600, 60, 1)))
+        if q and v['status'].get('privacyStatus') == 'private' and sec <= 65:
+            out.add(dt.datetime.strptime(q[:16], '%Y-%m-%dT%H:%M').replace(tzinfo=dt.timezone.utc).astimezone(ROMA).strftime('%Y-%m-%d %H:%M'))
+    return out
+
+
 def orari_liberi(cfg, prod, dopo, n):
     orari = sorted({(int(m[0]), int(m[1])) for m in re.findall(r'(\d{1,2})[:.](\d{2})', str(cfg.get('shorts_orari') or '09:00, 13:00, 19:00, 21:30'))})
-    presi = set(re.findall(r'@(\d{4}-\d\d-\d\d \d\d:\d\d)', ' '.join(str(r.get('shorts') or '') for r in prod)))
+    presi = PRESI_YT if PRESI_YT is not None else set(re.findall(r'@(\d{4}-\d\d-\d\d \d\d:\d\d)', ' '.join(str(r.get('shorts') or '') for r in prod)))
     out, giorno = [], dopo.date()
     while len(out) < n and giorno <= dopo.date() + dt.timedelta(days=4):
         for h, m in orari:
@@ -423,8 +441,15 @@ def canale(cfg):
     if not rt:
         raise RuntimeError('manca il segreto ' + chiave)
     tk = PF.token(rt)[0]
+    global PRESI_YT
+    try:
+        PRESI_YT = programmati_yt(tk); log('  Short gia\' programmati su YouTube:', ', '.join(sorted(PRESI_YT)) or 'nessuno')
+    except Exception as e:
+        PRESI_YT = None; log('  orari da YouTube non letti, uso il file di produzione:', str(e)[:100])
     # gia' in coda: se ci sono abbastanza Short programmati nei prossimi giorni non se ne fanno altri (ritmo = shorts_al_giorno)
     futuri = [q for q in re.findall(r'@(\d{4}-\d\d-\d\d \d\d:\d\d)', ' '.join(str(r.get('shorts') or '') for r in prod)) if q > oggi.strftime('%Y-%m-%d %H:%M')]
+    if PRESI_YT is not None:
+        futuri = [q for q in PRESI_YT if q > oggi.strftime('%Y-%m-%d %H:%M')]
     if not PROVA and not RIGA and len(futuri) >= 2 * n_giorno:
         log(f'  {len(futuri)} Short gia\' programmati: per ora basta'); return
     if RIGA:
