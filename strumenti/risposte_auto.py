@@ -46,12 +46,13 @@ Rispondi SOLO con il testo della risposta (oppure SALTA).
 COMMENTO di {autore}: {testo[:1500]}"""
 
 
-FINE = re.compile(r'[.!?…»)\u2600-\u27BF\U0001F300-\U0001FAFF]\s*$')
+FINE = re.compile(r'[.!?…»)\u2600-\u27BF\U0001F300-\U0001FAFF\u2B50\u2764]\s*$')
+finita = lambda t: bool(FINE.search(re.sub(r'[\uFE0F\u200D\U0001F3FB-\U0001F3FF\s]+$', '', t or '')))   # 2 dic: ❤️ e ✌️ finiscono con un carattere invisibile
 
 
 def completa(t):
     # 2 dic (Giorgio): risposte tagliate a meta' («Nel commento fissato trov»): si pubblica SOLO una risposta finita e con il rimando giusto
-    return claude.stop == 'end_turn' and 'fissato in alto' in t and bool(FINE.search(t)) and len(t) <= 500
+    return claude.stop == 'end_turn' and 'fissato in alto' in t and finita(t) and len(t) <= 500
 
 
 def risposta(L, autore, testo):
@@ -88,7 +89,7 @@ if (E('MODO') or '').upper() == 'RIPARA':
                 rs = sorted(yt('comments', part='snippet', parentId=t['id'], maxResults=100, textFormat='plainText').get('items', []), key=lambda x: x['snippet']['publishedAt'])
                 for k, x in enumerate(rs):
                     sn = x['snippet']; testo = sn.get('textOriginal') or sn.get('textDisplay', '')
-                    if sn.get('authorChannelId', {}).get('value') != me or FINE.search(testo.strip()):
+                    if sn.get('authorChannelId', {}).get('value') != me or finita(testo):
                         continue
                     if fatti >= int(E('LIMITE') or 30): break
                     nuova = risposta(L, top.get('authorDisplayName'), top.get('textDisplay', ''))
