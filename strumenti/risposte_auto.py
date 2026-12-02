@@ -58,7 +58,8 @@ Regole:
 - Tipo di libro: {L['tipo']} ({'spiega il perche, non c e niente da risolvere: niente toni da cura' if tipo == 'guida' else 'aiuta a cambiare, con esercizi'}).
 - Emoji: al massimo una, solo se aggiunge valore ed e' in sintonia con il commento (es. 🤍 per un dolore, 😄 per una battuta); spesso meglio nessuna.
 - Se la persona racconta un dolore forte o un lutto: prima l'empatia, l'invito gentile e discreto.
-- Se il commento e' ostile, offensivo, spam, pubblicita' di altri canali, del tutto fuori tema o incomprensibile, rispondi solo con: SALTA
+- Rispondi a TUTTI: anche a commenti brevi («Bellissimo», «Presente»), critici ma educati, sfoghi di rabbia o racconti di violenza e traumi (con empatia e delicatezza; per violenze o traumi forti invita anche, con tatto, a parlarne con un professionista).
+- Solo se il commento e' spam, pubblicita' di altri canali, insulti diretti a persone o gruppi, oppure in una lingua diversa dall'italiano, rispondi solo con: SALTA
 Rispondi SOLO con il testo della risposta (oppure SALTA).
 COMMENTO di {c['autore']}: {c['testo'][:1500]}""")
     if risp.upper().startswith('SALTA') or len(risp) < 10:
