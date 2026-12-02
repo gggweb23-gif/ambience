@@ -77,3 +77,9 @@ Limite Amazon (2 dic 2026, verificato sul nostro account): massimo **2 titoli nu
 - **Italiano**: YouTube KAO, ebook su Gumroad, sito kaopsicologia.it. Su Amazon si finiscono i 9 libri italiani già pronti (2 a settimana, caricamento il **lunedì**: Giorgio apre Chrome con KDP il lunedì), poi Amazon passa all'**inglese**.
 - **Inglese**: Amazon KDP (dopo gli italiani), Etsy (all'inizio solo gli approfondimenti; IA dichiarata; «Pubblica» lo clicca Giorgio), Draft2Digital, sezione inglese del sito (kaopsicologia.it/en, stesso sito, versione IT ed EN). Nessun dominio nuovo per ora.
 - Parole: ebook digitale = «ebook», cartaceo = «libro», mai «guida» o «manuale» (in inglese: «ebook» / «book», mai «guide» o «manual»).
+
+## Piano lingue (2 dic 2026, sera, Giorgio) — sostituisce il precedente dove diverso
+1. **Subito**: ebook in **inglese «KAO Psychology»** su **Etsy** (all'inizio gli approfondimenti) e sugli altri portali (Draft2Digital ecc.), PRIMA della sezione inglese del sito.
+2. **Amazon**: si finiscono i libri **italiani** (ebook + cartaceo, 2 a settimana il lunedì). Poi **10 in inglese**.
+3. Arrivati a 10 italiani + 10 inglesi su Amazon: si alterna **1 italiano + 1 inglese** a settimana, finché una delle due lingue va molto meglio; da lì si prosegue solo su quella.
+4. Si guardano le vendite per lingua per decidere (Amazon report).
