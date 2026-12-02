@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       limite: {description: 'risposte per giro', default: '40', type: string}
-      modo: {description: 'RIPARA = riscrive le nostre risposte tagliate a meta', default: '', type: string}
+      modo: {description: 'RIPARA = riscrive le risposte tagliate | PULISCI = cancella scuse/doppioni (VIDEO, SCUSE, DOPPI)', default: '', type: string}
+      pulisci: {description: 'PULISCI: JSON {"video":..,"scuse":"a,b","doppi":"c"}', default: '{}', type: string}
   schedule:
     - cron: '20 8,13,19 * * *'   # 2 dic (Giorgio: risposte veloci): 09:20, 14:20, 20:20 ora italiana, prima i commenti piu' nuovi
 permissions:
@@ -20,6 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           MODO: ${{ inputs.modo }}
+          VIDEO: ${{ fromJSON(inputs.pulisci || '{}').video }}
+          SCUSE: ${{ fromJSON(inputs.pulisci || '{}').scuse }}
+          DOPPI: ${{ fromJSON(inputs.pulisci || '{}').doppi }}
           LIMITE: ${{ inputs.limite || '10' }}   # 10 x 3 giri = 30 risposte = 1.500 unita': resta quota per caricamenti e Short di tutti i canali
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

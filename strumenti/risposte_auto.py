@@ -73,6 +73,30 @@ def post(url, dati, metodo='POST'):
                                                                    headers=dict(H, **{'Content-Type': 'application/json'})), timeout=60))
 
 
+if (E('MODO') or '').upper() == 'PULISCI':
+    # 2 dic (Giorgio ha detto si'): cancella i nostri messaggi di scuse mandati per errore e le risposte doppie in una discussione
+    VID = E('VIDEO'); SCUSE = set(filter(None, (E('SCUSE') or '').split(','))); DOPPI = set(filter(None, (E('DOPPI') or '').split(',')))
+    tok, n = None, 0
+    while True:
+        q = dict(part='snippet', videoId=VID, maxResults=100, order='time', textFormat='plainText')
+        if tok: q['pageToken'] = tok
+        r = yt('commentThreads', **q)
+        for t in r.get('items', []):
+            aut = t['snippet']['topLevelComment']['snippet'].get('authorDisplayName', '').lstrip('@')
+            if aut not in SCUSE | DOPPI or not t['snippet'].get('totalReplyCount'): continue
+            nostri = [x for x in sorted(yt('comments', part='snippet', parentId=t['id'], maxResults=100, textFormat='plainText').get('items', []),
+                      key=lambda x: x['snippet']['publishedAt']) if x['snippet'].get('authorChannelId', {}).get('value') == me]
+            via = [x for x in nostri if aut in SCUSE and (x['snippet'].get('textOriginal') or '').startswith('Scusa, la mia risposta si era tagliata')]
+            resto = [x for x in nostri if x not in via]
+            if aut in DOPPI and len(resto) > 1: via += resto[:-1]
+            for x in via:
+                urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/comments?id=' + x['id'], headers=H, method='DELETE'), timeout=60)
+                n += 1; print('CANCELLATO', aut, '|', (x['snippet'].get('textOriginal') or '')[:80].replace('\n', ' '))
+        tok = r.get('nextPageToken')
+        if not tok: break
+    print('FATTO pulizia:', n, 'commenti cancellati'); sys.exit(0)
+
+
 if (E('MODO') or '').upper() == 'RIPARA':
     # 2 dic (Giorgio): le nostre risposte tagliate a meta' si riscrivono complete (stesso commento, modificato) e, se la persona
     # ha chiesto qualcosa sotto (es. «trov?»), le si risponde scusandosi in breve.
