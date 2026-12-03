@@ -3,13 +3,14 @@ name: Social (Instagram + Facebook)
 # strumenti/social_pubblica.py: Reel dagli Short (13:00 e 20:00), Storia, primo commento; risposte ai commenti (Claude Haiku).
 on:
   schedule:
-    - cron: '3 12 * * *'    # 13:03 ora italiana: Reel + risposte
+    - cron: '3 8 * * *'     # 09:03 ora italiana: post immagine (KAO + frase) + risposte
+    - cron: '3 12 * * *'    # 13:03: Reel + risposte
+    - cron: '3 16 * * *'    # 17:03: post immagine + risposte
     - cron: '3 19 * * *'    # 20:03: Reel + risposte
-    - cron: '17 8 * * *'    # 09:17: solo risposte ai commenti della notte
   workflow_dispatch:
     inputs:
       modo:
-        description: 'reel / risposte'
+        description: 'reel / post / anteprima / risposte / correggi_fb'
         default: 'reel'
       subito:
         description: 'SI = pubblica subito il prossimo Reel in coda (prove)'
@@ -28,18 +29,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            strumenti
-            privato/meta
-            social
-            strategia
-      - run: pip install -q anthropic
+            strumenti/
+            privato/meta/
+            social/
+            strategia/
+            ctr_test/Anton.ttf
+      - run: pip install -q anthropic pillow
       - name: Pubblica
         env:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           NOME: kao
-          MODO: ${{ inputs.modo || (github.event.schedule == '17 8 * * *' && 'risposte' || 'reel') }}
+          MODO: ${{ inputs.modo || ((github.event.schedule == '3 8 * * *' || github.event.schedule == '3 16 * * *') && 'post' || 'reel') }}
+          GH_TOKEN: ${{ github.token }}
           SUBITO: ${{ inputs.subito || 'NO' }}
         run: python3 strumenti/social_pubblica.py
       - name: Salva coda

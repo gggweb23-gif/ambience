@@ -425,6 +425,7 @@ def costo_registro(cid, costo, nota):
 
 # ---------------------------------------------------------------- canale
 SOCIAL_F = {}
+SORGENTE = None
 
 
 def social_accoda(cfg, fatti, riga, quando):
@@ -442,13 +443,22 @@ def social_accoda(cfg, fatti, riga, quando):
     coda = json.load(open(coda_f)) if os.path.exists(coda_f) else []
     ora = dt.datetime.now(ROMA).strftime('%Y%m%d_%H%M%S')
     for k, ((f, x), q) in enumerate(zip(fatti, quando), 1):
-        nomef = f'{nome}_{ora}_{k}.mp4'; dest = os.path.join(LAV, nomef)
-        shutil.copy(SOCIAL_F.get(id(x), f), dest)
+        # 3 dic (Giorgio): si alternano video e immagini -> 1o, 3o = Reel; 2o, 4o = post immagine (KAO dal video + frase)
+        tipo = 'reel' if k % 2 else 'immagine'
+        voce = {'tipo': tipo, 'gancio': x.get('gancio', ''), 'titolo': x.get('titolo', ''), 'frase': x.get('frase', ''),
+                'video_lungo': str(riga.get('youtube_video_id') or '').strip(), 'tema': str(riga.get('titolo_italiano') or riga.get('titolo_originale') or ''),
+                'dopo': q.strftime('%Y-%m-%d %H:%M'), 'ig': '', 'fb': ''}
+        if tipo == 'immagine' and SORGENTE:
+            nomef = f'{nome}_{ora}_{k}.jpg'; dest = os.path.join(LAV, nomef)
+            t = x['a'] + (x['b'] - x['a']) * 0.35
+            run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t:.2f}', '-i', SORGENTE, '-frames:v', '1', '-q:v', '2', dest])
+        else:
+            voce['tipo'] = 'reel'
+            nomef = f'{nome}_{ora}_{k}.mp4'; dest = os.path.join(LAV, nomef)
+            shutil.copy(SOCIAL_F.get(id(x), f), dest)
         run(['gh', 'release', 'upload', 'social', dest, '-R', REPO, '--clobber'])
-        coda.append({'file': nomef, 'gancio': x.get('gancio', ''), 'titolo': x.get('titolo', ''), 'frase': x.get('frase', ''),
-                     'video_lungo': str(riga.get('youtube_video_id') or '').strip(), 'tema': str(riga.get('titolo_italiano') or riga.get('titolo_originale') or ''),
-                     'dopo': q.strftime('%Y-%m-%d %H:%M'), 'ig': '', 'fb': ''})
-        log('  in coda per Instagram/Facebook:', nomef)
+        voce['file'] = nomef; coda.append(voce)
+        log('  in coda per Instagram/Facebook:', voce['tipo'], nomef)
     json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
 
 
@@ -470,7 +480,7 @@ def canale(cfg):
     if not rt:
         raise RuntimeError('manca il segreto ' + chiave)
     tk = PF.token(rt)[0]
-    global PRESI_YT
+    global PRESI_YT, SORGENTE
     try:
         PRESI_YT = programmati_yt(tk); log('  Short gia\' programmati su YouTube:', ', '.join(sorted(PRESI_YT)) or 'nessuno')
     except Exception as e:
@@ -510,6 +520,7 @@ def canale(cfg):
             scrivi(fid, sch, h, n, 'shorts', 'saltato: file del video non disponibile')
     if not video:
         return
+    SORGENTE = video   # 3 dic: fotogramma pulito del video lungo per i post-immagine Instagram/Facebook
     titolo = str(riga.get('titolo_italiano') or riga.get('titolo_originale') or '')
     log(f'  riga {n}: {titolo} | {durata(video) / 60:.1f} min')
     frasi, parole = trascrivi(video, str(cfg.get('language') or 'en'))
@@ -581,7 +592,7 @@ def canale(cfg):
         caricati.append(f"{sid}@{q.strftime('%Y-%m-%d %H:%M')}")
         log('  caricato', sid, '| esce', q.strftime('%d/%m %H:%M'))
     try:
-        quanti_ig = 2 * max(1, int(num(cfg.get('ogni_quanti_giorni')) or 1))   # 3 dic (Giorgio): 2 Reel al giorno (13:00 e 20:00)
+        quanti_ig = 4 * max(1, int(num(cfg.get('ogni_quanti_giorni')) or 1))   # 3 dic (Giorgio): ogni giorno 2 Reel + 2 post immagine, alternati
         social_accoda(cfg, fatti[:min(len(slot), quanti_ig)], riga, slot[:quanti_ig])
     except Exception as e:
         log('  Reel per Instagram/Facebook non messi in coda:', str(e)[:200])
