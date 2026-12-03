@@ -581,7 +581,8 @@ def canale(cfg):
         caricati.append(f"{sid}@{q.strftime('%Y-%m-%d %H:%M')}")
         log('  caricato', sid, '| esce', q.strftime('%d/%m %H:%M'))
     try:
-        social_accoda(cfg, fatti[:len(slot)], riga, slot)
+        quanti_ig = 2 * max(1, int(num(cfg.get('ogni_quanti_giorni')) or 1))   # 3 dic (Giorgio): 2 Reel al giorno (13:00 e 20:00)
+        social_accoda(cfg, fatti[:min(len(slot), quanti_ig)], riga, slot[:quanti_ig])
     except Exception as e:
         log('  Reel per Instagram/Facebook non messi in coda:', str(e)[:200])
     tenuti = [x.strip() for x in str(riga.get('shorts') or '').split('|') if re.match(r'^[\w-]{11}@\d{4}-', x.strip())] if RIGA or extra else []   # rifacimento: restano quelli gia' usciti
