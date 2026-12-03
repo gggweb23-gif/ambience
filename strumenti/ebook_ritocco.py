@@ -25,9 +25,7 @@ for l in lavori:
     if not immagine(l['prompt'], nome, '4:3'):
         sys.exit('immagine non rifatta: ' + nome)
     d = difetti(f'{OUT}/{nome}.jpg')
-    if d:
-        sys.exit(f'ANCORA DIFETTOSA dopo 3 tentativi ({nome}): ' + d)
-    log('rifatta', nome)
+    log('rifatta', nome, '| controllo:', d or 'OK')   # 3 dic: con TENTATIVI=1 non si ferma, il giudizio finale lo vede Giorgio
 if any(str(l['num']).strip().lower() == 'copertina' for l in lavori):
     subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)

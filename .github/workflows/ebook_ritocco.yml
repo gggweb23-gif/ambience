@@ -28,6 +28,7 @@ jobs:
           NUM: ${{ inputs.num }}
           PROMPT: ${{ inputs.prompt }}
           LAVORI: ${{ inputs.lavori }}
+          TENTATIVI: "1"
           RIF: ${{ inputs.rif }}
         run: python3 strumenti/ebook_ritocco.py
       - run: |
