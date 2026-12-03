@@ -88,7 +88,12 @@ def token(scopes=('https://www.googleapis.com/auth/spreadsheets',)):
 def api(foglio, metodo, percorso, corpo=None):
     req = urllib.request.Request('https://sheets.googleapis.com/v4/spreadsheets/' + foglio + percorso, data=json.dumps(corpo).encode() if corpo is not None else None,
                                  method=metodo, headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
-    return json.loads(urllib.request.urlopen(req, timeout=60).read() or b'{}')
+    for prova in range(4):   # 3 dic: Sheets ha dato due timeout di fila -> ritenta con attesa piu' lunga
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=120).read() or b'{}')
+        except (TimeoutError, OSError) as e:
+            if prova == 3 or getattr(e, 'code', 500) < 500: raise
+            print('Sheets non risponde, ritento', prova + 1, str(e)[:60], flush=True); __import__('time').sleep(20 * (prova + 1))
 
 
 def righe(foglio, con_gid=False):
