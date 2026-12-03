@@ -199,7 +199,8 @@ def difetti(file):
                  'Strict quality check of image 2. Answer OK if everything is anatomically correct AND the bald character is on model. '
                  'Otherwise answer DIFETTO: <short reason>. Defects: a body without head, a floating or detached head, the same main character drawn twice, '
                  'extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects, any text or letters, '
-                 'the bald character clearly off model compared to image 1: noticeably longer neck, taller or thinner body, different head size.'}]}]}).encode(),
+                 'the bald character clearly off model compared to image 1: a clearly longer, thin visible neck or a clearly taller, stretched body. '
+                 'Do NOT flag small differences of pose, size in the scene, head size or drawing detail.'}]}]}).encode(),
             headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
         j = json.loads(urllib.request.urlopen(req, timeout=120).read())
         u = j.get('usage') or {}
