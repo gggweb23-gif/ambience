@@ -1,0 +1,20 @@
+name: Parole «ebook» sotto i video KAO
+# 3 dic 2026 (Giorgio): guida/manuale -> ebook nella descrizione e nel commento fissato dei video KAO. ANTEPRIMA non scrive nulla.
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: 'ANTEPRIMA o APPLICA', default: 'ANTEPRIMA', type: string}
+permissions:
+  contents: read
+jobs:
+  parole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          MODO: ${{ inputs.modo }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+        run: python3 strumenti/parole_ebook_video.py
