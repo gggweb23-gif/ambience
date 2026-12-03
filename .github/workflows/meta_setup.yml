@@ -1,0 +1,18 @@
+name: meta_setup
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python strumenti/meta_setup.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add privato/meta || true
+          git commit -m "Meta: token pagina KAO cifrato" || exit 0
+          git pull --rebase -q && git push
