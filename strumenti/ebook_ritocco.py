@@ -18,12 +18,20 @@ i = src.index('STILE = (E('); j = src.index('\n', src.index("+ ' Exactly two arm
 exec(src[i:j], globals())
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
 RIF_KAO = base64.b64encode(open(E('RIF'), 'rb').read()).decode()
-n = E('NUM')
-if not immagine(E('PROMPT'), f'illustrazione_{n}', '4:3'):
-    sys.exit('illustrazione non rifatta')
-d = difetti(f'{OUT}/illustrazione_{n}.jpg')
-if d:
-    sys.exit('ANCORA DIFETTOSA dopo 3 tentativi: ' + d)
+# 3 dic: NUM = 1, 2, 3 oppure copertina; per piu' immagini insieme LAVORI = JSON [{"num": "copertina", "prompt": "..."}, ...]
+lavori = json.loads(E('LAVORI') or '[]') or [{'num': E('NUM'), 'prompt': E('PROMPT')}]
+for l in lavori:
+    nome = 'copertina' if str(l['num']).strip().lower() == 'copertina' else f"illustrazione_{l['num']}"
+    if not immagine(l['prompt'], nome, '4:3'):
+        sys.exit('immagine non rifatta: ' + nome)
+    d = difetti(f'{OUT}/{nome}.jpg')
+    if d:
+        sys.exit(f'ANCORA DIFETTOSA dopo 3 tentativi ({nome}): ' + d)
+    log('rifatta', nome)
+if any(str(l['num']).strip().lower() == 'copertina' for l in lavori):
+    subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
+n = ','.join(str(l['num']) for l in lavori)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/ebook.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/corpo.pdf',format:'A5',printBackground:true,preferCSSPageSize:true}});await b.close();}})()"""], check=True)
 subprocess.run(f"cd {OUT} && pdfseparate -f 2 corpo.pdf r_%03d.pdf && pdfunite copertina.pdf r_*.pdf ebook.pdf && rm r_*.pdf corpo.pdf", shell=True, check=True)

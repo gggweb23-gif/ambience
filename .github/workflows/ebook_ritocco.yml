@@ -5,8 +5,9 @@ on:
     inputs:
       nome: {description: 'nome dell ebook (privato/ebook/<nome>.tar.enc)', required: true, type: string}
       chiave: {description: 'chiave di cifratura', required: true, type: string}
-      num: {description: 'numero illustrazione (1, 2, 3)', required: true, type: string}
-      prompt: {description: 'scena in inglese', required: true, type: string}
+      num: {description: "numero illustrazione (1, 2, 3 o copertina)", default: "", type: string}
+      lavori: {description: "JSON [{num, prompt}] per piu immagini insieme", default: "", type: string}
+      prompt: {description: "scena in inglese", default: "", type: string}
       rif: {description: 'immagine di riferimento del personaggio', default: 'kao_copertine/piatto_prova/M5HBE6OfdlI.jpg', type: string}
 permissions:
   contents: write
@@ -26,6 +27,7 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           NUM: ${{ inputs.num }}
           PROMPT: ${{ inputs.prompt }}
+          LAVORI: ${{ inputs.lavori }}
           RIF: ${{ inputs.rif }}
         run: python3 strumenti/ebook_ritocco.py
       - run: |

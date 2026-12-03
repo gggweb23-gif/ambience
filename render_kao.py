@@ -634,20 +634,18 @@ def colonna_ebook(cartella, totale, kk, copertina):
             except Exception:
                 pass
         d.text((cx, y), testo, font=f_, fill=col, anchor='mm')
-    # 3 dic (Giorgio): deve capirsi che l'ebook approfondisce QUESTO tema, non e' messo a caso
-    scrivi(40 * s, 'VUOI APPROFONDIRE?', mo(30), SCURO)
-    scrivi(108 * s, "L'EBOOK", an(80), MAG); scrivi(160 * s, 'DI QUESTO VIDEO', mo(34), SCURO)
-    cop = Image.open(copertina).convert('RGB'); cw = int(340 * s); chh = int(cop.height * cw / cop.width)
-    if chh > int(482 * s):
-        chh = int(482 * s); cw = int(cop.width * chh / cop.height)
-    cop = cop.resize((cw, chh), Image.LANCZOS); x0, y0 = int(cx - cw / 2), int(192 * s)
+    scrivi(80 * s, "L'EBOOK", an(84), MAG); scrivi(134 * s, 'DI QUESTO VIDEO', mo(34), SCURO)   # 3 dic: niente «VUOI APPROFONDIRE?» (Giorgio)
+    cop = Image.open(copertina).convert('RGB'); cw = int(360 * s); chh = int(cop.height * cw / cop.width)
+    if chh > int(510 * s):
+        chh = int(510 * s); cw = int(cop.width * chh / cop.height)
+    cop = cop.resize((cw, chh), Image.LANCZOS); x0, y0 = int(cx - cw / 2), int(168 * s)
     ombra = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ombra).rectangle((x0 + 8 * s, y0 + 12 * s, x0 + cw + 8 * s, y0 + chh + 12 * s), fill=(60, 30, 40, 110))
     im = Image.alpha_composite(im, ombra.filter(ImageFilter.GaussianBlur(12 * s))); d = ImageDraw.Draw(im)
     im.paste(cop, (x0, y0)); d.rectangle((x0, y0, x0 + cw - 1, y0 + chh - 1), outline=(220, 210, 200, 255), width=max(1, int(s)))
-    ya = y0 + chh + int(18 * s)
-    d.polygon([(cx - 30 * s, ya), (cx + 30 * s, ya), (cx, ya + 26 * s)], fill=MAG)
-    scrivi(ya + 56 * s, 'LO TROVI NEL', mo(30), SCURO)
-    scrivi(ya + 128 * s, 'PRIMO COMMENTO', an(66), MAG); scrivi(ya + 204 * s, 'FISSATO IN ALTO', an(66), MAG)
+    ya = y0 + chh + int(22 * s)
+    d.polygon([(cx - 34 * s, ya), (cx + 34 * s, ya), (cx, ya + 30 * s)], fill=MAG)
+    scrivi(ya + 64 * s, 'LO TROVI NEL', mo(30), SCURO)
+    scrivi(ya + 142 * s, 'PRIMO COMMENTO', an(70), MAG); scrivi(ya + 222 * s, 'FISSATO IN ALTO', an(70), MAG)
     png = os.path.join(cartella, 'colonna_ebook.png'); im.save(png)
     ding = os.path.join(cartella, 'col_ding.wav'); fru = os.path.join(cartella, 'col_fruscio.wav')
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1318.5:d=0.7', '-f', 'lavfi', '-i', 'sine=f=1975.5:d=0.7',
