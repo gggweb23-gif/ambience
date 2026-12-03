@@ -110,8 +110,7 @@ def facebook(x, coda, coda_f):
     if not x.get('fb_commento'):
         try:
             time.sleep(20)
-            post = api(x['fb'], fields='post_id').get('post_id') or ''
-            dove = (C['page_id'] + '_' + post) if post and '_' not in post else (post or x['fb'])
+            dove = x['fb'] if '_' in x['fb'] else C['page_id'] + '_' + x['fb']   # id del post = <pagina>_<post>
             x['fb_commento'] = api(f'{dove}/comments', 'POST', message=random.choice(DOMANDE) + f"\n📚 L'ebook completo: {link}").get('id', 'si'); salva()
             log('  primo commento Facebook fatto')
         except Exception as e:
