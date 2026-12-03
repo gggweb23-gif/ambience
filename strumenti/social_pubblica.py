@@ -332,6 +332,12 @@ def risposte():
 
 if __name__ == '__main__':
     os.makedirs('social', exist_ok=True)
+    if MODO == 'stato':
+        i = api(C['ig_id'], fields='username,name,biography,website,followers_count,media_count')
+        f = api(C['page_id'], fields='name,website,about,fan_count,link,picture{url},cover{source}')
+        log('INSTAGRAM:', {k: i.get(k) for k in ('username', 'name', 'biography', 'website', 'followers_count', 'media_count')})
+        log('FACEBOOK:', {k: f.get(k) for k in ('name', 'website', 'about', 'fan_count', 'link')}, '| foto:', bool(f.get('picture')), '| copertina:', bool(f.get('cover')))
+        sys.exit(0)
     if MODO == 'correggi_fb':
         correggi_fb(); sys.exit(0)
     if MODO in ('post', 'anteprima'):
