@@ -99,7 +99,7 @@ def testo_fb(x):
     """3 dic (Giorgio): su Facebook sempre il link dell'ebook SPECIFICO del video (a botta sicura) con la chiamata all'azione, sotto il sito."""
     g = x['gancio'].strip(); g = g[:1].upper() + g[1:].lower() if g.isupper() else g
     return (f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
-            f"\n🌐 Tutti gli ebook di KAO: https://{SITO}\n\n{HASHTAG}")
+            f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}\n\n{HASHTAG}")
 
 
 def correggi_fb():
