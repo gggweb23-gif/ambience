@@ -32,6 +32,7 @@ jobs:
             strumenti
             privato/meta
             social
+            strategia
       - run: pip install -q anthropic
       - name: Pubblica
         env:

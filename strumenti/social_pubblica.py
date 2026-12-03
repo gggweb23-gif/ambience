@@ -34,6 +34,7 @@ def cfg():
 
 C = cfg()
 TK = C['page_token']
+FB_OK = E('FACEBOOK', 'SI').strip().upper() == 'SI'
 
 
 def api(path, metodo='GET', **p):
@@ -73,10 +74,56 @@ def didascalia(x):
             f"\n\n{HASHTAG}")[:2200]
 
 
+def link_ebook(x):
+    """Link Gumroad dell'ebook legato al video lungo (strategia/promo_video.json), altrimenti il sito."""
+    try:
+        for r in json.load(open('strategia/promo_video.json')):
+            if r.get('video') == x.get('video_lungo') and r.get('link'):
+                return r['link']
+    except Exception:
+        pass
+    return 'https://' + SITO
+
+
+def fb_carica(tipo, file_url, **fine):
+    """Facebook: Reel (video_reels) o Storia (video_stories) in 3 passi: start, caricamento dal link, finish."""
+    pg = C['page_id']
+    st = api(f'{pg}/{tipo}', 'POST', upload_phase='start')
+    req = urllib.request.Request(st['upload_url'], data=b'', method='POST', headers={'Authorization': 'OAuth ' + TK, 'file_url': file_url})
+    urllib.request.urlopen(req, timeout=300).read()
+    r = api(f'{pg}/{tipo}', 'POST', upload_phase='finish', video_id=st['video_id'], **fine)
+    return r.get('post_id') or st['video_id']
+
+
+def facebook(x, coda, coda_f):
+    if x.get('fb'):
+        return
+    link = link_ebook(x)
+    g = x['gancio'].strip(); g = g[:1].upper() + g[1:].lower() if g.isupper() else g
+    testo = f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook completo su questo tema 👉 {link}\n\n{HASHTAG}"
+    try:
+        pid = fb_carica('video_reels', url_file(x['file']), video_state='PUBLISHED', description=testo)
+        x['fb'] = pid; log('  pubblicato su Facebook (Reel):', pid)
+        json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
+    except Exception as e:
+        log('  Facebook Reel non riuscito:', str(e)[:300]); return
+    try:
+        api(f'{pid}/comments', 'POST', message=random.choice(DOMANDE) + f"\n📚 L'ebook completo: {link}"); log('  primo commento Facebook fatto')
+    except Exception as e:
+        log('  primo commento Facebook non riuscito:', str(e)[:200])
+    try:
+        x['fb_storia'] = fb_carica('video_stories', url_file(x['file'])); log('  Storia Facebook pubblicata')
+    except Exception as e:
+        log('  Storia Facebook non riuscita:', str(e)[:200])
+    json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
+
+
 def reel():
     coda_f = f'social/coda_{NOME}.json'
     coda = json.load(open(coda_f)) if os.path.exists(coda_f) else []
     ora = dt.datetime.now(ROMA).strftime('%Y-%m-%d %H:%M')
+    for x in [x for x in coda if x.get('ig') and not x.get('fb') and FB_OK][:1]:   # gia' su Instagram, non ancora su Facebook
+        facebook(x, coda, coda_f)
     pronti = [x for x in coda if not x.get('ig') and (SUBITO or x['dopo'] <= ora)]
     if not pronti:
         log('Nessun Reel pronto in coda'); return
@@ -100,6 +147,8 @@ def reel():
     except Exception as e:
         log('  Storia non riuscita:', str(e)[:200])
     json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
+    if FB_OK:
+        facebook(x, coda, coda_f)
 
 
 def risposte():
