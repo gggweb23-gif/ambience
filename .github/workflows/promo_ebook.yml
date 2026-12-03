@@ -12,7 +12,7 @@ on:
       attesa: {description: 'SI = aspetta che il manuale sia pubblicato su Gumroad e poi scrive subito', default: 'NO', type: string}
       modo: {description: 'ANTEPRIMA o APPLICA', default: 'ANTEPRIMA', type: string}
 permissions:
-  contents: read
+  contents: write
 jobs:
   promo:
     runs-on: ubuntu-latest
@@ -32,3 +32,19 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
         run: python3 strumenti/promo_ebook.py
+      - name: Registra video -> link ebook (serve ai post Facebook col link giusto)
+        if: ${{ success() && inputs.modo == 'APPLICA' }}
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          LINK: ${{ inputs.link }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          f = 'strategia/promo_video.json'
+          d = json.load(open(f)) if os.path.exists(f) else []
+          d = [x for x in d if x.get('video') != os.environ['VIDEO_ID']] + [{'video': os.environ['VIDEO_ID'], 'link': os.environ['LINK']}]
+          json.dump(d, open(f, 'w'), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add strategia/promo_video.json; git commit -m "Promo: video -> link ebook" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep $((i * 5)); done
