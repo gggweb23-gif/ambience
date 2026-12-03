@@ -1,0 +1,46 @@
+Canale: KAO PSICOLOGIA
+modo n8n: copertina per La psicologia delle persone che si sentono sole anche in mezzo alla gente | competitor: DDigzJm6_9Q
+Video dal 2026-09-21 senza copertina nuova: 1
+              n8n_47079502712  La psicologia delle persone che si sentono sole anche i  [n8n]
+copia competitor DDigzJm6_9Q -> n8n_47079502712 (100% uguale): SOLO TRA LA / FOLLA
+  controllo immagine: {"testa_alta": 15, "scritte": false}
+  KAO era alto il 84%: zoom 1.05x
+zona libera troppo piccola: [0.065, 0.01, 0.22, 0.37]
+[0;93m2026-12-03 09:57:21.328716334 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx' to file '/home/runner/.rembg/models/isnet-anime/isnet-anime.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  6%|██▌                                    | 11.3M/176M [00:00<00:01, 113MB/s] 14%|█████▌                                 | 25.2M/176M [00:00<00:01, 128MB/s] 22%|████████▋                              | 39.1M/176M [00:00<00:01, 133MB/s] 30%|███████████▋                           | 52.9M/176M [00:00<00:00, 135MB/s] 38%|██████████████▊                        | 67.1M/176M [00:00<00:00, 138MB/s] 47%|██████████████████▎                    | 82.4M/176M [00:00<00:00, 143MB/s] 55%|█████████████████████▋                 | 97.7M/176M [00:00<00:00, 146MB/s] 64%|█████████████████████████▋              | 113M/176M [00:00<00:00, 148MB/s] 73%|█████████████████████████████           | 128M/176M [00:00<00:00, 149MB/s] 81%|████████████████████████████████▌       | 143M/176M [00:01<00:00, 151MB/s] 90%|████████████████████████████████████    | 159M/176M [00:01<00:00, 151MB/s] 99%|███████████████████████████████████████▌| 174M/176M [00:01<00:00, 152MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|███████████████████████████████████████| 176M/176M [00:00<00:00, 1.04TB/s]
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx' to file '/home/runner/.rembg/models/u2net_human_seg/u2net_human_seg.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  6%|██▎                                    | 10.3M/176M [00:00<00:01, 103MB/s] 13%|█████▏                                 | 23.1M/176M [00:00<00:01, 118MB/s] 20%|███████▉                               | 36.0M/176M [00:00<00:01, 123MB/s] 28%|██████████▉                            | 49.2M/176M [00:00<00:01, 126MB/s] 35%|█████████████▊                         | 62.2M/176M [00:00<00:00, 128MB/s] 43%|████████████████▋                      | 75.3M/176M [00:00<00:00, 129MB/s] 50%|███████████████████▌                   | 88.3M/176M [00:00<00:00, 129MB/s] 58%|███████████████████████                 | 102M/176M [00:00<00:00, 130MB/s] 65%|██████████████████████████              | 115M/176M [00:00<00:00, 131MB/s] 73%|█████████████████████████████           | 128M/176M [00:01<00:00, 131MB/s] 80%|████████████████████████████████        | 141M/176M [00:01<00:00, 132MB/s] 88%|███████████████████████████████████▏    | 155M/176M [00:01<00:00, 132MB/s] 95%|██████████████████████████████████████▏ | 168M/176M [00:01<00:00, 133MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|████████████████████████████████████████| 176M/176M [00:00<00:00, 902GB/s]
+  personaggi a ridosso del cartoncino: 1949 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+zona libera troppo piccola: [0.065, 0.005, 0.31, 0.17]
+  personaggi a ridosso del cartoncino: 1949 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+  riquadro ristretto 0.08 0
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": false, "cosa": "The white card does not hide or cut any persons, important objects, or graphic elements. The arrow is fully visible."}
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially hides several people in the crowd standing behind it"}
+  rifaccio l'immagine una volta: persone tutte a RIGHT
+  KAO era alto il 64%: zoom 1.39x
+zona libera troppo piccola: [0.005, 0.57, 0.2, 0.99]
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially hides/obscures some of the people standing in the crowd behind it"}
+  scritta in alto troppo piccola (102px): la metto grande in basso, sopra gambe e pavimento
+  scritta in basso troppo piccola (102px): allargo la fascia verso l'alto, su 2-3 righe grandi
+  provo la scritta alto sulla scena
+  personaggi a ridosso del cartoncino: 3157 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+zona libera troppo piccola: [0.91, 0.0, 1.0, 0.15]
+  provo la scritta destra
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta: {"copre": true, "cosa": "The white card partially hides a person standing behind it who appears to be part of the scene or presentation"}
+  scritta in basso troppo piccola (97px): allargo la fascia verso l'alto, su 2-3 righe grandi
+  provo la scritta basso
+  personaggi a ridosso del cartoncino: 2728 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+  ATTENZIONE: la scritta copre ancora parte della scena (fascia in basso, teste visibili), copertina da controllare a mano
+copertina pronta: n8n_47079502712 SOLO TRA LA / FOLLA
+solo anteprima n8n_47079502712 La psicologia delle persone che si sentono sole an
+risposta a n8n: {'status': 'done', 'url': 'https://v3b.fal.media/files/b/0ab4ec8a/tyBQezQmMcCnszLxNjr7u_copertina_kao.jpg'}
+FATTO: 0 caricate su 1 | APPLICA = False
