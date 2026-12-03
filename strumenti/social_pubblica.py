@@ -74,15 +74,17 @@ def didascalia(x):
             f"\n\n{HASHTAG}")[:2200]
 
 
-def link_ebook(x):
-    """Link Gumroad dell'ebook legato al video lungo (strategia/promo_video.json), altrimenti il sito."""
+def link_ebook(x, fonte='facebook'):
+    """Link Gumroad dell'ebook legato al video lungo (strategia/promo_video.json), altrimenti il sito.
+    3 dic (Giorgio): ogni link porta la fonte (utm_source) per sapere da dove arrivano gli acquisti."""
+    tag = f'?utm_source={fonte}&utm_medium=social&utm_campaign=kao'
     try:
         for r in json.load(open('strategia/promo_video.json')):
             if r.get('video') == x.get('video_lungo') and r.get('link'):
-                return r['link']
+                return r['link'] + tag
     except Exception:
         pass
-    return 'https://' + SITO
+    return 'https://' + SITO + '/' + tag
 
 
 def fb_carica(tipo, file_url, **fine):
@@ -99,7 +101,7 @@ def testo_fb(x):
     """3 dic (Giorgio): su Facebook sempre il link dell'ebook SPECIFICO del video (a botta sicura) con la chiamata all'azione, sotto il sito."""
     g = x['gancio'].strip(); g = g[:1].upper() + g[1:].lower() if g.isupper() else g
     return (f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
-            f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}\n\n{HASHTAG}")
+            f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}")
 
 
 def correggi_fb():
@@ -252,7 +254,7 @@ def post_immagine():
     if FB_OK:
         link = link_ebook(x)
         testo = (f"{cit}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link}"
-                 f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}\n\n{HASHTAG}")
+                 f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}")
         r = api(f"{C['page_id']}/photos", 'POST', url=url, message=testo)
         x['fb'] = r.get('post_id') or r.get('id'); salva(); log('  immagine su Facebook:', x['fb'])
         try:

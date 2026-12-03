@@ -1,0 +1,15 @@
+name: Vendite per fonte
+# strumenti/vendite_fonti.py: da dove arrivano gli acquisti degli ebook (YouTube, Facebook, Instagram, TikTok, sito). Solo a richiesta.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  vendite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: strumenti
+      - run: python3 strumenti/vendite_fonti.py
+        env:
+          GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
