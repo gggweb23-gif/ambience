@@ -25,6 +25,7 @@ print('Instagram collegato:', ig)
 if not ig:
     r = get(p['id'], fields='instagram_business_account{id,username}', access_token=PT or UT)
     print('Instagram (2° tentativo):', r)
+os.makedirs('privato/meta', exist_ok=True)
 if PT:
     dp = get('debug_token', input_token=PT, access_token=UT).get('data', {})
     print('PAGE token: valido', dp.get('is_valid'), 'scade', dp.get('expires_at'), '(0 = mai)')
