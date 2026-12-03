@@ -95,13 +95,31 @@ def fb_carica(tipo, file_url, **fine):
     return r.get('post_id') or st['video_id']
 
 
+def testo_fb(x):
+    """3 dic (Giorgio): su Facebook sempre il link dell'ebook SPECIFICO del video (a botta sicura) con la chiamata all'azione, sotto il sito."""
+    g = x['gancio'].strip(); g = g[:1].upper() + g[1:].lower() if g.isupper() else g
+    return (f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
+            f"\n🌐 Tutti gli ebook di KAO: https://{SITO}\n\n{HASHTAG}")
+
+
+def correggi_fb():
+    """Riscrive il testo dei Reel Facebook gia' usciti con il testo attuale (link ebook specifico + sito)."""
+    coda_f = f'social/coda_{NOME}.json'
+    for x in json.load(open(coda_f)):
+        if x.get('fb'):
+            dove = x['fb'] if '_' in x['fb'] else C['page_id'] + '_' + x['fb']
+            try:
+                api(dove, 'POST', message=testo_fb(x)); log('  testo Facebook corretto:', x['file'], '->', link_ebook(x))
+            except Exception as e:
+                log('  correzione non riuscita:', str(e)[:200])
+
+
 def facebook(x, coda, coda_f):
     """Ogni passo si fa una volta sola (segnato nella coda): Reel con link ebook, primo commento, Storia."""
     link = link_ebook(x)
     salva = lambda: json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
     if not x.get('fb'):
-        g = x['gancio'].strip(); g = g[:1].upper() + g[1:].lower() if g.isupper() else g
-        testo = f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook completo su questo tema 👉 {link}\n\n{HASHTAG}"
+        testo = testo_fb(x)
         try:
             x['fb'] = fb_carica('video_reels', url_file(x['file']), video_state='PUBLISHED', description=testo); salva()
             log('  pubblicato su Facebook (Reel):', x['fb'])
@@ -190,6 +208,8 @@ def risposte():
 
 if __name__ == '__main__':
     os.makedirs('social', exist_ok=True)
+    if MODO == 'correggi_fb':
+        correggi_fb(); sys.exit(0)
     if MODO in ('reel', 'tutto', 'completa'):
         reel()
     if MODO in ('risposte', 'tutto', 'reel'):
