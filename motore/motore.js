@@ -500,7 +500,9 @@ async function main() {
   const dati = JSON.parse(Buffer.from(prep[0].binary.data.data, 'base64').toString('utf8'));
   // 12 nov: "Prepara Render GitHub" passa solo alcune colonne del canale: aggiungo quelle dello stile a cartone (solo queste due, niente token)
   dati.config = dati.config || {};
-  for (const k of ['video_stile', 'cartone_budget_video']) if (cfg[k] !== undefined && cfg[k] !== '') dati.config[k] = cfg[k];
+  for (const k of ['video_stile', 'cartone_budget_video', 'colonna_ebook']) if (cfg[k] !== undefined && cfg[k] !== '') dati.config[k] = cfg[k];
+  // 3 dic (Giorgio): su KAO PSICOLOGIA la colonna «L'ebook di questo video» c'e' sempre (salvo colonna_ebook = NO nel foglio)
+  if (/KAO PSICOLOGIA/i.test(String(cfg.channel_id || '')) && !dati.config.colonna_ebook) dati.config.colonna_ebook = 'SI';
   for (const s of dati.scene) { const m = String(s.audio || '').match(/id=(GHAUDIO_[^&]+)/); if (m) s.audio = urlLocale(m[1]); }
   if (String(cfg.effetti_github || '').trim().toUpperCase() === 'SI') log('ATTENZIONE: effetti_github = SI non e\' previsto qui (servirebbe json2video): montaggio senza effetti');
 

@@ -590,7 +590,40 @@ def audio_finale(voce, totale, musica, volume, swoosh, momenti, vol_swoosh, cart
     return out
 
 
-def componi(base, audio, ass, isc, totale, cartella, out):
+def colonna_ebook(cartella, totale, kk):
+    """3 dic 2026 (Giorgio): colonna a sinistra «L'EBOOK DI QUESTO VIDEO» al 10° s, al 3° e al 6° minuto, 5 s ognuna;
+    suono quando entra, fruscio quando esce. Disegnata qui (PIL), suoni generati con ffmpeg: costo zero."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = int(560 * kk), int(470 * kk)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, W - 1, H - 1), radius=int(28 * kk), fill=(194, 18, 159, 238), outline=(255, 255, 255, 255), width=max(3, int(4 * kk)))
+    fb = ImageFont.truetype(font('Montserrat'), int(40 * kk)); fs = ImageFont.truetype(font('Montserrat'), int(30 * kk))
+    try:
+        fb.set_variation_by_name('ExtraBold'); fs.set_variation_by_name('SemiBold')
+    except Exception:
+        pass
+    # libro stilizzato
+    bx, by, bw, bh = int(W / 2 - 70 * kk), int(34 * kk), int(140 * kk), int(150 * kk)
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=int(10 * kk), fill=(253, 251, 247, 255), outline=(201, 162, 74, 255), width=max(2, int(4 * kk)))
+    d.rectangle((bx + int(16 * kk), by, bx + int(26 * kk), by + bh), fill=(201, 162, 74, 255))
+    d.text((bx + bw / 2 + 8 * kk, by + bh / 2), 'EBOOK', font=ImageFont.truetype(font('Montserrat'), int(26 * kk)), fill=(194, 18, 159, 255), anchor='mm')
+    y = by + bh + int(34 * kk)
+    for riga, f_ in (("L'EBOOK", fb), ('DI QUESTO VIDEO', fb)):
+        d.text((W / 2, y), riga, font=f_, fill=(255, 255, 255, 255), anchor='mm'); y += int(50 * kk)
+    y += int(14 * kk)
+    for riga in ('nel primo commento', 'fissato in alto 👇'.replace(' 👇', '')):
+        d.text((W / 2, y), riga, font=fs, fill=(255, 240, 250, 255), anchor='mm'); y += int(38 * kk)
+    png = os.path.join(cartella, 'colonna_ebook.png'); im.save(png)
+    ding = os.path.join(cartella, 'col_ding.wav'); fru = os.path.join(cartella, 'col_fruscio.wav')
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1318.5:d=0.7', '-f', 'lavfi', '-i', 'sine=f=1975.5:d=0.7',
+         '-filter_complex', '[0][1]amix=inputs=2,afade=t=out:st=0.05:d=0.65,volume=0.6', ding])
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anoisesrc=c=pink:d=0.45:a=0.5',
+         '-af', 'highpass=f=900,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5', fru])
+    tempi = [t for t in (10, 180, 360) if t + 5 < totale - 2]
+    return png, ding, fru, tempi, W, H
+
+
+def componi(base, audio, ass, isc, totale, cartella, out, colonna=False):
     """Video base + sottotitoli + invito iscrizione (immagine al secondo N per 4 s, clic e campana) + audio."""
     ins = ['-i', base, '-i', audio]
     fl = '[0:v]' + (f"ass='{ass}':fontsdir='{FONT_DIR}'" if ass else 'null') + '[v0]'
@@ -624,6 +657,29 @@ def componi(base, audio, ass, isc, totale, cartella, out):
             log(f'invito iscrizione al secondo {sec}')
         except Exception as e:
             log('invito iscrizione saltato:', str(e)[:120])
+    if colonna:
+        try:
+            try:
+                kk = int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', base]).decode().strip()) / 1920
+            except Exception:
+                kk = 1.0
+            png, ding, fru, tempi, cw, ch = colonna_ebook(cartella, totale, kk)
+            ins += ['-loop', '1', '-t', f'{totale:.3f}', '-i', png]; kc = k; k += 1
+            m = int(40 * kk); y = int(250 * kk)
+            fl += f";[{kc}:v]format=rgba,split={len(tempi)}" + ''.join(f'[c{i}]' for i in range(len(tempi)))
+            for i, t in enumerate(tempi):
+                # entra da sinistra in 0,4 s, resta, esce verso sinistra negli ultimi 0,4 s
+                x = f"if(lt(t-{t},0.4),-{cw}+(t-{t})/0.4*({cw}+{m}),if(gt(t-{t},4.6),{m}-(t-{t}-4.6)/0.4*({cw}+{m}),{m}))"
+                fl += f";{vmap}[c{i}]overlay=x='{x}':y={y}:enable='between(t,{t},{t + 5})'[vc{i}]"; vmap = f'[vc{i}]'
+            sn = []
+            for f_, quando in [(ding, t) for t in tempi] + [(fru, t + 4.55) for t in tempi]:
+                ins += ['-i', f_]; ms = int(quando * 1000)
+                fl += f";[{k}:a]adelay={ms}|{ms}[cs{k}]"; sn.append(f'[cs{k}]'); k += 1
+            src = amap if amap.startswith('[') else f'[{amap}]'
+            fl += f";{src}{''.join(sn)}amix=inputs={len(sn) + 1}:duration=first:normalize=0[acol]"; amap = '[acol]'
+            log(f'colonna ebook ai secondi {tempi}')
+        except Exception as e:
+            log('colonna ebook saltata:', str(e)[:160])
     run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', fl, '-map', vmap, '-map', amap,
          '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-s', '2560x1440', '-sws_flags', 'lanczos', '-pix_fmt', 'yuv420p', '-r', str(FPS),
          '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{totale:.3f}', out])
@@ -875,7 +931,8 @@ def monta(dati, cartella, out):
             f'{sum(1 for s in scene if (s.get("effetti") or {}).get("cornice"))} foto in cornice, {len(extra)} suoni')
     audio = audio_finale(voce, totale, musica, vol, swoosh, momenti, num(cfg.get('transition_sound_volume'), 0.7), cartella, extra)
     # 8) composizione finale
-    componi(base, audio, ass, dati.get('iscrizione') or {}, totale, cartella, out)
+    componi(base, audio, ass, dati.get('iscrizione') or {}, totale, cartella, out,
+            colonna=str(cfg.get('colonna_ebook') or '').strip().upper() == 'SI')   # 3 dic (Giorgio): invito all'ebook nel video
     log(f'video pronto: {durata(out) / 60:.1f} minuti, {len(pezzi)} pezzi, ricerche Pexels {_conti["pexels"]}')
     return durata(out)
 
