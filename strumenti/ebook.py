@@ -185,15 +185,40 @@ rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).
 STILE = (E('PERSONAGGIO') or 'Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, TALL adult proportions (thin neck, long torso and legs, head about a quarter of body height, never chibi), '
          'thick clean black outlines, same 2D cartoon style as the reference. Vivid, saturated, warm colors with strong contrast and character, crisp sharp lines, '
          'bright daylight; never washed-out, faded, blurry or pale pastel (1 dic, Giorgio). Clean and professional psychology/wellbeing book, emotionally strong.') + ' Exactly two arms, two hands, no text, no letters, no watermark. '
+def difetti(file):
+    """3 dic 2026 (Giorgio: mai difetti anatomici): Claude guarda l'immagine e dice se ci sono corpi senza testa, teste staccate,
+    personaggio doppio, braccia/mani/gambe in piu' o in meno, oggetti deformi, scritte. Ritorna '' se va bene, altrimenti il difetto."""
+    try:
+        b64 = base64.b64encode(open(file, 'rb').read()).decode()
+        req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
+            'model': 'claude-haiku-4-5-20251001', 'max_tokens': 200, 'messages': [{'role': 'user', 'content': [
+                {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
+                {'type': 'text', 'text': 'Strict quality check of a cartoon book illustration. Answer OK if everything is anatomically correct. '
+                 'Otherwise answer DIFETTO: <short reason>. Defects: a body without head, a floating or detached head, the same main character drawn twice, '
+                 'extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects, any text or letters.'}]}]}).encode(),
+            headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+        j = json.loads(urllib.request.urlopen(req, timeout=120).read())
+        u = j.get('usage') or {}
+        spesa.append(['controllo immagine', 'haiku', round(u.get('input_tokens', 0) * 1e-6 + u.get('output_tokens', 0) * 5e-6, 4)])
+        r = ''.join(x.get('text', '') for x in j['content'] if x.get('type') == 'text').strip()
+        return '' if r.upper().startswith('OK') else r
+    except Exception as e:
+        log('controllo immagine non riuscito', str(e)[:80]); return ''
+
+
 def immagine(prompt, nome, ar):
-    for _ in range(2):
+    for _ in range(3):   # 3 dic: un tentativo in piu' se il controllo trova un difetto
         try:
             r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [rif], 'aspect_ratio': ar, 'resolution': '2K',
                                                   'output_format': 'jpeg', 'num_images': 1})
-            urllib.request.urlretrieve(r['images'][0]['url'], f'{OUT}/{nome}.jpg'); spesa.append(['immagine', nome, 0.12]); return True
+            urllib.request.urlretrieve(r['images'][0]['url'], f'{OUT}/{nome}.jpg'); spesa.append(['immagine', nome, 0.12])
+            d = difetti(f'{OUT}/{nome}.jpg')
+            if not d:
+                return True
+            log('immagine con difetto, la rifaccio:', nome, d[:120])
         except Exception as e:
             log('immagine non riuscita', nome, str(e)[:80])
-    return False
+    return os.path.exists(f'{OUT}/{nome}.jpg')
 # 1 dic (Giorgio, soluzione B): copertina = stessa scena della miniatura del video ma a problema risolto ("il dopo"), senza la sua scritta
 MV = f'{OUT}/miniatura_video.jpg'
 if E('VIDEO_ID'):
