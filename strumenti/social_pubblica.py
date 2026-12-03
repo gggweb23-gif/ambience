@@ -67,11 +67,10 @@ def attendi(cid):
     raise RuntimeError('Instagram non ha finito di elaborare il video in 10 minuti')
 
 
-def didascalia(x):
-    g = x['gancio'].strip()
-    g = g[:1].upper() + g[1:].lower() if g.isupper() else g
-    return (f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? L'ebook completo su questo tema ti aspetta: link in bio 👆 ({SITO})"
-            f"\n\n{HASHTAG}")[:2200]
+def didascalia(x=None):
+    """3 dic (Giorgio): come su Facebook, niente ripetizione del copy (e' gia' nel video/immagine): subito l'azione, poco testo.
+    Su Instagram i link nel testo non sono cliccabili -> link in bio."""
+    return f"📚 Vuoi andare più a fondo? L'ebook di questo video ti aspetta 👉 link in bio @kaopsicologia\n\n{HASHTAG}"
 
 
 def link_ebook(x, fonte='facebook'):
@@ -242,7 +241,7 @@ def post_immagine():
         log('Anteprima salvata: social/anteprime/' + x['file']); return
     url = carica_release(fin.replace('/tmp/', '/tmp/') )
     cit = (titolo_post(x).capitalize() + '. ' + citazione(x)).strip()
-    cap_ig = f"{cit}\n\n📚 Vuoi capirne di più? L'ebook di questo tema ti aspetta: link in bio 👆 ({SITO})\n\n{HASHTAG}"
+    cap_ig = didascalia(x)
     c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap_ig)['id']
     attendi(c)
     x['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
