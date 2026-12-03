@@ -590,29 +590,62 @@ def audio_finale(voce, totale, musica, volume, swoosh, momenti, vol_swoosh, cart
     return out
 
 
-def colonna_ebook(cartella, totale, kk):
-    """3 dic 2026 (Giorgio): colonna a sinistra «L'EBOOK DI QUESTO VIDEO» al 10° s, al 3° e al 6° minuto, 5 s ognuna;
-    suono quando entra, fruscio quando esce. Disegnata qui (PIL), suoni generati con ffmpeg: costo zero."""
-    from PIL import Image, ImageDraw, ImageFont
-    W, H = int(560 * kk), int(470 * kk)
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, W - 1, H - 1), radius=int(28 * kk), fill=(194, 18, 159, 238), outline=(255, 255, 255, 255), width=max(3, int(4 * kk)))
-    fb = ImageFont.truetype(font('Montserrat'), int(40 * kk)); fs = ImageFont.truetype(font('Montserrat'), int(30 * kk))
+def copertina_ebook(cfg, cartella):
+    """La copertina dell'ebook di questo video per la colonna (3 dic): colonna_ebook_copertina (link) oppure il file
+    kao_copertine/ebook/prossimo_copertina.jpg preparato con l'ebook del giorno. Senza copertina la colonna NON si mette."""
+    if str(cfg.get('colonna_ebook') or '').strip().upper() != 'SI':
+        return None
+    u = str(cfg.get('colonna_ebook_copertina') or '').strip()
     try:
-        fb.set_variation_by_name('ExtraBold'); fs.set_variation_by_name('SemiBold')
-    except Exception:
-        pass
-    # libro stilizzato
-    bx, by, bw, bh = int(W / 2 - 70 * kk), int(34 * kk), int(140 * kk), int(150 * kk)
-    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=int(10 * kk), fill=(253, 251, 247, 255), outline=(201, 162, 74, 255), width=max(2, int(4 * kk)))
-    d.rectangle((bx + int(16 * kk), by, bx + int(26 * kk), by + bh), fill=(201, 162, 74, 255))
-    d.text((bx + bw / 2 + 8 * kk, by + bh / 2), 'EBOOK', font=ImageFont.truetype(font('Montserrat'), int(26 * kk)), fill=(194, 18, 159, 255), anchor='mm')
-    y = by + bh + int(34 * kk)
-    for riga, f_ in (("L'EBOOK", fb), ('DI QUESTO VIDEO', fb)):
-        d.text((W / 2, y), riga, font=f_, fill=(255, 255, 255, 255), anchor='mm'); y += int(50 * kk)
-    y += int(14 * kk)
-    for riga in ('nel primo commento', 'fissato in alto 👇'.replace(' 👇', '')):
-        d.text((W / 2, y), riga, font=fs, fill=(255, 240, 250, 255), anchor='mm'); y += int(38 * kk)
+        if u:
+            return scarica(u, os.path.join(cartella, 'copertina_ebook.jpg'))
+    except Exception as e:
+        log('copertina ebook non scaricata:', str(e)[:80])
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kao_copertine', 'ebook', 'prossimo_copertina.jpg')
+    if os.path.exists(f):
+        return f
+    log('colonna ebook saltata: manca la copertina dell ebook'); return None
+
+
+def colonna_ebook(cartella, totale, kk, copertina):
+    """3 dic 2026 (Giorgio, come il mockup approvato il 2 dic «mockup_colonna_ebook»): colonna chiara a sinistra con
+    «L'EBOOK / DI QUESTO VIDEO», la COPERTINA dell'ebook (solo la copertina), una freccia e «LO TROVI NEL / PRIMO COMMENTO /
+    FISSATO IN ALTO»; il video si rimpicciolisce a destra. Al 10° s, al 3° e al 6° minuto, 5 s ognuna; suono quando entra,
+    fruscio quando esce. Disegnata qui (PIL), suoni generati con ffmpeg: costo zero. Ritorna l'immagine a tutto schermo."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    s = kk; W, H = int(1920 * s), int(1080 * s); CW = int(540 * s)
+    MAG, SCURO, CREMA = (194, 18, 127, 255), (38, 30, 40, 255), (252, 243, 236, 255)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, CW, H), fill=CREMA); d.rectangle((CW - int(10 * s), 0, CW, H), fill=MAG)
+    an = lambda px: ImageFont.truetype(font('Anton'), int(px * s))
+    def mo(px):
+        f_ = ImageFont.truetype(font('Montserrat'), int(px * s))
+        try:
+            f_.set_variation_by_name('ExtraBold')
+        except Exception:
+            pass
+        return f_
+    cx = (CW - int(10 * s)) / 2
+    def scrivi(y, testo, f_, col, larg=int(480 * s)):   # riduce il corpo se la riga e' troppo larga
+        while d.textlength(testo, font=f_) > larg and f_.size > 10:
+            f_ = ImageFont.truetype(f_.path, f_.size - 2)
+            try:
+                f_.set_variation_by_name('ExtraBold')
+            except Exception:
+                pass
+        d.text((cx, y), testo, font=f_, fill=col, anchor='mm')
+    scrivi(80 * s, "L'EBOOK", an(84), MAG); scrivi(134 * s, 'DI QUESTO VIDEO', mo(34), SCURO)
+    cop = Image.open(copertina).convert('RGB'); cw = int(360 * s); chh = int(cop.height * cw / cop.width)
+    if chh > int(510 * s):
+        chh = int(510 * s); cw = int(cop.width * chh / cop.height)
+    cop = cop.resize((cw, chh), Image.LANCZOS); x0, y0 = int(cx - cw / 2), int(168 * s)
+    ombra = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ombra).rectangle((x0 + 8 * s, y0 + 12 * s, x0 + cw + 8 * s, y0 + chh + 12 * s), fill=(60, 30, 40, 110))
+    im = Image.alpha_composite(im, ombra.filter(ImageFilter.GaussianBlur(12 * s))); d = ImageDraw.Draw(im)
+    im.paste(cop, (x0, y0)); d.rectangle((x0, y0, x0 + cw - 1, y0 + chh - 1), outline=(220, 210, 200, 255), width=max(1, int(s)))
+    ya = y0 + chh + int(22 * s)
+    d.polygon([(cx - 34 * s, ya), (cx + 34 * s, ya), (cx, ya + 30 * s)], fill=MAG)
+    scrivi(ya + 64 * s, 'LO TROVI NEL', mo(30), SCURO)
+    scrivi(ya + 142 * s, 'PRIMO COMMENTO', an(70), MAG); scrivi(ya + 222 * s, 'FISSATO IN ALTO', an(70), MAG)
     png = os.path.join(cartella, 'colonna_ebook.png'); im.save(png)
     ding = os.path.join(cartella, 'col_ding.wav'); fru = os.path.join(cartella, 'col_fruscio.wav')
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1318.5:d=0.7', '-f', 'lavfi', '-i', 'sine=f=1975.5:d=0.7',
@@ -620,10 +653,10 @@ def colonna_ebook(cartella, totale, kk):
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anoisesrc=c=pink:d=0.45:a=0.5',
          '-af', 'highpass=f=900,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5', fru])
     tempi = [t for t in (10, 180, 360) if t + 5 < totale - 2]
-    return png, ding, fru, tempi, W, H
+    return png, ding, fru, tempi, W, H, CW
 
 
-def componi(base, audio, ass, isc, totale, cartella, out, colonna=False):
+def componi(base, audio, ass, isc, totale, cartella, out, colonna=None):
     """Video base + sottotitoli + invito iscrizione (immagine al secondo N per 4 s, clic e campana) + audio."""
     ins = ['-i', base, '-i', audio]
     fl = '[0:v]' + (f"ass='{ass}':fontsdir='{FONT_DIR}'" if ass else 'null') + '[v0]'
@@ -663,14 +696,14 @@ def componi(base, audio, ass, isc, totale, cartella, out, colonna=False):
                 kk = int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', base]).decode().strip()) / 1920
             except Exception:
                 kk = 1.0
-            png, ding, fru, tempi, cw, ch = colonna_ebook(cartella, totale, kk)
+            png, ding, fru, tempi, FW, FH, CW = colonna_ebook(cartella, totale, kk, colonna)
             ins += ['-loop', '1', '-t', f'{totale:.3f}', '-i', png]; kc = k; k += 1
-            m = int(40 * kk); y = int(250 * kk)
-            fl += f";[{kc}:v]format=rgba,split={len(tempi)}" + ''.join(f'[c{i}]' for i in range(len(tempi)))
-            for i, t in enumerate(tempi):
-                # entra da sinistra in 0,4 s, resta, esce verso sinistra negli ultimi 0,4 s
-                x = f"if(lt(t-{t},0.4),-{cw}+(t-{t})/0.4*({cw}+{m}),if(gt(t-{t},4.6),{m}-(t-{t}-4.6)/0.4*({cw}+{m}),{m}))"
-                fl += f";{vmap}[c{i}]overlay=x='{x}':y={y}:enable='between(t,{t},{t + 5})'[vc{i}]"; vmap = f'[vc{i}]'
+            RW = FW - CW; RH = int(RW * 9 / 16) // 2 * 2
+            fin = '+'.join(f'between(t,{t},{t + 5})' for t in tempi)
+            # nella finestra: video rimpicciolito a destra (sopra e sotto lo stesso video sfocato), colonna a sinistra
+            fl += (f";{vmap}split=3[vm][va][vb];[va]scale={RW}:{FH}:force_original_aspect_ratio=increase,crop={RW}:{FH},boxblur=20:2,eq=brightness=-0.12[vbg];"
+                   f"[vb]scale={RW}:{RH}[vfg];[vbg][vfg]overlay=0:(H-h)/2,pad={FW}:{FH}:{CW}:0[vdx];[vdx][{kc}:v]overlay=0:0[vcol];"
+                   f"[vm][vcol]overlay=0:0:enable='{fin}'[vce]"); vmap = '[vce]'
             sn = []
             for f_, quando in [(ding, t) for t in tempi] + [(fru, t + 4.55) for t in tempi]:
                 ins += ['-i', f_]; ms = int(quando * 1000)
@@ -932,7 +965,7 @@ def monta(dati, cartella, out):
     audio = audio_finale(voce, totale, musica, vol, swoosh, momenti, num(cfg.get('transition_sound_volume'), 0.7), cartella, extra)
     # 8) composizione finale
     componi(base, audio, ass, dati.get('iscrizione') or {}, totale, cartella, out,
-            colonna=str(cfg.get('colonna_ebook') or '').strip().upper() == 'SI')   # 3 dic (Giorgio): invito all'ebook nel video
+            colonna=copertina_ebook(cfg, cartella))   # 3 dic (Giorgio): invito all'ebook nel video
     log(f'video pronto: {durata(out) / 60:.1f} minuti, {len(pezzi)} pezzi, ricerche Pexels {_conti["pexels"]}')
     return durata(out)
 
