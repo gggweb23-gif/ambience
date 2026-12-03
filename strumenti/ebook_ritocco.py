@@ -17,6 +17,7 @@ for nome in ('def fal(', 'def difetti(', 'def immagine('):
 i = src.index('STILE = (E('); j = src.index('\n', src.index("+ ' Exactly two arms", i))
 exec(src[i:j], globals())
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
+RIF_KAO = base64.b64encode(open(E('RIF'), 'rb').read()).decode()
 n = E('NUM')
 if not immagine(E('PROMPT'), f'illustrazione_{n}', '4:3'):
     sys.exit('illustrazione non rifatta')

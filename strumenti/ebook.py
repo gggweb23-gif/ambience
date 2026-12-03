@@ -181,8 +181,9 @@ capitoli.append(('Il tuo piano di 7 giorni', piano7.strip()))
 
 # immagini: copertina verticale + 3 illustrazioni, sempre lo stesso personaggio del canale
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
+RIF_KAO = base64.b64encode(open(E('RIF'), 'rb').read()).decode()   # 3 dic: confronto del personaggio nel controllo
 # 1 dic (Giorgio): illustrazioni in ogni ebook di ogni canale (piu' piacevole, meno impegnativo): il personaggio/stile cambia per canale con PERSONAGGIO
-STILE = (E('PERSONAGGIO') or 'Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, TALL adult proportions (thin neck, long torso and legs, head about a quarter of body height, never chibi), '
+STILE = (E('PERSONAGGIO') or 'Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, EXACTLY the same proportions as the reference (3 dic, Giorgio: never taller, never shorter, never a longer neck: SHORT neck as in the reference, same head size, same body height and build, never chibi), '
          'thick clean black outlines, same 2D cartoon style as the reference. Vivid, saturated, warm colors with strong contrast and character, crisp sharp lines, '
          'bright daylight; never washed-out, faded, blurry or pale pastel (1 dic, Giorgio). Clean and professional psychology/wellbeing book, emotionally strong.') + ' Exactly two arms, two hands, no text, no letters, no watermark. '
 def difetti(file):
@@ -192,10 +193,13 @@ def difetti(file):
         b64 = base64.b64encode(open(file, 'rb').read()).decode()
         req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
             'model': 'claude-haiku-4-5-20251001', 'max_tokens': 200, 'messages': [{'role': 'user', 'content': [
+                {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': RIF_KAO}},
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
-                {'type': 'text', 'text': 'Strict quality check of a cartoon book illustration. Answer OK if everything is anatomically correct. '
+                {'type': 'text', 'text': 'Image 1 is the reference of the channel character (bald round head, magenta sweater). Image 2 is a new cartoon book illustration. '
+                 'Strict quality check of image 2. Answer OK if everything is anatomically correct AND the bald character is on model. '
                  'Otherwise answer DIFETTO: <short reason>. Defects: a body without head, a floating or detached head, the same main character drawn twice, '
-                 'extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects, any text or letters.'}]}]}).encode(),
+                 'extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects, any text or letters, '
+                 'the bald character clearly off model compared to image 1: noticeably longer neck, taller or thinner body, different head size.'}]}]}).encode(),
             headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
         j = json.loads(urllib.request.urlopen(req, timeout=120).read())
         u = j.get('usage') or {}
@@ -235,7 +239,7 @@ if os.path.exists(MV):
     _r = rif; rif = 'data:image/jpeg;base64,' + base64.b64encode(open(MV, 'rb').read()).decode()
     _pc = E('PROMPT_COPERTINA')
     _st = ('Same character as the reference image, exactly on model: bald round head, MAGENTA long-sleeve sweater, BLACK trousers, thick clean black outlines, same 2D cartoon style, '
-           'same TALL adult proportions (thin neck, long torso, long legs, head about a quarter of body height). Vivid, saturated, warm colors with strong contrast, crisp lines, bright daylight. '
+           'EXACTLY the same proportions as the reference character: SHORT neck, same head size, same height and build (never taller, never a longer neck, never chibi). Vivid, saturated, warm colors with strong contrast, crisp lines, bright daylight. '
            'The image shows the emotional state of point B with a clear metaphor. Scene: ')
     if _pc:
         _s0 = STILE; STILE = ''; immagine(_st + _pc + ' Exactly two arms, two hands. No text, no letters, no logos.', 'copertina', '4:3'); STILE = _s0
