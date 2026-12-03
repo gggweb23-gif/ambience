@@ -98,9 +98,9 @@ def fb_carica(tipo, file_url, **fine):
 
 
 def testo_fb(x):
-    """3 dic (Giorgio): su Facebook sempre il link dell'ebook SPECIFICO del video (a botta sicura) con la chiamata all'azione, sotto il sito."""
-    g = x['gancio'].strip(); g = g[:1].upper() + g[1:].lower() if g.isupper() else g
-    return (f"{g}\n\n{x['frase']}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
+    """3 dic (Giorgio): su Facebook il testo PARTE dal link dell'ebook specifico del video (sempre visibile senza aprire il post),
+    poi il sito; niente ripetizione del copy, che si legge gia' nel video o nell'immagine."""
+    return (f"📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
             f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}")
 
 
@@ -253,8 +253,7 @@ def post_immagine():
         log('  primo commento non riuscito:', str(e)[:150])
     if FB_OK:
         link = link_ebook(x)
-        testo = (f"{cit}\n\n📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link}"
-                 f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}")
+        testo = testo_fb(x)
         r = api(f"{C['page_id']}/photos", 'POST', url=url, message=testo)
         x['fb'] = r.get('post_id') or r.get('id'); salva(); log('  immagine su Facebook:', x['fb'])
         try:
