@@ -141,41 +141,78 @@ def facebook(x, coda, coda_f):
 
 
 def citazione(x):
-    """Frase da mettere sull'immagine: la prima frase dell'estratto (corta), altrimenti il gancio."""
+    """Frase accanto a KAO: la prima frase dell'estratto (se lunga, tagliata a una virgola entro 190 caratteri)."""
     f = re.split(r'(?<=[.!?])\s+', (x.get('frase') or '').strip())[0].strip()
-    return f if 25 <= len(f) <= 150 else (x.get('gancio') or f[:150]).strip()
+    if len(f) > 190:
+        f = f[:190].rsplit(',', 1)[0] if ',' in f[:190] else f[:190].rsplit(' ', 1)[0] + '…'
+    return f if len(f) >= 20 else ''
+
+
+def titolo_post(x):
+    g = (x.get('gancio') or x.get('titolo') or '').strip().rstrip('.')
+    return g.upper()
+
+
+POSE = [(r'solitud|sol[oa]\b|triste|dolor|perdit|lutto|piang', ['triste', 'pensieroso', 'stanco']),
+        (r'ansi|paura|panico|stress|allerta|ipervigil', ['ansioso', 'scioccato']),
+        (r'rabbia|arrabb|litig|conflitt', ['arrabbiato', 'braccia_conserte']),
+        (r'masch|nascond|invisib|vergogn|imbarazz', ['imbarazzato', 'solo_pensa', 'dubbio']),
+        (r'amore|felic|gioia|abbracc|affett', ['abbraccia_se', 'felice']),
+        (r'cervello|mente|perch[eé]|segret|scopr|verit', ['spiega', 'indica', 'pensieroso'])]
+
+
+def posa(x):
+    t = ((x.get('gancio') or '') + ' ' + (x.get('frase') or '')).lower()
+    for rx, scelte in POSE:
+        if re.search(rx, t):
+            return random.choice(scelte)
+    return random.choice(['pensieroso', 'spiega', 'dubbio', 'indica'])
 
 
 def componi_immagine(x, out):
-    """1080x1350 (formato verticale Instagram/Facebook): KAO dal video in alto, la frase grande sotto, banda KAO in fondo."""
-    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    """1080x1350, stile KAO: titolo magenta in alto, KAO (sempre il personaggio del canale, posa adatta) da un lato e la frase
+    dall'altro, banda KAO in fondo. Il lato di KAO cambia da un post all'altro (impaginazione mai identica)."""
+    from PIL import Image, ImageDraw, ImageFont
     CREMA, MAG, SCURO = (250, 243, 230), (194, 18, 127), (34, 34, 34)
     W, H = 1080, 1350
-    src = f'/tmp/{x["file"]}'
-    subprocess.run(['curl', '-sL', '-o', src, f'https://github.com/{REPO}/releases/download/social/{x["file"]}'], check=True)
-    fr = Image.open(src).convert('RGB')
     im = Image.new('RGB', (W, H), CREMA); d = ImageDraw.Draw(im)
-    fw = W - 80; fh = int(fr.height * fw / fr.width); fr = fr.resize((fw, fh))
-    m = Image.new('L', (fw, fh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, fw - 1, fh - 1], 30, fill=255)
-    d.rounded_rectangle([34, 34, 40 + fw + 6, 40 + fh + 6], 34, fill=MAG)
-    im.paste(fr, (40, 40), m)
     font = 'ctr_test/Anton.ttf'
-    testo = citazione(x).upper().rstrip('.')
-    top, bot = 40 + fh + 50, H - 120
-    for size in range(84, 38, -4):
-        F = ImageFont.truetype(font, size)
+
+    def a_capo(testo, F, larg):
         righe, riga = [], ''
         for p_ in testo.split():
             t = (riga + ' ' + p_).strip()
-            if d.textlength(t, font=F) <= W - 140: riga = t
+            if d.textlength(t, font=F) <= larg: riga = t
             else: righe.append(riga); riga = p_
-        righe.append(riga)
-        alt = len(righe) * int(size * 1.18)
-        if alt <= bot - top: break
-    y = top + (bot - top - alt) // 2
-    for i, r in enumerate(righe):
-        w = d.textlength(r, font=F)
-        d.text(((W - w) / 2, y), r, font=F, fill=MAG if i == 0 else SCURO); y += int(size * 1.18)
+        return righe + [riga]
+
+    # titolo
+    tit = titolo_post(x)
+    for size in range(104, 50, -4):
+        F = ImageFont.truetype(font, size); R = a_capo(tit, F, W - 120)
+        if len(R) * size * 1.12 <= 330: break
+    y = 60
+    for r in R:
+        d.text(((W - d.textlength(r, font=F)) / 2, y), r, font=F, fill=MAG); y += int(size * 1.12)
+    top = y + 30
+    # KAO
+    k = Image.open(f'personaggi/{NOME}/pose/{posa(x)}.png').convert('RGBA'); k = k.crop(k.getbbox())
+    hk = H - 100 - top - 20; k = k.resize((int(k.width * hk / k.height), hk))
+    if k.width > 520: k = k.resize((520, int(k.height * 520 / k.width)))
+    sx = random.random() < 0.5
+    kx = 70 if sx else W - 70 - k.width
+    im.paste(k, (kx, H - 100 - k.height), k)
+    # frase dall'altro lato
+    cit = citazione(x)
+    if cit:
+        x0 = (kx + k.width + 50) if sx else 60
+        larg = W - x0 - 60 if sx else kx - 50 - 60
+        for size in range(64, 30, -2):
+            F2 = ImageFont.truetype(font, size); R2 = a_capo('“' + cit.rstrip('.') + '”', F2, larg)
+            if len(R2) * size * 1.2 <= H - 100 - top - 80: break
+        y = top + (H - 100 - top - len(R2) * int(size * 1.2)) // 2
+        for r in R2:
+            d.text((x0 + (larg - d.textlength(r, font=F2)) / 2, y), r, font=F2, fill=SCURO); y += int(size * 1.2)
     d.rectangle([0, H - 86, W, H], fill=MAG)
     Fb = ImageFont.truetype(font, 36); t = 'KAO PSICOLOGIA  ·  EBOOK SU KAOPSICOLOGIA.IT'
     d.text(((W - d.textlength(t, font=Fb)) / 2, H - 70), t, font=Fb, fill=(255, 255, 255))
@@ -202,7 +239,7 @@ def post_immagine():
     if MODO == 'anteprima':
         log('Anteprima salvata: social/anteprime/' + x['file']); return
     url = carica_release(fin.replace('/tmp/', '/tmp/') )
-    cit = citazione(x)
+    cit = (titolo_post(x).capitalize() + '. ' + citazione(x)).strip()
     cap_ig = f"{cit}\n\n📚 Vuoi capirne di più? L'ebook di questo tema ti aspetta: link in bio 👆 ({SITO})\n\n{HASHTAG}"
     c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap_ig)['id']
     attendi(c)

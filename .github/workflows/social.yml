@@ -36,6 +36,7 @@ jobs:
             social/
             strategia/
             ctr_test/Anton.ttf
+            personaggi/kao/pose/
       - run: pip install -q anthropic pillow
       - name: Pubblica
         env:
