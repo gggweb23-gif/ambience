@@ -177,7 +177,7 @@ def componi_immagine(x, out):
     """1080x1350, stile KAO: titolo magenta in alto, KAO (sempre il personaggio del canale, posa adatta) da un lato e la frase
     dall'altro, banda KAO in fondo. Il lato di KAO cambia da un post all'altro (impaginazione mai identica)."""
     from PIL import Image, ImageDraw, ImageFont
-    CREMA, MAG, SCURO = (250, 243, 230), (194, 18, 127), (34, 34, 34)
+    CREMA, MAG, SCURO = (0xF7, 0xF4, 0xEF), (0xC0, 0x17, 0x7F), (0x24, 0x20, 0x1D)   # brand book KAO: carta, magenta, inchiostro
     W, H = 1080, 1350
     im = Image.new('RGB', (W, H), CREMA); d = ImageDraw.Draw(im)
     font = 'ctr_test/Anton.ttf'
