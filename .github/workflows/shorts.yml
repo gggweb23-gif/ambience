@@ -22,6 +22,9 @@ on:
       quanti:
         description: 'Con canale e riga: quanti Short in piu (es. 1 per uno Short mancante), mai sugli stessi momenti di quelli gia fatti'
         default: ''
+      social:
+        description: 'SI = solo Reel per Instagram/Facebook (niente YouTube), con canale e riga'
+        default: 'NO'
       rifai:
         description: 'SI = cancella gli Short programmati non ancora usciti e li rifa col pulsante iscriviti'
         default: 'NO'
@@ -69,6 +72,7 @@ jobs:
           REGISTRA: ${{ inputs.registra }}
           RIFAI: ${{ inputs.rifai || 'NO' }}
           QUANTI: ${{ inputs.quanti }}
+          SOCIAL: ${{ inputs.social || 'NO' }}
           WHISPER_MODEL: small
         run: python3 strumenti/shorts.py
       - name: Short di prova da guardare
@@ -82,7 +86,7 @@ jobs:
       - name: Salva costi
         if: ${{ always() }}
         run: |
-          [ -n "$(git status --porcelain coach/costi prove_video/shorts prove_video/radar)" ] || exit 0
+          [ -n "$(git status --porcelain coach/costi prove_video/shorts prove_video/radar social)" ] || exit 0
           git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
-          git add coach/costi prove_video/shorts prove_video/radar/*/produzione.json; git commit -m "Costi Short" || exit 0
+          git add coach/costi prove_video/shorts prove_video/radar/*/produzione.json; [ -d social ] && git add social; git commit -m "Costi Short" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep $((i * 5)); done

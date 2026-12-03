@@ -21,7 +21,8 @@ ROMA = A.ZoneInfo('Europe/Rome')
 SOLO = E('SOLO_CANALE', '').strip()
 PROVA = E('PROVA', 'NO').strip().upper() == 'SI'
 RIGA = E('RIGA', '').strip()
-QUANTI = int(E('QUANTI', '') or 0)   # 15 nov: Short in piu' da una riga (es. 1 Short mancante)
+QUANTI = int(E('QUANTI', '') or 0)
+SOCIAL = E('SOCIAL', 'NO').strip().upper() == 'SI'   # 3 dic: solo Reel per Instagram/Facebook (niente YouTube, niente foglio)
 REPO = E('GITHUB_REPOSITORY', 'gggweb23-gif/ambience')
 FONT = os.path.abspath('ctr_test/Anton.ttf')
 LAV = os.path.abspath('lavoro_shorts')
@@ -423,6 +424,34 @@ def costo_registro(cid, costo, nota):
 
 
 # ---------------------------------------------------------------- canale
+SOCIAL_F = {}
+
+
+def social_accoda(cfg, fatti, riga, quando):
+    """3 dic (Giorgio): gli Short del canale diventano anche Reel/Storie su Instagram e Facebook.
+    Colonna social di Channel Configs = nome della configurazione Meta (es. kao -> privato/meta/kao.json.enc).
+    Il file (senza pulsante YouTube) va nella release 'social' del repository; la coda e' social/coda_<nome>.json."""
+    nome = str(cfg.get('social') or '').strip().lower()
+    if not nome and SOCIAL:
+        nome = re.sub(r'[^a-z0-9]+', '_', str(cfg.get('channel_id') or '').lower()).split('_')[0]
+    if not nome or not fatti:
+        return
+    if subprocess.run(['gh', 'release', 'view', 'social', '-R', REPO], capture_output=True).returncode:
+        run(['gh', 'release', 'create', 'social', '-R', REPO, '--title', 'social', '--notes', 'File dei Reel per Instagram/Facebook'])
+    coda_f = os.path.join('social', f'coda_{nome}.json'); os.makedirs('social', exist_ok=True)
+    coda = json.load(open(coda_f)) if os.path.exists(coda_f) else []
+    ora = dt.datetime.now(ROMA).strftime('%Y%m%d_%H%M%S')
+    for k, ((f, x), q) in enumerate(zip(fatti, quando), 1):
+        nomef = f'{nome}_{ora}_{k}.mp4'; dest = os.path.join(LAV, nomef)
+        shutil.copy(SOCIAL_F.get(id(x), f), dest)
+        run(['gh', 'release', 'upload', 'social', dest, '-R', REPO, '--clobber'])
+        coda.append({'file': nomef, 'gancio': x.get('gancio', ''), 'titolo': x.get('titolo', ''), 'frase': x.get('frase', ''),
+                     'video_lungo': str(riga.get('youtube_video_id') or '').strip(), 'tema': str(riga.get('titolo_italiano') or riga.get('titolo_originale') or ''),
+                     'dopo': q.strftime('%Y-%m-%d %H:%M'), 'ig': '', 'fb': ''})
+        log('  in coda per Instagram/Facebook:', nomef)
+    json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
+
+
 def canale(cfg):
     cid = str(cfg.get('channel_id') or '').strip()
     n_giorno = int(num(cfg.get('shorts_al_giorno')))
@@ -510,6 +539,7 @@ def canale(cfg):
         if len(fatti) >= n_giorno:   # 15 nov: bastano n_giorno Short buoni, gli altri momenti sono riserve
             break
         f = monta(video, x, parole, os.path.join(LAV, f'short_{k}.mp4'), str(cfg.get('shorts_sottotitoli') or '').strip().upper() == 'SI')
+        f_ig = f   # 3 dic: per Instagram/Facebook lo Short SENZA pulsante iscriviti di YouTube
         f2 = f[:-4] + '_isc.mp4'   # 6 nov (Giorgio): pulsante Mi piace/Iscriviti + campanella con i suoni su tutti gli Short, nella lingua del canale
         con_pulsante = ISC.applica(f, f2, cfg, LAV, short=True, log=log)
         if con_pulsante:
@@ -517,7 +547,11 @@ def canale(cfg):
         prob = controlla(f) or ('' if con_pulsante else 'pulsante iscriviti non applicato (7 nov: tutti gli Short devono averlo)')
         log(f"  Short {k}: {x['a']:.0f}-{x['b']:.0f} s | {x['gancio']} | {x['titolo']}" + (f' | SCARTATO: {prob}' if prob else ''))
         if not prob:
-            fatti.append((f, x))
+            fatti.append((f, x)); SOCIAL_F[id(x)] = f_ig
+    if SOCIAL:
+        social_accoda(cfg, fatti, riga, [dt.datetime.now(ROMA)] * len(fatti))
+        costo_registro(cid, costo, f'{len(fatti)} Reel per Instagram/Facebook')
+        return
     if PROVA:
         os.makedirs(OUT_PROVA, exist_ok=True)
         slug = re.sub(r'[^A-Za-z0-9]+', '_', cid).strip('_')
@@ -546,6 +580,10 @@ def canale(cfg):
         sid = carica(tk, f, x, cfg, riga, str(riga.get('youtube_video_id')).strip(), q)
         caricati.append(f"{sid}@{q.strftime('%Y-%m-%d %H:%M')}")
         log('  caricato', sid, '| esce', q.strftime('%d/%m %H:%M'))
+    try:
+        social_accoda(cfg, fatti[:len(slot)], riga, slot)
+    except Exception as e:
+        log('  Reel per Instagram/Facebook non messi in coda:', str(e)[:200])
     tenuti = [x.strip() for x in str(riga.get('shorts') or '').split('|') if re.match(r'^[\w-]{11}@\d{4}-', x.strip())] if RIGA or extra else []   # rifacimento: restano quelli gia' usciti
     scrivi(fid, sch, h, n, 'shorts', ' | '.join(tenuti + caricati) or 'nessuno Short superato i controlli')
     costo_registro(cid, costo, f'{len(caricati)} Short caricati')

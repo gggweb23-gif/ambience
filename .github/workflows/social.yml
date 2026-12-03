@@ -1,0 +1,50 @@
+name: Social (Instagram + Facebook)
+
+# strumenti/social_pubblica.py: Reel dagli Short (13:00 e 20:00), Storia, primo commento; risposte ai commenti (Claude Haiku).
+on:
+  schedule:
+    - cron: '3 12 * * *'    # 13:03 ora italiana: Reel + risposte
+    - cron: '3 19 * * *'    # 20:03: Reel + risposte
+    - cron: '17 8 * * *'    # 09:17: solo risposte ai commenti della notte
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'reel / risposte'
+        default: 'reel'
+      subito:
+        description: 'SI = pubblica subito il prossimo Reel in coda (prove)'
+        default: 'NO'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social
+
+jobs:
+  social:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            strumenti
+            privato/meta
+            social
+      - run: pip install -q anthropic
+      - name: Pubblica
+        env:
+          CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NOME: kao
+          MODO: ${{ inputs.modo || (github.event.schedule == '17 8 * * *' && 'risposte' || 'reel') }}
+          SUBITO: ${{ inputs.subito || 'NO' }}
+        run: python3 strumenti/social_pubblica.py
+      - name: Salva coda
+        if: ${{ always() }}
+        run: |
+          [ -n "$(git status --porcelain social)" ] || exit 0
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add social; git commit -m "Social: coda aggiornata" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && break; sleep $((i * 5)); done
