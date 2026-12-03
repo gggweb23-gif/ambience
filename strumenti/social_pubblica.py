@@ -154,12 +154,15 @@ def titolo_post(x):
     return g.upper()
 
 
-POSE = [(r'solitud|sol[oa]\b|triste|dolor|perdit|lutto|piang', ['triste', 'pensieroso', 'stanco']),
+# 3 dic (Giorgio): KAO sempre IDENTICO al personaggio del canale. Solo pose controllate a vista, uguali a neutro_fronte
+# (escluse: imbarazzato con le guance rosse, solo_pensa con la testa enorme, stanco, pensieroso, telefono_parla).
+POSE = [(r'solitud|sol[oa]\b|triste|dolor|perdit|lutto|piang', ['triste', 'abbraccia_se']),
         (r'ansi|paura|panico|stress|allerta|ipervigil', ['ansioso', 'scioccato']),
         (r'rabbia|arrabb|litig|conflitt', ['arrabbiato', 'braccia_conserte']),
-        (r'masch|nascond|invisib|vergogn|imbarazz', ['imbarazzato', 'solo_pensa', 'dubbio']),
+        (r'masch|nascond|invisib|vergogn|imbarazz', ['dubbio', 'triste', 'spalle_alzate']),
         (r'amore|felic|gioia|abbracc|affett', ['abbraccia_se', 'felice']),
-        (r'cervello|mente|perch[eé]|segret|scopr|verit', ['spiega', 'indica', 'pensieroso'])]
+        (r'cervello|mente|perch[eé]|segret|scopr|verit', ['spiega', 'indica', 'parla'])]
+POSE_SICURE = ['spiega', 'indica', 'parla', 'dubbio', 'neutro_fronte']
 
 
 def posa(x):
@@ -167,7 +170,7 @@ def posa(x):
     for rx, scelte in POSE:
         if re.search(rx, t):
             return random.choice(scelte)
-    return random.choice(['pensieroso', 'spiega', 'dubbio', 'indica'])
+    return random.choice(POSE_SICURE)
 
 
 def componi_immagine(x, out):
