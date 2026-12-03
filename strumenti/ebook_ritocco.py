@@ -11,8 +11,9 @@ log = lambda *a: print(*a, flush=True)
 src = open('strumenti/ebook.py').read()
 # stesse funzioni e stesso stile dell'ebook (una sola fonte: ebook.py)
 for nome in ('def fal(', 'def difetti(', 'def immagine('):
-    i = src.index(nome); j = src.index('\n\n\n', i)
-    exec(src[i:j], globals())
+    righe = src[src.index(nome):].split('\n')
+    k = 1 + next(n for n, r in enumerate(righe[1:]) if r.strip() and not r[0].isspace())   # fine della funzione
+    exec('\n'.join(righe[:k]), globals())
 i = src.index('STILE = (E('); j = src.index('\n', src.index("+ ' Exactly two arms", i))
 exec(src[i:j], globals())
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
