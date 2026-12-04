@@ -1,0 +1,26 @@
+# Formati social LIBRERIA – fissi per tutti i brand (4 dic 2026)
+
+Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e comunicazione su tutti i brand. Cambiano solo colori, personaggio, voce e musica del brand; la struttura no. Mai inventare.
+
+## Il giorno (1 contenuto virale, 4 uscite)
+- **09:00 Carosello A** e **17:00 Carosello B**: stesso contenuto virale, due angoli diversi.
+- **13:00 Reel parlato**: voce del personaggio + scene in movimento (mai loop, mai fermo immagine), scritte che seguono la voce.
+- **20:00 Reel «pinguino»**: personaggio fermo, titolo e righe che compaiono quando la voce le dice.
+- Storie: ricondivisione di ogni uscita con il link all'ebook.
+- Prima di scrivere: il **cuore** del contenuto virale (perché ha funzionato) e il **tipo**: DOLORE (punto A → punto B, l'ebook porta a B) oppure APPROFONDIMENTO (si spiega il perché, nessun dolore inventato).
+
+## Carosello (1080×1350, 5 slide)
+1. **Copertina**: scena illustrata in alto, occhiello `NOME BRAND` (Montserrat 600, maiuscolo spaziato, colore oro/accento), titolo Playfair Display 700 con seconda parte in corsivo colore primario, sottotitolo (risultato B o cosa scopri), pulsante «SCORRI →».
+2-4. **Un consiglio per slide**: numero nel cerchio colore primario, titolo Anton maiuscolo con la parte finale in colore primario (mai parole ripetute), testo Montserrat max 26 parole, il personaggio in una posa della libreria del brand.
+5. **Finale (sempre uguale)**: copertina dell'ebook, occhiello «L'EBOOK COMPLETO», titolo dell'ebook (Playfair, seconda parte in corsivo colore primario), **un solo pulsante** «SCRIVI "EBOOK" NEI COMMENTI», sotto «e ti mando il link in privato».
+
+## Reel (1080×1920)
+- Scritte: Anton maiuscolo, colore primario su riquadro bianco; finale: copertina dell'ebook + «SCRIVI "EBOOK" NEI COMMENTI».
+- **Banda in fondo sempre presente**: colore primario, a sinistra `NOME BRAND` intero (Anton bianco), a destra il payoff (bianco).
+- Voce del brand a -14 LUFS; musica del brand bassa (8-10%), coerente con l'argomento.
+- Reel pinguino: fondo carta del brand con cornice sottile, titolo Anton maiuscolo colore primario, righe Anton colore inchiostro con numero colore primario, ultima riga pulsante colore primario «Scrivi "EBOOK" nei commenti».
+
+## Sempre
+- Nome intero del brand + payoff in ogni contenuto. Una sola CTA: «scrivi EBOOK nei commenti» (il link arriva in privato).
+- Immagini coerenti con il punto B del cliente, personaggio identico, mai mani o corpi deformi (controllo automatico).
+- Social e YouTube sono due binari separati: nei contenuti e nelle landing dei social si parla di «post» o «contenuto», mai di YouTube.

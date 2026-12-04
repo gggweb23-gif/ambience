@@ -93,3 +93,6 @@ Quattro famiglie, ognuna con un compito preciso:
 ## Pose di KAO approvate
 
 neutro_fronte (riferimento), spiega, indica, parla, triste, abbraccia_se, ansioso, felice, dubbio, braccia_conserte, saluta, legge, pollice_su, scioccato, spalle_alzate, arrabbiato. Escluse: imbarazzato, solo_pensa, stanco, pensieroso, telefono_parla.
+
+## Social (4 dic 2026)
+Formati fissi e uguali per tutti i brand: `brand/FORMATI_SOCIAL.md`. Il vecchio «post immagine» (KAO fermo + frase) è bocciato e non si usa più. Voce di KAO = la voce del canale. Musica morbida e delicata. Pose social: `personaggi/kao/pose_belle/` (KAO bello).
