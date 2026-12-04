@@ -230,14 +230,24 @@ con un personaggio cartoon. Rispondi SOLO con JSON valido:
 "ganci": [{{"schema": "schema riutilizzabile del gancio", "esempio_nostro": "esempio originale in italiano, max 10 parole, positivo e incuriosente"}}] (10),
 "formati": "cosa funziona meglio tra caroselli, Reel, immagini, e come sono costruiti i migliori (numero slide, testo, durata)",
 "emozioni_e_bisogni": ["i 6 bisogni profondi che il pubblico cerca"],
-"parole_chiave": ["le 30 parole/espressioni piu' ricorrenti nei contenuti vincenti"],
-"ebook": [{{"titolo": "max 6 parole, risultato concreto", "promessa": "1 frase", "tema": "tema vincente collegato"}}] (30 proposte originali, dal piu' vendibile),
+"parole_chiave": ["le 30 parole/espressioni piu' ricorrenti nei contenuti vincenti"]}}
+"da_evitare": ["cosa non funziona o satura"]}}
+Rispondi in italiano, per il pubblico italiano: prendi il meglio del mondo e adattalo. Mai copiare testi: tutto deve essere originale, ispirato agli schemi che funzionano. Testi brevi.""", 12000)
+    # 4 dic: la risposta unica si troncava: l'analisi e' divisa in 2 richieste (1: cosa funziona; 2: ebook e piano), ognuna piu' corta
+    def js(t):
+        return json.loads(t[t.find('{'): t.rfind('}') + 1])
+    try:
+        a1 = js(r)
+        r2 = claude(f"""Sei uno stratega editoriale. Questa e' l'analisi di cio' che funziona nel mondo nella categoria "{c['nome']}":
+{json.dumps(a1, ensure_ascii=False)[:9000]}
+Per un brand italiano che vende ebook da 9,99 EUR con caroselli e Reel non parlati con un personaggio cartoon, rispondi SOLO con JSON valido e compatto:
+{{"ebook": [{{"titolo": "max 6 parole, risultato concreto", "promessa": "1 frase", "tema": "tema vincente collegato"}}] (30, dal piu' vendibile),
 "piano_14_giorni": [{{"giorno": 1, "carosello_09": "titolo", "reel_13": "gancio", "carosello_17": "titolo", "reel_20": "gancio", "ebook": "titolo ebook collegato"}}] (14),
 "da_evitare": ["cosa non funziona o satura"]}}
-Rispondi in italiano, per il pubblico italiano: prendi il meglio del mondo e adattalo. Mai copiare testi: tutto deve essere originale, ispirato agli schemi che funzionano. Testi brevi: il JSON deve stare in 7.000 parole.""", 16000)
-    try:
-        piano['brand'][b] = dict(json.loads(r[r.find('{'): r.rfind('}') + 1]), data=dt.date.today().isoformat())
-    except Exception:
+Tutto originale e in italiano, testi brevi.""", 12000)
+        piano['brand'][b] = dict(a1, **js(r2), data=dt.date.today().isoformat())
+    except Exception as e:
+        print('  analisi non leggibile', str(e)[:120])
         piano['brand'][b] = {'errore': r[:1500], 'testo_completo': r}
 json.dump(temi, open(FT, 'w'), ensure_ascii=False, indent=1)
 json.dump(piano, open(FP, 'w'), ensure_ascii=False, indent=1)
