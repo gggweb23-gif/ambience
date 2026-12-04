@@ -1,0 +1,30 @@
+name: KAO - ingrandisci la scritta della copertina
+# 4 dic 2026 (Giorgio): scritta della copertina piu' grande, leggibile da mobile. APPLICA=NO = solo anteprima.
+on:
+  workflow_dispatch:
+    inputs:
+      video: {description: 'id del video', required: true, type: string}
+      frase: {description: 'testo della copertina', required: true, type: string}
+      lato: {description: 'sinistra o destra (dove sta la scritta)', default: 'sinistra', type: string}
+      applica: {description: 'SI = carica su YouTube, NO = solo anteprima', default: 'NO', type: string}
+permissions:
+  contents: write
+jobs:
+  copertina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          VIDEO_ID: ${{ inputs.video }}
+          FRASE: ${{ inputs.frase }}
+          LATO: ${{ inputs.lato }}
+          APPLICA: ${{ inputs.applica }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+        run: python3 strumenti/copertina_ingrandisci.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add kao_copertine/a_mano kao_copertine/originali && git commit -qm "Copertina ingrandita ${{ inputs.video }} (applica ${{ inputs.applica }})" || exit 0
+          for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
