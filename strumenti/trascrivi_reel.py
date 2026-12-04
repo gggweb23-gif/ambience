@@ -26,8 +26,7 @@ for link in [x.strip() for x in (E('LINK') or '').split(',') if x.strip()]:
     if not vurl:
         print('NESSUN VIDEO (forse un carosello di foto):', link); json.dump({'link': link, 'video': False, 'didascalia': testo_post}, open(f'{OUT}/{pid}.json', 'w'), ensure_ascii=False, indent=1); continue
     urllib.request.urlretrieve(vurl, '/tmp/v.mp4')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/v.mp4', '-ac', '1', '-ar', '16000', '/tmp/v.wav'], check=True)
-    seg, info = modello.transcribe('/tmp/v.wav', vad_filter=True)
+    seg, info = modello.transcribe('/tmp/v.mp4', vad_filter=True)   # faster-whisper legge l'mp4 da solo (PyAV), niente ffmpeg
     seg = [{'da': round(s.start, 2), 'a': round(s.end, 2), 'testo': s.text.strip()} for s in seg]
     d = {'link': link, 'video': True, 'lingua': info.language, 'durata': round(info.duration, 1), 'testo': ' '.join(s['testo'] for s in seg), 'segmenti': seg, 'didascalia': testo_post}
     json.dump(d, open(f'{OUT}/{pid}.json', 'w'), ensure_ascii=False, indent=1)
