@@ -1,0 +1,3001 @@
+{
+ "fonte": "Google Ads Keyword Planner via Apify adyg/keyword-search-volume, Italia",
+ "categorie": {
+  "psicologia_relazioni": {
+   "totale": 211870,
+   "cpc_medio": 2.55,
+   "valore": 540696,
+   "parole": {
+    "psicologia": {
+     "volume": 49500,
+     "cpc": 6.93,
+     "concorrenza": "LOW"
+    },
+    "narcisista": {
+     "volume": 40500,
+     "cpc": 0.59,
+     "concorrenza": "LOW"
+    },
+    "gaslighting": {
+     "volume": 27100,
+     "cpc": 0.75,
+     "concorrenza": "LOW"
+    },
+    "empatia": {
+     "volume": 27100,
+     "cpc": 4.13,
+     "concorrenza": "LOW"
+    },
+    "tradimento": {
+     "volume": 22200,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "intelligenza emotiva": {
+     "volume": 14800,
+     "cpc": 0.36,
+     "concorrenza": "MEDIUM"
+    },
+    "dipendenza affettiva": {
+     "volume": 8100,
+     "cpc": 0.89,
+     "concorrenza": "MEDIUM"
+    },
+    "solitudine": {
+     "volume": 8100,
+     "cpc": 2.03,
+     "concorrenza": "LOW"
+    },
+    "gelosia": {
+     "volume": 6600,
+     "cpc": 0.85,
+     "concorrenza": "LOW"
+    },
+    "relazione tossica": {
+     "volume": 1900,
+     "cpc": 0.78,
+     "concorrenza": "LOW"
+    },
+    "stili di attaccamento": {
+     "volume": 1900,
+     "cpc": 1.04,
+     "concorrenza": "LOW"
+    },
+    "come dimenticare una persona": {
+     "volume": 1000,
+     "cpc": 1.14,
+     "concorrenza": "LOW"
+    },
+    "manipolazione psicologica": {
+     "volume": 880,
+     "cpc": 0.62,
+     "concorrenza": "MEDIUM"
+    },
+    "come superare una rottura": {
+     "volume": 880,
+     "cpc": 1.63,
+     "concorrenza": "MEDIUM"
+    },
+    "persone tossiche": {
+     "volume": 590,
+     "cpc": 0.06,
+     "concorrenza": "LOW"
+    },
+    "traumi infantili": {
+     "volume": 390,
+     "cpc": 0.23,
+     "concorrenza": "LOW"
+    },
+    "persone manipolatrici": {
+     "volume": 170,
+     "cpc": 1.3,
+     "concorrenza": "LOW"
+    },
+    "ferite emotive": {
+     "volume": 70,
+     "cpc": 0.05,
+     "concorrenza": "MEDIUM"
+    },
+    "psicologia dell amore": {
+     "volume": 50,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "rapporto con i genitori": {
+     "volume": 40,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "amore_seduzione": {
+   "totale": 76920,
+   "cpc_medio": 0.76,
+   "valore": 58081,
+   "parole": {
+    "amore": {
+     "volume": 40500,
+     "cpc": 0.41,
+     "concorrenza": "LOW"
+    },
+    "primo appuntamento": {
+     "volume": 12100,
+     "cpc": 2.07,
+     "concorrenza": "LOW"
+    },
+    "coppia": {
+     "volume": 12100,
+     "cpc": 0.35,
+     "concorrenza": "LOW"
+    },
+    "flirtare": {
+     "volume": 3600,
+     "cpc": 2.2,
+     "concorrenza": "LOW"
+    },
+    "convivenza": {
+     "volume": 3600,
+     "cpc": 0.02,
+     "concorrenza": "LOW"
+    },
+    "seduzione": {
+     "volume": 1900,
+     "cpc": 0.2,
+     "concorrenza": "LOW"
+    },
+    "come conquistare una donna": {
+     "volume": 590,
+     "cpc": 2.41,
+     "concorrenza": "LOW"
+    },
+    "come conquistare un uomo": {
+     "volume": 590,
+     "cpc": 1.12,
+     "concorrenza": "LOW"
+    },
+    "relazione a distanza": {
+     "volume": 590,
+     "cpc": 0.94,
+     "concorrenza": "LOW"
+    },
+    "crisi di coppia": {
+     "volume": 480,
+     "cpc": 1.47,
+     "concorrenza": "MEDIUM"
+    },
+    "come capire se gli piaccio": {
+     "volume": 390,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "come far innamorare": {
+     "volume": 210,
+     "cpc": 1.41,
+     "concorrenza": "LOW"
+    },
+    "litigi di coppia": {
+     "volume": 110,
+     "cpc": 0.27,
+     "concorrenza": "LOW"
+    },
+    "matrimonio in crisi": {
+     "volume": 70,
+     "cpc": 1.1,
+     "concorrenza": "LOW"
+    },
+    "comunicazione di coppia": {
+     "volume": 40,
+     "cpc": 1.49,
+     "concorrenza": "MEDIUM"
+    },
+    "segnali di interesse": {
+     "volume": 30,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    },
+    "come riconquistare il mio ex": {
+     "volume": 10,
+     "cpc": 0.57,
+     "concorrenza": "MEDIUM"
+    },
+    "come salvare una relazione": {
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "app di incontri": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "come trovare l anima gemella": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  },
+  "ansia_stress": {
+   "totale": 154370,
+   "cpc_medio": 0.87,
+   "valore": 134577,
+   "parole": {
+    "burnout": {
+     "volume": 60500,
+     "cpc": 1.04,
+     "concorrenza": "LOW"
+    },
+    "attacchi di panico": {
+     "volume": 18100,
+     "cpc": 0.44,
+     "concorrenza": "MEDIUM"
+    },
+    "ansia": {
+     "volume": 14800,
+     "cpc": 0.67,
+     "concorrenza": "LOW"
+    },
+    "overthinking": {
+     "volume": 14800,
+     "cpc": 0.97,
+     "concorrenza": "LOW"
+    },
+    "stress": {
+     "volume": 9900,
+     "cpc": 0.54,
+     "concorrenza": "LOW"
+    },
+    "ipocondria": {
+     "volume": 8100,
+     "cpc": 0.61,
+     "concorrenza": "LOW"
+    },
+    "ansia sociale": {
+     "volume": 5400,
+     "cpc": 0.9,
+     "concorrenza": "MEDIUM"
+    },
+    "esaurimento nervoso": {
+     "volume": 5400,
+     "cpc": 0.65,
+     "concorrenza": "LOW"
+    },
+    "rimuginare": {
+     "volume": 4400,
+     "cpc": 2.61,
+     "concorrenza": "LOW"
+    },
+    "ansia da prestazione": {
+     "volume": 3600,
+     "cpc": 0.95,
+     "concorrenza": "LOW"
+    },
+    "come gestire l ansia": {
+     "volume": 1900,
+     "cpc": 0.64,
+     "concorrenza": "MEDIUM"
+    },
+    "preoccupazione": {
+     "volume": 1900,
+     "cpc": 0.05,
+     "concorrenza": "LOW"
+    },
+    "tranquillità": {
+     "volume": 1300,
+     "cpc": 0.81,
+     "concorrenza": "LOW"
+    },
+    "stanchezza mentale": {
+     "volume": 1000,
+     "cpc": 0.22,
+     "concorrenza": "HIGH"
+    },
+    "stress lavoro": {
+     "volume": 1000,
+     "cpc": 1.32,
+     "concorrenza": "LOW"
+    },
+    "respirazione per ansia": {
+     "volume": 880,
+     "cpc": 0.52,
+     "concorrenza": "MEDIUM"
+    },
+    "come rilassarsi": {
+     "volume": 720,
+     "cpc": 1.36,
+     "concorrenza": "MEDIUM"
+    },
+    "pensieri negativi": {
+     "volume": 320,
+     "cpc": 0.32,
+     "concorrenza": "LOW"
+    },
+    "calmare l ansia": {
+     "volume": 260,
+     "cpc": 0.8,
+     "concorrenza": "HIGH"
+    },
+    "come stare bene": {
+     "volume": 90,
+     "cpc": 2.32,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "autostima_crescita": {
+   "totale": 60700,
+   "cpc_medio": 0.45,
+   "valore": 27404,
+   "parole": {
+    "felicità": {
+     "volume": 27100,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "sindrome dell impostore": {
+     "volume": 12100,
+     "cpc": 0.7,
+     "concorrenza": "LOW"
+    },
+    "coraggio": {
+     "volume": 5400,
+     "cpc": 0.12,
+     "concorrenza": "LOW"
+    },
+    "autostima": {
+     "volume": 4400,
+     "cpc": 0.7,
+     "concorrenza": "LOW"
+    },
+    "senso di colpa": {
+     "volume": 2400,
+     "cpc": 0.43,
+     "concorrenza": "LOW"
+    },
+    "crescita personale": {
+     "volume": 1600,
+     "cpc": 1.86,
+     "concorrenza": "MEDIUM"
+    },
+    "amor proprio": {
+     "volume": 1000,
+     "cpc": 0.09,
+     "concorrenza": "LOW"
+    },
+    "come essere felici": {
+     "volume": 1000,
+     "cpc": 0.64,
+     "concorrenza": "MEDIUM"
+    },
+    "insicurezza": {
+     "volume": 880,
+     "cpc": 1.25,
+     "concorrenza": "LOW"
+    },
+    "volersi bene": {
+     "volume": 880,
+     "cpc": 0.19,
+     "concorrenza": "LOW"
+    },
+    "timidezza": {
+     "volume": 880,
+     "cpc": 5.47,
+     "concorrenza": "LOW"
+    },
+    "perfezionismo": {
+     "volume": 880,
+     "cpc": 0.23,
+     "concorrenza": "LOW"
+    },
+    "come aumentare l autostima": {
+     "volume": 480,
+     "cpc": 1.55,
+     "concorrenza": "MEDIUM"
+    },
+    "fiducia in se stessi": {
+     "volume": 480,
+     "cpc": 0.67,
+     "concorrenza": "LOW"
+    },
+    "come cambiare vita": {
+     "volume": 320,
+     "cpc": 1.04,
+     "concorrenza": "MEDIUM"
+    },
+    "dire di no": {
+     "volume": 320,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "sviluppo personale": {
+     "volume": 260,
+     "cpc": 2.25,
+     "concorrenza": "LOW"
+    },
+    "accettarsi": {
+     "volume": 140,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "paura del giudizio": {
+     "volume": 110,
+     "cpc": 0.3,
+     "concorrenza": "LOW"
+    },
+    "confini personali": {
+     "volume": 70,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "mindset_motivazione": {
+   "totale": 217810,
+   "cpc_medio": 0.38,
+   "valore": 82820,
+   "parole": {
+    "resilienza": {
+     "volume": 40500,
+     "cpc": 0.1,
+     "concorrenza": "LOW"
+    },
+    "frasi motivazionali": {
+     "volume": 33100,
+     "cpc": 0.07,
+     "concorrenza": "LOW"
+    },
+    "obiettivi": {
+     "volume": 27100,
+     "cpc": 0.71,
+     "concorrenza": "LOW"
+    },
+    "marco aurelio": {
+     "volume": 22200,
+     "cpc": 0.2,
+     "concorrenza": "LOW"
+    },
+    "seneca": {
+     "volume": 22200,
+     "cpc": 0.16,
+     "concorrenza": "LOW"
+    },
+    "costanza": {
+     "volume": 14800,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "stoicismo": {
+     "volume": 12100,
+     "cpc": 0.23,
+     "concorrenza": "LOW"
+    },
+    "leadership": {
+     "volume": 12100,
+     "cpc": 1.57,
+     "concorrenza": "LOW"
+    },
+    "abitudini": {
+     "volume": 8100,
+     "cpc": 1.78,
+     "concorrenza": "LOW"
+    },
+    "mindset": {
+     "volume": 6600,
+     "cpc": 0.52,
+     "concorrenza": "LOW"
+    },
+    "successo": {
+     "volume": 6600,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "procrastinazione": {
+     "volume": 4400,
+     "cpc": 1.28,
+     "concorrenza": "LOW"
+    },
+    "disciplina": {
+     "volume": 3600,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "motivazione": {
+     "volume": 2900,
+     "cpc": 0.96,
+     "concorrenza": "LOW"
+    },
+    "forza di volontà": {
+     "volume": 590,
+     "cpc": 0.39,
+     "concorrenza": "LOW"
+    },
+    "mentalità vincente": {
+     "volume": 260,
+     "cpc": 0.18,
+     "concorrenza": "LOW"
+    },
+    "autodisciplina": {
+     "volume": 260,
+     "cpc": 0.06,
+     "concorrenza": "LOW"
+    },
+    "filosofia di vita": {
+     "volume": 260,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "abitudini atomiche": {
+     "volume": 140,
+     "cpc": 0.47,
+     "concorrenza": "HIGH"
+    },
+    "come raggiungere i tuoi obiettivi": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  },
+  "produttivita": {
+   "totale": 124060,
+   "cpc_medio": 0.41,
+   "valore": 51134,
+   "parole": {
+    "focus": {
+     "volume": 60500,
+     "cpc": 0.36,
+     "concorrenza": "LOW"
+    },
+    "agenda": {
+     "volume": 18100,
+     "cpc": 0.24,
+     "concorrenza": "HIGH"
+    },
+    "memoria": {
+     "volume": 12100,
+     "cpc": 0.44,
+     "concorrenza": "LOW"
+    },
+    "organizzazione": {
+     "volume": 8100,
+     "cpc": 0.24,
+     "concorrenza": "LOW"
+    },
+    "multitasking": {
+     "volume": 6600,
+     "cpc": 0.95,
+     "concorrenza": "LOW"
+    },
+    "to do list": {
+     "volume": 3600,
+     "cpc": 1.89,
+     "concorrenza": "MEDIUM"
+    },
+    "priorità": {
+     "volume": 2900,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "concentrazione": {
+     "volume": 2400,
+     "cpc": 0.15,
+     "concorrenza": "LOW"
+    },
+    "mappe mentali": {
+     "volume": 1900,
+     "cpc": 0.9,
+     "concorrenza": "LOW"
+    },
+    "produttività": {
+     "volume": 1600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "metodo pomodoro": {
+     "volume": 1600,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "pianificazione": {
+     "volume": 1600,
+     "cpc": 0.34,
+     "concorrenza": "LOW"
+    },
+    "deep work": {
+     "volume": 1000,
+     "cpc": 0.13,
+     "concorrenza": "HIGH"
+    },
+    "come studiare": {
+     "volume": 590,
+     "cpc": 1.47,
+     "concorrenza": "LOW"
+    },
+    "tecniche di memoria": {
+     "volume": 590,
+     "cpc": 1.23,
+     "concorrenza": "MEDIUM"
+    },
+    "gestione del tempo": {
+     "volume": 320,
+     "cpc": 0.24,
+     "concorrenza": "LOW"
+    },
+    "lettura veloce": {
+     "volume": 260,
+     "cpc": 0.33,
+     "concorrenza": "LOW"
+    },
+    "routine mattutina": {
+     "volume": 170,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "come concentrarsi": {
+     "volume": 110,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    },
+    "come essere più produttivi": {
+     "volume": 20,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "soldi_risparmio": {
+   "totale": 265010,
+   "cpc_medio": 6.0,
+   "valore": 1589814,
+   "parole": {
+    "bollette": {
+     "volume": 110000,
+     "cpc": 9.7,
+     "concorrenza": "LOW"
+    },
+    "conto deposito": {
+     "volume": 40500,
+     "cpc": 1.29,
+     "concorrenza": "HIGH"
+    },
+    "mutuo": {
+     "volume": 40500,
+     "cpc": 7.03,
+     "concorrenza": "MEDIUM"
+    },
+    "prestito": {
+     "volume": 27100,
+     "cpc": 5.24,
+     "concorrenza": "MEDIUM"
+    },
+    "soldi": {
+     "volume": 18100,
+     "cpc": 0.17,
+     "concorrenza": "LOW"
+    },
+    "risparmio": {
+     "volume": 14800,
+     "cpc": 1.67,
+     "concorrenza": "LOW"
+    },
+    "buoni fruttiferi": {
+     "volume": 4400,
+     "cpc": 1.05,
+     "concorrenza": "LOW"
+    },
+    "educazione finanziaria": {
+     "volume": 2900,
+     "cpc": 1.15,
+     "concorrenza": "MEDIUM"
+    },
+    "come risparmiare soldi": {
+     "volume": 2400,
+     "cpc": 0.36,
+     "concorrenza": "MEDIUM"
+    },
+    "risparmiare": {
+     "volume": 1000,
+     "cpc": 2.49,
+     "concorrenza": "LOW"
+    },
+    "come risparmiare sulla spesa": {
+     "volume": 1000,
+     "cpc": 1.04,
+     "concorrenza": "LOW"
+    },
+    "debiti": {
+     "volume": 1000,
+     "cpc": 2.14,
+     "concorrenza": "LOW"
+    },
+    "finanza personale": {
+     "volume": 390,
+     "cpc": 1.09,
+     "concorrenza": "MEDIUM"
+    },
+    "libertà finanziaria": {
+     "volume": 260,
+     "cpc": 2.26,
+     "concorrenza": "HIGH"
+    },
+    "budget familiare": {
+     "volume": 170,
+     "cpc": 0.03,
+     "concorrenza": "HIGH"
+    },
+    "come risparmiare bollette": {
+     "volume": 170,
+     "cpc": 2.42,
+     "concorrenza": "MEDIUM"
+    },
+    "spese mensili": {
+     "volume": 140,
+     "cpc": 0.05,
+     "concorrenza": "LOW"
+    },
+    "fondo emergenza": {
+     "volume": 110,
+     "cpc": 0.99,
+     "concorrenza": "LOW"
+    },
+    "gestire i soldi": {
+     "volume": 70,
+     "cpc": 0.32,
+     "concorrenza": "MEDIUM"
+    },
+    "come uscire dai debiti": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  },
+  "investimenti": {
+   "totale": 563230,
+   "cpc_medio": 1.76,
+   "valore": 989781,
+   "parole": {
+    "borsa": {
+     "volume": 165000,
+     "cpc": 0.3,
+     "concorrenza": "HIGH"
+    },
+    "btp": {
+     "volume": 110000,
+     "cpc": 0.9,
+     "concorrenza": "LOW"
+    },
+    "azioni": {
+     "volume": 60500,
+     "cpc": 3.33,
+     "concorrenza": "LOW"
+    },
+    "fondi pensione": {
+     "volume": 40500,
+     "cpc": 1.79,
+     "concorrenza": "MEDIUM"
+    },
+    "etf": {
+     "volume": 33100,
+     "cpc": 2.94,
+     "concorrenza": "MEDIUM"
+    },
+    "portafoglio": {
+     "volume": 33100,
+     "cpc": 0.25,
+     "concorrenza": "HIGH"
+    },
+    "trading": {
+     "volume": 27100,
+     "cpc": 9.35,
+     "concorrenza": "MEDIUM"
+    },
+    "obbligazioni": {
+     "volume": 27100,
+     "cpc": 1.09,
+     "concorrenza": "LOW"
+    },
+    "pac": {
+     "volume": 12100,
+     "cpc": 2.78,
+     "concorrenza": "LOW"
+    },
+    "interesse composto": {
+     "volume": 12100,
+     "cpc": 1.8,
+     "concorrenza": "LOW"
+    },
+    "criptovalute": {
+     "volume": 9900,
+     "cpc": 2.57,
+     "concorrenza": "MEDIUM"
+    },
+    "analisi tecnica": {
+     "volume": 8100,
+     "cpc": 2.44,
+     "concorrenza": "LOW"
+    },
+    "investire in oro": {
+     "volume": 6600,
+     "cpc": 1.53,
+     "concorrenza": "MEDIUM"
+    },
+    "investire": {
+     "volume": 5400,
+     "cpc": 4.49,
+     "concorrenza": "MEDIUM"
+    },
+    "investimenti": {
+     "volume": 5400,
+     "cpc": 4.49,
+     "concorrenza": "MEDIUM"
+    },
+    "investire in etf": {
+     "volume": 4400,
+     "cpc": 3.16,
+     "concorrenza": "HIGH"
+    },
+    "dividendi": {
+     "volume": 1900,
+     "cpc": 0.77,
+     "concorrenza": "LOW"
+    },
+    "come investire": {
+     "volume": 720,
+     "cpc": 5.1,
+     "concorrenza": "MEDIUM"
+    },
+    "investire 1000 euro": {
+     "volume": 210,
+     "cpc": 2.64,
+     "concorrenza": "MEDIUM"
+    },
+    "bitcoin": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  },
+  "guadagnare_online": {
+   "totale": 3584510,
+   "cpc_medio": 0.5,
+   "valore": 1778870,
+   "parole": {
+    "vinted": {
+     "volume": 3350000,
+     "cpc": 0.35,
+     "concorrenza": "LOW"
+    },
+    "amazon kdp": {
+     "volume": 165000,
+     "cpc": 1.98,
+     "concorrenza": "LOW"
+    },
+    "dropshipping": {
+     "volume": 18100,
+     "cpc": 7.09,
+     "concorrenza": "MEDIUM"
+    },
+    "freelance": {
+     "volume": 18100,
+     "cpc": 1.88,
+     "concorrenza": "LOW"
+    },
+    "lavoro online": {
+     "volume": 12100,
+     "cpc": 1.52,
+     "concorrenza": "MEDIUM"
+    },
+    "come guadagnare soldi": {
+     "volume": 4400,
+     "cpc": 3.15,
+     "concorrenza": "MEDIUM"
+    },
+    "aprire partita iva": {
+     "volume": 4400,
+     "cpc": 7.69,
+     "concorrenza": "MEDIUM"
+    },
+    "guadagnare online": {
+     "volume": 3600,
+     "cpc": 3.35,
+     "concorrenza": "HIGH"
+    },
+    "affiliazioni": {
+     "volume": 1900,
+     "cpc": 11.54,
+     "concorrenza": "LOW"
+    },
+    "secondo lavoro": {
+     "volume": 1300,
+     "cpc": 0.64,
+     "concorrenza": "MEDIUM"
+    },
+    "vendere online": {
+     "volume": 1300,
+     "cpc": 5.28,
+     "concorrenza": "HIGH"
+    },
+    "side hustle": {
+     "volume": 1300,
+     "cpc": 2.55,
+     "concorrenza": "LOW"
+    },
+    "guadagnare da casa": {
+     "volume": 880,
+     "cpc": 2.01,
+     "concorrenza": "MEDIUM"
+    },
+    "fare soldi": {
+     "volume": 880,
+     "cpc": 2.73,
+     "concorrenza": "MEDIUM"
+    },
+    "guadagnare con tiktok": {
+     "volume": 480,
+     "cpc": 0.92,
+     "concorrenza": "LOW"
+    },
+    "reddito passivo": {
+     "volume": 210,
+     "cpc": 1.7,
+     "concorrenza": "MEDIUM"
+    },
+    "guadagnare con youtube": {
+     "volume": 210,
+     "cpc": 1.46,
+     "concorrenza": "LOW"
+    },
+    "idee di business": {
+     "volume": 210,
+     "cpc": 1.54,
+     "concorrenza": "MEDIUM"
+    },
+    "guadagnare con l intelligenza artificiale": {
+     "volume": 110,
+     "cpc": 4.93,
+     "concorrenza": "MEDIUM"
+    },
+    "guadagnare con i social": {
+     "volume": 30,
+     "cpc": 2.88,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "lavoro_carriera": {
+   "totale": 770880,
+   "cpc_medio": 1.8,
+   "valore": 1391306,
+   "parole": {
+    "lavoro": {
+     "volume": 135000,
+     "cpc": 0.85,
+     "concorrenza": "LOW"
+    },
+    "curriculum vitae": {
+     "volume": 135000,
+     "cpc": 3.3,
+     "concorrenza": "MEDIUM"
+    },
+    "cv": {
+     "volume": 135000,
+     "cpc": 3.3,
+     "concorrenza": "MEDIUM"
+    },
+    "concorsi pubblici": {
+     "volume": 90500,
+     "cpc": 1.21,
+     "concorrenza": "LOW"
+    },
+    "cercare lavoro": {
+     "volume": 49500,
+     "cpc": 0.62,
+     "concorrenza": "MEDIUM"
+    },
+    "offerte di lavoro": {
+     "volume": 40500,
+     "cpc": 0.52,
+     "concorrenza": "LOW"
+    },
+    "curriculum": {
+     "volume": 40500,
+     "cpc": 3.16,
+     "concorrenza": "MEDIUM"
+    },
+    "stipendio": {
+     "volume": 33100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "lavoro da casa": {
+     "volume": 27100,
+     "cpc": 0.85,
+     "concorrenza": "MEDIUM"
+    },
+    "smart working": {
+     "volume": 27100,
+     "cpc": 0.95,
+     "concorrenza": "LOW"
+    },
+    "colloquio": {
+     "volume": 18100,
+     "cpc": 0.07,
+     "concorrenza": "LOW"
+    },
+    "dimissioni": {
+     "volume": 14800,
+     "cpc": 1.89,
+     "concorrenza": "LOW"
+    },
+    "trovare lavoro": {
+     "volume": 9900,
+     "cpc": 1.19,
+     "concorrenza": "MEDIUM"
+    },
+    "lettera di presentazione": {
+     "volume": 6600,
+     "cpc": 0.53,
+     "concorrenza": "LOW"
+    },
+    "carriera": {
+     "volume": 3600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "colloquio di lavoro": {
+     "volume": 2400,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    },
+    "linkedin profilo": {
+     "volume": 880,
+     "cpc": 1.12,
+     "concorrenza": "LOW"
+    },
+    "cambiare lavoro": {
+     "volume": 590,
+     "cpc": 1.08,
+     "concorrenza": "LOW"
+    },
+    "come chiedere un aumento": {
+     "volume": 390,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "licenziarsi": {
+     "volume": 320,
+     "cpc": 1.6,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "business_marketing": {
+   "totale": 16642760,
+   "cpc_medio": 2.31,
+   "valore": 38493080,
+   "parole": {
+    "instagram": {
+     "volume": 9140000,
+     "cpc": 2.8,
+     "concorrenza": "LOW"
+    },
+    "canva": {
+     "volume": 6120000,
+     "cpc": 1.82,
+     "concorrenza": "LOW"
+    },
+    "tiktok": {
+     "volume": 1220000,
+     "cpc": 0.75,
+     "concorrenza": "LOW"
+    },
+    "marketing": {
+     "volume": 18100,
+     "cpc": 8.47,
+     "concorrenza": "LOW"
+    },
+    "e-commerce": {
+     "volume": 18100,
+     "cpc": 6.81,
+     "concorrenza": "MEDIUM"
+    },
+    "vendere": {
+     "volume": 18100,
+     "cpc": 1.08,
+     "concorrenza": "LOW"
+    },
+    "influencer": {
+     "volume": 18100,
+     "cpc": 3.3,
+     "concorrenza": "LOW"
+    },
+    "business plan": {
+     "volume": 14800,
+     "cpc": 4.32,
+     "concorrenza": "LOW"
+    },
+    "startup": {
+     "volume": 12100,
+     "cpc": 3.41,
+     "concorrenza": "LOW"
+    },
+    "imprenditore": {
+     "volume": 12100,
+     "cpc": 4.38,
+     "concorrenza": "LOW"
+    },
+    "negoziazione": {
+     "volume": 12100,
+     "cpc": 3.52,
+     "concorrenza": "LOW"
+    },
+    "social media marketing": {
+     "volume": 9900,
+     "cpc": 3.96,
+     "concorrenza": "LOW"
+    },
+    "seo": {
+     "volume": 9900,
+     "cpc": 6.78,
+     "concorrenza": "LOW"
+    },
+    "copywriting": {
+     "volume": 8100,
+     "cpc": 2.52,
+     "concorrenza": "LOW"
+    },
+    "email marketing": {
+     "volume": 8100,
+     "cpc": 18.48,
+     "concorrenza": "LOW"
+    },
+    "personal branding": {
+     "volume": 1300,
+     "cpc": 2.1,
+     "concorrenza": "LOW"
+    },
+    "creare un sito": {
+     "volume": 880,
+     "cpc": 10.15,
+     "concorrenza": "HIGH"
+    },
+    "aprire un attività": {
+     "volume": 480,
+     "cpc": 1.14,
+     "concorrenza": "LOW"
+    },
+    "pubblicità facebook": {
+     "volume": 390,
+     "cpc": 5.5,
+     "concorrenza": "MEDIUM"
+    },
+    "come crescere su instagram": {
+     "volume": 210,
+     "cpc": 1.27,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "intelligenza_artificiale": {
+   "totale": 40863510,
+   "cpc_medio": 0.11,
+   "valore": 4381838,
+   "parole": {
+    "chatgpt": {
+     "volume": 24900000,
+     "cpc": 0.04,
+     "concorrenza": "LOW"
+    },
+    "gemini": {
+     "volume": 13600000,
+     "cpc": 0.02,
+     "concorrenza": "LOW"
+    },
+    "claude": {
+     "volume": 1220000,
+     "cpc": 1.76,
+     "concorrenza": "LOW"
+    },
+    "ai": {
+     "volume": 450000,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    },
+    "intelligenza artificiale": {
+     "volume": 301000,
+     "cpc": 0.55,
+     "concorrenza": "MEDIUM"
+    },
+    "excel": {
+     "volume": 90500,
+     "cpc": 1.1,
+     "concorrenza": "LOW"
+    },
+    "app": {
+     "volume": 74000,
+     "cpc": 1.76,
+     "concorrenza": "LOW"
+    },
+    "python": {
+     "volume": 60500,
+     "cpc": 2.33,
+     "concorrenza": "LOW"
+    },
+    "midjourney": {
+     "volume": 49500,
+     "cpc": 1.61,
+     "concorrenza": "MEDIUM"
+    },
+    "programmazione": {
+     "volume": 49500,
+     "cpc": 1.09,
+     "concorrenza": "LOW"
+    },
+    "informatica": {
+     "volume": 18100,
+     "cpc": 2.95,
+     "concorrenza": "LOW"
+    },
+    "tecnologia": {
+     "volume": 18100,
+     "cpc": 1.08,
+     "concorrenza": "LOW"
+    },
+    "prompt": {
+     "volume": 14800,
+     "cpc": 1.15,
+     "concorrenza": "LOW"
+    },
+    "coding": {
+     "volume": 8100,
+     "cpc": 1.95,
+     "concorrenza": "LOW"
+    },
+    "automazione": {
+     "volume": 4400,
+     "cpc": 3.73,
+     "concorrenza": "LOW"
+    },
+    "corso excel": {
+     "volume": 2900,
+     "cpc": 1.92,
+     "concorrenza": "HIGH"
+    },
+    "come usare chatgpt": {
+     "volume": 1000,
+     "cpc": 0.51,
+     "concorrenza": "MEDIUM"
+    },
+    "immagini con ai": {
+     "volume": 880,
+     "cpc": 0.75,
+     "concorrenza": "MEDIUM"
+    },
+    "imparare a programmare": {
+     "volume": 210,
+     "cpc": 5.79,
+     "concorrenza": "MEDIUM"
+    },
+    "ai per lavoro": {
+     "volume": 20,
+     "cpc": 2.96,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "dimagrire_dieta": {
+   "totale": 252090,
+   "cpc_medio": 0.6,
+   "valore": 150972,
+   "parole": {
+    "dieta chetogenica": {
+     "volume": 60500,
+     "cpc": 0.44,
+     "concorrenza": "HIGH"
+    },
+    "digiuno intermittente": {
+     "volume": 49500,
+     "cpc": 0.55,
+     "concorrenza": "MEDIUM"
+    },
+    "dieta": {
+     "volume": 22200,
+     "cpc": 1.16,
+     "concorrenza": "MEDIUM"
+    },
+    "dieta mediterranea": {
+     "volume": 22200,
+     "cpc": 0.38,
+     "concorrenza": "LOW"
+    },
+    "cellulite": {
+     "volume": 18100,
+     "cpc": 0.65,
+     "concorrenza": "LOW"
+    },
+    "gonfiore addominale": {
+     "volume": 14800,
+     "cpc": 0.46,
+     "concorrenza": "HIGH"
+    },
+    "dieta per dimagrire": {
+     "volume": 12100,
+     "cpc": 0.8,
+     "concorrenza": "HIGH"
+    },
+    "metabolismo": {
+     "volume": 9900,
+     "cpc": 0.39,
+     "concorrenza": "LOW"
+    },
+    "calorie": {
+     "volume": 8100,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    },
+    "dimagrire velocemente": {
+     "volume": 6600,
+     "cpc": 1,
+     "concorrenza": "HIGH"
+    },
+    "deficit calorico": {
+     "volume": 5400,
+     "cpc": 0.59,
+     "concorrenza": "MEDIUM"
+    },
+    "come dimagrire": {
+     "volume": 4400,
+     "cpc": 0.91,
+     "concorrenza": "HIGH"
+    },
+    "dimagrire": {
+     "volume": 3600,
+     "cpc": 1.14,
+     "concorrenza": "HIGH"
+    },
+    "pancia piatta": {
+     "volume": 2900,
+     "cpc": 0.39,
+     "concorrenza": "HIGH"
+    },
+    "dimagrire in menopausa": {
+     "volume": 2900,
+     "cpc": 0.59,
+     "concorrenza": "HIGH"
+    },
+    "dieta proteica": {
+     "volume": 2900,
+     "cpc": 0.77,
+     "concorrenza": "HIGH"
+    },
+    "perdere peso": {
+     "volume": 1900,
+     "cpc": 1.24,
+     "concorrenza": "HIGH"
+    },
+    "fame nervosa": {
+     "volume": 1900,
+     "cpc": 0.64,
+     "concorrenza": "HIGH"
+    },
+    "dimagrire pancia": {
+     "volume": 1600,
+     "cpc": 0.69,
+     "concorrenza": "HIGH"
+    },
+    "dimagrire senza dieta": {
+     "volume": 590,
+     "cpc": 0.31,
+     "concorrenza": "HIGH"
+    }
+   }
+  },
+  "fitness_allenamento": {
+   "totale": 762780,
+   "cpc_medio": 0.53,
+   "valore": 403213,
+   "parole": {
+    "palestra": {
+     "volume": 368000,
+     "cpc": 0.52,
+     "concorrenza": "LOW"
+    },
+    "pilates": {
+     "volume": 90500,
+     "cpc": 0.4,
+     "concorrenza": "MEDIUM"
+    },
+    "calisthenics": {
+     "volume": 74000,
+     "cpc": 0.61,
+     "concorrenza": "MEDIUM"
+    },
+    "yoga": {
+     "volume": 49500,
+     "cpc": 0.31,
+     "concorrenza": "LOW"
+    },
+    "camminare": {
+     "volume": 33100,
+     "cpc": 0.49,
+     "concorrenza": "LOW"
+    },
+    "fitness": {
+     "volume": 27100,
+     "cpc": 0.95,
+     "concorrenza": "LOW"
+    },
+    "stretching": {
+     "volume": 27100,
+     "cpc": 0.11,
+     "concorrenza": "LOW"
+    },
+    "esercizi addominali": {
+     "volume": 22200,
+     "cpc": 0.06,
+     "concorrenza": "MEDIUM"
+    },
+    "corsa": {
+     "volume": 14800,
+     "cpc": 0.61,
+     "concorrenza": "LOW"
+    },
+    "personal trainer": {
+     "volume": 14800,
+     "cpc": 1.75,
+     "concorrenza": "LOW"
+    },
+    "mal di schiena": {
+     "volume": 9900,
+     "cpc": 0.59,
+     "concorrenza": "MEDIUM"
+    },
+    "allenamento": {
+     "volume": 6600,
+     "cpc": 1.66,
+     "concorrenza": "LOW"
+    },
+    "glutei": {
+     "volume": 5400,
+     "cpc": 0.17,
+     "concorrenza": "LOW"
+    },
+    "hiit": {
+     "volume": 4400,
+     "cpc": 0.63,
+     "concorrenza": "LOW"
+    },
+    "scheda palestra": {
+     "volume": 3600,
+     "cpc": 0.76,
+     "concorrenza": "MEDIUM"
+    },
+    "esercizi per le braccia": {
+     "volume": 3600,
+     "cpc": 0.03,
+     "concorrenza": "MEDIUM"
+    },
+    "postura": {
+     "volume": 3600,
+     "cpc": 1.17,
+     "concorrenza": "LOW"
+    },
+    "allenamento a casa": {
+     "volume": 2400,
+     "cpc": 1.58,
+     "concorrenza": "HIGH"
+    },
+    "flessibilità": {
+     "volume": 1300,
+     "cpc": 1.25,
+     "concorrenza": "LOW"
+    },
+    "massa muscolare": {
+     "volume": 880,
+     "cpc": 1.14,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "alimentazione_ricette": {
+   "totale": 498700,
+   "cpc_medio": 0.42,
+   "valore": 208790,
+   "parole": {
+    "friggitrice ad aria": {
+     "volume": 165000,
+     "cpc": 0.2,
+     "concorrenza": "HIGH"
+    },
+    "senza glutine": {
+     "volume": 74000,
+     "cpc": 0.26,
+     "concorrenza": "LOW"
+    },
+    "zuccheri": {
+     "volume": 60500,
+     "cpc": 0.09,
+     "concorrenza": "LOW"
+    },
+    "cucina": {
+     "volume": 49500,
+     "cpc": 0.56,
+     "concorrenza": "HIGH"
+    },
+    "proteine": {
+     "volume": 40500,
+     "cpc": 1.25,
+     "concorrenza": "HIGH"
+    },
+    "ricette": {
+     "volume": 27100,
+     "cpc": 0.3,
+     "concorrenza": "LOW"
+    },
+    "integratori": {
+     "volume": 22200,
+     "cpc": 1.17,
+     "concorrenza": "HIGH"
+    },
+    "vegetariano": {
+     "volume": 12100,
+     "cpc": 0.36,
+     "concorrenza": "LOW"
+    },
+    "vitamine": {
+     "volume": 9900,
+     "cpc": 0.63,
+     "concorrenza": "HIGH"
+    },
+    "meal prep": {
+     "volume": 5400,
+     "cpc": 0.57,
+     "concorrenza": "HIGH"
+    },
+    "cosa mangiare": {
+     "volume": 5400,
+     "cpc": 0.36,
+     "concorrenza": "LOW"
+    },
+    "colazione sana": {
+     "volume": 4400,
+     "cpc": 0.52,
+     "concorrenza": "LOW"
+    },
+    "ricette veloci": {
+     "volume": 4400,
+     "cpc": 0.34,
+     "concorrenza": "LOW"
+    },
+    "ricette vegane": {
+     "volume": 4400,
+     "cpc": 2.23,
+     "concorrenza": "LOW"
+    },
+    "menu settimanale": {
+     "volume": 3600,
+     "cpc": 0.4,
+     "concorrenza": "LOW"
+    },
+    "ricette light": {
+     "volume": 2900,
+     "cpc": 0.64,
+     "concorrenza": "LOW"
+    },
+    "ricette con pollo": {
+     "volume": 2900,
+     "cpc": 0.38,
+     "concorrenza": "LOW"
+    },
+    "alimentazione sana": {
+     "volume": 1900,
+     "cpc": 2.02,
+     "concorrenza": "MEDIUM"
+    },
+    "mangiare sano": {
+     "volume": 1300,
+     "cpc": 0.56,
+     "concorrenza": "MEDIUM"
+    },
+    "intolleranze": {
+     "volume": 1300,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "sonno_energia": {
+   "totale": 205520,
+   "cpc_medio": 2.11,
+   "valore": 433250,
+   "parole": {
+    "energia": {
+     "volume": 49500,
+     "cpc": 7.02,
+     "concorrenza": "LOW"
+    },
+    "melatonina": {
+     "volume": 49500,
+     "cpc": 0.43,
+     "concorrenza": "HIGH"
+    },
+    "sonno": {
+     "volume": 27100,
+     "cpc": 0.57,
+     "concorrenza": "LOW"
+    },
+    "dormire": {
+     "volume": 14800,
+     "cpc": 0.49,
+     "concorrenza": "LOW"
+    },
+    "insonnia": {
+     "volume": 14800,
+     "cpc": 0.71,
+     "concorrenza": "LOW"
+    },
+    "rumore bianco": {
+     "volume": 9900,
+     "cpc": 0.14,
+     "concorrenza": "LOW"
+    },
+    "stanchezza cronica": {
+     "volume": 8100,
+     "cpc": 0.65,
+     "concorrenza": "MEDIUM"
+    },
+    "sogni": {
+     "volume": 8100,
+     "cpc": 0.92,
+     "concorrenza": "LOW"
+    },
+    "stanchezza": {
+     "volume": 4400,
+     "cpc": 0.51,
+     "concorrenza": "LOW"
+    },
+    "incubi": {
+     "volume": 4400,
+     "cpc": 1.61,
+     "concorrenza": "LOW"
+    },
+    "meditazione per dormire": {
+     "volume": 3600,
+     "cpc": 1.12,
+     "concorrenza": "LOW"
+    },
+    "pisolino": {
+     "volume": 2900,
+     "cpc": 0.09,
+     "concorrenza": "HIGH"
+    },
+    "dormire bene": {
+     "volume": 1900,
+     "cpc": 0.76,
+     "concorrenza": "HIGH"
+    },
+    "sonnolenza": {
+     "volume": 1900,
+     "cpc": 0.24,
+     "concorrenza": "LOW"
+    },
+    "stanchezza fisica": {
+     "volume": 1600,
+     "cpc": 0.38,
+     "concorrenza": "MEDIUM"
+    },
+    "russare": {
+     "volume": 1300,
+     "cpc": 0.25,
+     "concorrenza": "MEDIUM"
+    },
+    "risvegli notturni": {
+     "volume": 1000,
+     "cpc": 0.52,
+     "concorrenza": "HIGH"
+    },
+    "come addormentarsi": {
+     "volume": 480,
+     "cpc": 0.28,
+     "concorrenza": "LOW"
+    },
+    "come avere più energia": {
+     "volume": 170,
+     "cpc": 0.32,
+     "concorrenza": "HIGH"
+    },
+    "routine serale": {
+     "volume": 70,
+     "cpc": 0.03,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "benessere_naturale": {
+   "totale": 327310,
+   "cpc_medio": 0.71,
+   "valore": 233087,
+   "parole": {
+    "colesterolo": {
+     "volume": 90500,
+     "cpc": 0.32,
+     "concorrenza": "LOW"
+    },
+    "tiroide": {
+     "volume": 40500,
+     "cpc": 1.38,
+     "concorrenza": "LOW"
+    },
+    "pressione alta": {
+     "volume": 33100,
+     "cpc": 0.59,
+     "concorrenza": "LOW"
+    },
+    "salute": {
+     "volume": 27100,
+     "cpc": 1.44,
+     "concorrenza": "LOW"
+    },
+    "intestino": {
+     "volume": 27100,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "longevità": {
+     "volume": 22200,
+     "cpc": 1.22,
+     "concorrenza": "MEDIUM"
+    },
+    "mal di testa": {
+     "volume": 14800,
+     "cpc": 1.41,
+     "concorrenza": "LOW"
+    },
+    "menopausa": {
+     "volume": 12100,
+     "cpc": 0.3,
+     "concorrenza": "LOW"
+    },
+    "detox": {
+     "volume": 9900,
+     "cpc": 0.41,
+     "concorrenza": "HIGH"
+    },
+    "benessere": {
+     "volume": 8100,
+     "cpc": 1.58,
+     "concorrenza": "LOW"
+    },
+    "infiammazione": {
+     "volume": 8100,
+     "cpc": 0.65,
+     "concorrenza": "LOW"
+    },
+    "tisane": {
+     "volume": 6600,
+     "cpc": 0.24,
+     "concorrenza": "HIGH"
+    },
+    "microbiota": {
+     "volume": 6600,
+     "cpc": 0.54,
+     "concorrenza": "MEDIUM"
+    },
+    "oli essenziali": {
+     "volume": 5400,
+     "cpc": 0.68,
+     "concorrenza": "HIGH"
+    },
+    "ormoni": {
+     "volume": 5400,
+     "cpc": 0.12,
+     "concorrenza": "LOW"
+    },
+    "sistema immunitario": {
+     "volume": 4400,
+     "cpc": 0.64,
+     "concorrenza": "MEDIUM"
+    },
+    "digestione": {
+     "volume": 2400,
+     "cpc": 0.16,
+     "concorrenza": "MEDIUM"
+    },
+    "erbe": {
+     "volume": 1900,
+     "cpc": 0.39,
+     "concorrenza": "LOW"
+    },
+    "rimedi naturali": {
+     "volume": 1000,
+     "cpc": 0.39,
+     "concorrenza": "LOW"
+    },
+    "invecchiare bene": {
+     "volume": 110,
+     "cpc": 0.12,
+     "concorrenza": "HIGH"
+    }
+   }
+  },
+  "bellezza_cura": {
+   "totale": 338160,
+   "cpc_medio": 0.45,
+   "valore": 153098,
+   "parole": {
+    "unghie": {
+     "volume": 90500,
+     "cpc": 0.16,
+     "concorrenza": "MEDIUM"
+    },
+    "capelli": {
+     "volume": 49500,
+     "cpc": 0.41,
+     "concorrenza": "LOW"
+    },
+    "skincare": {
+     "volume": 33100,
+     "cpc": 0.71,
+     "concorrenza": "HIGH"
+    },
+    "manicure": {
+     "volume": 33100,
+     "cpc": 0.87,
+     "concorrenza": "MEDIUM"
+    },
+    "profumo": {
+     "volume": 33100,
+     "cpc": 0.48,
+     "concorrenza": "HIGH"
+    },
+    "acne": {
+     "volume": 14800,
+     "cpc": 0.38,
+     "concorrenza": "LOW"
+    },
+    "makeup": {
+     "volume": 14800,
+     "cpc": 0.44,
+     "concorrenza": "HIGH"
+    },
+    "capelli ricci": {
+     "volume": 12100,
+     "cpc": 0.21,
+     "concorrenza": "MEDIUM"
+    },
+    "crema viso": {
+     "volume": 12100,
+     "cpc": 0.55,
+     "concorrenza": "HIGH"
+    },
+    "pelle": {
+     "volume": 9900,
+     "cpc": 0.42,
+     "concorrenza": "LOW"
+    },
+    "barba": {
+     "volume": 9900,
+     "cpc": 0.48,
+     "concorrenza": "LOW"
+    },
+    "trucco": {
+     "volume": 8100,
+     "cpc": 0.27,
+     "concorrenza": "MEDIUM"
+    },
+    "bellezza": {
+     "volume": 4400,
+     "cpc": 2.02,
+     "concorrenza": "MEDIUM"
+    },
+    "caduta capelli": {
+     "volume": 2900,
+     "cpc": 0.75,
+     "concorrenza": "HIGH"
+    },
+    "pelle secca": {
+     "volume": 2900,
+     "cpc": 0.6,
+     "concorrenza": "MEDIUM"
+    },
+    "rughe": {
+     "volume": 1900,
+     "cpc": 0.47,
+     "concorrenza": "LOW"
+    },
+    "antiage": {
+     "volume": 1600,
+     "cpc": 1.11,
+     "concorrenza": "HIGH"
+    },
+    "macchie della pelle": {
+     "volume": 1600,
+     "cpc": 0.5,
+     "concorrenza": "LOW"
+    },
+    "pelle grassa": {
+     "volume": 1600,
+     "cpc": 0.79,
+     "concorrenza": "HIGH"
+    },
+    "routine skincare": {
+     "volume": 260,
+     "cpc": 0.66,
+     "concorrenza": "HIGH"
+    }
+   }
+  },
+  "genitori_figli": {
+   "totale": 110370,
+   "cpc_medio": 0.94,
+   "valore": 103346,
+   "parole": {
+    "neonato": {
+     "volume": 40500,
+     "cpc": 0.24,
+     "concorrenza": "LOW"
+    },
+    "genitori": {
+     "volume": 18100,
+     "cpc": 0.16,
+     "concorrenza": "LOW"
+    },
+    "gravidanza": {
+     "volume": 12100,
+     "cpc": 5.27,
+     "concorrenza": "LOW"
+    },
+    "bullismo": {
+     "volume": 12100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "montessori": {
+     "volume": 12100,
+     "cpc": 1.72,
+     "concorrenza": "MEDIUM"
+    },
+    "svezzamento": {
+     "volume": 5400,
+     "cpc": 0.23,
+     "concorrenza": "MEDIUM"
+    },
+    "allattamento": {
+     "volume": 4400,
+     "cpc": 0.7,
+     "concorrenza": "LOW"
+    },
+    "compiti": {
+     "volume": 4400,
+     "cpc": 0.34,
+     "concorrenza": "LOW"
+    },
+    "neonato piange": {
+     "volume": 880,
+     "cpc": 0.37,
+     "concorrenza": "LOW"
+    },
+    "genitori separati": {
+     "volume": 390,
+     "cpc": 0.02,
+     "concorrenza": "LOW"
+    },
+    "figli": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "educare i figli": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "capricci bambini": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "adolescenti": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "bambini che non dormono": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "autostima bambini": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "figli adolescenti": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "scuola": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "smartphone ai bambini": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "giochi per bambini": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  },
+  "animali": {
+   "totale": 1515510,
+   "cpc_medio": 0.38,
+   "valore": 583369,
+   "parole": {
+    "cane": {
+     "volume": 673000,
+     "cpc": 0.47,
+     "concorrenza": "LOW"
+    },
+    "gatto": {
+     "volume": 368000,
+     "cpc": 0.4,
+     "concorrenza": "LOW"
+    },
+    "veterinario": {
+     "volume": 74000,
+     "cpc": 0.25,
+     "concorrenza": "LOW"
+    },
+    "gatti": {
+     "volume": 60500,
+     "cpc": 0.17,
+     "concorrenza": "LOW"
+    },
+    "cani": {
+     "volume": 49500,
+     "cpc": 0.39,
+     "concorrenza": "LOW"
+    },
+    "cucciolo": {
+     "volume": 49500,
+     "cpc": 0.52,
+     "concorrenza": "LOW"
+    },
+    "coniglio": {
+     "volume": 49500,
+     "cpc": 0.04,
+     "concorrenza": "LOW"
+    },
+    "razze di cani": {
+     "volume": 40500,
+     "cpc": 0.58,
+     "concorrenza": "MEDIUM"
+    },
+    "pappagallo": {
+     "volume": 40500,
+     "cpc": 0.04,
+     "concorrenza": "MEDIUM"
+    },
+    "criceto": {
+     "volume": 40500,
+     "cpc": 0.06,
+     "concorrenza": "LOW"
+    },
+    "acquario": {
+     "volume": 33100,
+     "cpc": 0.09,
+     "concorrenza": "HIGH"
+    },
+    "cane che abbaia": {
+     "volume": 14800,
+     "cpc": 0.24,
+     "concorrenza": "LOW"
+    },
+    "toelettatura": {
+     "volume": 14800,
+     "cpc": 0.25,
+     "concorrenza": "HIGH"
+    },
+    "addestramento cane": {
+     "volume": 2400,
+     "cpc": 1.77,
+     "concorrenza": "MEDIUM"
+    },
+    "cane aggressivo": {
+     "volume": 1900,
+     "cpc": 0.15,
+     "concorrenza": "LOW"
+    },
+    "cane al guinzaglio": {
+     "volume": 1300,
+     "cpc": 0.04,
+     "concorrenza": "HIGH"
+    },
+    "comportamento del gatto": {
+     "volume": 720,
+     "cpc": 0.49,
+     "concorrenza": "MEDIUM"
+    },
+    "alimentazione cane": {
+     "volume": 590,
+     "cpc": 1.91,
+     "concorrenza": "HIGH"
+    },
+    "educare un cane": {
+     "volume": 260,
+     "cpc": 0.82,
+     "concorrenza": "MEDIUM"
+    },
+    "gatto che graffia": {
+     "volume": 140,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "casa_organizzazione": {
+   "totale": 266870,
+   "cpc_medio": 0.57,
+   "valore": 152094,
+   "parole": {
+    "piante": {
+     "volume": 74000,
+     "cpc": 0.2,
+     "concorrenza": "MEDIUM"
+    },
+    "arredamento": {
+     "volume": 27100,
+     "cpc": 0.75,
+     "concorrenza": "HIGH"
+    },
+    "pulizie": {
+     "volume": 22200,
+     "cpc": 1.29,
+     "concorrenza": "LOW"
+    },
+    "decluttering": {
+     "volume": 18100,
+     "cpc": 0.45,
+     "concorrenza": "LOW"
+    },
+    "arredare casa": {
+     "volume": 18100,
+     "cpc": 0.54,
+     "concorrenza": "HIGH"
+    },
+    "aceto": {
+     "volume": 14800,
+     "cpc": 0.07,
+     "concorrenza": "MEDIUM"
+    },
+    "bicarbonato": {
+     "volume": 12100,
+     "cpc": 0.06,
+     "concorrenza": "MEDIUM"
+    },
+    "fai da te": {
+     "volume": 12100,
+     "cpc": 0.19,
+     "concorrenza": "LOW"
+    },
+    "orto": {
+     "volume": 12100,
+     "cpc": 0.14,
+     "concorrenza": "LOW"
+    },
+    "piante da appartamento": {
+     "volume": 12100,
+     "cpc": 0.07,
+     "concorrenza": "HIGH"
+    },
+    "bricolage": {
+     "volume": 9900,
+     "cpc": 0.14,
+     "concorrenza": "LOW"
+    },
+    "giardinaggio": {
+     "volume": 8100,
+     "cpc": 0.38,
+     "concorrenza": "MEDIUM"
+    },
+    "ristrutturazione": {
+     "volume": 8100,
+     "cpc": 4.95,
+     "concorrenza": "LOW"
+    },
+    "macchie": {
+     "volume": 6600,
+     "cpc": 0.33,
+     "concorrenza": "LOW"
+    },
+    "risparmio energetico": {
+     "volume": 6600,
+     "cpc": 2.36,
+     "concorrenza": "LOW"
+    },
+    "come pulire": {
+     "volume": 2900,
+     "cpc": 0.2,
+     "concorrenza": "LOW"
+    },
+    "bucato": {
+     "volume": 1300,
+     "cpc": 0.61,
+     "concorrenza": "LOW"
+    },
+    "metodo konmari": {
+     "volume": 480,
+     "cpc": 0.1,
+     "concorrenza": "MEDIUM"
+    },
+    "organizzare casa": {
+     "volume": 170,
+     "cpc": 0.43,
+     "concorrenza": "HIGH"
+    },
+    "piccoli spazi": {
+     "volume": 20,
+     "cpc": 0.13,
+     "concorrenza": "HIGH"
+    }
+   }
+  },
+  "lingue_studio": {
+   "totale": 246230,
+   "cpc_medio": 2.95,
+   "valore": 726891,
+   "parole": {
+    "quiz patente": {
+     "volume": 90500,
+     "cpc": 0.32,
+     "concorrenza": "LOW"
+    },
+    "università": {
+     "volume": 60500,
+     "cpc": 6.22,
+     "concorrenza": "LOW"
+    },
+    "inglese": {
+     "volume": 22200,
+     "cpc": 4.97,
+     "concorrenza": "LOW"
+    },
+    "francese": {
+     "volume": 12100,
+     "cpc": 2.03,
+     "concorrenza": "LOW"
+    },
+    "spagnolo": {
+     "volume": 9900,
+     "cpc": 0.89,
+     "concorrenza": "LOW"
+    },
+    "tedesco": {
+     "volume": 8100,
+     "cpc": 2.47,
+     "concorrenza": "LOW"
+    },
+    "verbi irregolari": {
+     "volume": 6600,
+     "cpc": 0.67,
+     "concorrenza": "LOW"
+    },
+    "maturità": {
+     "volume": 6600,
+     "cpc": 3.06,
+     "concorrenza": "LOW"
+    },
+    "corso di inglese": {
+     "volume": 5400,
+     "cpc": 12.58,
+     "concorrenza": "HIGH"
+    },
+    "imparare l inglese": {
+     "volume": 4400,
+     "cpc": 4.92,
+     "concorrenza": "HIGH"
+    },
+    "studiare": {
+     "volume": 4400,
+     "cpc": 4.24,
+     "concorrenza": "LOW"
+    },
+    "esami": {
+     "volume": 4400,
+     "cpc": 3.24,
+     "concorrenza": "LOW"
+    },
+    "esame patente": {
+     "volume": 3600,
+     "cpc": 0.78,
+     "concorrenza": "LOW"
+    },
+    "grammatica inglese": {
+     "volume": 2900,
+     "cpc": 1.07,
+     "concorrenza": "MEDIUM"
+    },
+    "metodo di studio": {
+     "volume": 2900,
+     "cpc": 1.04,
+     "concorrenza": "MEDIUM"
+    },
+    "memorizzare": {
+     "volume": 1000,
+     "cpc": 0.51,
+     "concorrenza": "LOW"
+    },
+    "inglese gratis": {
+     "volume": 320,
+     "cpc": 1.01,
+     "concorrenza": "MEDIUM"
+    },
+    "test di ingresso": {
+     "volume": 320,
+     "cpc": 2.27,
+     "concorrenza": "LOW"
+    },
+    "imparare una lingua": {
+     "volume": 70,
+     "cpc": 4.34,
+     "concorrenza": "MEDIUM"
+    },
+    "concentrazione nello studio": {
+     "volume": 20,
+     "cpc": 0.3,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "spiritualita": {
+   "totale": 925400,
+   "cpc_medio": 0.6,
+   "valore": 553067,
+   "parole": {
+    "oroscopo": {
+     "volume": 550000,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "segni zodiacali": {
+     "volume": 110000,
+     "cpc": 0.03,
+     "concorrenza": "LOW"
+    },
+    "energia": {
+     "volume": 49500,
+     "cpc": 7.02,
+     "concorrenza": "LOW"
+    },
+    "mindfulness": {
+     "volume": 33100,
+     "cpc": 0.6,
+     "concorrenza": "MEDIUM"
+    },
+    "manifestazione": {
+     "volume": 27100,
+     "cpc": 2.25,
+     "concorrenza": "LOW"
+    },
+    "karma": {
+     "volume": 27100,
+     "cpc": 0.95,
+     "concorrenza": "LOW"
+    },
+    "tarocchi": {
+     "volume": 27100,
+     "cpc": 0.83,
+     "concorrenza": "HIGH"
+    },
+    "chakra": {
+     "volume": 22200,
+     "cpc": 0.08,
+     "concorrenza": "LOW"
+    },
+    "buddismo": {
+     "volume": 14800,
+     "cpc": 0.13,
+     "concorrenza": "LOW"
+    },
+    "visualizzazione": {
+     "volume": 12100,
+     "cpc": 0.04,
+     "concorrenza": "LOW"
+    },
+    "reiki": {
+     "volume": 12100,
+     "cpc": 0.94,
+     "concorrenza": "LOW"
+    },
+    "meditazione": {
+     "volume": 9900,
+     "cpc": 0.74,
+     "concorrenza": "LOW"
+    },
+    "angeli": {
+     "volume": 9900,
+     "cpc": 0.05,
+     "concorrenza": "LOW"
+    },
+    "gratitudine": {
+     "volume": 6600,
+     "cpc": 0.05,
+     "concorrenza": "LOW"
+    },
+    "yoga nidra": {
+     "volume": 5400,
+     "cpc": 0.22,
+     "concorrenza": "LOW"
+    },
+    "numerologia": {
+     "volume": 4400,
+     "cpc": 0.41,
+     "concorrenza": "LOW"
+    },
+    "spiritualità": {
+     "volume": 2400,
+     "cpc": 0.79,
+     "concorrenza": "LOW"
+    },
+    "legge di attrazione": {
+     "volume": 1000,
+     "cpc": 0.41,
+     "concorrenza": "LOW"
+    },
+    "affermazioni positive": {
+     "volume": 590,
+     "cpc": 0.23,
+     "concorrenza": "LOW"
+    },
+    "crescita spirituale": {
+     "volume": 110,
+     "cpc": 0.56,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "comunicazione": {
+   "totale": 106570,
+   "cpc_medio": 2.21,
+   "valore": 235156,
+   "parole": {
+    "comunicazione": {
+     "volume": 27100,
+     "cpc": 1.64,
+     "concorrenza": "LOW"
+    },
+    "empatia": {
+     "volume": 27100,
+     "cpc": 4.13,
+     "concorrenza": "LOW"
+    },
+    "negoziare": {
+     "volume": 12100,
+     "cpc": 3.52,
+     "concorrenza": "LOW"
+    },
+    "carisma": {
+     "volume": 9900,
+     "cpc": 0.72,
+     "concorrenza": "LOW"
+    },
+    "public speaking": {
+     "volume": 5400,
+     "cpc": 2.69,
+     "concorrenza": "MEDIUM"
+    },
+    "comunicazione assertiva": {
+     "volume": 4400,
+     "cpc": 0.81,
+     "concorrenza": "MEDIUM"
+    },
+    "persuasione": {
+     "volume": 4400,
+     "cpc": 0.07,
+     "concorrenza": "LOW"
+    },
+    "conversazione": {
+     "volume": 2900,
+     "cpc": 0.19,
+     "concorrenza": "LOW"
+    },
+    "dizione": {
+     "volume": 2400,
+     "cpc": 2.59,
+     "concorrenza": "LOW"
+    },
+    "ascolto attivo": {
+     "volume": 2400,
+     "cpc": 0.18,
+     "concorrenza": "LOW"
+    },
+    "conflitti": {
+     "volume": 2400,
+     "cpc": 0.04,
+     "concorrenza": "LOW"
+    },
+    "linguaggio del corpo": {
+     "volume": 1900,
+     "cpc": 0.2,
+     "concorrenza": "MEDIUM"
+    },
+    "small talk": {
+     "volume": 1900,
+     "cpc": 0.86,
+     "concorrenza": "LOW"
+    },
+    "convincere": {
+     "volume": 880,
+     "cpc": 0.06,
+     "concorrenza": "LOW"
+    },
+    "intelligenza sociale": {
+     "volume": 480,
+     "cpc": 0.13,
+     "concorrenza": "LOW"
+    },
+    "parlare in pubblico": {
+     "volume": 320,
+     "cpc": 1.99,
+     "concorrenza": "HIGH"
+    },
+    "come farsi rispettare": {
+     "volume": 320,
+     "cpc": 0.17,
+     "concorrenza": "LOW"
+    },
+    "fare amicizia": {
+     "volume": 170,
+     "cpc": 2.66,
+     "concorrenza": "LOW"
+    },
+    "come parlare bene": {
+     "volume": 70,
+     "cpc": 1.44,
+     "concorrenza": "HIGH"
+    },
+    "come litigare bene": {
+     "volume": 30,
+     "cpc": 0.08,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "burocrazia_diritti": {
+   "totale": 11175400,
+   "cpc_medio": 1.27,
+   "valore": 14213811,
+   "parole": {
+    "inps": {
+     "volume": 9140000,
+     "cpc": 1.29,
+     "concorrenza": "LOW"
+    },
+    "pensione": {
+     "volume": 1000000,
+     "cpc": 0.67,
+     "concorrenza": "LOW"
+    },
+    "spid": {
+     "volume": 301000,
+     "cpc": 0.99,
+     "concorrenza": "LOW"
+    },
+    "naspi": {
+     "volume": 165000,
+     "cpc": 2.1,
+     "concorrenza": "LOW"
+    },
+    "assegno unico": {
+     "volume": 110000,
+     "cpc": 0.31,
+     "concorrenza": "LOW"
+    },
+    "eredità": {
+     "volume": 90500,
+     "cpc": 0.99,
+     "concorrenza": "LOW"
+    },
+    "isee": {
+     "volume": 74000,
+     "cpc": 0.78,
+     "concorrenza": "LOW"
+    },
+    "busta paga": {
+     "volume": 74000,
+     "cpc": 2.47,
+     "concorrenza": "LOW"
+    },
+    "partita iva": {
+     "volume": 60500,
+     "cpc": 7.43,
+     "concorrenza": "LOW"
+    },
+    "730": {
+     "volume": 49500,
+     "cpc": 1.59,
+     "concorrenza": "LOW"
+    },
+    "dichiarazione dei redditi": {
+     "volume": 40500,
+     "cpc": 2.76,
+     "concorrenza": "LOW"
+    },
+    "bonus": {
+     "volume": 22200,
+     "cpc": 1.14,
+     "concorrenza": "LOW"
+    },
+    "testamento": {
+     "volume": 22200,
+     "cpc": 1.65,
+     "concorrenza": "LOW"
+    },
+    "forfettario": {
+     "volume": 8100,
+     "cpc": 2.88,
+     "concorrenza": "LOW"
+    },
+    "divorzio": {
+     "volume": 6600,
+     "cpc": 1.4,
+     "concorrenza": "LOW"
+    },
+    "tasse": {
+     "volume": 3600,
+     "cpc": 0.4,
+     "concorrenza": "LOW"
+    },
+    "contratto di affitto": {
+     "volume": 2400,
+     "cpc": 0.68,
+     "concorrenza": "LOW"
+    },
+    "separazione": {
+     "volume": 2400,
+     "cpc": 1.26,
+     "concorrenza": "LOW"
+    },
+    "multe": {
+     "volume": 1600,
+     "cpc": 0.73,
+     "concorrenza": "LOW"
+    },
+    "diritti dei lavoratori": {
+     "volume": 1300,
+     "cpc": 2.12,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "hobby_creativi": {
+   "totale": 849700,
+   "cpc_medio": 0.1,
+   "valore": 85059,
+   "parole": {
+    "disegno": {
+     "volume": 246000,
+     "cpc": 0.02,
+     "concorrenza": "HIGH"
+    },
+    "disegnare": {
+     "volume": 246000,
+     "cpc": 0.02,
+     "concorrenza": "HIGH"
+    },
+    "scacchi": {
+     "volume": 110000,
+     "cpc": 0.15,
+     "concorrenza": "LOW"
+    },
+    "giochi da tavolo": {
+     "volume": 40500,
+     "cpc": 0.08,
+     "concorrenza": "HIGH"
+    },
+    "origami": {
+     "volume": 33100,
+     "cpc": 0.09,
+     "concorrenza": "LOW"
+    },
+    "pianoforte": {
+     "volume": 27100,
+     "cpc": 0.2,
+     "concorrenza": "HIGH"
+    },
+    "chitarra": {
+     "volume": 22200,
+     "cpc": 0.15,
+     "concorrenza": "HIGH"
+    },
+    "fotografia": {
+     "volume": 22200,
+     "cpc": 0.56,
+     "concorrenza": "LOW"
+    },
+    "uncinetto": {
+     "volume": 22200,
+     "cpc": 0.07,
+     "concorrenza": "HIGH"
+    },
+    "ceramica": {
+     "volume": 22200,
+     "cpc": 0.51,
+     "concorrenza": "LOW"
+    },
+    "maglia": {
+     "volume": 14800,
+     "cpc": 0.28,
+     "concorrenza": "MEDIUM"
+    },
+    "lettering": {
+     "volume": 14800,
+     "cpc": 0.02,
+     "concorrenza": "HIGH"
+    },
+    "pittura": {
+     "volume": 8100,
+     "cpc": 0.32,
+     "concorrenza": "LOW"
+    },
+    "calligrafia": {
+     "volume": 5400,
+     "cpc": 0.06,
+     "concorrenza": "MEDIUM"
+    },
+    "acquerello": {
+     "volume": 4400,
+     "cpc": 0.49,
+     "concorrenza": "MEDIUM"
+    },
+    "cucito": {
+     "volume": 4400,
+     "cpc": 0.36,
+     "concorrenza": "LOW"
+    },
+    "scrittura creativa": {
+     "volume": 2400,
+     "cpc": 1.42,
+     "concorrenza": "MEDIUM"
+    },
+    "cantare": {
+     "volume": 1600,
+     "cpc": 0.18,
+     "concorrenza": "LOW"
+    },
+    "scrivere un libro": {
+     "volume": 1300,
+     "cpc": 1.4,
+     "concorrenza": "MEDIUM"
+    },
+    "video editing": {
+     "volume": 1000,
+     "cpc": 1.83,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "viaggi": {
+   "totale": 1390220,
+   "cpc_medio": 0.35,
+   "valore": 493177,
+   "parole": {
+    "campeggio": {
+     "volume": 246000,
+     "cpc": 0.21,
+     "concorrenza": "LOW"
+    },
+    "montagna": {
+     "volume": 201000,
+     "cpc": 0.27,
+     "concorrenza": "LOW"
+    },
+    "camper": {
+     "volume": 165000,
+     "cpc": 0.24,
+     "concorrenza": "MEDIUM"
+    },
+    "new york": {
+     "volume": 165000,
+     "cpc": 0.44,
+     "concorrenza": "LOW"
+    },
+    "giappone": {
+     "volume": 135000,
+     "cpc": 0.38,
+     "concorrenza": "LOW"
+    },
+    "mare": {
+     "volume": 110000,
+     "cpc": 0.13,
+     "concorrenza": "LOW"
+    },
+    "thailandia": {
+     "volume": 90500,
+     "cpc": 0.52,
+     "concorrenza": "LOW"
+    },
+    "weekend": {
+     "volume": 60500,
+     "cpc": 0.73,
+     "concorrenza": "LOW"
+    },
+    "viaggi": {
+     "volume": 49500,
+     "cpc": 1.03,
+     "concorrenza": "LOW"
+    },
+    "valigia": {
+     "volume": 40500,
+     "cpc": 0.32,
+     "concorrenza": "HIGH"
+    },
+    "interrail": {
+     "volume": 33100,
+     "cpc": 0.19,
+     "concorrenza": "LOW"
+    },
+    "trekking": {
+     "volume": 27100,
+     "cpc": 0.3,
+     "concorrenza": "LOW"
+    },
+    "voli economici": {
+     "volume": 22200,
+     "cpc": 0.42,
+     "concorrenza": "MEDIUM"
+    },
+    "vacanze": {
+     "volume": 22200,
+     "cpc": 0.77,
+     "concorrenza": "LOW"
+    },
+    "itinerario": {
+     "volume": 9900,
+     "cpc": 0.78,
+     "concorrenza": "LOW"
+    },
+    "cosa vedere": {
+     "volume": 8100,
+     "cpc": 0.24,
+     "concorrenza": "LOW"
+    },
+    "offerte viaggi": {
+     "volume": 3600,
+     "cpc": 0.69,
+     "concorrenza": "HIGH"
+    },
+    "viaggiare da soli": {
+     "volume": 880,
+     "cpc": 1.41,
+     "concorrenza": "MEDIUM"
+    },
+    "viaggiare low cost": {
+     "volume": 140,
+     "cpc": 0.35,
+     "concorrenza": "MEDIUM"
+    },
+    "viaggiare con bambini": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  },
+  "dipendenze_abitudini": {
+   "totale": 77310,
+   "cpc_medio": 0.56,
+   "valore": 43221,
+   "parole": {
+    "alcol": {
+     "volume": 22200,
+     "cpc": 0.09,
+     "concorrenza": "LOW"
+    },
+    "gioco d azzardo": {
+     "volume": 14800,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "dipendenza": {
+     "volume": 9900,
+     "cpc": 1.74,
+     "concorrenza": "LOW"
+    },
+    "smettere di fumare": {
+     "volume": 8100,
+     "cpc": 0.99,
+     "concorrenza": "HIGH"
+    },
+    "caffeina": {
+     "volume": 6600,
+     "cpc": 0.54,
+     "concorrenza": "LOW"
+    },
+    "nicotina": {
+     "volume": 5400,
+     "cpc": 1.32,
+     "concorrenza": "LOW"
+    },
+    "cerotti nicotina": {
+     "volume": 2900,
+     "cpc": 0.59,
+     "concorrenza": "HIGH"
+    },
+    "astinenza": {
+     "volume": 2400,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "digital detox": {
+     "volume": 1300,
+     "cpc": 0.63,
+     "concorrenza": "LOW"
+    },
+    "cattive abitudini": {
+     "volume": 1000,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "app per smettere di fumare": {
+     "volume": 1000,
+     "cpc": 1.63,
+     "concorrenza": "MEDIUM"
+    },
+    "smettere di bere": {
+     "volume": 590,
+     "cpc": 0.75,
+     "concorrenza": "LOW"
+    },
+    "dipendenza dal telefono": {
+     "volume": 590,
+     "cpc": 0.68,
+     "concorrenza": "LOW"
+    },
+    "ricadute": {
+     "volume": 260,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "dipendenza da cibo": {
+     "volume": 260,
+     "cpc": 1.03,
+     "concorrenza": "MEDIUM"
+    },
+    "dipendenza affettiva cosa fare": {
+     "volume": 10,
+     "cpc": 1.46,
+     "concorrenza": "HIGH"
+    },
+    "sigaretta elettronica": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "dipendenza dai social": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "zuccheri dipendenza": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    },
+    "forza di volontà fumo": {
+     "volume": null,
+     "cpc": null,
+     "concorrenza": null
+    }
+   }
+  }
+ }
+}
