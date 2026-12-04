@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       parole: {description: 'json opzionale {categoria: [parole]}', default: '', type: string}
+      file: {description: 'file json con le categorie candidate (opzionale)', default: '', type: string}
       uscita: {description: 'file di uscita', default: 'strategia/libreria_volumi.json', type: string}
 permissions:
   contents: write
@@ -17,6 +18,7 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           PAROLE: ${{ inputs.parole }}
           USCITA: ${{ inputs.uscita }}
+          FILE: ${{ inputs.file }}
         run: python3 strumenti/libreria_volumi.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
