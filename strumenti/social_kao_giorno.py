@@ -51,6 +51,7 @@ cont = [c for c in sorted(cont, key=lambda x: -x['punteggio']) if c['link'] not 
 cand = [{'link': c['link'], 'dove': c['piattaforma'], 'views': c['views'], 'salvataggi': c.get('salvataggi', 0), 'testo': (c.get('testo') or '')[:400]} for c in cont]
 cat = json.load(urllib.request.urlopen('https://raw.githubusercontent.com/gggweb23-gif/kaopsicologia-sito/main/dati/ebook.json', timeout=60))
 ebook = [{'slug': x['slug'], 'titolo': x['titolo'], 'video': x['video'], 'argomento': x.get('argomento', ''), 'nome': x['nome'], 'link': x['link']} for x in cat]
+cat_t = {x['slug']: x.get('t') or {} for x in cat}
 pose = sorted(os.path.basename(p)[:-4] for p in glob.glob(f'{R}/personaggi/kao/pose_belle/*.png'))   # 4 dic: KAO «bello», mai le pose vecchie
 coda = json.load(open(CODA_F)) if os.path.exists(CODA_F) else []
 recenti = [x.get('gancio', '') for x in coda[-30:]]
@@ -88,7 +89,7 @@ Rispondi SOLO con JSON:
   "scene": ["English prompt 40-70 words, scene 1", "English prompt 40-70 words, scene 2 (different place/moment)"],
   "carosello1": {{"occhiello": "KAO PSICOLOGIA", "titolo1": "max 4 parole", "titolo2": "max 4 parole (corsivo)", "sotto": "max 14 parole: per DOLORE il risultato B che ottieni, per APPROFONDIMENTO cosa scoprirai",
      "consigli": [{{"titolo": "max 5 parole", "evidenza": "max 3 parole che CONTINUANO il titolo (mai ripetute)", "testo": "max 26 parole", "posa": "una di {pose}"}}, x3],
-     "finale1": "max 5 parole sull'ebook", "finale2": "max 6 parole (corsivo)"}},
+     "finale1": "", "finale2": ""}},
   "carosello2": {{...stessa struttura, angolo diverso (es. segnali per riconoscerlo / cosa fare / frasi da dire)...}},
   "reel_parlato": {{"voce": "testo detto da KAO, 45-60 parole, 4 frasi: gancio, due spiegazioni, chiamata all'ebook",
      "scritte": ["MAIUSCOLO max 6 parole per la frase 1", "per la frase 2", "per la frase 3", "SCRIVI \"EBOOK\" NEI COMMENTI"]}},
@@ -289,6 +290,9 @@ for i, (chiave, ora) in enumerate((('carosello1', '09:00'), ('carosello2', '17:0
         elif ev and ev.lower() in c['titolo'].lower():
             c['evidenza'] = ''
         c['posa'] = f"{R}/personaggi/kao/pose_belle/{c['posa']}.png"
+    # 4 dic (Giorgio: «sempre la stessa impostazione»): l'ultima slide e' fissa per tutti i brand: L'EBOOK COMPLETO, titolo dell'ebook, un solo pulsante
+    tt = cat_t.get(eb['slug']) or {}
+    x[chiave]['finale1'] = tt.get('titolo1') or eb['titolo']; x[chiave]['finale2'] = tt.get('titolo2') or ''
     spc = dict(x[chiave], brand='kao', scena=scene[i], copertina=cop, uscita_prefisso=pref, fonti=f'{R}/node_modules/@fontsource')
     json.dump(spc, open(f'{OUT}/spc{i}.json', 'w'), ensure_ascii=False)
     subprocess.run(['python3', f'{R}/strumenti/carosello.py', f'{OUT}/spc{i}.json'], check=True)
