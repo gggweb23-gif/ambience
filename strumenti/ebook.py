@@ -52,6 +52,10 @@ if E('VIDEO_ID') and E('YT_CLIENT_ID'):
 
 
 def claude(prompt, max_tokens=9000):
+    if SOC:   # 4 dic (Giorgio): social e YouTube sono due linee separate, l'ebook social non cita mai video o YouTube
+        prompt = prompt.replace('sul tema del video YouTube', 'sul tema di un contenuto social molto seguito') + (
+            "\nIMPORTANTE: questo ebook nasce da un contenuto social. Nei testi non citare MAI video, YouTube, canali, 'nel video' o 'chi ha visto il video': "
+            "parla solo a chi legge e del tema.")
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
         'model': MODELLO, 'max_tokens': max_tokens, 'messages': [{'role': 'user', 'content': prompt}]}).encode(),
         headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -80,6 +84,7 @@ TIT = E('TITOLO_VIDEO', '')
 # 4 dic 2026 (Giorgio): linea LIBRERIA, un ebook al giorno per ogni brand. BRAND=<cartella in brand/> cambia esperto, ambito, personaggio, colori e testi finali;
 # senza BRAND resta tutto come KAO.
 BR = json.load(open(f"brand/{E('BRAND')}/ebook.json")) if E('BRAND') else {}
+SOC = bool(BR) or (E('SOCIALE') or '').upper() == 'SI'   # 4 dic (Giorgio): ebook della linea social (anche KAO): mai YouTube
 ESP = BR.get('esperto', 'uno psicologo professionista italiano')
 AMB = BR.get('ambito', 'della psicologia')
 LIM = (' ' + BR['limite']) if BR.get('limite') else ''
@@ -388,10 +393,12 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 <p class="piccolo">Questo ebook ha scopo divulgativo e non sostituisce il parere di uno psicologo o di un medico. Se ti riconosci in una sofferenza che dura nel tempo, parlane con un professionista.<br>
 © {time.strftime('%Y')} {html.escape(CAN)}. Tutti i diritti riservati. Vietata la riproduzione e la condivisione del file.</p></section>
 </body></html>"""
-if BR:
-    _c = BR['colori']
+if SOC:
     HTML = HTML.replace(f"<p>Questo libro nasce dal canale YouTube {html.escape(CAN)}: se ti è stato utile, lì trovi ogni giorno un nuovo video su come funziona la nostra mente.</p>",
                         f"<p>Questo ebook nasce dai contenuti di {html.escape(CAN)} su Instagram, Facebook e TikTok: se ti è stato utile, lì trovi ogni giorno nuovi consigli pratici.</p>")
+    HTML = HTML.replace(('<p>' + html.escape(E('LINK_CANALE')) + '</p>') if E('LINK_CANALE') else '\0', '')
+if BR:
+    _c = BR['colori']
     HTML = HTML.replace("Questo ebook ha scopo divulgativo e non sostituisce il parere di uno psicologo o di un medico. Se ti riconosci in una sofferenza che dura nel tempo, parlane con un professionista.", html.escape(BR['nota']))
     for a, b in {'#C2129F': _c['primario'], '#E010C8': _c['primario'], '#ff5ad9': _c['accento'], '#fdf0fa': _c['box'], '#f7efe3': _c['fondo'], '#1f1a17': _c['ink']}.items():
         HTML = HTML.replace(a, b)
@@ -408,6 +415,7 @@ if BR:
     _c = BR['colori']
     for a, b in {'#C0177F': _c['primario'], '#c9a24a': _c['accento'], '#9b7a35': _c['accento2'], '#e3d3a8': _c['tenue'], '#fdfbf7': _c['fondo'], '#1f1a17': _c['ink'], '#ead7ee': _c['box'], '#4a423c': _c['ink']}.items():
         cb = cb.replace(a, b)
+if SOC:
     cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'DAL VIDEO PIÙ AMATO SUI SOCIAL')
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
