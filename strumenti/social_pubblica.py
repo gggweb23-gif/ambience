@@ -16,6 +16,11 @@ REPO = E('GITHUB_REPOSITORY', 'gggweb23-gif/ambience')
 G = 'https://graph.facebook.com/v21.0/'
 SITO = 'kaopsicologia.it'
 HASHTAG = '#psicologia #crescitapersonale #benessere #consapevolezza #emozioni #relazioni #kaopsicologia'
+# 4 dic 2026 (Giorgio): brand LIBRERIA con le stesse regole di KAO; i dati del brand sono in brand/<nome>/social.json
+SB = json.load(open(f'brand/{NOME}/social.json')) if os.path.exists(f'brand/{NOME}/social.json') else {}
+HANDLE = SB.get('handle', 'kaopsicologia')
+HASHTAG = SB.get('hashtag', HASHTAG)
+PAGINA = SB.get('pagina', 'https://' + SITO + '/')
 DOMANDE = ['E tu, ti sei mai ritrovato in questa situazione? Raccontalo qui sotto 👇',
            'Ti riconosci in questo? Scrivi SÌ o NO nei commenti 👇',
            'Quale parte ti ha colpito di più? Dimmelo nei commenti 👇',
@@ -70,13 +75,13 @@ def attendi(cid):
 def didascalia(x=None):
     """3 dic (Giorgio): come su Facebook, niente ripetizione del copy (e' gia' nel video/immagine): subito l'azione, poco testo.
     Su Instagram i link nel testo non sono cliccabili -> link in bio."""
-    return f"📚 Vuoi andare più a fondo? L'ebook di questo video ti aspetta 👉 link in bio @kaopsicologia\n\n{HASHTAG}"
+    return f"📚 Vuoi andare più a fondo? L'ebook di questo video ti aspetta 👉 link in bio @{HANDLE}\n\n{HASHTAG}"
 
 
 def link_ebook(x, fonte='facebook'):
     """Link Gumroad dell'ebook legato al video lungo (strategia/promo_video.json), altrimenti il sito.
     3 dic (Giorgio): ogni link porta la fonte (utm_source) per sapere da dove arrivano gli acquisti."""
-    tag = f'?utm_source={fonte}&utm_medium=social&utm_campaign=kao'
+    tag = f'?utm_source={fonte}&utm_medium=social&utm_campaign={NOME}'
     if x and x.get('ebook'):   # 4 dic: Reel col personaggio, link dell'ebook scritto nella voce di coda
         return x['ebook'] + tag
     try:
@@ -85,7 +90,7 @@ def link_ebook(x, fonte='facebook'):
                 return r['link'] + tag
     except Exception:
         pass
-    return 'https://' + SITO + '/' + tag
+    return PAGINA + tag
 
 
 def fb_carica(tipo, file_url, **fine):
@@ -102,7 +107,8 @@ def testo_fb(x):
     """3 dic (Giorgio): su Facebook il testo PARTE dal link dell'ebook specifico del video (sempre visibile senza aprire il post),
     poi il sito; niente ripetizione del copy, che si legge gia' nel video o nell'immagine."""
     return (f"📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
-            f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}")
+            + (f"\n\n🌐 Tutti gli ebook di {SB['nome']}: {PAGINA}?utm_source=facebook\n\n{HASHTAG}" if SB else
+             f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}"))
 
 
 def correggi_fb():
@@ -168,6 +174,8 @@ POSE_SICURE = ['spiega', 'indica', 'parla', 'dubbio', 'neutro_fronte']
 
 
 def posa(x):
+    if SB:   # brand LIBRERIA: solo le pose approvate del suo personaggio
+        return random.choice([p for p in SB['pose'] if os.path.exists(f'personaggi/{NOME}/pose/{p}.png')])
     t = ((x.get('gancio') or '') + ' ' + (x.get('frase') or '')).lower()
     for rx, scelte in POSE:
         if re.search(rx, t):
@@ -180,6 +188,8 @@ def componi_immagine(x, out):
     dall'altro, banda KAO in fondo. Il lato di KAO cambia da un post all'altro (impaginazione mai identica)."""
     from PIL import Image, ImageDraw, ImageFont
     CREMA, MAG, SCURO = (0xF7, 0xF4, 0xEF), (0xC0, 0x17, 0x7F), (0x24, 0x20, 0x1D)   # brand book KAO: carta, magenta, inchiostro
+    if SB:   # colori del brand book del brand
+        CREMA, MAG, SCURO = (tuple(int(SB[k].lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) for k in ('fondo', 'primario', 'ink'))
     W, H = 1080, 1350
     im = Image.new('RGB', (W, H), CREMA); d = ImageDraw.Draw(im)
     font = 'ctr_test/Anton.ttf'
@@ -220,7 +230,7 @@ def componi_immagine(x, out):
         for r in R2:
             d.text((x0 + (larg - d.textlength(r, font=F2)) / 2, y), r, font=F2, fill=SCURO); y += int(size * 1.2)
     d.rectangle([0, H - 86, W, H], fill=MAG)
-    Fb = ImageFont.truetype(font, 36); t = 'KAO PSICOLOGIA  ·  EBOOK SU KAOPSICOLOGIA.IT'
+    Fb = ImageFont.truetype(font, 36); t = SB.get('banda', 'KAO PSICOLOGIA  ·  EBOOK SU KAOPSICOLOGIA.IT')
     d.text(((W - d.textlength(t, font=Fb)) / 2, H - 70), t, font=Fb, fill=(255, 255, 255))
     im.save(out, quality=93)
     return out

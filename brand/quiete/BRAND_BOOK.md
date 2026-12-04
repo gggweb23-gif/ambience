@@ -24,8 +24,8 @@ QUIETE è un brand editoriale di benessere quotidiano: sonno, energia, routine s
 
 Bruno è il volto del brand: compare **in ogni** Reel, post, copertina, ebook e profilo. Il riferimento di controllo è `quiete-neutro-fronte.png` (personaggi/quiete/pose/).
 
-- Sempre **identico**: bradipo marrone con maschera chiara sul viso, occhi socchiusi e sorriso sereno, pigiama azzurro con stelline bianche, pantofole blu, lunghi artigli chiari e morbidi, contorno nero spesso, stile illustrazione a mano con colori pieni, 2 braccia e 2 mani.
-- **Mai**: più alto o più basso, collo più lungo, testa più grande, viso diverso, vestiti diversi, guance rosse, difetti anatomici, due Bruno nella stessa scena.
+- Sempre **identico**: bradipo marrone con maschera chiara sul viso, occhi socchiusi, sorriso sereno e guance rosate leggere (fanno parte del personaggio), pigiama azzurro con stelline bianche, pantofole blu, lunghi artigli chiari e morbidi, contorno nero spesso, stile illustrazione a mano con colori pieni, 2 braccia e 2 mani.
+- **Mai**: più alto o più basso, collo più lungo, testa più grande, viso diverso, vestiti diversi, difetti anatomici, due Bruno nella stessa scena.
 - Le immagini AI nuove si confrontano sempre con il riferimento; se non è uguale si rifà.
 - Scene **emotive e sempre diverse**, coerenti con il testo: seduto, in ginocchio, che cammina, con altri personaggi; mai sempre la stessa posa.
 - Scegli la posa dall'emozione del tema: abbraccia il cuscino o dorme sereno per i temi positivi, sbadiglia stanco per la stanchezza, guarda il telefono a letto per gli errori, si stira al mattino per l'energia.
