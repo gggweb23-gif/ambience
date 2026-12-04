@@ -196,6 +196,7 @@ if BR:
     STILE = (f"Same character as in the reference image: {BR['personaggio']}. EXACTLY the same design, proportions, head size, colors and outfit as the reference "
              "(never taller, never shorter, never a longer neck, never chibi), thick clean black outlines, same 2D hand-drawn cartoon style as the reference. "
              "Vivid, saturated, warm colors with strong contrast, crisp sharp lines, bright daylight; never washed-out or blurry. Clean and professional book illustration, emotionally strong. "
+             "The WHOLE scene (background, buildings, objects and any other people) is drawn in the same 2D hand-drawn cartoon style with thick black outlines: never photographic, never realistic, no motion blur. "
              "Exactly two arms, two hands, no text, no letters, no watermark. ")
 CTRL = BR.get('controllo', 'bald round head, magenta sweater')
 CTRL_N = ('the ' + BR['controllo']) if BR else 'the bald magenta character'
