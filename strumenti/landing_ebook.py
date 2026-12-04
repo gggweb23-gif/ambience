@@ -121,5 +121,16 @@ for q in (84, 78, 72, 66, 60):   # qualita' piu' alta possibile restando sotto i
     H = base.replace('{{CORPO}}', corpo(img)).replace('{{PREZZO}}', '9,99 €')
     if len(H) < 480000:
         break
+# 4 dic 2026 (Giorgio): brand LIBRERIA (env BRAND=<cartella in brand/>): nome, personaggio e colori del suo brand book
+import os
+if os.environ.get('BRAND'):
+    _b = json.load(open(f"brand/{os.environ['BRAND']}/ebook.json")); _c = _b['colori']
+    _chiaro = lambda h, f=.45: '#%02x%02x%02x' % tuple(int(int(h.lstrip('#')[i:i + 2], 16) + (255 - int(h.lstrip('#')[i:i + 2], 16)) * f) for i in (0, 2, 4))
+    for _a, _z in {'KAO Psicologia · ': _b['nome'] + ' · ', "È l'approfondimento del video di KAO Psicologia": f"Nasce dal contenuto più amato di {_b['nome']} sui social",
+                   'Capitolo illustrato con KAO': f"Capitolo illustrato con {_b['nome']}", 'Capitoli illustrati con KAO': f"Capitoli illustrati con {_b['nome']}",
+                   '--bg2:#f7f4ef': '--bg2:' + _c['fondo'], '--acc:#c0177f': '--acc:' + _c['primario'], '--acc2:#9e1268': '--acc2:' + _c['scuro'],
+                   '--gold:#b8892f': '--gold:' + _c['accento2'], '--acc:#ef4fa8': '--acc:' + _chiaro(_c['primario']), '--acc2:#ff74bb': '--acc2:' + _chiaro(_c['primario'], .6),
+                   '--gold:#d9ad55': '--gold:' + _c['accento']}.items():
+        H = H.replace(_a, _z)
 open(OUT, 'w').write(H)
 print('landing', OUT, len(H), 'caratteri | qualita', q, '| pagine', indice, illustrata, esercizio, capitolo)
