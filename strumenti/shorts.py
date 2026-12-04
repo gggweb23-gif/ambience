@@ -450,6 +450,8 @@ def social_accoda(cfg, fatti, riga, quando):
         voce = {'tipo': tipo, 'gancio': x.get('gancio', ''), 'titolo': x.get('titolo', ''), 'frase': x.get('frase', ''),
                 'video_lungo': str(riga.get('youtube_video_id') or '').strip(), 'tema': str(riga.get('titolo_italiano') or riga.get('titolo_originale') or ''),
                 'dopo': q.strftime('%Y-%m-%d %H:%M'), 'ig': '', 'fb': ''}
+        if tipo == 'immagine' and q.hour >= 17:   # 4 dic: i post immagine escono alle 09:00 e alle 17:00 (i Reel 13:00 e 20:00 sono col personaggio)
+            voce['dopo'] = q.strftime('%Y-%m-%d') + ' 17:00'
         if tipo == 'immagine' and SORGENTE:
             nomef = f'{nome}_{ora}_{k}.jpg'; dest = os.path.join(LAV, nomef)
             t = x['a'] + (x['b'] - x['a']) * 0.35
