@@ -1,0 +1,19 @@
+name: Genera immagini di prova
+on:
+  workflow_dispatch:
+    inputs:
+      lavori: {description: 'JSON [{nome, prompt, ar, rif}]', required: true, type: string}
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: strumenti}
+      - run: python3 strumenti/genera_immagini.py
+        env:
+          LAVORI: ${{ inputs.lavori }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          GH_TOKEN: ${{ github.token }}
