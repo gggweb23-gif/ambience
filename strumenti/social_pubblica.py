@@ -361,6 +361,7 @@ def risposte():
     fatte = set(json.load(open(fatte_f))) if os.path.exists(fatte_f) else set()
     cl = anthropic.Anthropic()
     io = api(C['ig_id'], fields='username').get('username')
+    coda_tutta = json.load(open(f'social/coda_{NOME}.json')) if os.path.exists(f'social/coda_{NOME}.json') else []
     n = 0
     for m in api(f"{C['ig_id']}/media", fields='id,caption', limit=10).get('data', []):
         for cm in api(f"{m['id']}/comments", fields='id,text,username,replies{username}', limit=50).get('data', []):
@@ -369,10 +370,23 @@ def risposte():
             testo = cm.get('text', '').strip()
             if not testo:
                 continue
+            if re.search(r'\bebook\b', testo.lower()):   # 4 dic (Giorgio): chi scrive EBOOK riceve subito il link diretto in privato (un clic in meno)
+                voce = next((v for v in coda_tutta if v.get('ig') == m['id']), {})
+                link = link_ebook(voce, 'instagram')
+                try:
+                    req = urllib.request.Request(G + f"{C['ig_id']}/messages?access_token={TK}", method='POST', headers={'Content-Type': 'application/json'},
+                                                 data=json.dumps({'recipient': {'comment_id': cm['id']}, 'message': {'text':
+                                                 f"Ciao! 📚 Ecco l'ebook di cui parliamo nel post 👉 {link}\nBuona lettura!"}}).encode())
+                    urllib.request.urlopen(req, timeout=60).read()
+                    api(f"{cm['id']}/replies", 'POST', message='Ti ho mandato il link in privato 📚 controlla i messaggi 👉')
+                    fatte.add(cm['id']); n += 1; log('  link ebook in privato a', cm.get('username'))
+                except Exception as e:
+                    log('  messaggio privato non riuscito:', str(e)[:200])
+                continue
             r = cl.messages.create(model='claude-haiku-4-5-20251001', max_tokens=150, messages=[{'role': 'user', 'content':
                 'Sei KAO, la pagina Instagram di psicologia divulgativa "KAO Psicologia". Rispondi in italiano a questo commento sotto un nostro Reel, '
                 'in modo caldo, breve (max 2 frasi), dando del tu, senza diagnosi né consigli medici, al massimo 1 emoji. '
-                'Se ha senso, invita con naturalezza ad approfondire con l\'ebook dal link in bio. Se il commento è offensivo o spam rispondi solo SALTA.\n\n'
+                'Se ha senso, invita con naturalezza a scrivere EBOOK nei commenti per ricevere il link in privato. Se il commento è offensivo o spam rispondi solo SALTA.\n\n'
                 f"Post: {(m.get('caption') or '')[:300]}\nCommento di @{cm.get('username')}: {testo}"}])
             risp = r.content[0].text.strip()
             fatte.add(cm['id'])
