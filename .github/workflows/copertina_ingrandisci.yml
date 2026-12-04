@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q pillow
       - env:
           VIDEO_ID: ${{ inputs.video }}
           FRASE: ${{ inputs.frase }}
