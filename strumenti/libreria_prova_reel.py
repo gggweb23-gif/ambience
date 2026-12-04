@@ -58,6 +58,24 @@ def voce_italiana(cfg):
     return v['voice_id']
 
 
+def difetti_video(f):
+    """Claude Haiku guarda 8 fotogrammi: mani/dita deformi, braccia in piu', volto che si deforma = difetto."""
+    os.makedirs('gen/fr', exist_ok=True)
+    for g in os.listdir('gen/fr'): os.remove('gen/fr/' + g)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-vf', 'fps=1.5,scale=360:-1', '-frames:v', '8', 'gen/fr/%02d.jpg'], check=True)
+    imgs = [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(open('gen/fr/' + g, 'rb').read()).decode()}}
+            for g in sorted(os.listdir('gen/fr'))]
+    try:
+        j = rq('https://api.anthropic.com/v1/messages', {'model': 'claude-haiku-4-5-20251001', 'max_tokens': 120, 'messages': [{'role': 'user', 'content': imgs + [
+            {'type': 'text', 'text': 'Frames of one short talking-character video. Answer DIFETTO: <reason> if ANY frame shows deformed, twisted or melted hands, '
+             'wrong number of fingers, extra arms, a distorted face or broken anatomy; otherwise answer OK.'}]}]},
+            h={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+        r = ''.join(c.get('text', '') for c in j['content']).strip()
+        return '' if r.upper().startswith('OK') else r
+    except Exception as e:
+        print('controllo video non riuscito', str(e)[:80]); return ''
+
+
 def fonte(x):
     return x if x.startswith('http') else url.get(x) or REL + x + '.jpg'
 
@@ -92,9 +110,18 @@ for x in LAV:
         if x.get('da') is not None:   # solo un pezzo della voce (es. gancio e chiamata finale): si paga solo quel pezzo
             pz = f"gen/{n}_voce.mp3"; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(x['da']), '-to', str(x['a']), '-i', a, pz], check=True)
             a, dur = pz, x['a'] - x['da']
-        res = fal('fal-ai/kling-video/ai-avatar/v2/standard', {'image_url': fonte(x['immagine']), 'audio_url': data_uri(a, 'audio/mpeg'),
-                                                               'prompt': x.get('prompt', 'natural expressive talking, friendly, subtle head and hand movements')})
-        f = f'gen/{n}.mp4'; urllib.request.urlretrieve(res['video']['url'], f); url[n] = carica(f); spesa.append([n, 'kling ai-avatar v2 standard', round(.0562 * dur, 2)])
+        # 4 dic (Giorgio: «la mano stortissima non va bene»): niente gesti delle mani nel prompt + controllo dei fotogrammi, se c'e' un difetto si rifa' (max 2 volte)
+        for prova in range(2):
+            res = fal('fal-ai/kling-video/ai-avatar/v2/standard', {'image_url': fonte(x['immagine']), 'audio_url': data_uri(a, 'audio/mpeg'),
+                      'prompt': x.get('prompt', 'talking naturally to camera, precise lip sync, subtle head movements') + '. Hands stay still and out of frame, no hand gestures, no extra fingers.'})
+            f = f'gen/{n}.mp4'; urllib.request.urlretrieve(res['video']['url'], f); spesa.append([n, 'kling ai-avatar v2 standard', round(.0562 * dur, 2)])
+            d = difetti_video(f)
+            if not d:
+                break
+            print('  avatar scartato:', d[:150], flush=True)
+        else:
+            raise SystemExit(f'{n}: difetti anche al secondo tentativo, non lo uso')
+        url[n] = carica(f)
     print('fatto', n, flush=True)
 for s in spesa: print('  ', s)
 print(f'SPESA fal {sum(s[2] for s in spesa):.2f} $ (+ caratteri ElevenLabs {sum(s[3] for s in spesa if len(s) > 3)})')
