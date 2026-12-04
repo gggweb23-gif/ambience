@@ -115,7 +115,7 @@ RIF_B64 = base64.b64encode(open(f'{R}/kao_copertine/riferimento_kao.jpg', 'rb').
 STILE = ("Same character as in the reference image: KAO, bald round-headed cartoon man with peach skin, simple face with small black oval eyes, magenta long-sleeve sweater, "
          "black trousers, EXACTLY the same proportions as the reference (never taller, never shorter, SHORT neck, same head size, never chibi), thick clean black outlines, "
          "same polished 2D cartoon style as the reference with soft shading. The WHOLE scene is drawn in the same 2D cartoon style. Vivid, warm, saturated colors, crisp lines, "
-         "beautiful and emotional, high quality illustration. KAO appears only once. Exactly two arms, two hands, no text, no letters, no watermark. Scene: ")
+         "beautiful and emotional, high quality illustration. KAO appears only once. Exactly two arms, two hands. ABSOLUTELY NO text, words or letters anywhere (not on balloons, signs, books, screens, mugs or clothes), no watermark. Vertical composition: KAO and the main action in the CENTRE of the frame, head fully visible with space above it. Scene: ")
 
 
 def difetti(f):
@@ -127,7 +127,7 @@ def difetti(f):
             {'type': 'text', 'text': 'Image 1 is the reference of the character KAO (bald round head, peach skin, magenta sweater, black trousers). Image 2 is a new 2D cartoon illustration '
              'where KAO may be shown in any pose, size, framing or angle, also partly (e.g. from the waist up) and with other people. '
              'Your reply must be ONE line: either OK, or DIFETTO: <reason>. DIFETTO only for: 0) no bald magenta-sweater character at all; 1) KAO drawn more than once; '
-             '2) readable text or letters anywhere; 3) body without head, extra/missing arms, hands, legs, deformed faces or objects; '
+             '2) ANY readable word, letter or writing anywhere, even small (balloons, signs, books, mugs); 3) body without head, extra/missing arms, hands, legs, deformed faces or objects; '
              '4) KAO off model (long neck, stretched body). Pose, framing and size in the scene are free.'}]}]}).encode(),
         headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     try:
@@ -140,7 +140,7 @@ def difetti(f):
 
 def scena(prompt, nome):
     for k in range(3):
-        r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [RIF], 'aspect_ratio': '4:5', 'resolution': '2K', 'output_format': 'jpeg', 'num_images': 1})
+        r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [RIF], 'aspect_ratio': '9:16', 'resolution': '2K', 'output_format': 'jpeg', 'num_images': 1})
         f = f'{OUT}/{nome}.jpg'; urllib.request.urlretrieve(r['images'][0]['url'], f); spesa.append(['scena', 0.12])
         d = difetti(f)
         if not d:

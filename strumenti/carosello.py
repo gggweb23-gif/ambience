@@ -31,7 +31,7 @@ def crea(sp):
 .dots{{position:absolute;bottom:70px;left:0;right:0;display:flex;gap:14px;justify-content:center}}.dots i{{width:14px;height:14px;border-radius:50%;background:{TEN}}}.dots i.on{{background:{P}}}"""
     dots = lambda n: '<div class="dots">' + ''.join(f'<i class="{"on" if k == n else ""}"></i>' for k in range(5)) + '</div>'
     q = lambda t: e(t).replace('«', '“').replace('»', '”')   # Anton non ha « »
-    pag = [f"""<style>{base}.img{{position:absolute;left:0;right:0;top:0;height:760px;background:url('file://{sp['scena']}') center 45%/cover}}
+    pag = [f"""<style>{base}.img{{position:absolute;left:0;right:0;top:0;height:760px;background:url('file://{sp['scena']}') center 40%/cover}}
 .img:after{{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(0,0,0,0),{FO})}}
 .txt{{position:absolute;top:735px;left:90px;right:90px;text-align:center}}h1{{font:700 84px/1.05 PF;margin:22px 0 26px}}h1 i{{font-weight:400;color:{P}}}
 .sub{{font:400 32px/1.45 MS;color:{INK};opacity:.8}}.sc{{display:inline-block;margin-top:34px;background:{P};color:#fff;font:600 26px MS;letter-spacing:3px;padding:16px 34px;border-radius:999px}}</style>
