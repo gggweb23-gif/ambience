@@ -8,7 +8,7 @@ on:
       num: {description: "numero illustrazione (1, 2, 3 o copertina)", default: "", type: string}
       lavori: {description: "JSON [{num, prompt}] per piu immagini insieme", default: "", type: string}
       prompt: {description: "scena in inglese", default: "", type: string}
-      rif: {description: 'immagine di riferimento del personaggio', default: 'kao_copertine/piatto_prova/M5HBE6OfdlI.jpg', type: string}
+      rif: {description: 'immagine di riferimento del personaggio', default: 'kao_copertine/riferimento_kao.jpg', type: string}
 permissions:
   contents: write
 jobs:
