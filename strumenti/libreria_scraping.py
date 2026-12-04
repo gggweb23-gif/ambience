@@ -16,7 +16,7 @@ Env: APIFY_TOKEN, ANTHROPIC_API_KEY, YT_CLIENT_ID/SECRET/REFRESH_TOKEN_KAO, BRAN
 import datetime as dt, json, os, re, time, urllib.parse, urllib.request
 
 E = os.environ.get
-TOK = E('APIFY_TOKEN', '')
+TOK = (E('APIFY_TOKEN') or '').strip()   # 4 dic: il token incollato puo' avere uno spazio o un a capo finale
 BRANDS = [b.strip() for b in (E('BRAND') or 'kao').split(',') if b.strip()]
 GIORNI = int(E('GIORNI') or 90)
 N_TAG = int(E('PER_HASHTAG') or 50)
@@ -118,7 +118,7 @@ def youtube(query):
         print('  YouTube non disponibile', str(e)[:80]); return []
     yt = lambda p, **q: json.load(urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/youtube/v3/' + p + '?' + urllib.parse.urlencode(q),
                                                                                   headers={'Authorization': 'Bearer ' + tk}), timeout=60))
-    dopo = (dt.datetime.utcnow() - dt.timedelta(days=GIORNI)).strftime('%Y-%m-%dT%H:%M:%SZ'); out = []
+    dopo = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=GIORNI)).strftime('%Y-%m-%dT%H:%M:%SZ'); out = []
     for q in query:
         try:
             ids = [i['id']['videoId'] for i in yt('search', part='id', q=q + ' #shorts', type='video', videoDuration='short', order='viewCount',
