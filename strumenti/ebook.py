@@ -210,6 +210,7 @@ def difetti(file):
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
                 {'type': 'text', 'text': f'Image 1 is the reference of the channel character ({CTRL}). Image 2 is a new cartoon book illustration. '
                  'Strict quality check of image 2. Check IN THIS ORDER and answer DIFETTO: <short reason> at the first problem, otherwise OK. '
+                 f'0) Is {CTRL_N} clearly present in image 2, drawn in the same 2D cartoon style with thick black outlines as image 1? (character missing, or a realistic / painted / different drawing style = DIFETTO) '
                  f'1) Is {CTRL_N} drawn MORE THAN ONCE in image 2? (two or more of them = DIFETTO) '
                  '2) Any readable text, letters, words or titles anywhere (book covers, signs, screens, labels)? = DIFETTO '
                  '3) A body without head, a floating or detached head, extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects = DIFETTO '
@@ -317,6 +318,8 @@ P['titolo'] = P['titolo'] if E('TITOLO_EBOOK') else P['titolo'][:1] + ' '.join(w
 _t = P['titolo'].split(',', 1) if ',' in P['titolo'] else P['titolo'].rsplit(' ', 2)[0:1] + [' '.join(P['titolo'].split()[-2:])] if len(P['titolo'].split()) > 3 else [P['titolo']]
 N_CAP = len(P['capitoli'])   # 1 dic (Giorgio): capitoli ed esercizi sempre in evidenza in copertina
 def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola solo se c'e' davvero
+    if '|' in t:   # 4 dic: punto di a capo scelto a mano (es. «Il metodo|delle 3 buste»)
+        a, b = t.split('|', 1); return html.escape(a.strip()) + '<br><i>' + html.escape(b.strip()) + '</i>'
     if '«' in t and t.index('«') > 3:
         i = t.index('«'); return html.escape(t[:i].strip()) + '<br><i>' + html.escape(t[i:].strip()) + '</i>'
     if ',' in t:
@@ -329,6 +332,7 @@ def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola
     w = t.split()
     return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>' if len(w) > 3 else html.escape(t)
 TIT_COP = _divid(P['titolo'])
+P['titolo'] = P['titolo'].replace('|', ' ').replace('  ', ' ')
 PERCORSO = ("<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai la sua riflessione.</li>\n"
             "<li><b>Giorni 8-14:</b> segui il piano di 7 giorni in fondo al libro, una piccola attività al giorno.</li>\n"
             "<li><b>Dopo 2 settimane:</b> rileggi i tuoi appunti: guarda quante cose hai scoperto di te.</li>\n"

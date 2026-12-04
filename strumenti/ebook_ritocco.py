@@ -16,6 +16,10 @@ for nome in ('def fal(', 'def difetti(', 'def immagine('):
     exec('\n'.join(righe[:k]), globals())
 i = src.index('STILE = (E('); j = src.index('\n', src.index("+ ' Exactly two arms", i))
 exec(src[i:j], globals())
+# 4 dic: brand LIBRERIA (BRAND=<cartella in brand/>): stesso personaggio, stile e controllo dell'ebook di quel brand
+BR = json.load(open(f"brand/{E('BRAND')}/ebook.json")) if E('BRAND') else {}
+i = src.index('if BR:\n    STILE'); j = src.index('def difetti(', i)
+exec(src[i:j], globals())
 rif = 'data:image/jpeg;base64,' + base64.b64encode(open(E('RIF'), 'rb').read()).decode()
 RIF_KAO = base64.b64encode(open(E('RIF'), 'rb').read()).decode()
 # 3 dic: NUM = 1, 2, 3 oppure copertina; per piu' immagini insieme LAVORI = JSON [{"num": "copertina", "prompt": "..."}, ...]

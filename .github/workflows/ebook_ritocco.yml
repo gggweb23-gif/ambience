@@ -9,6 +9,7 @@ on:
       lavori: {description: "JSON [{num, prompt}] per piu immagini insieme", default: "", type: string}
       prompt: {description: "scena in inglese", default: "", type: string}
       rif: {description: 'immagine di riferimento del personaggio', default: 'kao_copertine/riferimento_kao.jpg', type: string}
+      brand: {description: 'brand LIBRERIA (cartella in brand/), vuoto = KAO', default: '', type: string}
 permissions:
   contents: write
 jobs:
@@ -30,6 +31,7 @@ jobs:
           LAVORI: ${{ inputs.lavori }}
           TENTATIVI: "1"
           RIF: ${{ inputs.rif }}
+          BRAND: ${{ inputs.brand }}
         run: python3 strumenti/ebook_ritocco.py
       - run: |
           cd /tmp/ebook && tar cf /tmp/out.tar . ; cd - >/dev/null
