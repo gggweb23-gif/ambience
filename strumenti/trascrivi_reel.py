@@ -2,15 +2,18 @@
 """TRASCRIZIONE DEI REEL VIRALI (4 dic 2026, Giorgio: «quando ci sono reel parlati, copiamoli esattamente con la voce in italiano»).
 Per ogni link (Instagram o TikTok) prende il video con Apify (pochi centesimi), lo scarica e lo trascrive con faster-whisper sul runner (gratis).
 Env: LINK (separati da virgola), APIFY_TOKEN. Scrive strategia/trascrizioni/<id>.json (testo, lingua, durata, segmenti con i tempi)."""
-import json, os, re, subprocess, urllib.request
+import json, os, re, subprocess, urllib.error, urllib.request
 E = os.environ.get
 TOK = (E('APIFY_TOKEN') or '').strip()
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f'{R}/strategia/trascrizioni'; os.makedirs(OUT, exist_ok=True)
 
 
-def apify(actor, inp, maxusd=0.05):
+def apify(actor, inp, maxusd=0.3):
     u = f'https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?token={TOK}&maxTotalChargeUsd={maxusd}'
-    return json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'Content-Type': 'application/json'}), timeout=300))
+    try:
+        return json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'Content-Type': 'application/json'}), timeout=300))
+    except urllib.error.HTTPError as e:
+        print('APIFY ERRORE', e.code, e.read()[:600]); raise
 
 
 from faster_whisper import WhisperModel
