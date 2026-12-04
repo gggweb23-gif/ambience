@@ -68,6 +68,12 @@ EBOOK GIA' PRONTI (non se ne creano di nuovi: scegli il PIU' AFFINE al tema, que
 GANCI GIA' USATI DI RECENTE (non ripeterli): {json.dumps(recenti, ensure_ascii=False)}
 
 Scegli UN SOLO contenuto virale, il piu' virale in tema amore, coppia, relazioni, famiglia, autostima, emozioni (scarta comicita', meme, AI, lutto, fuori tema).
+PRIMA DI SCRIVERE capisci (4 dic, Giorgio):
+- il CUORE del contenuto virale: perche' ha funzionato, quale emozione o bisogno ha toccato (e' li' che ci concentriamo);
+- il TIPO: DOLORE (la persona vuole passare da un punto A che fa male a un punto B: titoli e sottotitoli parlano al suo dolore e promettono il risultato B,
+  l'ebook e' cio' che la aiuta a fare il viaggio da A a B) oppure APPROFONDIMENTO (non c'e' nulla da risolvere, es. chi ama i gatti: si spiega PERCHE' succede,
+  con curiosita', mai inventare un dolore). Serve finezza: scegli il tipo giusto e usa le parole giuste per quel tipo.
+Ogni titolo deve colpire e far capire subito di cosa parliamo e cosa ci guadagna chi legge.
 Domani KAO ne parla 4 volte, ogni volta con un angolo diverso (mai ripetere le stesse frasi). Regole (brand book):
 - tu al lettore, frasi brevi, parole semplici, positivo e incuriosente, mai colpevolizzante, niente diagnosi; mai «problema», «manuale», «guida»;
 - ganci forti e specifici, numeri quando possibile; niente punto finale nei titoli; niente emoji nei testi delle immagini;
@@ -76,9 +82,11 @@ Domani KAO ne parla 4 volte, ogni volta con un angolo diverso (mai ripetere le s
 - i testi da dire a voce: naturali, caldi, da psicologo che parla a un amico, si chiudono SEMPRE con «Scrivi EBOOK nei commenti e ti mando il link».
 
 Rispondi SOLO con JSON:
-{{"fonte": "link del contenuto virale scelto", "tema": "il tema in 6-10 parole", "ebook_slug": "slug dell'ebook piu' affine",
+{{"fonte": "link del contenuto virale scelto", "perche_virale": "1 frase: il cuore del contenuto e perche' ha funzionato", "tipo": "DOLORE oppure APPROFONDIMENTO",
+  "punto_A": "come si sente/cosa vive oggi chi legge (solo se DOLORE)", "punto_B": "il risultato che vuole (DOLORE) o la scoperta che fara' (APPROFONDIMENTO)",
+  "tema": "il tema in 6-10 parole", "ebook_slug": "slug dell'ebook piu' affine (quello che aiuta davvero ad arrivare al punto B)",
   "scene": ["English prompt 40-70 words, scene 1", "English prompt 40-70 words, scene 2 (different place/moment)"],
-  "carosello1": {{"occhiello": "KAO PSICOLOGIA", "titolo1": "max 4 parole", "titolo2": "max 4 parole (corsivo)", "sotto": "max 14 parole",
+  "carosello1": {{"occhiello": "KAO PSICOLOGIA", "titolo1": "max 4 parole", "titolo2": "max 4 parole (corsivo)", "sotto": "max 14 parole: per DOLORE il risultato B che ottieni, per APPROFONDIMENTO cosa scoprirai",
      "consigli": [{{"titolo": "max 5 parole", "evidenza": "max 3 parole che CONTINUANO il titolo (mai ripetute)", "testo": "max 26 parole", "posa": "una di {pose}"}}, x3],
      "finale1": "max 5 parole sull'ebook", "finale2": "max 6 parole (corsivo)"}},
   "carosello2": {{...stessa struttura, angolo diverso (es. segnali per riconoscerlo / cosa fare / frasi da dire)...}},
@@ -96,7 +104,7 @@ for prova in range(3):   # se il JSON arriva rotto si richiede (mai pubblicare a
         log('JSON non valido, riprovo', str(e)[:80])
 else:
     sys.exit('testi non validi dopo 3 tentativi')
-log('TEMA:', x['tema'], '| fonte', x['fonte'], '| ebook', x['ebook_slug'])
+log('TEMA:', x['tema'], '| tipo', x.get('tipo'), '| cuore:', x.get('perche_virale'), '| A:', x.get('punto_A'), '| B:', x.get('punto_B'), '| fonte', x['fonte'], '| ebook', x['ebook_slug'])
 
 # ---------------------------------------------------------------- 2) scene (KAO identico, controllo difetti)
 RIF = 'https://raw.githubusercontent.com/gggweb23-gif/ambience/main/personaggi/kao/rif_bello.jpg'
@@ -192,21 +200,31 @@ def reel_parlato(rp, scene, cop, uscita):
     frasi = [f.strip() for f in re.split(r'(?<=[.!?])\s+', rp['voce']) if f.strip()]
     t0 = [inizio(car, ts, f) or 0 for f in frasi] + [dur]
     fine = dur + 2.5; meta = (t0[2] if len(t0) > 3 else dur / 2)
-    clips = [clip(sc, f'clip{i}', 'gentle natural movement of the characters, subtle camera push in, warm light, smooth 2D cartoon animation') for i, sc in enumerate(scene)]
+    # 4 dic (Giorgio: «immagini che si fermano, frame che si ripetono»): mai loop, mai fermo immagine. Si fanno tante clip DIVERSE quante servono
+    # (ognuna ~5 s, rallentata al massimo fino al 70% per riempire il suo pezzo), alternando le due scene con movimenti diversi.
+    movimenti = ['the characters move naturally and expressively, slow camera push in, warm light, smooth 2D cartoon animation',
+                 'gentle camera pan across the scene, characters gesture and react, smooth 2D cartoon animation',
+                 'slow camera pull back revealing the scene, characters smile and interact, smooth 2D cartoon animation',
+                 'close-up feeling, subtle head and hand movements, soft light changes, smooth 2D cartoon animation']
+    n_cl = max(2, min(4, -(-int(dur * 10) // 55)))   # una clip ogni ~5,5 s di voce
+    pezzo = dur / n_cl
     inp, fl = [], []
-    for i, (sc, cl) in enumerate(zip(scene, clips)):
-        d = (meta if i == 0 else dur - meta)
+    for i in range(n_cl):
+        sc = scene[i % len(scene)]; cl = clip(sc, f'clip{i}', movimenti[i % len(movimenti)])
         if cl:
-            inp += ['-stream_loop', '-1', '-i', cl]; fl.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,trim=0:{d:.2f},setpts=PTS-STARTPTS[v{i}]")
-        else:
-            inp += ['-loop', '1', '-t', f'{d:.2f}', '-i', sc]; fl.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30[v{i}]")
+            lento = min(1 / 0.7, max(1.0, pezzo / 5.0))
+            inp += ['-i', cl]; fl.append(f"[{i}:v]setpts=PTS*{lento:.3f},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,"
+                                         f"tpad=stop_mode=clone:stop_duration=1,trim=0:{pezzo:.2f},setpts=PTS-STARTPTS[v{i}]")
+        else:   # riserva: l'immagine con un lento zoom (mai ferma)
+            inp += ['-loop', '1', '-t', f'{pezzo:.2f}', '-i', sc]
+            fl.append(f"[{i}:v]scale=1188:2112:force_original_aspect_ratio=increase,crop=1188:2112,zoompan=z='1+0.0008*on':d=1:s=1080x1920:fps=30,setsar=1[v{i}]")
     inp += ['-loop', '1', '-t', '2.5', '-i', cop, '-i', mp3, '-i', random.choice(MUS)]
-    fl.append("[2:v]scale=-2:1250,pad=1080:1920:(ow-iw)/2:140:color=0xF7F4EF,fps=30,setsar=1[v2]")
-    fl.append('[v0][v1][v2]concat=n=3:v=1:a=0[vc]')
+    fl.append(f"[{n_cl}:v]scale=-2:1250,pad=1080:1920:(ow-iw)/2:140:color=0xF7F4EF,fps=30,setsar=1[v{n_cl}]")
+    fl.append(''.join(f'[v{i}]' for i in range(n_cl + 1)) + f'concat=n={n_cl + 1}:v=1:a=0[vc]')
     sc_ = [scritta(rp['scritte'][k].replace('|', ' ') if k < 3 else 'SCRIVI "EBOOK"|NEI COMMENTI', t0[min(k, len(t0) - 2)], (t0[k + 1] if k < 3 and k + 1 < len(t0) else fine),
                    y=300 if k < 3 else 1480) for k in range(4)]
     fl.append('[vc]' + ','.join(sc_) + ',' + banda(fine) + ',format=yuv420p[v]')
-    fl.append(f'[3:a]apad[vo];[4:a]atrim=0:{fine:.2f},volume=0.08,afade=t=out:st={fine - 1.5:.2f}:d=1.5[mu];[vo][mu]amix=inputs=2:duration=first:normalize=0[a]')
+    fl.append(f'[{n_cl + 1}:a]apad[vo];[{n_cl + 2}:a]atrim=0:{fine:.2f},volume=0.08,afade=t=out:st={fine - 1.5:.2f}:d=1.5[mu];[vo][mu]amix=inputs=2:duration=first:normalize=0[a]')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fl), '-map', '[v]', '-map', '[a]', '-t', f'{fine:.2f}',
                     '-c:v', 'libx264', '-crf', '19', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', uscita], check=True)
 
