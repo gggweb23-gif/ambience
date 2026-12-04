@@ -87,8 +87,15 @@ Rispondi SOLO con JSON:
   "pinguino": {{"titolo": "max 9 parole, stile «Come ... (in 3 passi)»", "voce": "testo detto da KAO, 45-60 parole: introduce il titolo, dice i 3 punti in ordine, chiude con l'ebook",
      "righe": ["punto 1, max 7 parole", "punto 2", "punto 3", "Il resto nell'ebook: max 6 parole"]}},
   "commento": "primo commento: una domanda al lettore + «Scrivi EBOOK e ti mando il link in privato 👉» (max 25 parole)"}}"""
-t = claude(prompt)
-x = json.loads(t[t.find('{'):t.rfind('}') + 1])
+prompt += "\nIMPORTANTE: JSON valido; dentro i testi non usare mai le virgolette doppie (usa « » oppure gli apici singoli)."
+for prova in range(3):   # se il JSON arriva rotto si richiede (mai pubblicare a meta')
+    t = claude(prompt)
+    try:
+        x = json.loads(t[t.find('{'):t.rfind('}') + 1]); break
+    except json.JSONDecodeError as e:
+        log('JSON non valido, riprovo', str(e)[:80])
+else:
+    sys.exit('testi non validi dopo 3 tentativi')
 log('TEMA:', x['tema'], '| fonte', x['fonte'], '| ebook', x['ebook_slug'])
 
 # ---------------------------------------------------------------- 2) scene (KAO identico, controllo difetti)
