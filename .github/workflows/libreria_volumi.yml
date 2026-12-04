@@ -1,0 +1,22 @@
+name: LIBRERIA - volumi di ricerca Google Ads
+# 4 dic 2026 (Giorgio): volumi mensili Italia per scegliere categorie, nomi e payoff (~1 $ di crediti Apify).
+on:
+  workflow_dispatch:
+    inputs:
+      parole: {description: 'json opzionale {categoria: [parole]}', default: '', type: string}
+permissions:
+  contents: write
+jobs:
+  volumi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          PAROLE: ${{ inputs.parole }}
+        run: python3 strumenti/libreria_volumi.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/libreria_volumi.json && git commit -qm "LIBRERIA: volumi Google Ads" || exit 0
+          for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
