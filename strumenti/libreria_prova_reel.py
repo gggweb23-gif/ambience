@@ -90,7 +90,9 @@ for x in LAV:
         r = rq(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128',
                {'text': x['testo'], 'model_id': x.get('modello', 'eleven_multilingual_v2'), 'voice_settings': {'stability': .45, 'similarity_boost': .8, 'style': .35}},
                h={'xi-api-key': EK, 'Content-Type': 'application/json'}, t=300)
-        f = f'gen/{n}.mp3'; open(f, 'wb').write(base64.b64decode(r['audio_base64']))
+        f = f'gen/{n}.mp3'; open(f'gen/{n}_grezza.mp3', 'wb').write(base64.b64decode(r['audio_base64']))
+        # 4 dic (Giorgio: «la voce e' molto bassa»): volume standard dei social, -14 LUFS (le voci uscivano tra -43 e -19)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'gen/{n}_grezza.mp3', '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', '44100', '-b:a', '192k', f], check=True)
         json.dump({'voce': vid, 'testo': x['testo'], 'allineamento': r.get('alignment')}, open(f'gen/{n}_tempi.json', 'w'), ensure_ascii=False)
         carica(f'gen/{n}_tempi.json'); url[n] = carica(f); spesa.append([n, 'ElevenLabs (crediti abbonamento)', 0.0, len(x['testo'])])
     elif t == 'immagine':
