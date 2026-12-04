@@ -1,0 +1,25 @@
+name: LIBRERIA - scraping cosa funziona
+# 4 dic 2026 (Giorgio): TikTok e Instagram per categoria con Apify (crediti gratuiti 5 $/mese), temi e ganci vincenti per il piano editoriale.
+on:
+  workflow_dispatch:
+    inputs:
+      per_hashtag: {description: 'contenuti per hashtag', default: '30', type: string}
+      piattaforme: {description: 'tiktok,instagram', default: 'tiktok,instagram', type: string}
+permissions:
+  contents: write
+jobs:
+  scraping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PER_HASHTAG: ${{ inputs.per_hashtag }}
+          PIATTAFORME: ${{ inputs.piattaforme }}
+        run: python3 strumenti/libreria_scraping.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/libreria_temi.json strategia/libreria_piano.json && git commit -qm "LIBRERIA: scraping temi vincenti" || exit 0
+          for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
