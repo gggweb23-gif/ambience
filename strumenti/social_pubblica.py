@@ -242,6 +242,9 @@ def carica_release(path):
 
 
 def post_immagine():
+    # 4 dic sera (Giorgio): lo stile «post immagine» (KAO fermo + frase su fondo chiaro) e' BOCCIATO: non si pubblica piu'.
+    # Negli orari dei post escono solo i caroselli belli; se non c'e' un carosello pronto non esce nulla (e lo si segnala).
+    log('post immagine: stile bocciato, non pubblico (solo caroselli)'); return False
     coda_f = f'social/coda_{NOME}.json'
     coda = json.load(open(coda_f)) if os.path.exists(coda_f) else []
     ora = dt.datetime.now(ROMA).strftime('%Y-%m-%d %H:%M')
