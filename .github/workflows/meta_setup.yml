@@ -14,5 +14,5 @@ jobs:
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add privato/meta || true
-          git commit -m "Meta: token pagina KAO cifrato" || exit 0
+          git commit -m "Meta: token pagine cifrati" || exit 0
           git pull --rebase -q && git push
