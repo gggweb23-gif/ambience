@@ -1,25 +1,37 @@
 name: LIBRERIA - scraping cosa funziona
-# 4 dic 2026 (Giorgio): TikTok e Instagram per categoria con Apify (crediti gratuiti 5 $/mese), temi e ganci vincenti per il piano editoriale.
+# 4 dic 2026 (Giorgio): TikTok, Instagram (Reel e caroselli) e YouTube Shorts per nicchia, «fatto benissimo»: temi, ganci, formati,
+# creator che vincono, 30 temi di ebook e piano editoriale. Apify piano Starter (19 $/mese, limite di spesa 19 $). Facebook escluso.
+# Completo: all'apertura di ogni brand e ogni 3 mesi (90 giorni). Aggiornamento mensile: giorni 30 (si attiva solo con l'ok di Giorgio).
 on:
   workflow_dispatch:
     inputs:
-      per_hashtag: {description: 'contenuti per hashtag', default: '30', type: string}
-      piattaforme: {description: 'tiktok,instagram', default: 'tiktok,instagram', type: string}
+      brand: {description: 'brand (kao oppure kao,nocciola,...)', default: 'kao', type: string}
+      giorni: {description: 'periodo in giorni (90 completo, 30 aggiornamento)', default: '90', type: string}
+      per_hashtag: {description: 'contenuti per hashtag', default: '50', type: string}
+      per_profilo: {description: 'contenuti per creator', default: '25', type: string}
+      budget: {description: 'crediti Apify massimi per brand ($)', default: '10', type: string}
 permissions:
   contents: write
+concurrency: {group: libreria_scraping, cancel-in-progress: false}
 jobs:
   scraping:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+          BRAND: ${{ inputs.brand }}
+          GIORNI: ${{ inputs.giorni }}
           PER_HASHTAG: ${{ inputs.per_hashtag }}
-          PIATTAFORME: ${{ inputs.piattaforme }}
+          PER_PROFILO: ${{ inputs.per_profilo }}
+          BUDGET_USD: ${{ inputs.budget }}
         run: python3 strumenti/libreria_scraping.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
-          git add strategia/libreria_temi.json strategia/libreria_piano.json && git commit -qm "LIBRERIA: scraping temi vincenti" || exit 0
+          git add strategia/libreria_temi.json strategia/libreria_piano.json && git commit -qm "LIBRERIA: scraping ${{ inputs.brand }}" || exit 0
           for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
