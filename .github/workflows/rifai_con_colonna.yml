@@ -8,7 +8,7 @@ on:
       thumb: {description: 'link copertina YouTube', default: '', type: string}
       solo_prova: {description: 'SI = crea solo i fotogrammi di controllo', default: 'NO', type: string}
 permissions:
-  contents: read
+  contents: write
 jobs:
   rifai:
     runs-on: ubuntu-latest
@@ -26,6 +26,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
         run: python3 strumenti/rifai_con_colonna.py
-      - uses: actions/upload-artifact@v4
+      - name: Fotogrammi di controllo
         if: always()
-        with: {name: controllo, path: 'lavoro_colonna/controllo_*.jpg', retention-days: 3}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: for f in lavoro_colonna/controllo_*.jpg; do [ -f "$f" ] && gh release upload social "$f" --clobber -R ${{ github.repository }}; done; true
