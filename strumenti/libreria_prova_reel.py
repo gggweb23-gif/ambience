@@ -41,9 +41,14 @@ def voce_italiana(cfg):
     """Voce italiana della libreria condivisa ElevenLabs (la piu' usata con quel genere ed eta'), aggiunta all'account."""
     if cfg.get('id'):
         return cfg['id']
-    q = {'language': 'it', 'gender': cfg.get('gender', 'female'), 'age': cfg.get('age', 'young'), 'page_size': 30, 'sort': 'cloned_by_count'}
-    if cfg.get('uso'): q['use_cases'] = cfg['uso']
-    vv = rq('https://api.elevenlabs.io/v1/shared-voices?' + urllib.parse.urlencode(q), h={'xi-api-key': EK}).get('voices', [])
+    vv = []
+    for parola in (cfg.get('cerca') or ['']):   # es. ["soft", "gentle", "warm"]: la prima ricerca che trova voci vince
+        q = {'language': 'it', 'gender': cfg.get('gender', 'female'), 'age': cfg.get('age', 'young'), 'page_size': 30, 'sort': 'cloned_by_count'}
+        if cfg.get('uso'): q['use_cases'] = cfg['uso']
+        if parola: q['search'] = parola
+        vv = [v for v in rq('https://api.elevenlabs.io/v1/shared-voices?' + urllib.parse.urlencode(q), h={'xi-api-key': EK}).get('voices', [])
+              if v['voice_id'] not in cfg.get('escludi', [])]
+        if vv: break
     v = vv[0]; print('VOCE scelta:', v['name'], v['voice_id'], '|', (v.get('description') or '')[:120], '| alternative:', [(x['name'], x['voice_id']) for x in vv[1:5]])
     try:
         rq(f"https://api.elevenlabs.io/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {'new_name': ('LIBRERIA ' + v['name'])[:60]},
@@ -59,6 +64,9 @@ def fonte(x):
 
 for x in LAV:
     n, t = x['nome'], x['tipo']
+    if t == 'abbonamento':   # quanti caratteri ElevenLabs restano nel mese (gratis)
+        a = rq('https://api.elevenlabs.io/v1/user/subscription', h={'xi-api-key': EK})
+        print('ELEVENLABS piano', a.get('tier'), '| caratteri usati', a.get('character_count'), 'su', a.get('character_limit'), '| rinnovo', a.get('next_character_count_reset_unix')); continue
     if t == 'voce':
         vid = voce_italiana(x.get('voce', {}))
         r = rq(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128',
