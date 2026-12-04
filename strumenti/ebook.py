@@ -77,6 +77,12 @@ def fal(ep, dati, attesa=600):
 
 
 TIT = E('TITOLO_VIDEO', '')
+# 4 dic 2026 (Giorgio): linea LIBRERIA, un ebook al giorno per ogni brand. BRAND=<cartella in brand/> cambia esperto, ambito, personaggio, colori e testi finali;
+# senza BRAND resta tutto come KAO.
+BR = json.load(open(f"brand/{E('BRAND')}/ebook.json")) if E('BRAND') else {}
+ESP = BR.get('esperto', 'uno psicologo professionista italiano')
+AMB = BR.get('ambito', 'della psicologia')
+LIM = (' ' + BR['limite']) if BR.get('limite') else ''
 
 # 1 dic (Giorgio): FONDAMENTALE per la credibilita' e le vendite: prima di tutto si legge il testo del video e si decide il tipo.
 # Un tema bello o un dato di fatto venduto come problema fa perdere credibilita'. TIPO=AUTO (o vuoto) -> decide Claude dal testo.
@@ -98,14 +104,14 @@ CAN = E('CANALE') or 'KAO Psicologia'
 
 PARTE_CAMB = ('IMPORTANTE: l\'ultimo capitolo (l\'8) e\' dedicato a chi invece ne soffre e vuole cambiare: spiega con delicatezza come riconoscere quando diventa un peso, '
               'passi pratici per migliorare e quando rivolgersi a un professionista; il suo riquadro e\' un esercizio pratico.\n') if (E('PARTE_CAMBIAMENTO') or '').upper() == 'SI' else ''
-PROMPT_AP = f"""Sei uno psicologo professionista italiano che scrive divulgazione, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
+PROMPT_AP = f"""Sei {ESP} che scrive divulgazione, chiaro, caldo e curioso. Devi progettare un ebook ORIGINALE di APPROFONDIMENTO
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Il video NON parla di un problema: racconta un tratto bello o neutro, un dato di fatto, e spiega perche' accade. L'ebook va sulla stessa linea:
 riprende GLI ARGOMENTI DEL VIDEO (qui sotto la sua descrizione, con i capitoli se ci sono) e li approfondisce, uno per capitolo, spiegando il PERCHE'
 con la psicologia e con esempi di vita, per chi si riconosce in quel tratto e vuole capirsi meglio e goderselo ancora di piu'.
 Mai toni da cura: niente "problema", "risolvere", "guarire", "cambiare", "punto A e punto B", niente tempi da risultato forzati.
-Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea), basato su idee riconosciute della psicologia
-(cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso e valorizzante, niente diagnosi.
+Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea), basato su idee riconosciute {AMB}
+(cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso e valorizzante, niente diagnosi.{LIM}
 Se un argomento tocca anche un lato doloroso (es. relazioni che fanno male), spiegalo con delicatezza e indica quando e' utile un professionista.
 {PARTE_CAMB}DESCRIZIONE DEL VIDEO:
 {VID_TXT or '(non disponibile: parti dal titolo)'}
@@ -113,14 +119,14 @@ Rispondi SOLO con JSON: {{"titolo": "cosa scopre o si gode chi legge, max 6 paro
 "capitoli": [{{"titolo": "un argomento del video, formulato come una scoperta (es. «Perche' il silenzio ti ricarica»)", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea di una breve riflessione o attivita' di scoperta di se' (10 minuti)"}}] (8 capitoli, che seguono gli argomenti del video),
 "illustrazioni": ["3 descrizioni in inglese di scene serene e positive da illustrare, ciascuna con il personaggio che vive un momento legato a un capitolo; 4 dic (Giorgio): scene EMOTIVE e coerenti con il testo del capitolo e il titolo, ogni volta una posa e una situazione diversa (seduto, in ginocchio, che cammina, abbracciato, con il partner, con amici o famiglia, primo piano), mai statico, il personaggio UNA sola volta per scena, nessuna scritta"]}}
 Dentro i testi non usare mai le virgolette doppie ": usa «»."""
-piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei uno psicologo professionista italiano che scrive divulgazione, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
+piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei {ESP} che scrive divulgazione, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
 Non riassumere il video: scrivi un libro nuovo, piu' profondo e utile, per chi si riconosce nel tema e per chi vive accanto a queste persone.
 Parti dagli argomenti del video (qui sotto descrizione e testo) e portali dal perche' al come.
 VIDEO:
 {VID_TXT or '(non disponibile: parti dal titolo)'}
-Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute della psicologia
-(cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.
+Regole: italiano semplice, esempi di vita italiana (nomi come Marco, Giulia, Andrea; famiglia, lavoro, casa), basato su idee riconosciute {AMB}
+(cita concetti e studiosi solo se ne sei certo, senza inventare dati, numeri o citazioni), tono rispettoso, mai giudicante, niente diagnosi.{LIM}
 Se il tema tocca un disturbo vero, spiega con delicatezza quando e' il caso di rivolgersi a un professionista.
 1 dic (Giorgio): non chiamarlo mai "problema" (per molti non lo e', lo fanno perche' li fa stare meglio): parla di "questa abitudine", "cio' che vuoi cambiare", "da dove sei oggi a dove vuoi arrivare"; chi compra vuole cambiare quella parte di se'.
 1 dic (Giorgio): PRIMA capisci il TIPO di video. CAMBIAMENTO = qualcosa che chi guarda vuole cambiare o migliorare (accumulo, litigi,
@@ -186,6 +192,13 @@ RIF_KAO = base64.b64encode(open(E('RIF'), 'rb').read()).decode()   # 3 dic: conf
 STILE = (E('PERSONAGGIO') or 'Same character as in the reference image: bald round-headed cartoon man with a magenta long-sleeve sweater and black trousers, EXACTLY the same proportions as the reference (3 dic, Giorgio: never taller, never shorter, never a longer neck: SHORT neck as in the reference, same head size, same body height and build, never chibi), '
          'thick clean black outlines, same 2D cartoon style as the reference. Vivid, saturated, warm colors with strong contrast and character, crisp sharp lines, '
          'bright daylight; never washed-out, faded, blurry or pale pastel (1 dic, Giorgio). Clean and professional psychology/wellbeing book, emotionally strong.') + ' Exactly two arms, two hands, no text, no letters, no watermark. '
+if BR:
+    STILE = (f"Same character as in the reference image: {BR['personaggio']}. EXACTLY the same design, proportions, head size, colors and outfit as the reference "
+             "(never taller, never shorter, never a longer neck, never chibi), thick clean black outlines, same 2D hand-drawn cartoon style as the reference. "
+             "Vivid, saturated, warm colors with strong contrast, crisp sharp lines, bright daylight; never washed-out or blurry. Clean and professional book illustration, emotionally strong. "
+             "Exactly two arms, two hands, no text, no letters, no watermark. ")
+CTRL = BR.get('controllo', 'bald round head, magenta sweater')
+CTRL_N = ('the ' + BR['controllo']) if BR else 'the bald magenta character'
 def difetti(file):
     """3 dic 2026 (Giorgio: mai difetti anatomici): Claude guarda l'immagine e dice se ci sono corpi senza testa, teste staccate,
     personaggio doppio, braccia/mani/gambe in piu' o in meno, oggetti deformi, scritte. Ritorna '' se va bene, altrimenti il difetto."""
@@ -195,12 +208,12 @@ def difetti(file):
             'model': 'claude-haiku-4-5-20251001', 'max_tokens': 200, 'messages': [{'role': 'user', 'content': [
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': RIF_KAO}},
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
-                {'type': 'text', 'text': 'Image 1 is the reference of the channel character (bald round head, magenta sweater). Image 2 is a new cartoon book illustration. '
+                {'type': 'text', 'text': f'Image 1 is the reference of the channel character ({CTRL}). Image 2 is a new cartoon book illustration. '
                  'Strict quality check of image 2. Check IN THIS ORDER and answer DIFETTO: <short reason> at the first problem, otherwise OK. '
-                 '1) Is the bald magenta character drawn MORE THAN ONCE in image 2? (two or more bald magenta figures = DIFETTO) '
+                 f'1) Is {CTRL_N} drawn MORE THAN ONCE in image 2? (two or more of them = DIFETTO) '
                  '2) Any readable text, letters, words or titles anywhere (book covers, signs, screens, labels)? = DIFETTO '
                  '3) A body without head, a floating or detached head, extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects = DIFETTO '
-                 '4) The bald character clearly off model compared to image 1: a clearly longer thin visible neck, or a clearly stretched/elongated body = DIFETTO. '
+                 f'4) {CTRL_N[0].upper() + CTRL_N[1:]} clearly off model compared to image 1: a clearly longer thin visible neck, or a clearly stretched/elongated body = DIFETTO. '
                  'The POSE is free and expected to differ from image 1: sitting, kneeling, walking, hugging, close-up or with other people are all correct; '
                  'judge proportions relative to that pose, and do NOT flag pose, framing, size in the scene, head size or drawing detail.'}]}]}).encode(),
             headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -367,6 +380,13 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 <p class="piccolo">Questo ebook ha scopo divulgativo e non sostituisce il parere di uno psicologo o di un medico. Se ti riconosci in una sofferenza che dura nel tempo, parlane con un professionista.<br>
 © {time.strftime('%Y')} {html.escape(CAN)}. Tutti i diritti riservati. Vietata la riproduzione e la condivisione del file.</p></section>
 </body></html>"""
+if BR:
+    _c = BR['colori']
+    HTML = HTML.replace(f"<p>Questo libro nasce dal canale YouTube {html.escape(CAN)}: se ti è stato utile, lì trovi ogni giorno un nuovo video su come funziona la nostra mente.</p>",
+                        f"<p>Questo ebook nasce dai contenuti di {html.escape(CAN)} su Instagram, Facebook e TikTok: se ti è stato utile, lì trovi ogni giorno nuovi consigli pratici.</p>")
+    HTML = HTML.replace("Questo ebook ha scopo divulgativo e non sostituisce il parere di uno psicologo o di un medico. Se ti riconosci in una sofferenza che dura nel tempo, parlane con un professionista.", html.escape(BR['nota']))
+    for a, b in {'#C2129F': _c['primario'], '#E010C8': _c['primario'], '#ff5ad9': _c['accento'], '#fdf0fa': _c['box'], '#f7efe3': _c['fondo'], '#1f1a17': _c['ink']}.items():
+        HTML = HTML.replace(a, b)
 open(f'{OUT}/ebook.html', 'w').write(HTML)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/ebook.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/ebook.pdf',format:'A5',printBackground:true,preferCSSPageSize:true}});await b.close();}})()"""], check=True)
@@ -376,6 +396,11 @@ cb = open('strumenti/modelli/copertina_ebook_b.html').read()
 for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': cop, '{{VIDEO}}': html.escape(TIT), '{{TITOLO}}': TIT_COP, '{{SOTTOTITOLO}}': html.escape(P['sottotitolo']),
              '{{CANALE}}': html.escape(CAN.upper()), '{{N}}': str(N_CAP), **ETICHETTE(AP)}.items():
     cb = cb.replace(k, v)
+if BR:
+    _c = BR['colori']
+    for a, b in {'#C0177F': _c['primario'], '#c9a24a': _c['accento'], '#9b7a35': _c['accento2'], '#e3d3a8': _c['tenue'], '#fdfbf7': _c['fondo'], '#1f1a17': _c['ink'], '#ead7ee': _c['box'], '#4a423c': _c['ink']}.items():
+        cb = cb.replace(a, b)
+    cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'DAL VIDEO PIÙ AMATO SUI SOCIAL')
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.waitForSelector('body[data-ok]',{{timeout:8000}}).catch(()=>{{}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
