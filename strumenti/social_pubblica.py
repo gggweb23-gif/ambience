@@ -312,6 +312,49 @@ def reel():
         facebook(x, coda, coda_f)
 
 
+def carosello():
+    """4 dic 2026 (Giorgio): post a carosello (5 immagini: copertina con la scena dell'ebook, 3 consigli con il personaggio, finale con l'ebook).
+    Instagram: carosello + Storia con la prima immagine + primo commento che invita a scrivere EBOOK (il link arriva in privato).
+    Facebook: post con le 5 foto e il link diretto dell'ebook in apertura."""
+    coda_f = f'social/coda_{NOME}.json'
+    coda = json.load(open(coda_f)) if os.path.exists(coda_f) else []
+    ora = dt.datetime.now(ROMA).strftime('%Y-%m-%d %H:%M')
+    salva = lambda: json.dump(coda, open(coda_f, 'w'), ensure_ascii=False, indent=1)
+    pronti = [x for x in coda if x.get('tipo') == 'carosello' and not x.get('ig') and (SUBITO or x['dopo'] <= ora)]
+    if not pronti:
+        log('Nessun carosello pronto in coda'); return False
+    x = pronti[0]; ig = C['ig_id']
+    urls = [url_file(f) for f in x['files']]
+    figli = []
+    for u in urls:
+        c = api(f'{ig}/media', 'POST', image_url=u, is_carousel_item='true')['id']; attendi(c); figli.append(c)
+    cap = (f"📚 Vuoi l'ebook completo? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n\n{HASHTAG}")
+    c = api(f'{ig}/media', 'POST', media_type='CAROUSEL', children=','.join(figli), caption=cap)['id']; attendi(c)
+    x['ig'] = api(f'{ig}/media_publish', 'POST', creation_id=c)['id']; salva()
+    log('  carosello su Instagram:', api(x['ig'], fields='permalink').get('permalink', ''))
+    try:
+        api(f"{x['ig']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook in privato 👉")
+    except Exception as e:
+        log('  primo commento non riuscito:', str(e)[:150])
+    try:
+        st = api(f'{ig}/media', 'POST', media_type='STORIES', image_url=urls[0])['id']; attendi(st)
+        x['ig_storia'] = api(f'{ig}/media_publish', 'POST', creation_id=st)['id']; salva(); log('  Storia pubblicata')
+    except Exception as e:
+        log('  Storia non riuscita:', str(e)[:150])
+    if FB_OK:
+        try:
+            ids = [api(f"{C['page_id']}/photos", 'POST', url=u, published='false')['id'] for u in urls]
+            dati = {'message': testo_fb(x)}
+            for i, fid in enumerate(ids):
+                dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
+            r = api(f"{C['page_id']}/feed", 'POST', **dati)
+            x['fb'] = r.get('id', ''); salva(); log('  carosello su Facebook:', x['fb'])
+            api(f"{x['fb']}/comments", 'POST', message=random.choice(DOMANDE) + f"\n📚 L'ebook completo: {link_ebook(x)}")
+        except Exception as e:
+            log('  Facebook non riuscito:', str(e)[:200])
+    return True
+
+
 def risposte():
     import anthropic
     fatte_f = f'social/risposte_{NOME}.json'
@@ -353,8 +396,10 @@ if __name__ == '__main__':
         sys.exit(0)
     if MODO == 'correggi_fb':
         correggi_fb(); sys.exit(0)
-    if MODO in ('post', 'anteprima', 'tutto'):   # 4 dic: 'tutto' = recupero (post e Reel gia' dovuti e non ancora usciti)
-        post_immagine()
+    if MODO in ('post', 'anteprima', 'tutto', 'carosello'):   # 4 dic: 'tutto' = recupero; i caroselli hanno la precedenza sui post immagine
+        if MODO == 'anteprima' or not carosello():
+            if MODO != 'carosello':
+                post_immagine()
     if MODO in ('reel', 'tutto', 'completa'):
         reel()
     if MODO in ('risposte', 'tutto', 'reel', 'post'):
