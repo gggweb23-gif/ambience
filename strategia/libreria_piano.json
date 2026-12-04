@@ -474,6 +474,1899 @@
     }
    ],
    "data": "2026-12-04"
+  },
+  "balzo": {
+   "temi_vincenti": [
+    {
+     "tema": "Allenamento a casa breve, follow-along, senza attrezzi",
+     "perche_funziona": "Promette un risultato in pochi minuti e con zero barriere. È il contenuto più salvato perché le persone lo tengono per dopo. Dà la sensazione di poter iniziare subito.",
+     "forza": "alta",
+     "esempi": [
+      "3 MIN UPPER BODY WORKOUT at Home (48k salv.)",
+      "3-Minute At-Home Abs & Core (46k salv., 18k cond.)"
+     ]
+    },
+    {
+     "tema": "Pilates a casa: sfide a data fissa e piani per principianti",
+     "perche_funziona": "Il Pilates ha un'estetica 'soft' molto condivisa. Una data di inizio ('1 dicembre') crea appartenenza e urgenza. I piani da 4 settimane e 15 minuti al giorno abbassano l'ansia da inizio.",
+     "forza": "alta",
+     "esempi": [
+      "try these moves 4x a week (87k salv.)",
+      "4 week Beginner Pilates plan"
+     ]
+    },
+    {
+     "tema": "Calisthenics per principianti: progressioni e lista di skill",
+     "perche_funziona": "Un percorso a gradini ('da dove parto') ha un valore pratico enorme, e infatti viene salvato molto. Le liste di skill ad hoc per donne o principianti pesano ancora di più sul salvataggio.",
+     "forza": "alta",
+     "esempi": [
+      "7 skills I'd learn as a complete beginner woman (43k salv.)",
+      "Bent arm press: the first skill to learn"
+     ]
+    },
+    {
+     "tema": "Fatica, fallimento e vulnerabilità nelle skill difficili",
+     "perche_funziona": "Mostrare 'sono ancora debole' o 'quasi cadevo' è umano e fa guardare fino alla fine. Genera molte visualizzazioni e commenti, e alcuni video diventano molto condivisi. Il salvataggio è più basso del tutorial.",
+     "forza": "media",
+     "esempi": [
+      "i'll try again when i'm not so weak (650k views/g)",
+      "I'm so frustrated I don't want to be weak anymore"
+     ]
+    },
+    {
+     "tema": "Trasformazioni di peso e storie di disciplina",
+     "perche_funziona": "Il prima/dopo con numeri precisi dà speranza e identificazione. Su TikTok genera condivisioni e commenti ('ce la faccio anch'io?'). Su YouTube Shorts è saturo e spesso esagerato.",
+     "forza": "alta",
+     "esempi": [
+      "my weight loss transformation took four years (12k cond.)",
+      "Fat to Fit in 18 Months: 127→72 kg"
+     ]
+    },
+    {
+     "tema": "Camminata e abitudini semplici (passi, acqua, sonno)",
+     "perche_funziona": "Ribalta l'idea che serva distruggersi di fatica. È facile da applicare e le liste di 5 'essenziali' si commentano molto. Funziona anche in italiano.",
+     "forza": "alta",
+     "esempi": [
+      "5 ESSENTIALS: walking, water… (8k comm.)",
+      "Camminare non è da pigri: allenamento sottovalutato"
+     ]
+    },
+    {
+     "tema": "Miti e dubbi sulla dieta spiegati da un esperto",
+     "perche_funziona": "Il titolo-domanda ('perché il peso non scende?') tocca una frustrazione concreta. Il formato breve con parere esperto dà autorevolezza. In Italia funziona bene con nutrizionisti.",
+     "forza": "media",
+     "esempi": [
+      "Fai la dieta eppure il peso rimane fermo?",
+      "Acqua e limone a digiuno: mito?"
+     ]
+    },
+    {
+     "tema": "Pasti ad alte proteine, sazianti e con calorie dichiarate",
+     "perche_funziona": "Calorie e proteine nel testo rendono la ricetta verificabile e salvabile. L'idea 'mangia di più, non di meno' rovescia la dieta triste.",
+     "forza": "media",
+     "esempi": [
+      "Mezzo chilo di cibo, 528 kcal, 40 g proteine",
+      "Easy diet meal: 418 cal, 36 g protein"
+     ]
+    },
+    {
+     "tema": "Sfide con numeri precisi e conteggio dei giorni",
+     "perche_funziona": "Un numero chiaro (255 reps, 30 giorni, 15 min, 85 giorni) rende il traguardo concreto. Spinge a rispondere o taggare un amico.",
+     "forza": "alta",
+     "esempi": [
+      "10 push-up, 15 crunch… 3 round, 255 reps (4.7k comm.)",
+      "30 day calisthenics AT HOME challenge"
+     ]
+    },
+    {
+     "tema": "Parola-chiave nei commenti per ricevere una guida",
+     "perche_funziona": "Il CTA 'scrivi X' moltiplica i commenti e porta direttamente a un prodotto. È il meccanismo più vicino alla vendita di un ebook. Va usato con una promessa chiara.",
+     "forza": "alta",
+     "esempi": [
+      "Comment BRODIE to get free access",
+      "DM me 'GUIDE' for the complete ebook"
+     ]
+    },
+    {
+     "tema": "Dolore, mobilità e benessere del corpo",
+     "perche_funziona": "Un problema concreto (schiena, piedi, flessibilità) spinge a salvare l'esercizio 'per dopo'. Una spiegazione semplice dà credibilità.",
+     "forza": "media",
+     "esempi": [
+      "Your back pain might start in your feet",
+      "Total Body Sculpt for Aches & Pains"
+     ]
+    },
+    {
+     "tema": "Umorismo e situazioni 'relatable' del fitness",
+     "perche_funziona": "Il fail comico, la prima lezione goffa e le battute sul gym portano molte visualizzazioni. Quasi nessuno li salva, quindi sono utili solo per la portata, non per le vendite.",
+     "forza": "media",
+     "esempi": [
+      "First XFormer Pilates class… my left side not so much",
+      "Who you got? Me or the shark?"
+     ]
+    }
+   ],
+   "ganci": [
+    {
+     "schema": "Durata + zona del corpo + 'a casa'",
+     "esempio_nostro": "3 minuti per addominali più forti, senza attrezzi"
+    },
+    {
+     "schema": "'Parti da qui' + prima mossa semplice",
+     "esempio_nostro": "Se parti da zero, inizia da questa mossa"
+    },
+    {
+     "schema": "Data d'inizio condivisa",
+     "esempio_nostro": "Lunedì partiamo insieme: 15 minuti al giorno"
+    },
+    {
+     "schema": "Numero di mosse/skill per profilo",
+     "esempio_nostro": "5 mosse che farei da principiante assoluta"
+    },
+    {
+     "schema": "Sfida con totale e invito a provarla",
+     "esempio_nostro": "Riesci a fare questi 3 giri senza fermarti?"
+    },
+    {
+     "schema": "Domanda su un blocco quotidiano",
+     "esempio_nostro": "Il peso non scende? Forse manca questo dettaglio"
+    },
+    {
+     "schema": "Ribaltamento di un'idea comune",
+     "esempio_nostro": "Per stare bene non serve allenarsi di più"
+    },
+    {
+     "schema": "Pasto con numeri chiari",
+     "esempio_nostro": "Piatto pieno, 500 kcal e 35 g di proteine"
+    },
+    {
+     "schema": "Parola da scrivere nei commenti per ricevere la guida",
+     "esempio_nostro": "Scrivi START e ti mando la guida"
+    },
+    {
+     "schema": "Progresso reale e imperfetto",
+     "esempio_nostro": "Ero debole, oggi ci riesco: ecco come"
+    }
+   ],
+   "formati": "I dati disponibili sono quasi tutti video: i caroselli sono pochissimi (un solo carosello TikTok, con 11k views/g e pochi salvataggi), quindi sul carosello c'è poca prova diretta. YouTube Shorts e Instagram non riportano salvataggi e condivisioni, quindi i confronti affidabili vengono da TikTok. I migliori video sono follow-along di 3 minuti oppure 15-60 secondi, con una promessa in testo a schermo nei primi secondi e un esercizio dopo l'altro, senza parlato. Per i nostri caroselli, derivati da questi schemi: 7-9 slide, copertina con promessa e numero ('5 mosse, 10 minuti'), una slide per esercizio o passo con poche parole, penultima slide con riepilogo da salvare, ultima con invito a salvare e a scrivere una parola per l'ebook. Per i Reel con cartoon non parlati: 10-20 secondi, un solo esercizio o abitudine, testo grande a schermo e finale che invita a salvare. Le immagini singole con citazione portano commenti ma poca utilità, e sono da usare solo ogni tanto.",
+   "emozioni_e_bisogni": [
+    "Iniziare senza sentirsi inadeguati, partendo da zero",
+    "Avere un piano chiaro e semplice, senza dover decidere tutto da soli",
+    "Risultati visibili in poco tempo e con poco tempo a disposizione",
+    "Sentirsi forti, sicuri e orgogliosi del proprio corpo",
+    "Appartenere a un gruppo e affrontare la sfida insieme",
+    "Mangiare bene senza rinunce e senza confusione"
+   ],
+   "parole_chiave": [
+    "a casa",
+    "senza attrezzi",
+    "principianti",
+    "3 minuti",
+    "15 minuti",
+    "allenamento",
+    "addominali",
+    "core",
+    "pilates",
+    "calisthenics",
+    "programma",
+    "sfida",
+    "30 giorni",
+    "salva questo",
+    "dimagrire",
+    "peso",
+    "dieta",
+    "proteine",
+    "calorie",
+    "camminare",
+    "costanza",
+    "disciplina",
+    "trasformazione",
+    "prima e dopo",
+    "step by step",
+    "guida",
+    "scrivi nei commenti",
+    "gambe e glutei",
+    "braccia",
+    "mobilità"
+   ],
+   "da_evitare": [
+    "Promesse di dimagrimento rapido o miracoloso (es. perdi 10 kg in 7 giorni)",
+    "Trasformazioni estreme e pesi mostrati solo per scioccare",
+    "Brucia-grasso, polveri e ricette miracolose",
+    "Hashtag generici (#viral #fyp) e testi vaghi",
+    "Reel senza testo o senza utilità: solo meme o sketch",
+    "Skill acrobatiche avanzate come unico contenuto",
+    "Cartoon o battute che colpevolizzano corpo e peso",
+    "Link, numeri di telefono e CTA vaghi: usa una parola chiave precisa",
+    "Copiare titoli o testi di altri creator",
+    "Immagini singole con citazione: solo ogni tanto, portano commenti ma poco salvataggio",
+    "Promesse mediche su dolore e schiena: restare su mobilità e benessere generale"
+   ],
+   "ebook": [
+    {
+     "titolo": "Pilates a Casa: 4 Settimane",
+     "promessa": "Un piano semplice da 15 minuti al giorno, anche se parti da zero.",
+     "tema": "Pilates a casa: sfide e piani per principianti"
+    },
+    {
+     "titolo": "Addominali in 3 Minuti al Giorno",
+     "promessa": "Routine brevi e senza attrezzi per allenare il core ogni giorno.",
+     "tema": "Allenamento a casa breve, follow-along, senza attrezzi"
+    },
+    {
+     "titolo": "Calisthenics da Zero: 30 Giorni",
+     "promessa": "Un percorso a gradini per iniziare a corpo libero senza confusione.",
+     "tema": "Calisthenics per principianti"
+    },
+    {
+     "titolo": "Allenamento a Casa in 15 Minuti",
+     "promessa": "Cinque sedute pronte da seguire, senza attrezzi e senza scuse.",
+     "tema": "Allenamento a casa breve, follow-along, senza attrezzi"
+    },
+    {
+     "titolo": "Cammina Ogni Giorno: Piano 21 Giorni",
+     "promessa": "Aumenti i passi un po' alla volta e crei un'abitudine che dura.",
+     "tema": "Camminata e abitudini semplici"
+    },
+    {
+     "titolo": "30 Pasti Proteici Sotto 550 Kcal",
+     "promessa": "Ricette sazianti con calorie e proteine già calcolate.",
+     "tema": "Pasti ad alte proteine con calorie dichiarate"
+    },
+    {
+     "titolo": "Gambe e Glutei Senza Attrezzi",
+     "promessa": "Quattro settimane di esercizi a casa con progressione chiara.",
+     "tema": "Allenamento a casa breve, follow-along, senza attrezzi"
+    },
+    {
+     "titolo": "Braccia Toniche in 10 Minuti",
+     "promessa": "Sedute rapide per braccia e spalle, da fare in salotto.",
+     "tema": "Allenamento a casa breve, follow-along, senza attrezzi"
+    },
+    {
+     "titolo": "Il Peso Non Scende? Guida Pratica",
+     "promessa": "Le cause più comuni di stallo, spiegate in modo semplice, e cosa controllare.",
+     "tema": "Miti e dubbi sulla dieta"
+    },
+    {
+     "titolo": "Prima Flessione: Step by Step",
+     "promessa": "Dalla posizione facilitata alla prima flessione completa.",
+     "tema": "Calisthenics per principianti"
+    },
+    {
+     "titolo": "5 Abitudini Semplici per Stare Bene",
+     "promessa": "Passi, acqua, sonno e altro: piccoli gesti che puoi applicare da subito.",
+     "tema": "Camminata e abitudini semplici"
+    },
+    {
+     "titolo": "Sfida 30 Giorni Total Body",
+     "promessa": "Un calendario con un obiettivo al giorno e un traguardo chiaro.",
+     "tema": "Sfide con numeri precisi e conteggio dei giorni"
+    },
+    {
+     "titolo": "Mobilità Mattutina in 10 Minuti",
+     "promessa": "Una sequenza dolce per iniziare la giornata più sciolta.",
+     "tema": "Dolore, mobilità e benessere del corpo"
+    },
+    {
+     "titolo": "Schiena Più Libera: Mobilità Quotidiana",
+     "promessa": "Esercizi semplici per schiena, anche e piedi, da fare ogni giorno.",
+     "tema": "Dolore, mobilità e benessere del corpo"
+    },
+    {
+     "titolo": "Piano Principiante Assoluta: 4 Settimane",
+     "promessa": "Non devi decidere nulla: ti basta seguire il programma.",
+     "tema": "Allenamento a casa breve, follow-along, senza attrezzi"
+    },
+    {
+     "titolo": "Colazioni Proteiche Veloci e Sazianti",
+     "promessa": "Venti idee pronte in 5 minuti per partire con energia.",
+     "tema": "Pasti ad alte proteine con calorie dichiarate"
+    },
+    {
+     "titolo": "Pilates: Sfida 15 Minuti al Giorno",
+     "promessa": "Una sfida con data di inizio per allenarti con costanza.",
+     "tema": "Pilates a casa: sfide e piani per principianti"
+    },
+    {
+     "titolo": "7 Skill Calisthenics per Principianti",
+     "promessa": "Le prime mosse da imparare, in ordine di difficoltà.",
+     "tema": "Calisthenics per principianti"
+    },
+    {
+     "titolo": "Spesa Smart: Mangiare Bene Senza Rinunce",
+     "promessa": "Una lista pronta per riempire il carrello senza stress.",
+     "tema": "Pasti ad alte proteine con calorie dichiarate"
+    },
+    {
+     "titolo": "Miti sulla Dieta: Cosa Funziona",
+     "promessa": "Dieci dubbi comuni chiariti con parole semplici.",
+     "tema": "Miti e dubbi sulla dieta"
+    },
+    {
+     "titolo": "Costanza: Allenarsi Anche Senza Voglia",
+     "promessa": "Strategie pratiche per non mollare nei giorni difficili.",
+     "tema": "Fatica, fallimento e vulnerabilità"
+    },
+    {
+     "titolo": "Snack Proteici da 150 Calorie",
+     "promessa": "Spuntini veloci per evitare le fughe a metà pomeriggio.",
+     "tema": "Pasti ad alte proteine con calorie dichiarate"
+    },
+    {
+     "titolo": "Core Pilates: Addome Forte Base",
+     "promessa": "Venti esercizi dolci per sentire il centro del corpo.",
+     "tema": "Pilates a casa: sfide e piani per principianti"
+    },
+    {
+     "titolo": "Pausa Attiva: 5 Minuti alla Scrivania",
+     "promessa": "Mosse discrete per sciogliere il corpo durante il lavoro.",
+     "tema": "Dolore, mobilità e benessere del corpo"
+    },
+    {
+     "titolo": "Stretching Serale per Dormire Meglio",
+     "promessa": "Una routine di 8 minuti per rilassarti prima di dormire.",
+     "tema": "Camminata e abitudini semplici"
+    },
+    {
+     "titolo": "Piano Pasti Settimanale Equilibrato",
+     "promessa": "Sette giorni di menu semplici, con lista della spesa.",
+     "tema": "Pasti ad alte proteine con calorie dichiarate"
+    },
+    {
+     "titolo": "Squat Perfetti: Tecnica e Progressioni",
+     "promessa": "Impari a eseguirli bene, dal livello base al più impegnativo.",
+     "tema": "Calisthenics per principianti"
+    },
+    {
+     "titolo": "Trazioni da Zero: Percorso Realistico",
+     "promessa": "Una progressione graduale per arrivare alla prima trazione.",
+     "tema": "Calisthenics per principianti"
+    },
+    {
+     "titolo": "Ricominciare Dopo uno Stop: 14 Giorni",
+     "promessa": "Un rientro graduale, senza colpe e senza esagerare.",
+     "tema": "Fatica, fallimento e vulnerabilità"
+    }
+   ],
+   "piano_14_giorni": [
+    {
+     "giorno": 1,
+     "carosello_09": "5 mosse, 10 minuti: parti da qui",
+     "reel_13": "3 minuti per addominali più forti, senza attrezzi",
+     "carosello_17": "Se parti da zero, inizia da queste 5 mosse",
+     "reel_20": "Scrivi START e ti mando la guida",
+     "ebook": "Addominali in 3 Minuti al Giorno"
+    },
+    {
+     "giorno": 2,
+     "carosello_09": "Pilates a casa: piano di 4 settimane",
+     "reel_13": "Lunedì partiamo insieme: 15 minuti al giorno",
+     "carosello_17": "Cosa succede se fai Pilates 4 volte a settimana",
+     "reel_20": "Una sola mossa Pilates per il centro del corpo",
+     "ebook": "Pilates a Casa: 4 Settimane"
+    },
+    {
+     "giorno": 3,
+     "carosello_09": "7 skill che imparerei da principiante assoluta",
+     "reel_13": "La prima mossa da imparare in calisthenics",
+     "carosello_17": "Flessioni: dalla versione facile a quella completa",
+     "reel_20": "Ero debole, oggi ci riesco: ecco come",
+     "ebook": "Prima Flessione: Step by Step"
+    },
+    {
+     "giorno": 4,
+     "carosello_09": "Il peso non scende? 5 cose da controllare",
+     "reel_13": "Il peso non scende? Forse manca questo dettaglio",
+     "carosello_17": "Acqua e limone a digiuno: mito o realtà?",
+     "reel_20": "Un mito sulla dieta in 15 secondi",
+     "ebook": "Il Peso Non Scende? Guida Pratica"
+    },
+    {
+     "giorno": 5,
+     "carosello_09": "Piatto pieno: 500 kcal e 35 g di proteine",
+     "reel_13": "Mangia di più, non di meno: ecco il piatto",
+     "carosello_17": "5 colazioni proteiche pronte in 5 minuti",
+     "reel_20": "Pranzo saziante in una padella sola",
+     "ebook": "30 Pasti Proteici Sotto 550 Kcal"
+    },
+    {
+     "giorno": 6,
+     "carosello_09": "5 abitudini semplici che cambiano la settimana",
+     "reel_13": "Per stare bene non serve allenarsi di più",
+     "carosello_17": "Camminare non è da pigri: ecco perché",
+     "reel_20": "Oggi aggiungi 1.000 passi: tutto qui",
+     "ebook": "Cammina Ogni Giorno: Piano 21 Giorni"
+    },
+    {
+     "giorno": 7,
+     "carosello_09": "Sfida 30 giorni: il calendario da salvare",
+     "reel_13": "Riesci a fare questi 3 giri senza fermarti?",
+     "carosello_17": "Settimana 1 della sfida: cosa fare ogni giorno",
+     "reel_20": "Chi parte con me? Scrivi SFIDA",
+     "ebook": "Sfida 30 Giorni Total Body"
+    },
+    {
+     "giorno": 8,
+     "carosello_09": "Gambe e glutei a casa: 6 esercizi base",
+     "reel_13": "Squat fatti bene: un solo dettaglio cambia tutto",
+     "carosello_17": "Squat: dal livello base al più impegnativo",
+     "reel_20": "Un minuto di glutei senza attrezzi",
+     "ebook": "Gambe e Glutei Senza Attrezzi"
+    },
+    {
+     "giorno": 9,
+     "carosello_09": "Mobilità mattutina: 5 mosse in 10 minuti",
+     "reel_13": "Schiena rigida? Parti dai piedi",
+     "carosello_17": "Pausa attiva: 5 mosse alla scrivania",
+     "reel_20": "Sciogli le spalle in 20 secondi",
+     "ebook": "Mobilità Mattutina in 10 Minuti"
+    },
+    {
+     "giorno": 10,
+     "carosello_09": "Piano principiante assoluta: 4 settimane",
+     "reel_13": "Non sai da dove iniziare? Guarda questo",
+     "carosello_17": "Allenamento a casa in 15 minuti: 3 circuiti",
+     "reel_20": "Un esercizio, zero scuse",
+     "ebook": "Piano Principiante Assoluta: 4 Settimane"
+    },
+    {
+     "giorno": 11,
+     "carosello_09": "Costanza: 5 trucchi per i giorni senza voglia",
+     "reel_13": "Oggi non hai voglia? Fai solo 2 minuti",
+     "carosello_17": "Ricominciare dopo uno stop: i primi 14 giorni",
+     "reel_20": "Nessuna colpa: si riparte da qui",
+     "ebook": "Ricominciare Dopo uno Stop: 14 Giorni"
+    },
+    {
+     "giorno": 12,
+     "carosello_09": "Spesa smart: la lista per mangiare bene",
+     "reel_13": "Carrello furbo: 5 cose da non dimenticare",
+     "carosello_17": "Snack proteici da 150 calorie",
+     "reel_20": "Spuntino da 150 kcal in 2 minuti",
+     "ebook": "Snack Proteici da 150 Calorie"
+    },
+    {
+     "giorno": 13,
+     "carosello_09": "Braccia toniche a casa in 10 minuti",
+     "reel_13": "3 minuti per braccia e spalle",
+     "carosello_17": "Trazioni da zero: i passaggi da seguire",
+     "reel_20": "Primo passo per la tua prima trazione",
+     "ebook": "Braccia Toniche in 10 Minuti"
+    },
+    {
+     "giorno": 14,
+     "carosello_09": "Riepilogo: il tuo piano per le prossime 2 settimane",
+     "reel_13": "Hai fatto 14 giorni: ecco il passo dopo",
+     "carosello_17": "Stretching serale: 8 minuti per rilassarti",
+     "reel_20": "Scrivi GUIDA per ricevere il tuo piano",
+     "ebook": "Stretching Serale per Dormire Meglio"
+    }
+   ],
+   "data": "2026-12-04"
+  },
+  "saggio": {
+   "temi_vincenti": [
+    {
+     "tema": "Primo investimento con poco (primi 1.000 € / ETF per principianti)",
+     "perche_funziona": "Risponde alla domanda 'da dove parto?'. Ha una cifra piccola e raggiungibile, un metodo in pochi passi e un risultato immaginabile. Ha il più alto numero di salvataggi del campione (circa 251k), perché è una guida da conservare.",
+     "forza": "alta",
+     "esempi": [
+      "How to invest your first $1,000",
+      "3 ETF che terrei sempre in portafoglio"
+     ]
+    },
+    {
+     "tema": "Regole semplici con un numero (10%, 55%, 'prima di tutto')",
+     "perche_funziona": "Una regola unica e memorizzabile toglie l'ansia della scelta e si applica subito. Il numero rende il contenuto concreto e facile da salvare.",
+     "forza": "alta",
+     "esempi": [
+      "Il giorno dello stipendio togli il 10%",
+      "Se le spese essenziali superano il 55% del netto…"
+     ]
+    },
+    {
+     "tema": "Due futuri: stessa cifra, due scelte",
+     "perche_funziona": "Il confronto visivo mostra la conseguenza di una scelta senza fare prediche. Si capisce in pochi secondi, funziona senza voce e si adatta ai personaggi cartoon.",
+     "forza": "alta",
+     "esempi": [
+      "Same $10K. Two very different lives",
+      "$5 a Day: Two Futures in 10 Years"
+     ]
+    },
+    {
+     "tema": "Sfide di risparmio a tappe (100 giorni, calendario, 1 € alla volta)",
+     "perche_funziona": "Danno un obiettivo con una fine, un progresso visibile e una comunità. Il 'giorno 1 / giorno 56' crea serialità e voglia di tornare, e salvare la sfida per iniziarla è naturale.",
+     "forza": "alta",
+     "esempi": [
+      "Financial Advent Calendar: Day 1",
+      "Risparmiare 10.000 € in 100 giorni"
+     ]
+    },
+    {
+     "tema": "Il denaro fermo perde valore (inflazione, conto che si svuota)",
+     "perche_funziona": "Rivela un costo che non si vede. Crea curiosità e senso di urgenza con una cifra precisa, e porta naturalmente al passo successivo: investire o far lavorare i risparmi.",
+     "forza": "alta",
+     "esempi": [
+      "Your $10,000 in cash is quietly losing $1,200 a year",
+      "Tremila euro spariti dal conto senza spendere"
+     ]
+    },
+    {
+     "tema": "Interesse composto su piccole cifre (anche per i figli)",
+     "perche_funziona": "Mostra che anche poco, se costante, diventa tanto. Abbassa la barriera d'ingresso e fa sentire lungimiranti. Tabelle e confronti sono molto condivisibili.",
+     "forza": "alta",
+     "esempi": [
+      "$100 al mese fino ai 18 anni: quanto vale a 65",
+      "Cosa succede se parti con 50 €/mese"
+     ]
+    },
+    {
+     "tema": "Soldi in coppia e in famiglia",
+     "perche_funziona": "Tocca un conflitto reale. Dà una formula pratica (divisione proporzionale) e ha tra le condivisioni più alte, perché si manda al partner.",
+     "forza": "alta",
+     "esempi": [
+      "How to split your paychecks as a couple",
+      "Stesso stipendio, tre finali diversi in emergenza"
+     ]
+    },
+    {
+     "tema": "Mindset e psicologia del denaro",
+     "perche_funziona": "Offre una spiegazione ('perché non riesco a risparmiare') e un'identità ('posso cambiare'). Con neuroscienze o abitudini ha picchi enormi di salvataggi (174k).",
+     "forza": "alta",
+     "esempi": [
+      "Your first million through neuroscience",
+      "La disciplina finanziaria si allena anche fuori dai soldi"
+     ]
+    },
+    {
+     "tema": "Verità scomode sullo stipendio e sul sistema",
+     "perche_funziona": "Rompe una convinzione e genera discussione. Funziona se poi offre una via d'uscita concreta, non solo critica.",
+     "forza": "media",
+     "esempi": [
+      "Why your salary will never make you rich",
+      "Non serve uno stipendio alto per i primi 10K"
+     ]
+    },
+    {
+     "tema": "Perdite invisibili: abbonamenti, acquisti automatici, de-influencing",
+     "perche_funziona": "Chi guarda controlla subito il proprio telefono. È un'azione immediata con un risparmio visibile, e il tono 'non comprare ciò che non serve' piace in periodi di sconti.",
+     "forza": "media",
+     "esempi": [
+      "Girl, you're already paying for that (abbonamenti)",
+      "Money leaves at the speed of a tap"
+     ]
+    },
+    {
+     "tema": "Liste di lezioni per età o fase (7 passi a 20 anni, 10 leggi prima dei 40, libri)",
+     "perche_funziona": "Il formato elenco promette completezza e rende il contenuto una checklist da salvare. L'età crea identificazione immediata.",
+     "forza": "media",
+     "esempi": [
+      "10 money laws you must learn before 40",
+      "You're winning if you've done these 7 steps at 20"
+     ]
+    },
+    {
+     "tema": "Reddito extra e side hustle (spesso con AI)",
+     "perche_funziona": "Promette una soluzione al problema 'guadagno poco'. Genera moltissimi commenti e salvataggi, ma spesso è promessa vaga o venduta con CTA a parola chiave. Per noi è utile solo in versione realistica e prudente.",
+     "forza": "media",
+     "esempi": [
+      "AI can help you print 💰",
+      "Passive side hustle idea to diversify income"
+     ]
+    }
+   ],
+   "ganci": [
+    {
+     "schema": "Cifra piccola + traguardo concreto",
+     "esempio_nostro": "Con 50 € al mese, ecco dove arrivi"
+    },
+    {
+     "schema": "Stessa cifra, due scelte, due finali",
+     "esempio_nostro": "Stessi 100 euro: due scelte, due futuri diversi"
+    },
+    {
+     "schema": "Regola semplice che non ti hanno mai detto",
+     "esempio_nostro": "La regola del 10% che cambia il tuo stipendio"
+    },
+    {
+     "schema": "Da dove partire con il primo traguardo",
+     "esempio_nostro": "I tuoi primi 1.000 euro: da dove partire"
+    },
+    {
+     "schema": "Sfida con inizio e durata",
+     "esempio_nostro": "Sfida 30 giorni: 300 euro messi da parte"
+    },
+    {
+     "schema": "Costo nascosto che puoi fermare",
+     "esempio_nostro": "Il dettaglio che fa crescere i tuoi risparmi"
+    },
+    {
+     "schema": "Lezione di un genitore o di un mentore",
+     "esempio_nostro": "La regola sui soldi che vorrei aver saputo prima"
+    },
+    {
+     "schema": "Checklist per età",
+     "esempio_nostro": "7 mosse intelligenti da fare a 25 anni"
+    },
+    {
+     "schema": "Soluzione al conflitto di coppia",
+     "esempio_nostro": "Dividere le spese in coppia, senza litigare"
+    },
+    {
+     "schema": "Mito smontato con alternativa",
+     "esempio_nostro": "Per iniziare non serve uno stipendio alto"
+    }
+   ],
+   "formati": "Attenzione ai dati: le immagini/caroselli Instagram risultano con 0 views, quindi la loro forza si legge solo dai commenti. Le 'immagini' del campione sono soprattutto omaggi a Buffett, un picco di cronaca non replicabile. Il formato più misurabile è il video corto: su TikTok i salvataggi e le condivisioni più alti sono su guide e regole ('primi 1.000 €', ETF, 55%, coppia). Su Instagram i video animati senza voce (confronti 'due futuri', 'stesso stipendio, tre finali', 'la macchina vs l'asset') ottengono 120k–270k views/g. Quindi il Reel non parlato con cartoon è un formato dimostrato. Struttura dei migliori: una sola idea, un confronto A/B, una o due cifre a schermo, testo breve, finale con invito a inviarlo a un amico. Durata stimata 15–30 secondi (dato non presente nel campione). Per i caroselli, che restano il formato principale, la struttura consigliata è: slide 1 gancio con numero; slide 2–6 un punto per slide, una frase e una cifra; slide finale riepilogo salvabile e CTA 'salva e manda a chi ne ha bisogno'. Circa 6–8 slide, massimo 20–25 parole per slide. Le guide gratuite con CTA a parola chiave generano migliaia di commenti (12k sul top), da testare anche da noi.",
+   "emozioni_e_bisogni": [
+    "Sicurezza: avere un cuscinetto e non temere imprevisti",
+    "Chiarezza: sapere da dove iniziare senza sentirsi ignoranti",
+    "Controllo: una regola semplice per gestire i soldi",
+    "Speranza concreta: vedere che anche poco costruisce qualcosa",
+    "Appartenenza: fare un percorso insieme (sfide, coppia, comunità)",
+    "Libertà: avere più scelte e meno stress nel futuro"
+   ],
+   "parole_chiave": [
+    "risparmio",
+    "budget",
+    "stipendio",
+    "primi 1.000 €",
+    "ETF",
+    "investire",
+    "principianti",
+    "libertà finanziaria",
+    "inflazione",
+    "fondo di emergenza",
+    "interesse composto",
+    "sfida",
+    "100 giorni",
+    "abitudini",
+    "disciplina",
+    "regola",
+    "10%",
+    "errori",
+    "abbonamenti",
+    "conto fermo",
+    "spese",
+    "debiti",
+    "coppia",
+    "casa",
+    "pensione",
+    "mentalità",
+    "patrimonio",
+    "reddito extra",
+    "a 20/25/30 anni",
+    "automatizzare"
+   ],
+   "da_evitare": [
+    "Video 'save money' non finanziari (pittura, auto, trucco, giochi): tante views ma non portano alla vendita dell'ebook",
+    "Omaggi o notizie di cronaca su grandi investitori: picco irripetibile e poco utile",
+    "Watchlist di trading, azioni singole e hype su titoli di moda: pochi salvataggi e rischio normativo",
+    "Promesse di guadagno facile e side hustle vaghi: poca fiducia, sembrano truffe",
+    "Slogan generici tipo 'smetti di inseguire i soldi': tante views, zero utilità",
+    "Tono ansiogeno o colpevolizzante: meglio un gancio positivo e incuriosente",
+    "Gergo tecnico non spiegato e cifre in dollari: usare euro e contesto italiano",
+    "Consigli personalizzati o promesse di rendimento: restare sempre educativi",
+    "Copiare testi o cifre dei creator: riusare solo lo schema",
+    "Guide gratuite con CTA a parola chiave in ogni post: da testare con moderazione, rischio di saturare",
+    "Caroselli con troppo testo (oltre 25 parole per slide) o troppe idee insieme"
+   ],
+   "ebook": [
+    {
+     "titolo": "I tuoi primi 1.000 euro",
+     "promessa": "Un piano in pochi passi per mettere da parte e iniziare a investire i primi 1.000 euro.",
+     "tema": "Primo investimento con poco"
+    },
+    {
+     "titolo": "La regola del 10% sullo stipendio",
+     "promessa": "Un'unica regola da applicare il giorno dello stipendio per risparmiare senza pensarci.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "ETF spiegati semplici per principianti",
+     "promessa": "Capisci cosa sono gli ETF e come muovere i primi passi, con parole semplici.",
+     "tema": "Primo investimento con poco"
+    },
+    {
+     "titolo": "Sfida 100 giorni: 1.000 euro",
+     "promessa": "Un calendario a tappe per costruire il tuo primo gruzzolo, un giorno alla volta.",
+     "tema": "Sfide di risparmio a tappe"
+    },
+    {
+     "titolo": "Fondo di emergenza in 90 giorni",
+     "promessa": "Costruisci il tuo cuscinetto di sicurezza con un piano graduale e realistico.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "Soldi in coppia senza litigare",
+     "promessa": "Dividi spese e stipendi in modo equo con una formula proporzionale facile da usare.",
+     "tema": "Soldi in coppia e in famiglia"
+    },
+    {
+     "titolo": "50 euro al mese: dove arrivi",
+     "promessa": "Scopri cosa può diventare una piccola cifra costante nel tempo, con esempi chiari.",
+     "tema": "Interesse composto su piccole cifre"
+    },
+    {
+     "titolo": "Stesso stipendio, due futuri diversi",
+     "promessa": "Confronta due modi di gestire gli stessi soldi e scegli il tuo percorso.",
+     "tema": "Due futuri: stessa cifra, due scelte"
+    },
+    {
+     "titolo": "Basta soldi fermi sul conto",
+     "promessa": "Capisci come l'inflazione erode i risparmi e cosa fare per proteggerli.",
+     "tema": "Il denaro fermo perde valore"
+    },
+    {
+     "titolo": "Budget semplice per stipendi normali",
+     "promessa": "Un metodo in 4 voci per sapere dove vanno i tuoi soldi ogni mese.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "Interesse composto spiegato con esempi",
+     "promessa": "Vedi con tabelle e numeri perché partire presto fa la differenza.",
+     "tema": "Interesse composto su piccole cifre"
+    },
+    {
+     "titolo": "Un piccolo capitale per tuo figlio",
+     "promessa": "Un piano paziente per accantonare ogni mese pensando ai suoi 18 anni.",
+     "tema": "Interesse composto su piccole cifre"
+    },
+    {
+     "titolo": "Perché non riesci a risparmiare",
+     "promessa": "Scopri i meccanismi mentali che ti frenano e le abitudini per cambiarli.",
+     "tema": "Mindset e psicologia del denaro"
+    },
+    {
+     "titolo": "Automatizza i risparmi in 15 minuti",
+     "promessa": "Imposta una volta sola bonifici e conti, e smetti di dipendere dalla forza di volontà.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "Primi 10.000 euro con stipendio normale",
+     "promessa": "Un percorso a tappe per arrivare al primo traguardo senza redditi alti.",
+     "tema": "Verità scomode sullo stipendio"
+    },
+    {
+     "titolo": "Taglia gli abbonamenti inutili in un'ora",
+     "promessa": "Una checklist per controllare telefono e conto e fermare le uscite che non usi.",
+     "tema": "Perdite invisibili"
+    },
+    {
+     "titolo": "7 mosse intelligenti a 25 anni",
+     "promessa": "Sette passi concreti per partire bene con i soldi nei primi anni di lavoro.",
+     "tema": "Liste di lezioni per età"
+    },
+    {
+     "titolo": "10 regole sui soldi prima dei 40",
+     "promessa": "Le lezioni essenziali da avere in tasca, in forma di checklist da salvare.",
+     "tema": "Liste di lezioni per età"
+    },
+    {
+     "titolo": "Il calendario del risparmio: 52 settimane",
+     "promessa": "Una sfida annuale con progresso visibile da spuntare settimana dopo settimana.",
+     "tema": "Sfide di risparmio a tappe"
+    },
+    {
+     "titolo": "La regola del 55% sulle spese",
+     "promessa": "Capisci se le spese essenziali pesano troppo e come riequilibrarle.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "Acquisti d'impulso: il metodo 48 ore",
+     "promessa": "Una pausa semplice per spendere solo ciò che ti serve davvero.",
+     "tema": "Perdite invisibili"
+    },
+    {
+     "titolo": "Uscire dai debiti passo dopo passo",
+     "promessa": "Un ordine chiaro per organizzare i debiti e ridurli con calma.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "Anticipo casa: il piano a tappe",
+     "promessa": "Trasforma il sogno della casa in un obiettivo con cifre e scadenze.",
+     "tema": "Sfide di risparmio a tappe"
+    },
+    {
+     "titolo": "Difendi i risparmi dall'inflazione",
+     "promessa": "Una guida educativa per capire le opzioni di base, senza promesse di rendimento.",
+     "tema": "Il denaro fermo perde valore"
+    },
+    {
+     "titolo": "Abitudini dei soldi: piano in 4 settimane",
+     "promessa": "Quattro settimane di micro-azioni per costruire disciplina finanziaria.",
+     "tema": "Mindset e psicologia del denaro"
+    },
+    {
+     "titolo": "Soldi a 20 anni: guida di partenza",
+     "promessa": "Le basi su conto, budget e risparmio, spiegate senza paroloni.",
+     "tema": "Liste di lezioni per età"
+    },
+    {
+     "titolo": "Non serve stipendio alto per iniziare",
+     "promessa": "Smonta il mito e parti con quello che hai, usando passi piccoli e concreti.",
+     "tema": "Verità scomode sullo stipendio"
+    },
+    {
+     "titolo": "Reddito extra realistico: 5 idee prudenti",
+     "promessa": "Idee concrete e oneste per guadagnare qualcosa in più, senza promesse miracolose.",
+     "tema": "Reddito extra e side hustle"
+    },
+    {
+     "titolo": "Il tuo primo mese di budget",
+     "promessa": "Un percorso guidato giorno per giorno per prendere il controllo delle spese.",
+     "tema": "Regole semplici con un numero"
+    },
+    {
+     "titolo": "Soldi e famiglia: parlarne serenamente",
+     "promessa": "Frasi e strumenti per affrontare il tema soldi con partner e familiari.",
+     "tema": "Soldi in coppia e in famiglia"
+    }
+   ],
+   "piano_14_giorni": [
+    {
+     "giorno": 1,
+     "carosello_09": "I tuoi primi 1.000 euro: da dove partire",
+     "reel_13": "Stessi 100 euro: due scelte, due futuri",
+     "carosello_17": "La regola del 10% il giorno dello stipendio",
+     "reel_20": "Il giorno dello stipendio: cosa fa il tuo cartoon?",
+     "ebook": "I tuoi primi 1.000 euro"
+    },
+    {
+     "giorno": 2,
+     "carosello_09": "Con 50 euro al mese, ecco dove arrivi",
+     "reel_13": "50 euro al mese: 1 anno, 5 anni, 10 anni",
+     "carosello_17": "3 segnali che il tuo conto è fermo",
+     "reel_20": "Il conto fermo: cosa cambia in 10 anni?",
+     "ebook": "50 euro al mese: dove arrivi"
+    },
+    {
+     "giorno": 3,
+     "carosello_09": "Sfida 30 giorni: 300 euro da parte",
+     "reel_13": "Giorno 1 della sfida: il barattolo si riempie",
+     "carosello_17": "Il calendario del risparmio, da salvare",
+     "reel_20": "Giorno 15: a metà strada",
+     "ebook": "Sfida 100 giorni: 1.000 euro"
+    },
+    {
+     "giorno": 4,
+     "carosello_09": "Dividere le spese in coppia, senza litigare",
+     "reel_13": "Stesso stipendio, due metodi: quale funziona in coppia?",
+     "carosello_17": "Formula proporzionale in 3 passi",
+     "reel_20": "Manda questo al tuo partner",
+     "ebook": "Soldi in coppia senza litigare"
+    },
+    {
+     "giorno": 5,
+     "carosello_09": "ETF in parole semplici: 5 domande da principiante",
+     "reel_13": "Cos'è un ETF? Spiegato col cartoon in 20 secondi",
+     "carosello_17": "Prima di investire: 4 cose da sapere",
+     "reel_20": "Il cestino con tante cose dentro",
+     "ebook": "ETF spiegati semplici per principianti"
+    },
+    {
+     "giorno": 6,
+     "carosello_09": "Perché non riesci a risparmiare (e cosa fare)",
+     "reel_13": "Il cartoon e la tentazione del carrello",
+     "carosello_17": "3 micro-abitudini per cominciare oggi",
+     "reel_20": "Piccolo gesto, grande differenza a fine mese",
+     "ebook": "Perché non riesci a risparmiare"
+    },
+    {
+     "giorno": 7,
+     "carosello_09": "Fondo di emergenza: quanto serve davvero",
+     "reel_13": "Imprevisto in arrivo: con o senza cuscinetto?",
+     "carosello_17": "Il fondo di emergenza in 3 tappe",
+     "reel_20": "Stesso imprevisto, due finali",
+     "ebook": "Fondo di emergenza in 90 giorni"
+    },
+    {
+     "giorno": 8,
+     "carosello_09": "Abbonamenti: controlla il telefono in 5 minuti",
+     "reel_13": "Il cartoon scopre 4 abbonamenti dimenticati",
+     "carosello_17": "Checklist anti-spese invisibili",
+     "reel_20": "Il piccolo tap che svuota il conto",
+     "ebook": "Taglia gli abbonamenti inutili in un'ora"
+    },
+    {
+     "giorno": 9,
+     "carosello_09": "Per iniziare non serve uno stipendio alto",
+     "reel_13": "Stipendio normale, primo traguardo: i primi 1.000",
+     "carosello_17": "3 miti sui soldi da smontare",
+     "reel_20": "Mito o realtà? Scorri e scopri",
+     "ebook": "Non serve stipendio alto per iniziare"
+    },
+    {
+     "giorno": 10,
+     "carosello_09": "La regola del 55%: le tue spese sono in equilibrio?",
+     "reel_13": "La bilancia delle spese: dove pende?",
+     "carosello_17": "Calcola in 2 minuti il tuo 55%",
+     "reel_20": "Essenziali, extra, risparmio: ordina i tuoi soldi",
+     "ebook": "La regola del 55% sulle spese"
+    },
+    {
+     "giorno": 11,
+     "carosello_09": "Interesse composto: la palla di neve in 6 slide",
+     "reel_13": "La palla di neve che cresce da sola",
+     "carosello_17": "Partire a 25 o a 35: il confronto",
+     "reel_20": "Stesso importo, tempo diverso",
+     "ebook": "Interesse composto spiegato con esempi"
+    },
+    {
+     "giorno": 12,
+     "carosello_09": "7 mosse intelligenti da fare a 25 anni",
+     "reel_13": "A 25 anni il cartoon fa questo, e tu?",
+     "carosello_17": "10 regole sui soldi prima dei 40",
+     "reel_20": "Spunta quante ne hai già fatte",
+     "ebook": "7 mosse intelligenti a 25 anni"
+    },
+    {
+     "giorno": 13,
+     "carosello_09": "Il metodo delle 48 ore contro gli acquisti d'impulso",
+     "reel_13": "Carrello pieno: aspetta 48 ore",
+     "carosello_17": "La regola sui soldi che vorrei aver saputo prima",
+     "reel_20": "Dopo 48 ore: lo compri ancora?",
+     "ebook": "Acquisti d'impulso: il metodo 48 ore"
+    },
+    {
+     "giorno": 14,
+     "carosello_09": "Automatizzare i risparmi: 15 minuti e fatto",
+     "reel_13": "Il bonifico che lavora al posto tuo",
+     "carosello_17": "Riepilogo: 5 regole per iniziare questa settimana",
+     "reel_20": "Quale regola parti ad applicare domani?",
+     "ebook": "Automatizza i risparmi in 15 minuti"
+    }
+   ],
+   "data": "2026-12-04"
+  },
+  "sofo": {
+   "temi_vincenti": [
+    {
+     "tema": "Confronto tra archetipi: Motivazione vs Disciplina vs Ossessione",
+     "perche_funziona": "Mette tre o quattro personaggi in una gara e chiude con 'quale sei tu?'. Chi guarda si identifica e commenta. Sui Shorts è il formato più forte (9,9M e 1,3M views/g, fino a 15mila commenti). Si adatta bene a un cartoon senza voce. Mancano però i dati su salvataggi e condivisioni.",
+     "forza": "alta",
+     "esempi": [
+      "Motivation vs Discipline vs Obsession: 365 Days on One Bar",
+      "Discipline Finishes. Obsession Never Stops."
+     ]
+    },
+    {
+     "tema": "Costanza quotidiana: continuare quando nessuno applaude",
+     "perche_funziona": "È la promessa più semplice e credibile: ogni giorno un po'. Funziona in micro-frasi ripetibili e ha salvataggi altissimi (fino a 120mila) perché si rilegge nei giorni difficili.",
+     "forza": "alta",
+     "esempi": [
+      "Giving up is not an option.",
+      "Keep working."
+     ]
+    },
+    {
+     "tema": "Stoicismo pratico: controlla solo ciò che dipende da te",
+     "perche_funziona": "Dà un metodo calmo per gestire emozioni e stress. Le citazioni brevi di Marco Aurelio, Seneca ed Epitteto ottengono tanti salvataggi e condivisioni (fino a 81mila salvataggi e 41mila condivisioni). Il pubblico le tiene come promemoria.",
+     "forza": "alta",
+     "esempi": [
+      "#stoicism #quotes (niivreee)",
+      "Stoicism is the art of mastering yourself..."
+     ]
+    },
+    {
+     "tema": "Decisione e azione immediata ('scegli ora', 'concentrati', 'alzati')",
+     "perche_funziona": "Messaggi di 2-5 parole che creano un momento di svolta. Danno un comando semplice e fanno sentire pronti. Hanno condivisioni e commenti molto alti (11mila commenti, 188mila salvataggi).",
+     "forza": "alta",
+     "esempi": [
+      "Make your choice now.",
+      "lock in…"
+     ]
+    },
+    {
+     "tema": "Il disagio come prezzo da pagare e verità scomode da coach",
+     "perche_funziona": "Il confronto 'dolore breve ora' contro 'dolore lungo dopo' rende la fatica sensata. Il tono diretto alla Goggins ('sei tu il problema', 'stai tornando morbido') attira perché sembra onesto. Va usato con un taglio incoraggiante.",
+     "forza": "alta",
+     "esempi": [
+      "Hard things hurt briefly, but avoiding them hurts for a lot longer",
+      "You're getting soft again."
+     ]
+    },
+    {
+     "tema": "Riscatto: perdere tutto per imparare a vincere",
+     "perche_funziona": "Racconta una trasformazione in poche immagini. Ha il salvataggio più alto del lotto tra i video di storia personale (158mila). Dà speranza concreta: si può ricominciare.",
+     "forza": "alta",
+     "esempi": [
+      "Had to lose it all just to learn how to win",
+      "Endure today, triumph tomorrow."
+     ]
+    },
+    {
+     "tema": "Crescere in silenzio, senza pubblico",
+     "perche_funziona": "Piace a chi è stanco del rumore dei social e delle promesse veloci. Offre una regola chiara (una competenza, 90 minuti al giorno, sei mesi) e invita a commentare con una parola. Cresce anche l'ironia sul 'larp' (fare finta di essere di successo).",
+     "forza": "media",
+     "esempi": [
+      "Go quiet for six months. One skill, ninety minutes a day",
+      "Focus on yourself."
+     ]
+    },
+    {
+     "tema": "Il tempo che scorre e il 'domani' che non arriva",
+     "perche_funziona": "Tocca la paura di sprecare la vita e dà urgenza gentile. Il tema 'domani' genera identificazione ('quante volte l'hai detto?') e commenti.",
+     "forza": "alta",
+     "esempi": [
+      "You don't have as much time as you think.",
+      "Still waiting for tomorrow, bro?"
+     ]
+    },
+    {
+     "tema": "Micro-abitudini e minuti già disponibili",
+     "perche_funziona": "Abbassa la soglia: bastano 5 minuti rubati allo scroll. È il tema più vicino a un ebook pratico. L'immagine con testo lungo ha raccolto 8.391 commenti, quindi il pubblico vuole spiegazioni utili.",
+     "forza": "media",
+     "esempi": [
+      "Small habits don't need more time...",
+      "Rewire Your Brain In 3 Simple Steps!"
+     ]
+    },
+    {
+     "tema": "Filosofia pop: assurdo, ego, senso della vita (Camus, Stirner, Cioran)",
+     "perche_funziona": "Confronta in modo semplice tre visioni del mondo e invita al dibattito. Ha pubblico fedele, ma conversione meno diretta: attira curiosità più che azione. Funziona come tema di contorno.",
+     "forza": "media",
+     "esempi": [
+      "Pascal / Cioran / Camus: 'Life is absurd...'",
+      "Camus called this the absurd..."
+     ]
+    },
+    {
+     "tema": "Libertà dal giudizio altrui e visione più grande",
+     "perche_funziona": "Dà permesso e coraggio a chi si sente incompreso. Mix di dignità e rivalsa, con alte condivisioni (fino a 31mila) perché si inoltra a chi si vuole 'dedicare' il messaggio.",
+     "forza": "alta",
+     "esempi": [
+      "Stop living for other people's opinions.",
+      "People will question your ambition..."
+     ]
+    },
+    {
+     "tema": "Disciplina nello studio e negli esami",
+     "perche_funziona": "Pubblico giovane, molto motivato e con bisogno concreto. Il contenuto studytok ha 600mila views/g con 72mila salvataggi e 32mila condivisioni. Anche i Shorts 'stesso esame, tre atteggiamenti' funzionano. In Italia è un segmento forte (maturità, università, concorsi).",
+     "forza": "media",
+     "esempi": [
+      "#studytok #disciplineyourself",
+      "Motivated vs Disciplined vs Obsessed: Same Exam"
+     ]
+    }
+   ],
+   "ganci": [
+    {
+     "schema": "Confronto tra tre archetipi + 'quale sei tu?'",
+     "esempio_nostro": "Motivazione, Disciplina, Costanza: chi arriva davvero al traguardo?"
+    },
+    {
+     "schema": "Domanda sul 'domani' che chiama in causa il lettore",
+     "esempio_nostro": "E se il tuo giorno uno fosse oggi?"
+    },
+    {
+     "schema": "Regola precisa con numeri (tempo + durata + obiettivo)",
+     "esempio_nostro": "Venti minuti al giorno per cambiare i prossimi sei mesi"
+    },
+    {
+     "schema": "Comando brevissimo da 2-3 parole",
+     "esempio_nostro": "Ricomincia. Piano. Ma ricomincia."
+    },
+    {
+     "schema": "Dolore breve contro dolore lungo",
+     "esempio_nostro": "La fatica di oggi è più leggera del rimpianto"
+    },
+    {
+     "schema": "Citazione antica riletta per oggi",
+     "esempio_nostro": "Seneca lo diceva duemila anni fa: vale ancora stasera"
+    },
+    {
+     "schema": "Verità scomoda ma incoraggiante",
+     "esempio_nostro": "Non ti manca la motivazione. Ti manca un piano piccolo"
+    },
+    {
+     "schema": "Segreto di chi lavora in silenzio",
+     "esempio_nostro": "Chi cambia davvero, di solito, non lo annuncia"
+    },
+    {
+     "schema": "Lista da salvare ('3 cose da fare prima di…')",
+     "esempio_nostro": "3 abitudini piccole che cambiano la tua mattina"
+    },
+    {
+     "schema": "Dedica a una persona ('mandalo a chi…')",
+     "esempio_nostro": "Mandalo a chi non smette mai di provarci"
+    }
+   ],
+   "formati": "I dati non dicono molto sui caroselli: ne compaiono solo uno (111mila views/g) e poche immagini con testo lungo (anche 8mila commenti). Per questo il consiglio sul carosello è un'inferenza dai contenuti con più salvataggi. I video brevi con testo in sovrimpressione dominano per portata, mentre i salvataggi più alti vengono da messaggi corti che si rileggono. Su YouTube Shorts vincono le animazioni stickman senza voce: 3-4 personaggi in una 'gara', 20-40 secondi, finale a sorpresa e 'quale sei tu?'. Per il brand: (1) Carosello di 7-9 slide, una idea per slide, 10-25 parole per slide, font grande. Slide 1 = gancio, slide 2-7 = passi o contrasti, penultima = frase da salvare, ultima = invito a salvare/mandare a un amico + ebook da 9,99 €. (2) Reel non parlato di 15-30 secondi con il personaggio cartoon: una scena sola, testo in 3-5 frasi brevi, musica ritmata, finale in loop o domanda. (3) Immagine singola con una frase forte e una riga di contesto, per i salvataggi rapidi. In tutti i casi: poche parole, una sola idea, e un invito a salvare o a commentare con una parola.",
+   "emozioni_e_bisogni": [
+    "Ritrovare il controllo e la direzione quando ci si sente fermi",
+    "Smettere di procrastinare con un primo passo piccolo e fattibile",
+    "Sentirsi capaci e forti: costruire un'identità di persona affidabile",
+    "Calma e resistenza emotiva davanti a stress, critiche e incertezza",
+    "Appartenenza e approvazione di sé: essere compresi senza dover dimostrare nulla",
+    "Dare un senso al tempo e alla fatica: sapere che ne vale la pena"
+   ],
+   "parole_chiave": [
+    "disciplina",
+    "motivazione",
+    "ossessione",
+    "costanza",
+    "non mollare",
+    "ogni giorno",
+    "stoicismo",
+    "mentalità",
+    "mindset",
+    "scelta",
+    "azione",
+    "concentrazione",
+    "focus",
+    "tempo",
+    "domani",
+    "oggi",
+    "inizia",
+    "fatica",
+    "dolore",
+    "disagio",
+    "ego",
+    "silenzio",
+    "controllo",
+    "abitudini",
+    "crescita personale",
+    "migliore versione di te",
+    "obiettivo",
+    "resilienza",
+    "libertà",
+    "quale sei tu?"
+   ],
+   "da_evitare": [
+    "Frasi motivazionali generiche senza metodo ('credi in te stesso')",
+    "Copia identica del format 'Motivazione vs Disciplina vs Ossessione': usare personaggi e situazioni italiane nuove",
+    "Glorificare l'ossessione estrema (niente sonno, sacrifici assurdi)",
+    "Toni maschilisti, aggressivi o contenuti su come trattare le donne",
+    "Tono umiliante ('sei debole', 'sei il problema') senza una via d'uscita",
+    "Promesse di soldi facili, successo veloce o 'clip virali in bio'",
+    "Citazioni filosofiche difficili senza traduzione in un gesto pratico",
+    "Caroselli o video con troppo testo, musica copiata e hashtag a raffica",
+    "Parlare solo di grandi risultati: meglio passi piccoli e fattibili",
+    "Filosofia pop (Camus, Cioran, Stirner) come tema principale: solo contorno, conversione bassa"
+   ],
+   "ebook": [
+    {
+     "titolo": "Ricomincia in 7 Giorni",
+     "promessa": "Sette passi minuscoli per ripartire senza sensi di colpa.",
+     "tema": "Riscatto: perdere tutto per imparare a vincere"
+    },
+    {
+     "titolo": "20 Minuti al Giorno",
+     "promessa": "Una routine breve e realistica che puoi mantenere anche nei giorni storti.",
+     "tema": "Costanza quotidiana"
+    },
+    {
+     "titolo": "Smetti di Rimandare Oggi",
+     "promessa": "Un metodo in 3 mosse per fare il primo passo entro 5 minuti.",
+     "tema": "Decisione e azione immediata"
+    },
+    {
+     "titolo": "Il Metodo dei 5 Minuti",
+     "promessa": "Trasforma i minuti rubati allo scroll in abitudini che restano.",
+     "tema": "Micro-abitudini e minuti già disponibili"
+    },
+    {
+     "titolo": "Disciplina Senza Motivazione",
+     "promessa": "Agisci anche quando non hai voglia, con regole semplici e un piano piccolo.",
+     "tema": "Confronto tra archetipi"
+    },
+    {
+     "titolo": "Mattina Piccola, Giornata Grande",
+     "promessa": "3 gesti da 5 minuti per partire con direzione.",
+     "tema": "Micro-abitudini e minuti già disponibili"
+    },
+    {
+     "titolo": "Studia Meglio: Esame in 30 Giorni",
+     "promessa": "Un calendario di studio sostenibile, con pause e revisioni.",
+     "tema": "Disciplina nello studio e negli esami"
+    },
+    {
+     "titolo": "Stoicismo Pratico in 10 Minuti",
+     "promessa": "Esercizi quotidiani di Seneca, Epitteto e Marco Aurelio, spiegati con gesti concreti.",
+     "tema": "Stoicismo pratico"
+    },
+    {
+     "titolo": "Calma Sotto Pressione",
+     "promessa": "Tecniche stoiche per non farti travolgere da stress e critiche.",
+     "tema": "Stoicismo pratico"
+    },
+    {
+     "titolo": "Lock In: Concentrazione Profonda",
+     "promessa": "Un rituale in 4 passi per lavorare 45 minuti senza distrazioni.",
+     "tema": "Decisione e azione immediata"
+    },
+    {
+     "titolo": "Cresci in Silenzio per 6 Mesi",
+     "promessa": "Un percorso con una competenza e una routine, senza bisogno di pubblico.",
+     "tema": "Crescere in silenzio, senza pubblico"
+    },
+    {
+     "titolo": "Il Dolore Breve della Fatica",
+     "promessa": "Impara a tollerare il disagio di oggi per evitare il rimpianto di domani.",
+     "tema": "Il disagio come prezzo da pagare"
+    },
+    {
+     "titolo": "Domani Comincia Oggi",
+     "promessa": "Un piano per trasformare 'domani' in un'azione concreta di 10 minuti.",
+     "tema": "Il tempo che scorre e il 'domani'"
+    },
+    {
+     "titolo": "Libero dal Giudizio Altrui",
+     "promessa": "Esercizi pratici per scegliere secondo i tuoi valori, non secondo l'opinione degli altri.",
+     "tema": "Libertà dal giudizio altrui"
+    },
+    {
+     "titolo": "Dopo la Caduta: Rinasci",
+     "promessa": "Una guida gentile per ripartire da un fallimento senza rimuginare.",
+     "tema": "Riscatto: perdere tutto per imparare a vincere"
+    },
+    {
+     "titolo": "Costanza Batte Talento",
+     "promessa": "Un sistema semplice per tracciare i progressi e restare in gioco.",
+     "tema": "Costanza quotidiana"
+    },
+    {
+     "titolo": "Quaderno Disciplina: 30 Giorni",
+     "promessa": "Una pagina al giorno per costruire un'identità affidabile.",
+     "tema": "Costanza quotidiana"
+    },
+    {
+     "titolo": "Maturità: Piano Anti-Panico",
+     "promessa": "Un piano settimanale per arrivare all'esame preparato e con la testa libera.",
+     "tema": "Disciplina nello studio e negli esami"
+    },
+    {
+     "titolo": "Meno Scroll, Più Vita",
+     "promessa": "Riduci lo scroll con 5 regole piccole e recupera 1 ora al giorno.",
+     "tema": "Micro-abitudini e minuti già disponibili"
+    },
+    {
+     "titolo": "Seneca per Giorni Difficili",
+     "promessa": "15 pensieri brevi da rileggere quando serve calma, ciascuno con un gesto pratico.",
+     "tema": "Stoicismo pratico"
+    },
+    {
+     "titolo": "Il Tempo Che Hai Già",
+     "promessa": "Trova 60 minuti nascosti nella tua giornata e usali bene.",
+     "tema": "Il tempo che scorre e il 'domani'"
+    },
+    {
+     "titolo": "Basta Scuse: Piano d'Azione",
+     "promessa": "Riconosci le tue 7 scuse tipiche e rispondi a ciascuna con un'azione.",
+     "tema": "Il disagio come prezzo da pagare"
+    },
+    {
+     "titolo": "Una Competenza, 90 Minuti, 6 Mesi",
+     "promessa": "Scegli una sola abilità e costruiscila con un metodo semplice.",
+     "tema": "Crescere in silenzio, senza pubblico"
+    },
+    {
+     "titolo": "Non Mollare: Guida ai Giorni No",
+     "promessa": "Cosa fare quando sei stanco e senza voglia: una versione minima del tuo impegno.",
+     "tema": "Costanza quotidiana"
+    },
+    {
+     "titolo": "Motivazione o Disciplina: Chi Vince?",
+     "promessa": "Capisci quale archetipo sei e costruisci il sistema che ti serve.",
+     "tema": "Confronto tra archetipi"
+    },
+    {
+     "titolo": "Ego Basso, Risultati Alti",
+     "promessa": "Gestisci orgoglio e confronto per imparare più in fretta.",
+     "tema": "Filosofia pop: ego e senso della vita"
+    },
+    {
+     "titolo": "Camus per Giorni Assurdi",
+     "promessa": "Trova senso e leggerezza nelle giornate senza senso, con esercizi concreti.",
+     "tema": "Filosofia pop"
+    },
+    {
+     "titolo": "Fiducia Costruita con Piccole Promesse",
+     "promessa": "Mantieni ogni giorno una promessa minuscola e ricostruisci la stima in te.",
+     "tema": "Costanza quotidiana"
+    },
+    {
+     "titolo": "Il Reset della Domenica Sera",
+     "promessa": "Un rituale di 20 minuti per iniziare la settimana con ordine e direzione.",
+     "tema": "Micro-abitudini e minuti già disponibili"
+    },
+    {
+     "titolo": "Concorsi: Costanza Fino all'Ultimo Giorno",
+     "promessa": "Organizza mesi di studio con blocchi realistici e verifiche settimanali.",
+     "tema": "Disciplina nello studio e negli esami"
+    }
+   ],
+   "piano_14_giorni": [
+    {
+     "giorno": 1,
+     "carosello_09": "Motivazione, Disciplina, Costanza: chi arriva al traguardo?",
+     "reel_13": "Tre omini al via. Uno si ferma a metà. Quale sei tu?",
+     "carosello_17": "3 passi per cominciare anche senza voglia",
+     "reel_20": "Non ti manca la motivazione. Ti manca un piano piccolo.",
+     "ebook": "Disciplina Senza Motivazione"
+    },
+    {
+     "giorno": 2,
+     "carosello_09": "20 minuti al giorno per cambiare i prossimi 6 mesi",
+     "reel_13": "Il cartoon fa solo 20 minuti. Dopo 30 giorni è un altro.",
+     "carosello_17": "Cosa succede se non salti per 21 giorni",
+     "reel_20": "Un giorno qualsiasi vale come un giorno uno.",
+     "ebook": "20 Minuti al Giorno"
+    },
+    {
+     "giorno": 3,
+     "carosello_09": "Seneca lo diceva 2000 anni fa: vale ancora stasera",
+     "reel_13": "Cosa dipende da te? Il cartoon separa le cose in due scatole.",
+     "carosello_17": "5 frasi stoiche da salvare per i giorni storti",
+     "reel_20": "Respira. Controlla solo il prossimo gesto.",
+     "ebook": "Seneca per Giorni Difficili"
+    },
+    {
+     "giorno": 4,
+     "carosello_09": "E se il tuo giorno uno fosse oggi?",
+     "reel_13": "Domani aspetta il cartoon. Il cartoon si alza. Oggi.",
+     "carosello_17": "Le 5 bugie del 'comincio lunedì'",
+     "reel_20": "Ricomincia. Piano. Ma ricomincia.",
+     "ebook": "Domani Comincia Oggi"
+    },
+    {
+     "giorno": 5,
+     "carosello_09": "3 abitudini piccole che cambiano la tua mattina",
+     "reel_13": "5 minuti, 3 gesti: il cartoon cambia la giornata.",
+     "carosello_17": "Quanto tempo regali allo scroll? Recuperalo",
+     "reel_20": "Spegni lo schermo. Fai una cosa piccola.",
+     "ebook": "Mattina Piccola, Giornata Grande"
+    },
+    {
+     "giorno": 6,
+     "carosello_09": "La fatica di oggi è più leggera del rimpianto",
+     "reel_13": "Dolore breve vs dolore lungo: il cartoon sceglie.",
+     "carosello_17": "4 modi per reggere il disagio senza mollare",
+     "reel_20": "Scomodo non vuol dire sbagliato.",
+     "ebook": "Il Dolore Breve della Fatica"
+    },
+    {
+     "giorno": 7,
+     "carosello_09": "Chi cambia davvero, di solito, non lo annuncia",
+     "reel_13": "Il cartoon sparisce per 6 mesi. Poi torna diverso.",
+     "carosello_17": "Una competenza, 90 minuti: la regola del silenzio",
+     "reel_20": "Lavora in silenzio. Lascia parlare i risultati.",
+     "ebook": "Cresci in Silenzio per 6 Mesi"
+    },
+    {
+     "giorno": 8,
+     "carosello_09": "Studio: stesso esame, tre atteggiamenti",
+     "reel_13": "Tre studenti, una sveglia. Chi si presenta pronto?",
+     "carosello_17": "Piano di studio in 5 blocchi per la settimana pre-esame",
+     "reel_20": "Un blocco da 25 minuti. Basta questo, per iniziare.",
+     "ebook": "Studia Meglio: Esame in 30 Giorni"
+    },
+    {
+     "giorno": 9,
+     "carosello_09": "Stop a vivere per l'opinione degli altri",
+     "reel_13": "Tutti guardano il cartoon. Lui cammina lo stesso.",
+     "carosello_17": "Mandalo a chi non smette mai di provarci",
+     "reel_20": "Non devi spiegarti a tutti.",
+     "ebook": "Libero dal Giudizio Altrui"
+    },
+    {
+     "giorno": 10,
+     "carosello_09": "Hai già 60 minuti nascosti nella giornata",
+     "reel_13": "Il cartoon trova il tempo: 3 buchi, 20 minuti ciascuno.",
+     "carosello_17": "Calendario di una giornata normale, con 3 spazi liberi",
+     "reel_20": "Il tempo non manca. Va spostato.",
+     "ebook": "Il Tempo Che Hai Già"
+    },
+    {
+     "giorno": 11,
+     "carosello_09": "Sei caduto? Ecco i 5 passi per ripartire",
+     "reel_13": "Cade, respira, si rialza. Più piano, ma si rialza.",
+     "carosello_17": "Cosa dire a te stesso dopo un fallimento",
+     "reel_20": "Una caduta non è un verdetto.",
+     "ebook": "Dopo la Caduta: Rinasci"
+    },
+    {
+     "giorno": 12,
+     "carosello_09": "Lock in: 4 passi per 45 minuti di concentrazione",
+     "reel_13": "Telefono via. Timer on. Il cartoon entra in modalità focus.",
+     "carosello_17": "Checklist anti-distrazione da salvare",
+     "reel_20": "Un'ora. Una cosa. Adesso.",
+     "ebook": "Lock In: Concentrazione Profonda"
+    },
+    {
+     "giorno": 13,
+     "carosello_09": "Non mollare: cosa fare nei giorni no",
+     "reel_13": "Giorno storto. Il cartoon fa solo la versione minima.",
+     "carosello_17": "La regola dei 2 minuti per i giorni pesanti",
+     "reel_20": "Oggi poco. Ma non zero.",
+     "ebook": "Non Mollare: Guida ai Giorni No"
+    },
+    {
+     "giorno": 14,
+     "carosello_09": "Il reset della domenica sera in 20 minuti",
+     "reel_13": "Domenica sera: il cartoon prepara la settimana.",
+     "carosello_17": "Riepilogo: 7 idee da salvare e mettere in pratica",
+     "reel_20": "Ricomincia da qui. Una settimana alla volta.",
+     "ebook": "Il Reset della Domenica Sera"
+    }
+   ],
+   "data": "2026-12-04"
+  },
+  "volo": {
+   "temi_vincenti": [
+    {
+     "tema": "Elenchi di siti e piattaforme dove cercare lavoro (anche quelli «nascosti»)",
+     "perche_funziona": "È il contenuto più salvato in assoluto: una lista concreta e riutilizzabile da aprire subito. Promette meno concorrenza e meno annunci fantasma. Il formato «N siti» è facile da trasformare in carosello.",
+     "forza": "alta",
+     "esempi": [
+      "Rating remote job platforms (201k salvataggi)",
+      "7 free job boards (not LinkedIn or Indeed)… fewer competition"
+     ]
+    },
+    {
+     "tema": "Offerte di lavoro remoto con azienda, paga e requisiti in chiaro",
+     "perche_funziona": "Contiene un'opportunità reale, con cifra e requisiti, quindi è condivisa come favore a un amico (fino a 77k condivisioni). Mescola speranza, concretezza e urgenza.",
+     "forza": "alta",
+     "esempi": [
+      "United Airlines is hiring remotely… up to $133K",
+      "CVS Health hiring Remote Representative, only a high school diploma"
+     ]
+    },
+    {
+     "tema": "Piano a tempo per trovare lavoro (6 settimane, 50 giorni, sprint prima di gennaio)",
+     "perche_funziona": "Dà una scadenza e un metodo a chi si sente perso. Ha un'ottima serialità: «parte 1, parte 2» fa tornare le persone, e chi salva intende davvero seguirlo.",
+     "forza": "alta",
+     "esempi": [
+      "6 week job search plan. Lock in… (70k salvataggi)",
+      "50-day remote sprint, hiring slows in December and picks back up"
+     ]
+    },
+    {
+     "tema": "CV e curriculum: framework, errori, parole chiave, ATS, risultati quantificati",
+     "perche_funziona": "Il CV è il problema più tangibile e risolvibile. Il prima/dopo e la checklist funzionano perché ognuno può applicarli subito al proprio documento. Si lega direttamente a un ebook.",
+     "forza": "alta",
+     "esempi": [
+      "Your CV framework plays a huge part in how information is filtered (74k salvataggi)",
+      "Quantify the outcome of each bullet; find the buzzwords in the job description"
+     ]
+    },
+    {
+     "tema": "Segreti da insider: HR e recruiter che dicono «quello che non ti dicono»",
+     "perche_funziona": "L'autorità da insider crea curiosità e la sensazione di vantaggio sleale. Il formato «10 consigli che HR non ti dice» ha molte views e viene salvato.",
+     "forza": "alta",
+     "esempi": [
+      "10 career tips HR will never tell you",
+      "After 20+ years in recruiting… sounds either prepared or desperate"
+     ]
+    },
+    {
+     "tema": "Risposte pronte alle domande di colloquio (data di inizio, stipendio, «perché assumerti»)",
+     "perche_funziona": "Risolve un momento di ansia preciso con un copione da usare quasi alla lettera. Il «non dire X, dì Y» è molto chiaro. Genera commenti e salvataggi.",
+     "forza": "alta",
+     "esempi": [
+      "Earliest possible start date? Don't say ASAP",
+      "Never say a number first (salary expectations)"
+     ]
+    },
+    {
+     "tema": "AI per candidarsi: prompt, assistenti e progetti per CV, lettere e colloqui",
+     "perche_funziona": "Unisce novità e scorciatoia. Il meccanismo «commenta la parola e ti mando i file» ha prodotto 8.138 commenti su un solo post. Il pubblico vuole il prompt pronto, non la teoria.",
+     "forza": "alta",
+     "esempi": [
+      "Comment «files» and I'll send you the files for your Claude Project",
+      "Use AI tools like ChatGPT, Claude, Gemini to find your next job"
+     ]
+    },
+    {
+     "tema": "Validazione emotiva: il mercato del lavoro è duro e non è colpa tua",
+     "perche_funziona": "Chi cerca lavoro si sente rifiutato e solo. Un contenuto che dice «non stai fallendo» ottiene tanti commenti e condivisioni, e crea fiducia nel brand prima della vendita.",
+     "forza": "media",
+     "esempi": [
+      "It's personal because it's your survival. But it's not because you're failing",
+      "This job market is way worse than you think"
+     ]
+    },
+    {
+     "tema": "Stipendio, trattativa, quando cambiare lavoro o dimettersi",
+     "perche_funziona": "Tocca soldi e potere negoziale, bisogni forti. Gli script sono utili, ma i numeri di salvataggio sono più bassi dei temi CV e liste: è un tema di approfondimento.",
+     "forza": "media",
+     "esempi": [
+      "35 LPA is the maximum! How to negotiate salary",
+      "Before you walk out, think about how long the next search could take"
+     ]
+    },
+    {
+     "tema": "Lavori «facili», entry-level, senza esperienza o senza colloquio",
+     "perche_funziona": "Promette un ingresso a basso sforzo per chi parte da zero (studenti, genitori, chi cambia vita). Ha un alto potenziale di attenzione, ma va trattato con onestà e senza promesse irrealistiche.",
+     "forza": "media",
+     "esempi": [
+      "Some hacks for finding lazy girl jobs",
+      "How to write a PERFECT resume with no experience"
+     ]
+    },
+    {
+     "tema": "Umorismo relatable su colloqui, HR e vita d'ufficio",
+     "perche_funziona": "Dà views enormi e identificazione immediata, ma quasi zero salvataggi: serve a farsi scoprire, non a vendere. Funziona bene in Reel muti con un personaggio.",
+     "forza": "media",
+     "esempi": [
+      "Entry-level job. Senior-level experience. Retirement-level expectations",
+      "La lealtà paga. Ma non ai colloqui di lavoro"
+     ]
+    },
+    {
+     "tema": "Opportunità locali e consigli di carriera: recruiting day, aziende che assumono, confini sul lavoro",
+     "perche_funziona": "In Italia funzionano gli annunci con un'occasione concreta (crociere, corrieri, intermediari) e i consigli che dicono «puoi dire di no» o «mostra il tuo lavoro». Cercano un'identità professionale oltre all'annuncio.",
+     "forza": "media",
+     "esempi": [
+      "Recruiting Day MSC Crociere: lavorare a bordo (24k condivisioni)",
+      "Hard work doesn't speak for itself. Visibility is part of the job"
+     ]
+    }
+   ],
+   "ganci": [
+    {
+     "schema": "Numero + risorsa + promessa di minor concorrenza",
+     "esempio_nostro": "7 siti gratuiti dove le aziende ti trovano davvero"
+    },
+    {
+     "schema": "Scadenza breve + risultato concreto («in X giorni»)",
+     "esempio_nostro": "Il tuo piano di 30 giorni per ripartire"
+    },
+    {
+     "schema": "«Cosa non ti dicono» + figura insider",
+     "esempio_nostro": "Ciò che i recruiter notano nei primi sei secondi"
+    },
+    {
+     "schema": "Non dire X, dì Y (copione pronto)",
+     "esempio_nostro": "Non dire «sono flessibile»: ecco la frase che convince"
+    },
+    {
+     "schema": "Prima/dopo dello stesso documento",
+     "esempio_nostro": "Stesso CV, due righe cambiate, più risposte"
+    },
+    {
+     "schema": "Validazione: non è colpa tua + soluzione",
+     "esempio_nostro": "Nessuna risposta? Forse il problema è solo la prima riga"
+    },
+    {
+     "schema": "Commenta la parola e ricevi la risorsa",
+     "esempio_nostro": "Scrivi «CV» e ti mando il modello"
+    },
+    {
+     "schema": "Lista salvabile con tema stagionale",
+     "esempio_nostro": "Settembre: i 5 passi per ripartire con il lavoro"
+    },
+    {
+     "schema": "Scorciatoia con AI, spiegata semplice",
+     "esempio_nostro": "Un prompt per riscrivere il tuo CV in due minuti"
+    },
+    {
+     "schema": "Scena relatable, finale ironico e leggero",
+     "esempio_nostro": "Il momento in cui ricordi la risposta perfetta… dopo"
+    }
+   ],
+   "formati": "I dati non mostrano caroselli puri: il segnale di utilità (salvataggi e condivisioni) viene quasi tutto da video TikTok con liste e piani, mentre su Instagram le immagini e i video forti generano soprattutto commenti. Il meccanismo «commenta la parola» porta fino a 8.138 commenti. Per i caroselli, i formati vincenti si traducono così: 7-10 slide, copertina con promessa e numero, una idea per slide con 1 frase + 1 esempio, slide finale «salva» o «commenta la parola». Meglio liste, checklist, prima/dopo e copioni da copiare (CV, siti, risposte di colloquio, piano in settimane). I Reel muti con personaggio cartoon vanno usati per l'umorismo (colloquio, HR, risposte in ritardo): 7-15 secondi, un'unica scena, testo breve a schermo, finale ironico. Servono ad attirare attenzione e vanno collegati a un carosello utile. Le immagini singole motivazionali o ironiche raccolgono commenti ma non portano utilità.",
+   "emozioni_e_bisogni": [
+    "Sicurezza: sapere che non perderò altro tempo o opportunità",
+    "Controllo: avere un metodo chiaro invece di inviare CV alla cieca",
+    "Riconoscimento: sentirsi valorizzati e non scartati senza motivo",
+    "Sollievo dall'ansia: arrivare al colloquio con le risposte pronte",
+    "Vantaggio: scorciatoie e segreti da chi conosce il sistema",
+    "Libertà e dignità: più flessibilità, stipendio giusto e confini sul lavoro"
+   ],
+   "parole_chiave": [
+    "lavoro da remoto",
+    "smart working",
+    "lavoro da casa",
+    "curriculum",
+    "CV",
+    "colloquio",
+    "recruiter",
+    "HR",
+    "ATS",
+    "parole chiave",
+    "stipendio",
+    "trattativa",
+    "offerte di lavoro",
+    "assumono",
+    "senza esperienza",
+    "primo lavoro",
+    "siti gratuiti",
+    "piano",
+    "30 giorni",
+    "settimane",
+    "errori",
+    "nessuno ti dice",
+    "trucchi",
+    "modello gratis",
+    "template",
+    "commenta",
+    "salva",
+    "ChatGPT / AI",
+    "LinkedIn",
+    "cambiare lavoro"
+   ],
+   "da_evitare": [
+    "Motivazione generica senza checklist, modello o copione",
+    "Reel comici senza un carosello utile collegato",
+    "Promesse di guadagni facili o stipendi irrealistici",
+    "Annunci statunitensi copiati e non adattati all'Italia",
+    "Hack vaghi con rimando a un link senza dare il contenuto",
+    "Pubblicità di piattaforme o intermediari che non costruiscono fiducia",
+    "Caroselli lunghi e teorici: meglio una idea per slide",
+    "Tag di remote non pertinenti che portano traffico sbagliato",
+    "Liste di siti generiche già sature: serve una selezione per profilo",
+    "Garantire assunzione o risultati con CV, AI o trucchi"
+   ],
+   "ebook": [
+    {
+     "titolo": "CV pronto per l'ATS",
+     "promessa": "Un modello e una checklist per far passare il tuo CV i filtri automatici.",
+     "tema": "CV e curriculum: framework, ATS, parole chiave"
+    },
+    {
+     "titolo": "50 siti dove cercare lavoro",
+     "promessa": "Una lista divisa per settore, con piattaforme meno affollate di LinkedIn.",
+     "tema": "Elenchi di siti e piattaforme"
+    },
+    {
+     "titolo": "Piano di 30 giorni per ripartire",
+     "promessa": "Un piano giorno per giorno per passare da zero a candidature e colloqui.",
+     "tema": "Piano a tempo per trovare lavoro"
+    },
+    {
+     "titolo": "Risposte pronte ai colloqui",
+     "promessa": "Copioni da usare per le 20 domande più temute.",
+     "tema": "Risposte pronte alle domande di colloquio"
+    },
+    {
+     "titolo": "Prompt AI per CV e lettere",
+     "promessa": "30 prompt da copiare per riscrivere CV, lettere e simulare colloqui.",
+     "tema": "AI per candidarsi"
+    },
+    {
+     "titolo": "Cosa notano i recruiter in 6 secondi",
+     "promessa": "Cosa conta davvero nella prima occhiata e come sistemarlo.",
+     "tema": "Segreti da insider"
+    },
+    {
+     "titolo": "Stipendio: le frasi giuste da dire",
+     "promessa": "Script per rispondere e trattare senza sparare il primo numero.",
+     "tema": "Stipendio e trattativa"
+    },
+    {
+     "titolo": "Il CV prima e dopo",
+     "promessa": "15 esempi di righe riscritte con risultati misurabili.",
+     "tema": "CV e curriculum: prima/dopo"
+    },
+    {
+     "titolo": "Primo lavoro senza esperienza",
+     "promessa": "Come presentare studi, hobby e piccoli lavori come competenze.",
+     "tema": "Lavori entry-level e senza esperienza"
+    },
+    {
+     "titolo": "Lavoro da remoto: guida di partenza",
+     "promessa": "Dove cercare, cosa chiedere e come riconoscere offerte serie.",
+     "tema": "Offerte di lavoro remoto"
+    },
+    {
+     "titolo": "Lettera di presentazione in 5 minuti",
+     "promessa": "5 modelli da adattare, con attacco e chiusura già pronti.",
+     "tema": "CV e curriculum"
+    },
+    {
+     "titolo": "LinkedIn: profilo che attira recruiter",
+     "promessa": "Titolo, sommario ed esperienze da sistemare in un pomeriggio.",
+     "tema": "Elenchi di siti e piattaforme"
+    },
+    {
+     "titolo": "Nessuna risposta? Riparti in 14 giorni",
+     "promessa": "Una diagnosi in 5 punti e un piano breve per tornare a ricevere risposte.",
+     "tema": "Validazione emotiva + piano a tempo"
+    },
+    {
+     "titolo": "30 domande di colloquio spiegate",
+     "promessa": "Cosa vuole sapere chi chiede e come rispondere senza sembrare recitato.",
+     "tema": "Risposte pronte alle domande di colloquio"
+    },
+    {
+     "titolo": "Annunci veri o fantasma",
+     "promessa": "7 segnali per capire se vale la pena candidarsi.",
+     "tema": "Elenchi di siti e piattaforme"
+    },
+    {
+     "titolo": "Colloquio online: checklist completa",
+     "promessa": "Audio, luce, sfondo e frasi d'apertura per una videochiamata senza intoppi.",
+     "tema": "Risposte pronte alle domande di colloquio"
+    },
+    {
+     "titolo": "Dopo il colloquio: 7 messaggi",
+     "promessa": "Modelli di ringraziamento e follow-up che non risultano insistenti.",
+     "tema": "Segreti da insider"
+    },
+    {
+     "titolo": "Presentati in 60 secondi",
+     "promessa": "Una formula in 4 passi per rispondere a «parlami di te».",
+     "tema": "Risposte pronte alle domande di colloquio"
+    },
+    {
+     "titolo": "Parole chiave del CV per settore",
+     "promessa": "Elenchi pronti per vendite, amministrazione, tecnologia, sanità e altro.",
+     "tema": "CV e curriculum: parole chiave"
+    },
+    {
+     "titolo": "Cambiare lavoro dopo i 40",
+     "promessa": "Come presentare l'esperienza come vantaggio e ripartire con un metodo.",
+     "tema": "Stipendio, trattativa, cambio lavoro"
+    },
+    {
+     "titolo": "Quando dimettersi: checklist decisionale",
+     "promessa": "10 domande da farti prima di lasciare un lavoro.",
+     "tema": "Stipendio, trattativa, cambio lavoro"
+    },
+    {
+     "titolo": "Confini sul lavoro: frasi pronte",
+     "promessa": "Frasi per dire no a straordinari e richieste fuori ruolo.",
+     "tema": "Consigli di carriera e confini"
+    },
+    {
+     "titolo": "Rientrare al lavoro dopo una pausa",
+     "promessa": "Come spiegare il vuoto nel CV e riprendere con sicurezza.",
+     "tema": "Lavori entry-level e senza esperienza"
+    },
+    {
+     "titolo": "Primo CV da neolaureato",
+     "promessa": "Un modello a una pagina per chi ha poche esperienze.",
+     "tema": "CV e curriculum"
+    },
+    {
+     "titolo": "Lavoro stagionale: trovalo in fretta",
+     "promessa": "Dove e quando candidarsi per crociere, turismo e logistica.",
+     "tema": "Opportunità locali"
+    },
+    {
+     "titolo": "Colloquio di gruppo: guida pratica",
+     "promessa": "Come emergere senza sovrastare gli altri.",
+     "tema": "Risposte pronte alle domande di colloquio"
+    },
+    {
+     "titolo": "Ansia da colloquio: routine di 24 ore",
+     "promessa": "Cosa fare la sera prima e la mattina per arrivare calmo.",
+     "tema": "Validazione emotiva"
+    },
+    {
+     "titolo": "Rifiuti: trasformali in prossime offerte",
+     "promessa": "Come chiedere feedback e usarlo per la candidatura successiva.",
+     "tema": "Validazione emotiva"
+    },
+    {
+     "titolo": "Portfolio dei risultati in una pagina",
+     "promessa": "Raccogli i tuoi risultati per CV, colloquio e trattativa.",
+     "tema": "Opportunità locali e consigli di carriera"
+    },
+    {
+     "titolo": "Candidature mirate: metodo in 5 passi",
+     "promessa": "Meno invii alla cieca, più candidature adatte a ogni annuncio.",
+     "tema": "Piano a tempo per trovare lavoro"
+    }
+   ],
+   "piano_14_giorni": [
+    {
+     "giorno": 1,
+     "carosello_09": "7 siti gratuiti dove le aziende ti trovano",
+     "reel_13": "Mandi 50 CV e nessuno risponde: il motivo è uno solo",
+     "carosello_17": "Il CV che passa l'ATS: 6 controlli",
+     "reel_20": "Quando il recruiter dice «ti faremo sapere»",
+     "ebook": "CV pronto per l'ATS"
+    },
+    {
+     "giorno": 2,
+     "carosello_09": "Piano di 30 giorni: la settimana 1",
+     "reel_13": "Lunedì di chi cerca lavoro: tre schede e zero risposte",
+     "carosello_17": "Non dire «sono flessibile»: dì questo",
+     "reel_20": "Il colloquio visto dal tuo cervello alle 3 di notte",
+     "ebook": "Piano di 30 giorni per ripartire"
+    },
+    {
+     "giorno": 3,
+     "carosello_09": "Cosa notano i recruiter in 6 secondi",
+     "reel_13": "Il recruiter ha 6 secondi: che cosa legge?",
+     "carosello_17": "Stesso CV, due righe cambiate",
+     "reel_20": "Il CV con «team player» scritto 9 volte",
+     "ebook": "Cosa notano i recruiter in 6 secondi"
+    },
+    {
+     "giorno": 4,
+     "carosello_09": "Un prompt per riscrivere il CV in 2 minuti",
+     "reel_13": "L'AI riscrive il tuo CV: ecco cosa non deve toccare",
+     "carosello_17": "5 prompt per prepararti al colloquio",
+     "reel_20": "Chiedi all'AI di fare il colloquio e lei è più dura del capo",
+     "ebook": "Prompt AI per CV e lettere"
+    },
+    {
+     "giorno": 5,
+     "carosello_09": "Stipendio: cosa dire quando chiedono la cifra",
+     "reel_13": "Il numero che non devi dire per primo",
+     "carosello_17": "3 frasi per trattare senza tensione",
+     "reel_20": "Quando ti chiedono le tue aspettative e il cervello va in pausa",
+     "ebook": "Stipendio: le frasi giuste da dire"
+    },
+    {
+     "giorno": 6,
+     "carosello_09": "Lavoro da remoto: dove cercare e come riconoscere le offerte serie",
+     "reel_13": "Remoto o no? Ecco cosa leggere nell'annuncio",
+     "carosello_17": "5 segnali di annuncio fantasma",
+     "reel_20": "L'annuncio: «cercasi junior con 10 anni di esperienza»",
+     "ebook": "Annunci veri o fantasma"
+    },
+    {
+     "giorno": 7,
+     "carosello_09": "Nessuna risposta? Non è (solo) colpa tua",
+     "reel_13": "Prima di pensare di non essere abbastanza, controlla questo",
+     "carosello_17": "Diagnosi in 5 punti: dove si blocca la tua candidatura",
+     "reel_20": "Il tuo CV nel buco nero delle candidature",
+     "ebook": "Nessuna risposta? Riparti in 14 giorni"
+    },
+    {
+     "giorno": 8,
+     "carosello_09": "Parlami di te: la formula in 60 secondi",
+     "reel_13": "«Parlami di te» e tu racconti tutta la vita",
+     "carosello_17": "Perché dovremmo assumerti? 3 risposte",
+     "reel_20": "La risposta perfetta arriva mentre torni a casa",
+     "ebook": "Presentati in 60 secondi"
+    },
+    {
+     "giorno": 9,
+     "carosello_09": "Primo lavoro senza esperienza: 6 competenze da mettere nel CV",
+     "reel_13": "Senza esperienza? Hai già più di quanto pensi",
+     "carosello_17": "Il primo CV: modello a una pagina",
+     "reel_20": "Annuncio entry-level: «richiesti 5 anni di esperienza»",
+     "ebook": "Primo lavoro senza esperienza"
+    },
+    {
+     "giorno": 10,
+     "carosello_09": "Colloquio online: checklist di 10 punti",
+     "reel_13": "Videocolloquio: il dettaglio che si nota subito",
+     "carosello_17": "Dopo il colloquio: 3 messaggi da inviare",
+     "reel_20": "Il microfono si accende e il gatto entra",
+     "ebook": "Colloquio online: checklist completa"
+    },
+    {
+     "giorno": 11,
+     "carosello_09": "Parole chiave del CV: come trovarle nell'annuncio",
+     "reel_13": "Copia le parole giuste dall'annuncio, senza sembrare un robot",
+     "carosello_17": "Risultati nel CV: 8 righe prima e dopo",
+     "reel_20": "Il CV scritto: «responsabile di tutto»",
+     "ebook": "Parole chiave del CV per settore"
+    },
+    {
+     "giorno": 12,
+     "carosello_09": "Quando dimettersi: 10 domande da farti",
+     "reel_13": "Prima di dare le dimissioni, rispondi a queste domande",
+     "carosello_17": "Cambiare lavoro dopo i 40: da dove partire",
+     "reel_20": "Domenica sera: la notifica del lunedì",
+     "ebook": "Quando dimettersi: checklist decisionale"
+    },
+    {
+     "giorno": 13,
+     "carosello_09": "Confini sul lavoro: 7 frasi per dire no",
+     "reel_13": "Puoi dire no senza passare per scortese",
+     "carosello_17": "Rendi visibile il tuo lavoro: 5 mosse",
+     "reel_20": "Quando il capo manda un messaggio alle 22:00",
+     "ebook": "Confini sul lavoro: frasi pronte"
+    },
+    {
+     "giorno": 14,
+     "carosello_09": "Ripartire: i 5 passi per candidarti meglio",
+     "reel_13": "Due settimane di candidature: cosa è cambiato?",
+     "carosello_17": "Scrivi «CV» e ricevi la checklist",
+     "reel_20": "Quando finalmente ti richiamano",
+     "ebook": "Candidature mirate: metodo in 5 passi"
+    }
+   ],
+   "data": "2026-12-04"
   }
  }
 }
