@@ -417,6 +417,14 @@ if __name__ == '__main__':
         sys.exit(0)
     if MODO == 'correggi_fb':
         correggi_fb(); sys.exit(0)
+    if MODO == 'fb_carosello':   # 4 dic: rifa' su Facebook l'ultimo carosello gia' uscito su Instagram (prova del formato a schede)
+        coda = json.load(open(f'social/coda_{NOME}.json')); x = [v for v in coda if v.get('tipo') == 'carosello' and v.get('ig')][-1]
+        lk = link_ebook(x); urls = [url_file(f) for f in x['files']]
+        schede = [{'link': lk, 'picture': u, 'name': x.get('gancio', '')[:80] if i == 0 else "L'ebook completo", 'description': ''} for i, u in enumerate(urls)]
+        r = api(f"{C['page_id']}/feed", 'POST', message=f"📚 L'ebook completo 👉 {lk}", link=lk, child_attachments=json.dumps(schede), multi_share_end_card='false', multi_share_optimized='false')
+        log('carosello Facebook:', r); x['fb_carosello'] = r.get('id', '')
+        api(f"{r['id']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link in privato 👉")
+        json.dump(coda, open(f'social/coda_{NOME}.json', 'w'), ensure_ascii=False, indent=1); sys.exit(0)
     if MODO in ('post', 'anteprima', 'tutto', 'carosello'):   # 4 dic: 'tutto' = recupero; i caroselli hanno la precedenza sui post immagine
         if MODO == 'anteprima' or not carosello():
             if MODO != 'carosello':
