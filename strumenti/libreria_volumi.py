@@ -39,5 +39,5 @@ for cat, ps in PAROLE.items():
     out[cat] = {'totale': sum(v['volume'] or 0 for v in righe.values()), 'parole': dict(sorted(righe.items(), key=lambda x: -(x[1]['volume'] or 0)))}
     print(cat, out[cat]['totale'], [(p, v['volume'], v['cpc']) for p, v in list(out[cat]['parole'].items())[:5]], flush=True)
 os.makedirs('strategia', exist_ok=True)
-json.dump({'fonte': 'Google Ads Keyword Planner via Apify adyg/keyword-search-volume, Italia', 'categorie': out}, open('strategia/libreria_volumi.json', 'w'), ensure_ascii=False, indent=1)
+json.dump({'fonte': 'Google Ads Keyword Planner via Apify adyg/keyword-search-volume, Italia', 'categorie': out}, open(os.environ.get('USCITA') or 'strategia/libreria_volumi.json', 'w'), ensure_ascii=False, indent=1)
 print('FATTO', len(r), 'righe')
