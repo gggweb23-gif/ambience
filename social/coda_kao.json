@@ -23,10 +23,12 @@
   "tema": "La psicologia delle persone che si sentono sole anche in mezzo alla gente",
   "dopo": "2026-12-03 18:01",
   "ig": "",
-  "fb": ""
+  "fb": "",
+  "tipo": "saltato",
+  "nota": "Reel da Short YouTube: sostituito dai Reel col personaggio (4 dic, Giorgio)"
  },
  {
-  "tipo": "reel",
+  "tipo": "saltato",
   "gancio": "IL CERVELLO NON REGISTRA LA COMPAGNIA AUTOMATICAMENTE",
   "titolo": "Perché la gente vicino non basta a sentirti connesso",
   "frase": "La connessione autentica richiede condizioni interne precise nel sistema nervoso, non solo la presenza fisica di altre persone.",
@@ -35,7 +37,8 @@
   "dopo": "2026-12-03 18:31",
   "ig": "",
   "fb": "",
-  "file": "kao_20261203_183147_1.mp4"
+  "file": "kao_20261203_183147_1.mp4",
+  "nota": "Reel da Short YouTube: sostituito dai Reel col personaggio (4 dic, Giorgio)"
  },
  {
   "tipo": "immagine",
@@ -50,7 +53,7 @@
   "file": "kao_20261203_183147_2.jpg"
  },
  {
-  "tipo": "reel",
+  "tipo": "saltato",
   "gancio": "SEMBRARE ATTRAENTE NON BASTA",
   "titolo": "Perché essere belli non genera desiderio",
   "frase": "La differenza tra sembrare una buona opzione e provocare attrazione autentica.",
@@ -59,7 +62,8 @@
   "dopo": "2026-12-05 13:00",
   "ig": "",
   "fb": "",
-  "file": "kao_20261204_040649_1.mp4"
+  "file": "kao_20261204_040649_1.mp4",
+  "nota": "Reel da Short YouTube: sostituito dai Reel col personaggio (4 dic, Giorgio)"
  },
  {
   "tipo": "immagine",
@@ -74,7 +78,7 @@
   "file": "kao_20261204_040649_2.jpg"
  },
  {
-  "tipo": "reel",
+  "tipo": "saltato",
   "gancio": "HAI UN MONDO TUTTO TUO?",
   "titolo": "Le persone desiderabili hanno una vita propria",
   "frase": "Il desiderio nasce dalla percezione di qualcosa che vale la pena conoscere meglio.",
@@ -83,7 +87,8 @@
   "dopo": "2026-12-05 21:30",
   "ig": "",
   "fb": "",
-  "file": "kao_20261204_040649_3.mp4"
+  "file": "kao_20261204_040649_3.mp4",
+  "nota": "Reel da Short YouTube: sostituito dai Reel col personaggio (4 dic, Giorgio)"
  },
  {
   "tipo": "immagine",
@@ -96,5 +101,31 @@
   "ig": "",
   "fb": "",
   "file": "kao_20261204_040649_4.jpg"
+ },
+ {
+  "tipo": "reel",
+  "file": "kao_pers_20261204_1.mp4",
+  "gancio": "3 ERRORI CHE TI RENDONO MENO DESIDERABILE",
+  "titolo": "3 errori che ti rendono meno desiderabile",
+  "frase": "",
+  "video_lungo": "",
+  "tema": "La psicologia della seduzione",
+  "ebook": "https://kaopsicologia.gumroad.com/l/seduzione",
+  "dopo": "2026-12-04 13:00",
+  "ig": "",
+  "fb": ""
+ },
+ {
+  "tipo": "reel",
+  "file": "kao_pers_20261204_2.mp4",
+  "gancio": "COSA RENDE UNA PERSONA DAVVERO AFFASCINANTE",
+  "titolo": "Cosa rende una persona davvero affascinante",
+  "frase": "",
+  "video_lungo": "",
+  "tema": "La psicologia della seduzione",
+  "ebook": "https://kaopsicologia.gumroad.com/l/seduzione",
+  "dopo": "2026-12-04 20:00",
+  "ig": "",
+  "fb": ""
  }
 ]

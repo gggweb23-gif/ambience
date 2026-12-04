@@ -77,6 +77,8 @@ def link_ebook(x, fonte='facebook'):
     """Link Gumroad dell'ebook legato al video lungo (strategia/promo_video.json), altrimenti il sito.
     3 dic (Giorgio): ogni link porta la fonte (utm_source) per sapere da dove arrivano gli acquisti."""
     tag = f'?utm_source={fonte}&utm_medium=social&utm_campaign=kao'
+    if x and x.get('ebook'):   # 4 dic: Reel col personaggio, link dell'ebook scritto nella voce di coda
+        return x['ebook'] + tag
     try:
         for r in json.load(open('strategia/promo_video.json')):
             if r.get('video') == x.get('video_lungo') and r.get('link'):

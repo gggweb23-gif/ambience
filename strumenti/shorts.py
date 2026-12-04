@@ -445,6 +445,8 @@ def social_accoda(cfg, fatti, riga, quando):
     for k, ((f, x), q) in enumerate(zip(fatti, quando), 1):
         # 3 dic (Giorgio): si alternano video e immagini -> 1o, 3o = Reel; 2o, 4o = post immagine (KAO dal video + frase)
         tipo = 'reel' if k % 2 else 'immagine'
+        if tipo == 'reel':   # 4 dic (Giorgio): sui social niente piu' Reel presi dagli Short YouTube (altra strategia): i Reel sono col personaggio (reel_personaggio.py)
+            continue
         voce = {'tipo': tipo, 'gancio': x.get('gancio', ''), 'titolo': x.get('titolo', ''), 'frase': x.get('frase', ''),
                 'video_lungo': str(riga.get('youtube_video_id') or '').strip(), 'tema': str(riga.get('titolo_italiano') or riga.get('titolo_originale') or ''),
                 'dopo': q.strftime('%Y-%m-%d %H:%M'), 'ig': '', 'fb': ''}
