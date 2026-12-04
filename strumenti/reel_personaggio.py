@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """REEL COL PERSONAGGIO, SENZA VOCE (4 dic 2026, Giorgio): per KAO sui social e per i brand LIBRERIA.
 Struttura approvata nell'esperimento: scena con il personaggio a tutto schermo (leggero zoom), gancio in alto nel colore del brand,
-3 punti uno alla volta, finale con la copertina dell'ebook e «L'EBOOK COMPLETO: LINK IN BIO», nome del brand in basso, musica bassa.
+3 punti uno alla volta, finale con la copertina dell'ebook e «SCRIVI "EBOOK" NEI COMMENTI» (4 dic: una sola strada), nome del brand in basso, musica bassa.
 La scena e' un'illustrazione dell'ebook del giorno (gia' pagata): se non e' verticale va al centro su sfondo sfocato della stessa scena.
 Uso: python3 reel_personaggio.py spec.json   spec = {scena, copertina, gancio, punti[3], brand, primario, fondo, ink, musica, uscita}"""
 import json, os, subprocess, sys, tempfile
@@ -66,7 +66,7 @@ def reel(sp):
     cop = Image.open(sp['copertina']).convert('RGBA'); cw = 640
     cop = cop.resize((cw, round(cop.height * cw / cop.width)), Image.LANCZOS)
     fin = Image.new('RGBA', (W, H), (0, 0, 0, 150)); fin.paste(cop, ((W - cw) // 2, 330), cop)
-    fin = Image.alpha_composite(fin, riquadro("L'EBOOK COMPLETO: LINK IN BIO", P, (255, 255, 255), 70, 330 + cop.height + 50)[0])
+    fin = Image.alpha_composite(fin, riquadro('SCRIVI "EBOOK" NEI COMMENTI', P, (255, 255, 255), 70, 330 + cop.height + 50)[0])
     strati.append(fin)
     for i, im in enumerate(strati):
         im.save(f'{tmp}/l{i}.png')

@@ -1,0 +1,35 @@
+name: Social KAO - contenuti del giorno dopo (dai virali)
+# 4 dic 2026 (Giorgio): sui social KAO prende gli argomenti dai contenuti piu' virali della psicologia (non da YouTube),
+# aggancia l'ebook gia' fatto piu' affine, 2 scene nuove al giorno (piano B), carosello 09/17 e Reel 13/20.
+on:
+  schedule:
+    - cron: '13 18 * * *'   # 19:13 ora italiana: prepara il giorno dopo (il guardiano lo rilancia se GitHub salta l'orario)
+  workflow_dispatch:
+    inputs:
+      giorno: {description: 'giorno da preparare YYYY-MM-DD (vuoto = domani)', default: '', type: string}
+      sostituisci: {description: 'SI = salta cio che e gia in coda per quel giorno', default: 'NO', type: string}
+permissions:
+  contents: write
+concurrency: {group: social, cancel-in-progress: false}
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+          npm i -s playwright@1.49.1 @fontsource/montserrat @fontsource/playfair-display >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GIORNO: ${{ inputs.giorno }}
+          SOSTITUISCI: ${{ inputs.sostituisci }}
+        run: python3 strumenti/social_kao_giorno.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add social/coda_kao.json social/usati_kao.json && git commit -qm "Social KAO: contenuti del giorno dopo dai virali" || exit 0
+          for i in $(seq 1 10); do git pull --rebase -q && git push -q && break; sleep $((i*4)); done
