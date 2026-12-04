@@ -17,10 +17,21 @@ PAROLE = json.loads(os.environ.get('PAROLE') or 'null') or {
     'comunicazione_carisma': ['linguaggio del corpo', 'parlare in pubblico', 'comunicazione assertiva', 'timidezza', 'carisma', 'persuasione'],
 }
 tutte = sorted({p for v in PAROLE.values() for p in v})
-u = f'https://api.apify.com/v2/acts/adyg~keyword-search-volume/run-sync-get-dataset-items?token={TOK}&timeout=600&maxTotalChargeUsd=2'
-dati = {'keywords': tutte, 'location': 'Italy', 'language': 'Italian'}
-r = json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(dati).encode(), headers={'Content-Type': 'application/json'}, method='POST'), timeout=660))
-vol = {(x.get('keyword') or '').lower(): x for x in r}
+def prova(attore, dati):
+    u = f'https://api.apify.com/v2/acts/{attore}/run-sync-get-dataset-items?token={TOK}&timeout=600&maxTotalChargeUsd=2'
+    try:
+        return json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(dati).encode(), headers={'Content-Type': 'application/json'}, method='POST'), timeout=660))
+    except Exception as e:
+        print('  attore non riuscito', attore, str(e)[:120], flush=True); return []
+# 4 dic: piu' attori in ordine (se uno non esiste o non risponde si passa al successivo)
+r = prova('saliga~keyword-search-volume', {'keywords': tutte, 'countries': ['IT'], 'mode': 'volume', 'language': 'it'}) \
+    or prova('adyg~keyword-search-volume', {'keywords': tutte, 'location': 'IT', 'language': 'it'})
+print('esempio riga:', json.dumps(r[0], ensure_ascii=False)[:600] if r else 'nessuna', flush=True)
+def v_(x):
+    for k in ('search_volume', 'searchVolume', 'avgMonthlySearches', 'avg_monthly_searches', 'volume'):
+        if x.get(k) is not None:
+            return x.get(k)
+vol = {(x.get('keyword') or x.get('text') or '').lower(): dict(x, search_volume=v_(x)) for x in r}
 out = {}
 for cat, ps in PAROLE.items():
     righe = {p: {'volume': (vol.get(p) or {}).get('search_volume'), 'cpc': (vol.get(p) or {}).get('cpc'),
