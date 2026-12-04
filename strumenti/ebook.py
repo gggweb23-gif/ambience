@@ -212,7 +212,7 @@ def difetti(file):
 
 
 def immagine(prompt, nome, ar):
-    for _ in range(int(E('TENTATIVI') or 3)):   # 3 dic: fino a 3 tentativi se il controllo trova un difetto (TENTATIVI per stare nel budget)
+    for _ in range(int(E('TENTATIVI') or 2)):   # 3 dic: fino a 3 tentativi se il controllo trova un difetto (TENTATIVI per stare nel budget)
         try:
             r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [rif], 'aspect_ratio': ar, 'resolution': '2K',
                                                   'output_format': 'jpeg', 'num_images': 1})
