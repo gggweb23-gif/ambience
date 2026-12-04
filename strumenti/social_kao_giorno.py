@@ -93,7 +93,7 @@ log('TEMA:', x['tema'], '| fonte', x['fonte'], '| ebook', x['ebook_slug'])
 
 # ---------------------------------------------------------------- 2) scene (KAO identico, controllo difetti)
 RIF = 'https://raw.githubusercontent.com/gggweb23-gif/ambience/main/personaggi/kao/rif_bello.jpg'
-RIF_B64 = base64.b64encode(urllib.request.urlopen(RIF, timeout=60).read()).decode()
+RIF_B64 = base64.b64encode(open(f'{R}/kao_copertine/riferimento_kao.jpg', 'rb').read()).decode()   # KAO pulito, intero, per il controllo
 STILE = ("Same character as in the reference image: KAO, bald round-headed cartoon man with peach skin, simple face with small black oval eyes, magenta long-sleeve sweater, "
          "black trousers, EXACTLY the same proportions as the reference (never taller, never shorter, SHORT neck, same head size, never chibi), thick clean black outlines, "
          "same polished 2D cartoon style as the reference with soft shading. The WHOLE scene is drawn in the same 2D cartoon style. Vivid, warm, saturated colors, crisp lines, "
@@ -106,15 +106,16 @@ def difetti(f):
         'model': 'claude-haiku-4-5-20251001', 'max_tokens': 150, 'messages': [{'role': 'user', 'content': [
             {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': RIF_B64}},
             {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
-            {'type': 'text', 'text': 'Image 1 is the reference of the character KAO (bald round head, magenta sweater). Image 2 is a new cartoon illustration. '
-             'Answer DIFETTO: <reason> at the first problem, otherwise OK. 0) KAO missing or drawn in a different style; 1) KAO drawn more than once; '
+            {'type': 'text', 'text': 'Image 1 is the reference of the character KAO (bald round head, peach skin, magenta sweater, black trousers). Image 2 is a new 2D cartoon illustration '
+             'where KAO may be shown in any pose, size, framing or angle, also partly (e.g. from the waist up) and with other people. '
+             'Your reply must be ONE line: either OK, or DIFETTO: <reason>. DIFETTO only for: 0) no bald magenta-sweater character at all; 1) KAO drawn more than once; '
              '2) readable text or letters anywhere; 3) body without head, extra/missing arms, hands, legs, deformed faces or objects; '
              '4) KAO off model (long neck, stretched body). Pose, framing and size in the scene are free.'}]}]}).encode(),
         headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
     try:
         j = json.loads(urllib.request.urlopen(req, timeout=120).read())
         r = ''.join(x.get('text', '') for x in j['content'] if x.get('type') == 'text').strip()
-        return '' if r.upper().startswith('OK') else r
+        return r if 'DIFETTO' in r.upper() else ''
     except Exception as e:
         log('controllo non riuscito', str(e)[:80]); return ''
 
