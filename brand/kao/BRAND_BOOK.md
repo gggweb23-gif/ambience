@@ -4,7 +4,7 @@ Versione visiva completa (colori, font, pose di KAO, esempi): https://claude.ai/
 
 KAO Psicologia è un brand editoriale di psicologia divulgativa: canale YouTube, Instagram, Facebook, TikTok, sito, ebook su Gumroad e libri su Amazon. Ogni punto di contatto deve sembrare della stessa casa editrice. Lo stile nasce dalle copertine YouTube che hanno funzionato: KAO disegnato a mano, fucsia, scritte grandi e chiare. Gli ebook, i libri e il sito portano quello stile in versione editoriale.
 
-**Payoff (sempre identico, ovunque):** «Scoprire chi siamo e come migliorarci»
+**Payoff (sempre identico, ovunque):** «Psicologia dell'amore, relazioni e autostima» (dal 4 dic 2026; prima «Scoprire chi siamo e come migliorarci»)
 
 ## Contenuto e tono di voce
 

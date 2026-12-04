@@ -101,6 +101,8 @@ AP = TIPO.startswith('APPROF')
 if TESTO_VIDEO:
     VID_TXT = (VID_TXT + '\nTESTO DEL VIDEO (solo per capire gli argomenti, non copiarlo):\n' + TESTO_VIDEO[:12000])
 CAN = E('CANALE') or 'KAO Psicologia'
+# payoff del brand (4 dic 2026, Giorgio: stesso payoff ovunque, anche negli ebook)
+PAYOFF = E('PAYOFF') or ("Psicologia dell'amore, relazioni e autostima" if CAN == 'KAO Psicologia' else '')
 
 PARTE_CAMB = ('IMPORTANTE: l\'ultimo capitolo (l\'8) e\' dedicato a chi invece ne soffre e vuole cambiare: spiega con delicatezza come riconoscere quando diventa un peso, '
               'passi pratici per migliorare e quando rivolgersi a un professionista; il suo riquadro e\' un esercizio pratico.\n') if (E('PARTE_CAMBIAMENTO') or '').upper() == 'SI' else ''
@@ -382,6 +384,7 @@ img.ill{{width:100%;border-radius:3mm;margin:0 0 5mm}}
 {cap_html}
 <section class="pag"><h2>Prima di salutarci</h2><p>Questo libro nasce dal canale YouTube {html.escape(CAN)}: se ti è stato utile, lì trovi ogni giorno un nuovo video su come funziona la nostra mente.</p>
 {('<p>' + html.escape(E('LINK_CANALE')) + '</p>') if E('LINK_CANALE') else ''}
+{('<p><b>' + html.escape(CAN) + '</b> · ' + html.escape(PAYOFF) + '</p>') if PAYOFF else ''}
 <p class="piccolo">Questo ebook ha scopo divulgativo e non sostituisce il parere di uno psicologo o di un medico. Se ti riconosci in una sofferenza che dura nel tempo, parlane con un professionista.<br>
 © {time.strftime('%Y')} {html.escape(CAN)}. Tutti i diritti riservati. Vietata la riproduzione e la condivisione del file.</p></section>
 </body></html>"""
