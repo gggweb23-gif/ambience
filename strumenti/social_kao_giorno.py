@@ -48,6 +48,8 @@ def fal(ep, d):
 usati = json.load(open(USATI_F)) if os.path.exists(USATI_F) else []
 cont = json.load(open(f'{R}/strategia/libreria_temi.json'))['categorie']['kao']['contenuti']
 cont = [c for c in sorted(cont, key=lambda x: -x['punteggio']) if c['link'] not in usati and len((c.get('testo') or '').strip()) > 15][:60]
+if E('FONTE'):   # rifare lo stesso giorno sullo stesso contenuto virale
+    cont = [c for c in json.load(open(f'{R}/strategia/libreria_temi.json'))['categorie']['kao']['contenuti'] if c['link'] == E('FONTE').strip()] or cont
 cand = [{'link': c['link'], 'dove': c['piattaforma'], 'views': c['views'], 'salvataggi': c.get('salvataggi', 0), 'testo': (c.get('testo') or '')[:400]} for c in cont]
 cat = json.load(urllib.request.urlopen('https://raw.githubusercontent.com/gggweb23-gif/kaopsicologia-sito/main/dati/ebook.json', timeout=60))
 ebook = [{'slug': x['slug'], 'titolo': x['titolo'], 'video': x['video'], 'argomento': x.get('argomento', ''), 'nome': x['nome'], 'link': x['link']} for x in cat]

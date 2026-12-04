@@ -8,6 +8,7 @@ on:
     inputs:
       giorno: {description: 'giorno da preparare YYYY-MM-DD (vuoto = domani)', default: '', type: string}
       sostituisci: {description: 'SI = salta cio che e gia in coda per quel giorno', default: 'NO', type: string}
+      fonte: {description: 'link del contenuto virale da usare (vuoto = il migliore non usato)', default: '', type: string}
 permissions:
   contents: write
 concurrency: {group: social, cancel-in-progress: false}
@@ -29,6 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GIORNO: ${{ inputs.giorno }}
           SOSTITUISCI: ${{ inputs.sostituisci }}
+          FONTE: ${{ inputs.fonte }}
         run: python3 strumenti/social_kao_giorno.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
