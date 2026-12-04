@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # 4 dic: guardiano del piano social (lancia social.yml se un'uscita e' stata saltata)
 
 concurrency:
   group: trova-caricati
@@ -37,3 +38,8 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           RIPRISTINA: ${{ inputs.ripristina }}
         run: pip install -q google-auth requests && python3 strumenti/trova_caricati.py
+      - name: Guardiano piano editoriale social
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 strumenti/guardiano_social.py

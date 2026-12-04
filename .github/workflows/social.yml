@@ -16,6 +16,9 @@ on:
       subito:
         description: 'SI = pubblica subito il prossimo Reel in coda (prove)'
         default: 'NO'
+      post:
+        description: 'id del post Facebook (solo per modo nascondi_fb)'
+        default: ''
 
 permissions:
   contents: write
@@ -47,6 +50,7 @@ jobs:
           MODO: ${{ inputs.modo || ((github.event.schedule == '3 8 * * *' || github.event.schedule == '3 16 * * *') && 'post' || (github.event.schedule == '33 8,12,16,19 * * *' && 'tutto' || 'reel')) }}
           GH_TOKEN: ${{ github.token }}
           SUBITO: ${{ inputs.subito || 'NO' }}
+          POST_ID: ${{ inputs.post || '' }}
         run: python3 strumenti/social_pubblica.py
       - name: Salva coda
         if: ${{ always() }}

@@ -345,16 +345,13 @@ def carosello():
         try:
             # 4 dic (Giorgio): anche su Facebook carosello vero (schede che si scorrono, ognuna porta all'ebook) e poco testo: solo il link dell'ebook
             lk = link_ebook(x)
-            schede = [{'link': lk, 'picture': u, 'name': x.get('gancio', '')[:80] if i == 0 else "L'ebook completo", 'description': ''} for i, u in enumerate(urls)]
-            try:
-                r = api(f"{C['page_id']}/feed", 'POST', message=f"📚 L'ebook completo 👉 {lk}", link=lk, child_attachments=json.dumps(schede), multi_share_end_card='false', multi_share_optimized='false')
-            except Exception as e:
-                log('  carosello Facebook non riuscito, uso le foto:', str(e)[:200])
-                ids = [api(f"{C['page_id']}/photos", 'POST', url=u, published='false')['id'] for u in urls]
-                dati = {'message': f"📚 L'ebook completo 👉 {lk}"}
-                for i, fid in enumerate(ids):
-                    dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
-                r = api(f"{C['page_id']}/feed", 'POST', **dati)
+            # 4 dic sera (Giorgio: «sul carosello non vedo nessuna immagine»): il carosello a link di Facebook NON mostra le immagini
+            # (Meta le ignora se il dominio del link, gumroad.com, non e' verificato da noi) -> sempre post con le foto vere + link nel testo
+            ids = [api(f"{C['page_id']}/photos", 'POST', url=u, published='false')['id'] for u in urls]
+            dati = {'message': f"📚 L'ebook completo 👉 {lk}"}
+            for i, fid in enumerate(ids):
+                dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
+            r = api(f"{C['page_id']}/feed", 'POST', **dati)
             x['fb'] = r.get('id', ''); salva(); log('  carosello su Facebook:', x['fb'])
             api(f"{x['fb']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook completo in privato 👉")
         except Exception as e:
@@ -417,6 +414,8 @@ if __name__ == '__main__':
         sys.exit(0)
     if MODO == 'correggi_fb':
         correggi_fb(); sys.exit(0)
+    if MODO == 'nascondi_fb':   # 4 dic: nasconde (non cancella, si puo' ripristinare) un post Facebook sbagliato della pagina
+        log('nascosto:', api(E('POST_ID').strip(), 'POST', is_hidden='true')); sys.exit(0)
     if MODO == 'fb_carosello':   # 4 dic: rifa' su Facebook l'ultimo carosello gia' uscito su Instagram (prova del formato a schede)
         coda = json.load(open(f'social/coda_{NOME}.json')); x = [v for v in coda if v.get('tipo') == 'carosello' and v.get('ig')][-1]
         lk = link_ebook(x); urls = [url_file(f) for f in x['files']]
@@ -425,11 +424,11 @@ if __name__ == '__main__':
         log('carosello Facebook:', r); x['fb_carosello'] = r.get('id', '')
         api(f"{r['id']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link in privato 👉")
         json.dump(coda, open(f'social/coda_{NOME}.json', 'w'), ensure_ascii=False, indent=1); sys.exit(0)
-    if MODO in ('post', 'anteprima', 'tutto', 'carosello'):   # 4 dic: 'tutto' = recupero; i caroselli hanno la precedenza sui post immagine
+    if MODO in ('post', 'anteprima', 'tutto', 'carosello', 'recupero'):   # 4 dic: 'tutto' = recupero; i caroselli hanno la precedenza sui post immagine
         if MODO == 'anteprima' or not carosello():
             if MODO != 'carosello':
                 post_immagine()
-    if MODO in ('reel', 'tutto', 'completa'):
+    if MODO in ('reel', 'tutto', 'completa', 'recupero'):
         reel()
     if MODO in ('risposte', 'tutto', 'reel', 'post'):
         try:
