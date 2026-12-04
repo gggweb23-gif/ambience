@@ -155,7 +155,7 @@
   "fb": "1471139552753990_122102930301567680"
  },
  {
-  "tipo": "reel",
+  "tipo": "saltato",
   "file": "kao_pers_20261205_1.mp4",
   "gancio": "TI SENTI FUORI POSTO IN OGNI GRUPPO?",
   "titolo": "Ti senti fuori posto in ogni gruppo?",
@@ -165,10 +165,11 @@
   "ebook": "",
   "dopo": "2026-12-05 13:00",
   "ig": "",
-  "fb": ""
+  "fb": "",
+  "nota": "4 dic: sostituito dai contenuti dai virali social"
  },
  {
-  "tipo": "reel",
+  "tipo": "saltato",
   "file": "kao_pers_20261205_2.mp4",
   "gancio": "COME TROVARE PERSONE CHE TI SOMIGLIANO",
   "titolo": "Come trovare persone che ti somigliano",
@@ -178,7 +179,8 @@
   "ebook": "",
   "dopo": "2026-12-05 20:00",
   "ig": "",
-  "fb": ""
+  "fb": "",
+  "nota": "4 dic: sostituito dai contenuti dai virali social"
  },
  {
   "tipo": "carosello",
@@ -200,7 +202,7 @@
   "fb_carosello": "1471139552753990_122102933619567680"
  },
  {
-  "tipo": "carosello",
+  "tipo": "saltato",
   "files": [
    "kao_car_20261205_1.jpg",
    "kao_car_20261205_2.jpg",
@@ -214,6 +216,75 @@
   "commento": "Quale di questi 3 consigli ti serviva di più? Scrivi EBOOK e ti mando il link dell'ebook completo in privato 👉",
   "dopo": "2026-12-05 09:00",
   "ig": "",
-  "fb": ""
+  "fb": "",
+  "nota": "4 dic: sostituito dai contenuti dai virali social"
+ },
+ {
+  "video_lungo": "",
+  "tema": "Perché con i genitori ti accendi subito, anche se sei paziente",
+  "fonte_virale": "https://www.tiktok.com/@psicologo_nicolassalcedo/video/7711012880782609696",
+  "ebook": "https://kaopsicologia.gumroad.com/l/amato",
+  "commento": "Con chi ti accendi più in fretta: mamma o papà? Scrivi EBOOK e ti mando il link in privato 👉",
+  "ig": "",
+  "fb": "",
+  "tipo": "carosello",
+  "files": [
+   "kao_car_20261205_a_1.jpg",
+   "kao_car_20261205_a_2.jpg",
+   "kao_car_20261205_a_3.jpg",
+   "kao_car_20261205_a_4.jpg",
+   "kao_car_20261205_a_5.jpg"
+  ],
+  "file": "kao_car_20261205_a_1.jpg",
+  "gancio": "Con i genitori ti accendi subito",
+  "dopo": "2026-12-05 09:00"
+ },
+ {
+  "video_lungo": "",
+  "tema": "Perché con i genitori ti accendi subito, anche se sei paziente",
+  "fonte_virale": "https://www.tiktok.com/@psicologo_nicolassalcedo/video/7711012880782609696",
+  "ebook": "https://kaopsicologia.gumroad.com/l/amato",
+  "commento": "Con chi ti accendi più in fretta: mamma o papà? Scrivi EBOOK e ti mando il link in privato 👉",
+  "ig": "",
+  "fb": "",
+  "tipo": "reel",
+  "file": "kao_pers_20261205_a.mp4",
+  "gancio": "PERCHÉ CON I GENITORI TI ACCENDI SUBITO",
+  "titolo": "Perché con i genitori ti accendi subito",
+  "dopo": "2026-12-05 20:00"
+ },
+ {
+  "video_lungo": "",
+  "tema": "Uno cerca vicinanza, l'altro spazio: la stessa paura in coppia",
+  "fonte_virale": "https://www.tiktok.com/@psicologo_nicolassalcedo/video/7711105620358728993",
+  "ebook": "https://kaopsicologia.gumroad.com/l/intimita",
+  "commento": "Nella tua coppia, chi insegue e chi si prende spazio? Scrivi EBOOK e ti mando il link in privato 👉",
+  "ig": "",
+  "fb": "",
+  "tipo": "carosello",
+  "files": [
+   "kao_car_20261205_b_1.jpg",
+   "kao_car_20261205_b_2.jpg",
+   "kao_car_20261205_b_3.jpg",
+   "kao_car_20261205_b_4.jpg",
+   "kao_car_20261205_b_5.jpg"
+  ],
+  "file": "kao_car_20261205_b_1.jpg",
+  "gancio": "Uno vuole parlare l'altro respirare",
+  "dopo": "2026-12-05 17:00"
+ },
+ {
+  "video_lungo": "",
+  "tema": "Uno cerca vicinanza, l'altro spazio: la stessa paura in coppia",
+  "fonte_virale": "https://www.tiktok.com/@psicologo_nicolassalcedo/video/7711105620358728993",
+  "ebook": "https://kaopsicologia.gumroad.com/l/intimita",
+  "commento": "Nella tua coppia, chi insegue e chi si prende spazio? Scrivi EBOOK e ti mando il link in privato 👉",
+  "ig": "",
+  "fb": "",
+  "tipo": "reel",
+  "file": "kao_pers_20261205_b.mp4",
+  "gancio": "2 PAURE UGUALI, 2 REAZIONI OPPOSTE",
+  "titolo": "2 paure uguali, 2 reazioni opposte",
+  "dopo": "2026-12-05 13:00"
  }
 ]
