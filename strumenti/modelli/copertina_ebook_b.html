@@ -25,6 +25,7 @@ h1 i{font-weight:400;color:#C0177F}
 <div class="p"><div><b>{{N}}</b><span>CAPITOLI<br>EBOOK</span></div><div><b>{{N}}</b><span>{{L2}}</span></div><div><b>{{N3}}</b><span>{{L3}}</span></div></div>
 <div class="vt"><div class="k">L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE</div><div class="t">«{{VIDEO}}»</div></div>
 <div class="ft">{{PIEDE}}</div></div>
-<script>/* 4 dic: il titolo non deve mai sovrapporsi al sottotitolo: si riduce finche' sta sopra (minimo 18px) */
-(function(){var h=document.querySelector('h1'),s=h&&h.nextElementSibling;if(!h)return;var sub=document.querySelector('h1 ~ *');
-var lim=sub?sub.getBoundingClientRect().top-6:9999,f=28;while(h.getBoundingClientRect().bottom>lim&&f>18){f-=1;h.style.fontSize=f+'px';}})();</script></body></html>
+<script>/* 4 dic: il titolo non deve mai sovrapporsi al sottotitolo: dopo il caricamento dei font si riduce finche' sta sopra (minimo 16px) */
+function adatta(){var h=document.querySelector('h1'),sub=document.querySelector('h1 ~ .s');if(!h||!sub)return;var f=28;
+while(h.getBoundingClientRect().bottom>sub.getBoundingClientRect().top-4&&f>16){f-=1;h.style.fontSize=f+'px';}document.body.setAttribute('data-ok','1');}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(adatta);</script></body></html>

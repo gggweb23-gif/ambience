@@ -376,7 +376,7 @@ for k, v in {'{{FONTI}}': FONTI, '{{IMG}}': cop, '{{VIDEO}}': html.escape(TIT), 
     cb = cb.replace(k, v)
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
-await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
+await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.waitForSelector('body[data-ok]',{{timeout:8000}}).catch(()=>{{}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
 subprocess.run(f"cd {OUT} && pdfseparate -f 2 ebook.pdf r_%03d.pdf && pdfunite copertina.pdf r_*.pdf libro.pdf && rm r_*.pdf && mv libro.pdf ebook.pdf", shell=True, check=True)
 pag = subprocess.run(['pdfinfo', f'{OUT}/ebook.pdf'], capture_output=True, text=True).stdout
 json.dump({'tipo': 'APPROFONDIMENTO' if AP else 'CAMBIAMENTO', 'titolo': P['titolo'], 'sottotitolo': P['sottotitolo'], 'promessa': P['promessa'], 'video': TIT, 'spesa': spesa,
