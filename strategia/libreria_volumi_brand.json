@@ -1,0 +1,225 @@
+{
+ "fonte": "Google Ads Keyword Planner via Apify adyg/keyword-search-volume, Italia",
+ "categorie": {
+  "psicologia": {
+   "totale": 158200,
+   "parole": {
+    "psicologia": {
+     "volume": 49500,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "psicologo": {
+     "volume": 49500,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "amore": {
+     "volume": 40500,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "coppia": {
+     "volume": 12100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "relazioni": {
+     "volume": 6600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "dimagrire": {
+   "totale": 468370,
+   "parole": {
+    "palestra": {
+     "volume": 368000,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "fitness": {
+     "volume": 27100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "salute": {
+     "volume": 27100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "dieta": {
+     "volume": 22200,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "benessere": {
+     "volume": 8100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "allenamento": {
+     "volume": 6600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "dimagrire": {
+     "volume": 3600,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    "dimagrimento": {
+     "volume": 3600,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    "perdere peso": {
+     "volume": 1900,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    "forma fisica": {
+     "volume": 170,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "soldi": {
+   "totale": 70410,
+   "parole": {
+    "finanza": {
+     "volume": 27100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "soldi": {
+     "volume": 18100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "risparmio": {
+     "volume": 14800,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "investimenti": {
+     "volume": 5400,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "guadagnare": {
+     "volume": 2900,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "risparmiare": {
+     "volume": 1000,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "risparmi": {
+     "volume": 720,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "finanza personale": {
+     "volume": 390,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    }
+   }
+  },
+  "mentalita": {
+   "totale": 76100,
+   "parole": {
+    "marco aurelio": {
+     "volume": 22200,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "seneca": {
+     "volume": 22200,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "stoicismo": {
+     "volume": 12100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "stoico": {
+     "volume": 6600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "stoici": {
+     "volume": 6600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "disciplina": {
+     "volume": 3600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "crescita personale": {
+     "volume": 1600,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "mentalità": {
+     "volume": 720,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "filosofia stoica": {
+     "volume": 480,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  },
+  "lavoro": {
+   "totale": 422200,
+   "parole": {
+    "lavoro": {
+     "volume": 135000,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "cv": {
+     "volume": 135000,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "cercare lavoro": {
+     "volume": 49500,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "curriculum": {
+     "volume": 40500,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    "offerte di lavoro": {
+     "volume": 40500,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "colloquio": {
+     "volume": 18100,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    "carriera": {
+     "volume": 3600,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   }
+  }
+ }
+}
