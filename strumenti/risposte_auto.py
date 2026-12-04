@@ -18,11 +18,19 @@ def yt(p, **q):
 me = yt('channels', part='id', mine='true')['items'][0]['id']
 spesa = 0.0
 def claude(prompt):
-    global spesa
+    # 4 dic 2026 (Giorgio: stessa qualita', meno spesa): le regole fisse + i dati del video vanno in cache (prompt caching Anthropic),
+    # il commento resta fuori. Il testo mandato a Claude e' identico a prima, cambia solo che la parte fissa costa il 90% in meno
+    # dalla seconda risposta sotto lo stesso video. Se il blocco fisso e' sotto la soglia minima della cache, Anthropic la ignora (nessun costo in piu').
+    fisso, var = prompt
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps({'model': 'claude-sonnet-5-5', 'max_tokens': 1500,
-          'messages': [{'role': 'user', 'content': prompt}]}).encode(), headers={'x-api-key': E('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+          'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': fisso, 'cache_control': {'type': 'ephemeral'}}, {'type': 'text', 'text': var}]}]}).encode(),
+          headers={'x-api-key': E('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+    global spesa
     j = json.loads(urllib.request.urlopen(req, timeout=120).read()); u = j.get('usage', {})
-    spesa += u.get('input_tokens', 0) * 3e-6 + u.get('output_tokens', 0) * 15e-6
+    spesa += (u.get('input_tokens', 0) * 3e-6 + u.get('cache_creation_input_tokens', 0) * 3.75e-6
+              + u.get('cache_read_input_tokens', 0) * 0.3e-6 + u.get('output_tokens', 0) * 15e-6)
+    if u.get('cache_read_input_tokens'):
+        print('  cache usata:', u['cache_read_input_tokens'], 'token')
     claude.stop = j.get('stop_reason')
     return ''.join(b.get('text', '') for b in j['content'] if b.get('type') == 'text').strip()
 
@@ -43,7 +51,7 @@ Regole:
 - Rispondi a TUTTI: anche a commenti brevi («Bellissimo», «Presente»), critici ma educati, sfoghi di rabbia o racconti di violenza e traumi (con empatia e delicatezza; per violenze o traumi forti invita anche, con tatto, a parlarne con un professionista).
 - Solo se il commento e' spam, pubblicita' di altri canali, insulti diretti a persone o gruppi, oppure in una lingua diversa dall'italiano, rispondi solo con: SALTA
 Rispondi SOLO con il testo della risposta (oppure SALTA).
-COMMENTO di {autore}: {testo[:1500]}"""
+""", f"""COMMENTO di {autore}: {testo[:1500]}"""
 
 
 FINE = re.compile(r'[.!?…»)\u2600-\u27BF\U0001F300-\U0001FAFF\u2B50\u2764]\s*$')
