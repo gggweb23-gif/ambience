@@ -249,9 +249,9 @@ def reel_pinguino(pg, uscita):
     n = len(righe) + 1
     for k in range(n):
         h = f"""<!doctype html><meta charset=utf-8><style>{FF}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;background:#F7F4EF;position:relative;overflow:hidden;font-family:MS;color:#24201D}}
-.cor{{position:absolute;inset:28px;border:2px solid #B8892F;border-radius:6px}}h1{{font-family:PF;font-weight:700;font-size:76px;line-height:1.12;text-align:center;margin:0 70px;padding-top:200px;color:#24201D}}
-ol{{list-style:none;margin:80px 0 0 80px;width:620px}}li{{font-size:48px;line-height:1.25;margin-bottom:42px}}li b{{color:#C0177F}}
-li span{{background:#C0177F;color:#fff;padding:8px 20px;border-radius:12px;display:inline-block}}img{{position:absolute;right:10px;bottom:150px;height:900px}}
+.cor{{position:absolute;inset:28px;border:2px solid #B8892F;border-radius:6px}}h1{{font-family:AN;font-weight:400;font-size:88px;line-height:1.07;text-align:center;margin:0 70px;padding-top:190px;color:#C0177F;text-transform:uppercase}}
+ol{{list-style:none;margin:80px 0 0 80px;width:620px}}li{{font-family:AN;font-size:58px;line-height:1.15;margin-bottom:40px;color:#24201D}}li b{{color:#C0177F;font-weight:400}}
+li span{{background:#C0177F;color:#fff;padding:8px 22px;border-radius:12px;display:inline-block}}img{{position:absolute;right:10px;bottom:150px;height:900px}}
 .band{{position:absolute;left:0;right:0;bottom:0;height:110px;background:#C0177F;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 50px}}
 .band b{{font-family:AN;font-weight:400;font-size:44px}}.band i{{font-style:normal;font-size:28px;font-weight:600}}</style><div class=cor></div>
 <h1>{html.escape(pg['titolo'])}</h1><ol>{''.join(f'<li style="visibility:{"visible" if i < k else "hidden"}">{r}</li>' for i, r in enumerate(righe))}</ol>
