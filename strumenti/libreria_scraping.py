@@ -161,12 +161,19 @@ FT, FP = 'strategia/libreria_temi.json', 'strategia/libreria_piano.json'
 temi = json.load(open(FT)) if os.path.exists(FT) else {}
 piano = json.load(open(FP)) if os.path.exists(FP) else {}
 temi.setdefault('categorie', {}); piano.setdefault('brand', {})
+SOLO_ANALISI = (E('SOLO_ANALISI') or 'NO').upper() == 'SI'   # rifa' solo filtro italiano + analisi sui dati gia' salvati: 0 $ di Apify
 for b in BRANDS:
     c, speso = CAT[b], 0.0
+    if SOLO_ANALISI:
+        vecchi = temi['categorie'].get(b, {}).get('contenuti', [])
+        tutti = [dict(x) for x in vecchi]
+    else:
+        tutti = None
     print('==', b, c['nome'], f'(ultimi {GIORNI} giorni, budget {BUDGET} $)', flush=True)
-    tutti = tiktok_tag(c['tiktok']); print('  tiktok hashtag', len(tutti), f'~{speso:.2f}$', flush=True)
-    tutti += instagram_tag(c['instagram']); print('  + instagram hashtag', len(tutti), f'~{speso:.2f}$', flush=True)
-    tutti += youtube(c['youtube']); print('  + youtube shorts', len(tutti), flush=True)
+    if tutti is None:
+        tutti = tiktok_tag(c['tiktok']); print('  tiktok hashtag', len(tutti), f'~{speso:.2f}$', flush=True)
+        tutti += instagram_tag(c['instagram']); print('  + instagram hashtag', len(tutti), f'~{speso:.2f}$', flush=True)
+        tutti += youtube(c['youtube']); print('  + youtube shorts', len(tutti), flush=True)
     # fase 2: i creator che vincono (somma dei punteggi), almeno 2 contenuti forti o un contenuto molto forte
     forza = {}
     for x in punteggi(list(tutti)):
@@ -174,6 +181,8 @@ for b in BRANDS:
             forza[(x['piattaforma'], x['account'])] = forza.get((x['piattaforma'], x['account']), 0) + x['punteggio']
     top = sorted(forza, key=lambda k: -forza[k])
     tk_top = [a for p, a in top if p == 'tiktok'][:20]; ig_top = [a for p, a in top if p == 'instagram'][:15]
+    if SOLO_ANALISI:
+        tk_top = ig_top = []
     if tk_top:
         tutti += tiktok_profili(tk_top); print('  + profili tiktok', len(tk_top), len(tutti), f'~{speso:.2f}$', flush=True)
     if ig_top:
@@ -190,7 +199,7 @@ for b in BRANDS:
         f['n'] += 1; f['views_giorno'] += x['views_giorno']
     temi['categorie'][b] = {'data': dt.date.today().isoformat(), 'giorni': GIORNI, 'categoria': c['nome'], 'totale': len(unici),
                            'apify_stima_usd': round(speso, 2), 'formati_top150': formati,
-                           'creator': sorted(creator.values(), key=lambda x: -x['views_giorno'])[:40], 'contenuti': unici[:300]}
+                           'creator': sorted(creator.values(), key=lambda x: -x['views_giorno'])[:40], 'contenuti': unici[:1500]}
     print(f'  contenuti unici {len(unici)}, spesa Apify stimata {speso:.2f} $', flush=True)
     if not unici:
         continue
@@ -211,11 +220,11 @@ con un personaggio cartoon. Rispondi SOLO con JSON valido:
 "ebook": [{{"titolo": "max 6 parole, risultato concreto", "promessa": "1 frase", "tema": "tema vincente collegato"}}] (30 proposte originali, dal piu' vendibile),
 "piano_14_giorni": [{{"giorno": 1, "carosello_09": "titolo", "reel_13": "gancio", "carosello_17": "titolo", "reel_20": "gancio", "ebook": "titolo ebook collegato"}}] (14),
 "da_evitare": ["cosa non funziona o satura"]}}
-Mai copiare testi: tutto deve essere originale, ispirato agli schemi che funzionano.""", 12000)
+Mai copiare testi: tutto deve essere originale, ispirato agli schemi che funzionano. Testi brevi: il JSON deve stare in 7.000 parole.""", 16000)
     try:
         piano['brand'][b] = dict(json.loads(r[r.find('{'): r.rfind('}') + 1]), data=dt.date.today().isoformat())
     except Exception:
-        piano['brand'][b] = {'errore': r[:1500]}
+        piano['brand'][b] = {'errore': r[:1500], 'testo_completo': r}
 json.dump(temi, open(FT, 'w'), ensure_ascii=False, indent=1)
 json.dump(piano, open(FP, 'w'), ensure_ascii=False, indent=1)
 try:
