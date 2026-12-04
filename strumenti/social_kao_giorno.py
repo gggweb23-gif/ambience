@@ -22,7 +22,7 @@ spesa = []
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def claude(prompt, max_tokens=6000, modello='claude-sonnet-4-5'):
+def claude(prompt, max_tokens=6000, modello='claude-sonnet-5-5'):
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
         'model': E('MODELLO') or modello, 'max_tokens': max_tokens, 'messages': [{'role': 'user', 'content': prompt}]}).encode(),
         headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -69,7 +69,8 @@ Scegli i 2 contenuti virali migliori per domani: in tema amore, coppia, relazion
 contenuti offensivi o fuori tema) e diversi tra loro. Per ciascuno prepara un Reel e un carosello. Regole di scrittura (brand book KAO):
 - tu al lettore, frasi brevi, parole semplici, positivo e incuriosente, mai colpevolizzante, niente diagnosi; mai le parole «problema», «manuale», «guida»;
 - ganci forti, specifici, con numeri quando possibile; niente punto finale nei titoli; niente emoji nei testi delle immagini.
-- la scena: un'illustrazione in cui KAO vive il tema in modo emotivo e chiaro (metafora capibile subito), con persone/oggetti/ambiente, mai statica.
+- la scena: un'illustrazione in cui KAO vive il tema in modo emotivo e chiaro (metafora capibile subito), con persone/oggetti/ambiente, mai statica;
+  sempre COERENTE con il punto B che il lettore vuole raggiungere (mai mostrare il contrario dell'obiettivo).
 
 Rispondi SOLO con JSON:
 {{"temi": [ {{
