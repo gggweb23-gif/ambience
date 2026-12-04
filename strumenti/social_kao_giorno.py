@@ -79,7 +79,7 @@ Rispondi SOLO con JSON:
 {{"fonte": "link del contenuto virale scelto", "tema": "il tema in 6-10 parole", "ebook_slug": "slug dell'ebook piu' affine",
   "scene": ["English prompt 40-70 words, scene 1", "English prompt 40-70 words, scene 2 (different place/moment)"],
   "carosello1": {{"occhiello": "KAO PSICOLOGIA", "titolo1": "max 4 parole", "titolo2": "max 4 parole (corsivo)", "sotto": "max 14 parole",
-     "consigli": [{{"titolo": "max 5 parole", "evidenza": "max 3 parole", "testo": "max 26 parole", "posa": "una di {pose}"}}, x3],
+     "consigli": [{{"titolo": "max 5 parole", "evidenza": "max 3 parole che CONTINUANO il titolo (mai ripetute)", "testo": "max 26 parole", "posa": "una di {pose}"}}, x3],
      "finale1": "max 5 parole sull'ebook", "finale2": "max 6 parole (corsivo)"}},
   "carosello2": {{...stessa struttura, angolo diverso (es. segnali per riconoscerlo / cosa fare / frasi da dire)...}},
   "reel_parlato": {{"voce": "testo detto da KAO, 45-60 parole, 4 frasi: gancio, due spiegazioni, chiamata all'ebook",
@@ -265,6 +265,11 @@ for i, (chiave, ora) in enumerate((('carosello1', '09:00'), ('carosello2', '17:0
     pref = f'{OUT}/kao_car_{G}_{i + 1}'
     for c in x[chiave]['consigli']:
         if c.get('posa') not in pose: c['posa'] = random.choice(pose)
+        ev = (c.get('evidenza') or '').strip()   # 4 dic: il titolo non deve ripetere le parole in evidenza («AMATO SENTIRTI AMATO»)
+        if ev and c['titolo'].lower().rstrip(' .!?').endswith(ev.lower().rstrip(' .!?')):
+            c['titolo'] = c['titolo'][:len(c['titolo'].rstrip(' .!?')) - len(ev.rstrip(' .!?'))].rstrip()
+        elif ev and ev.lower() in c['titolo'].lower():
+            c['evidenza'] = ''
         c['posa'] = f"{R}/personaggi/kao/pose_belle/{c['posa']}.png"
     spc = dict(x[chiave], brand='kao', scena=scene[i], copertina=cop, uscita_prefisso=pref, fonti=f'{R}/node_modules/@fontsource')
     json.dump(spc, open(f'{OUT}/spc{i}.json', 'w'), ensure_ascii=False)
