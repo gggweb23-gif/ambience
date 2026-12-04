@@ -1,0 +1,31 @@
+name: Rifai video KAO con colonna ebook
+on:
+  workflow_dispatch:
+    inputs:
+      video_id: {description: 'id YouTube del video da rifare', required: true, type: string}
+      file_url: {description: 'link del video finale', required: true, type: string}
+      copertina_ebook: {description: 'copertina ebook (percorso nel repository)', required: true, type: string}
+      thumb: {description: 'link copertina YouTube', default: '', type: string}
+      solo_prova: {description: 'SI = crea solo i fotogrammi di controllo', default: 'NO', type: string}
+permissions:
+  contents: read
+jobs:
+  rifai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow
+      - env:
+          VIDEO_ID: ${{ inputs.video_id }}
+          FILE_URL: ${{ inputs.file_url }}
+          COPERTINA_EBOOK: ${{ inputs.copertina_ebook }}
+          THUMB: ${{ inputs.thumb }}
+          SOLO_PROVA: ${{ inputs.solo_prova }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+        run: python3 strumenti/rifai_con_colonna.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: controllo, path: 'lavoro_colonna/controllo_*.jpg', retention-days: 3}
