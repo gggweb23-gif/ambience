@@ -32,7 +32,13 @@ CAT = {
             'instagram': ['psicologia', 'psicologiaitaliana', 'relazionitossiche', 'autostima', 'ansia', 'narcisismo', 'manipolazione',
                           'intelligenzaemotiva', 'amorproprio', 'crescitapersonale', 'psicologo', 'dipendenzaaffettiva', 'consapevolezza',
                           'benesserepsicologico', 'relazioni'],
-            'youtube': ['psicologia', 'relazioni tossiche', 'narcisista', 'autostima', 'ansia', 'manipolazione', 'linguaggio del corpo', 'psicologia dell amore']},
+            'youtube': ['psicologia', 'relazioni tossiche', 'narcisista', 'autostima', 'ansia', 'manipolazione', 'linguaggio del corpo', 'psicologia dell amore'],
+            # 4 dic (Giorgio): «il meglio del mondo»: la psicologia funziona in ogni Paese, si prende cio' che e' esploso ovunque
+            'tiktok_mondo': ['psychology', 'psychologyfacts', 'attachmentstyle', 'narcissist', 'toxicrelationship', 'emotionalintelligence',
+                             'selfworth', 'darkpsychology', 'relationshipadvice', 'healing'],
+            'instagram_mondo': ['psychology', 'psychologyfacts', 'attachmentstyle', 'narcissisticabuse', 'toxicrelationships', 'selfworth',
+                                'emotionalintelligence', 'relationshipadvice'],
+            'youtube_mondo': ['psychology facts', 'attachment style', 'narcissist', 'dark psychology', 'body language', 'relationship psychology']},
     'nocciola': {'nome': 'Soldi e risparmio', 'tiktok': ['risparmio', 'finanzapersonale', 'risparmiare'], 'instagram': ['risparmio', 'finanzapersonale'], 'youtube': ['risparmiare soldi']},
     'promosso': {'nome': 'Lavoro e carriera', 'tiktok': ['colloquiodilavoro', 'lavoro', 'carriera'], 'instagram': ['colloquiodilavoro', 'carriera'], 'youtube': ['colloquio di lavoro']},
     'quiete': {'nome': 'Sonno', 'tiktok': ['dormire', 'insonnia', 'sonno'], 'instagram': ['insonnia', 'dormirebene'], 'youtube': ['dormire meglio']},
@@ -108,7 +114,7 @@ def instagram_profili(nomi):
             'resultsType': 'posts', 'resultsLimit': N_PROF, 'onlyPostsNewerThan': f'{GIORNI} days'}, 'instagram', N_PROF * len(nomi))) if y]
 
 
-def youtube(query):
+def youtube(query, mondo=False):
     """Shorts italiani piu' visti degli ultimi GIORNI giorni (API YouTube, gratis: ~100 unita' per ricerca)."""
     try:
         tk = json.load(urllib.request.urlopen(urllib.request.Request('https://oauth2.googleapis.com/token', data=urllib.parse.urlencode({
@@ -121,8 +127,9 @@ def youtube(query):
     dopo = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=GIORNI)).strftime('%Y-%m-%dT%H:%M:%SZ'); out = []
     for q in query:
         try:
+            filtro = {} if mondo else {'regionCode': 'IT', 'relevanceLanguage': 'it'}
             ids = [i['id']['videoId'] for i in yt('search', part='id', q=q + ' #shorts', type='video', videoDuration='short', order='viewCount',
-                                                   regionCode='IT', relevanceLanguage='it', publishedAfter=dopo, maxResults=25).get('items', [])]
+                                                   publishedAfter=dopo, maxResults=25, **filtro).get('items', [])]
             for v in yt('videos', part='snippet,statistics', id=','.join(ids)).get('items', []) if ids else []:
                 s, st = v['snippet'], v.get('statistics', {}); g = giorni_da(s['publishedAt'])
                 out.append({'piattaforma': 'youtube', 'formato': 'video', 'link': 'https://youtube.com/shorts/' + v['id'], 'account': s.get('channelTitle', ''),
@@ -161,6 +168,8 @@ FT, FP = 'strategia/libreria_temi.json', 'strategia/libreria_piano.json'
 temi = json.load(open(FT)) if os.path.exists(FT) else {}
 piano = json.load(open(FP)) if os.path.exists(FP) else {}
 temi.setdefault('categorie', {}); piano.setdefault('brand', {})
+SOLO_IT = (E('LINGUA') or 'tutte').lower() == 'it'   # 4 dic (Giorgio): di norma TUTTE le lingue, il meglio del mondo
+MONDO = (E('MONDO') or 'NO').upper() == 'SI'   # SI = hashtag internazionali + si aggiungono ai dati gia' raccolti (niente doppioni pagati)
 SOLO_ANALISI = (E('SOLO_ANALISI') or 'NO').upper() == 'SI'   # rifa' solo filtro italiano + analisi sui dati gia' salvati: 0 $ di Apify
 for b in BRANDS:
     c, speso = CAT[b], 0.0
@@ -170,6 +179,11 @@ for b in BRANDS:
     else:
         tutti = None
     print('==', b, c['nome'], f'(ultimi {GIORNI} giorni, budget {BUDGET} $)', flush=True)
+    if tutti is None and MONDO:
+        tutti = [dict(x) for x in temi['categorie'].get(b, {}).get('contenuti', [])]; print('  dati gia raccolti', len(tutti), flush=True)
+        tutti += tiktok_tag(c['tiktok_mondo']); print('  + tiktok mondo', len(tutti), f'~{speso:.2f}$', flush=True)
+        tutti += instagram_tag(c['instagram_mondo']); print('  + instagram mondo', len(tutti), f'~{speso:.2f}$', flush=True)
+        tutti += youtube(c['youtube_mondo'], True); print('  + youtube shorts mondo', len(tutti), flush=True)
     if tutti is None:
         tutti = tiktok_tag(c['tiktok']); print('  tiktok hashtag', len(tutti), f'~{speso:.2f}$', flush=True)
         tutti += instagram_tag(c['instagram']); print('  + instagram hashtag', len(tutti), f'~{speso:.2f}$', flush=True)
@@ -205,7 +219,7 @@ for b in BRANDS:
         continue
     elenco = '\n'.join(f"- [{x['piattaforma']} {x['formato']}] {x['views_giorno']} views/g, {x['salvataggi']} salv., {x['condivisioni']} cond., "
                        f"{x['commenti']} comm. | @{x['account']}: {x['testo'][:260]}" for x in unici[:120])
-    r = claude(f"""Sei uno stratega editoriale. Questi sono i 120 contenuti social italiani che funzionano di piu' negli ultimi {GIORNI} giorni
+    r = claude(f"""Sei uno stratega editoriale. Questi sono i 120 contenuti social (di tutto il mondo, in varie lingue) che funzionano di piu' negli ultimi {GIORNI} giorni
 nella categoria "{c['nome']}" (TikTok, Instagram, YouTube Shorts), ordinati per forza (views al giorno + interazioni; salvataggi e condivisioni
 pesano di piu' perche' indicano contenuto utile, il segnale piu' vicino all'acquisto di un ebook).
 {elenco}
@@ -220,7 +234,7 @@ con un personaggio cartoon. Rispondi SOLO con JSON valido:
 "ebook": [{{"titolo": "max 6 parole, risultato concreto", "promessa": "1 frase", "tema": "tema vincente collegato"}}] (30 proposte originali, dal piu' vendibile),
 "piano_14_giorni": [{{"giorno": 1, "carosello_09": "titolo", "reel_13": "gancio", "carosello_17": "titolo", "reel_20": "gancio", "ebook": "titolo ebook collegato"}}] (14),
 "da_evitare": ["cosa non funziona o satura"]}}
-Mai copiare testi: tutto deve essere originale, ispirato agli schemi che funzionano. Testi brevi: il JSON deve stare in 7.000 parole.""", 16000)
+Rispondi in italiano, per il pubblico italiano: prendi il meglio del mondo e adattalo. Mai copiare testi: tutto deve essere originale, ispirato agli schemi che funzionano. Testi brevi: il JSON deve stare in 7.000 parole.""", 16000)
     try:
         piano['brand'][b] = dict(json.loads(r[r.find('{'): r.rfind('}') + 1]), data=dt.date.today().isoformat())
     except Exception:

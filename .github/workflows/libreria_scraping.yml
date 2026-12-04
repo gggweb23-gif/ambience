@@ -10,6 +10,8 @@ on:
       per_hashtag: {description: 'contenuti per hashtag', default: '50', type: string}
       per_profilo: {description: 'contenuti per creator', default: '25', type: string}
       budget: {description: 'crediti Apify massimi per brand ($)', default: '10', type: string}
+      mondo: {description: 'SI = hashtag internazionali, si aggiunge ai dati gia raccolti', default: 'NO', type: string}
+      lingua: {description: 'tutte oppure it', default: 'tutte', type: string}
       solo_analisi: {description: 'SI = rifa solo filtro italiano + analisi sui dati salvati (0 $ Apify)', default: 'NO', type: string}
 permissions:
   contents: write
@@ -33,6 +35,8 @@ jobs:
           PER_PROFILO: ${{ inputs.per_profilo }}
           BUDGET_USD: ${{ inputs.budget }}
           SOLO_ANALISI: ${{ inputs.solo_analisi }}
+          MONDO: ${{ inputs.mondo }}
+          LINGUA: ${{ inputs.lingua }}
         run: python3 strumenti/libreria_scraping.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
