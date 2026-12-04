@@ -111,7 +111,7 @@ Se un argomento tocca anche un lato doloroso (es. relazioni che fanno male), spi
 {VID_TXT or '(non disponibile: parti dal titolo)'}
 Rispondi SOLO con JSON: {{"titolo": "cosa scopre o si gode chi legge, max 6 parole, chiaro e invitante, senza toni da cura (es. «Il bello di stare a casa», «Perche' restiamo in amori sbagliati»)", "sottotitolo": "approfondisce il titolo, max 16 parole, su 2 righe, frase fluida: cosa scopri + cosa capisci di te + cosa ti godi o scegli meglio; NON ripetere numeri di capitoli o giorni", "promessa": "2 frasi: cosa scoprira' il lettore e come si sentira' dopo",
 "capitoli": [{{"titolo": "un argomento del video, formulato come una scoperta (es. «Perche' il silenzio ti ricarica»)", "contenuto": "cosa spiega in 3-4 righe", "esercizio": "idea di una breve riflessione o attivita' di scoperta di se' (10 minuti)"}}] (8 capitoli, che seguono gli argomenti del video),
-"illustrazioni": ["3 descrizioni in inglese di scene serene e positive da illustrare, ciascuna con il personaggio che vive un momento legato a un capitolo"]}}
+"illustrazioni": ["3 descrizioni in inglese di scene serene e positive da illustrare, ciascuna con il personaggio che vive un momento legato a un capitolo; 4 dic (Giorgio): scene EMOTIVE e coerenti con il testo del capitolo e il titolo, ogni volta una posa e una situazione diversa (seduto, in ginocchio, che cammina, abbracciato, con il partner, con amici o famiglia, primo piano), mai statico, il personaggio UNA sola volta per scena, nessuna scritta"]}}
 Dentro i testi non usare mai le virgolette doppie ": usa «»."""
 piano = claude(PROMPT_AP, 6000) if AP else claude(f"""Sei uno psicologo professionista italiano che scrive divulgazione, chiaro, caldo e concreto. Devi progettare un ebook ORIGINALE
 (circa 35 pagine A5, 9.000-10.000 parole) sul tema del video YouTube: "{TIT}".
@@ -134,7 +134,7 @@ il sottotitolo approfondisce il titolo descrivendo meglio il risultato (senza ri
 (es. 'in 2 settimane', '7 giorni', '8 esercizi'): chi soffre vuole sapere entro quando vedra' i primi risultati. I titoli dei capitoli sono tappe verso il risultato.
 Rispondi SOLO con JSON: {{"titolo": "il risultato che ottiene il lettore (punto B), max 6 parole, concreto e positivo", "sottotitolo": "approfondisce il titolo: descrive il punto B, cio' che il lettore ottiene (da ... a ...), max 14 parole, su 2 righe; parla a CHI COMPRA e al suo risultato personale; cita partner, genitori o familiari SOLO se il problema riguarda proprio loro (es. coppia, genitori), altrimenti no (chi compra puo' vivere da solo); frase fluida con lo schema: cosa fai + il blocco che togli + il risultato che senti (es. «Lascia andare cio' che non ti serve, senza sensi di colpa, e torna a respirare in casa tua»), niente elenchi di cose simili; NON ripetere numeri di capitoli, esercizi o giorni, sono gia' nei riquadri della copertina", "promessa": "2 frasi: da dove parte il lettore e dove arriva",
 "capitoli": [{{"titolo": "una tappa verso il risultato, formulata come conquista", "contenuto": "cosa spiega e cosa ottiene il lettore in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
-"illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo"]}}
+"illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo; 4 dic (Giorgio): scene EMOTIVE e coerenti con il testo del capitolo e il titolo, ogni volta una posa e una situazione diversa (seduto, in ginocchio, che cammina, abbracciato, con il partner, con amici o famiglia, primo piano), mai statico, il personaggio UNA sola volta per scena, nessuna scritta"]}}
 Dentro i testi non usare mai le virgolette doppie ": usa «».""", 6000)
 def _json(t):
     return json.loads(t[t.find('{'): t.rfind('}') + 1])
@@ -196,11 +196,13 @@ def difetti(file):
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': RIF_KAO}},
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
                 {'type': 'text', 'text': 'Image 1 is the reference of the channel character (bald round head, magenta sweater). Image 2 is a new cartoon book illustration. '
-                 'Strict quality check of image 2. Answer OK if everything is anatomically correct AND the bald character is on model. '
-                 'Otherwise answer DIFETTO: <short reason>. Defects: a body without head, a floating or detached head, the same main character drawn twice, '
-                 'extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects, any text or letters, '
-                 'the bald character clearly off model compared to image 1: a clearly longer, thin visible neck or a clearly taller, stretched body. '
-                 'Do NOT flag small differences of pose, size in the scene, head size or drawing detail.'}]}]}).encode(),
+                 'Strict quality check of image 2. Check IN THIS ORDER and answer DIFETTO: <short reason> at the first problem, otherwise OK. '
+                 '1) Is the bald magenta character drawn MORE THAN ONCE in image 2? (two or more bald magenta figures = DIFETTO) '
+                 '2) Any readable text, letters, words or titles anywhere (book covers, signs, screens, labels)? = DIFETTO '
+                 '3) A body without head, a floating or detached head, extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects = DIFETTO '
+                 '4) The bald character clearly off model compared to image 1: a clearly longer thin visible neck, or a clearly stretched/elongated body = DIFETTO. '
+                 'The POSE is free and expected to differ from image 1: sitting, kneeling, walking, hugging, close-up or with other people are all correct; '
+                 'judge proportions relative to that pose, and do NOT flag pose, framing, size in the scene, head size or drawing detail.'}]}]}).encode(),
             headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
         j = json.loads(urllib.request.urlopen(req, timeout=120).read())
         u = j.get('usage') or {}
