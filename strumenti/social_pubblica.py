@@ -353,7 +353,7 @@ if __name__ == '__main__':
         sys.exit(0)
     if MODO == 'correggi_fb':
         correggi_fb(); sys.exit(0)
-    if MODO in ('post', 'anteprima'):
+    if MODO in ('post', 'anteprima', 'tutto'):   # 4 dic: 'tutto' = recupero (post e Reel gia' dovuti e non ancora usciti)
         post_immagine()
     if MODO in ('reel', 'tutto', 'completa'):
         reel()
