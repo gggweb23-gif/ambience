@@ -82,7 +82,7 @@ Domani KAO ne parla 4 volte, ogni volta con un angolo diverso (mai ripetere le s
 - ganci forti e specifici, numeri quando possibile; niente punto finale nei titoli; niente emoji nei testi delle immagini;
 - le 2 scene: illustrazioni in cui KAO vive il tema in modo emotivo e chiaro (metafora capibile subito), con persone/oggetti/ambiente, mai statiche,
   sempre COERENTI con il punto B che il lettore vuole raggiungere (mai il contrario dell'obiettivo); le due scene diverse tra loro;
-- i testi da dire a voce: naturali, caldi, da psicologo che parla a un amico, si chiudono SEMPRE con «Scrivi EBOOK nei commenti e ti mando il link».
+- i testi da dire a voce: naturali, caldi, da psicologo che parla a un amico, si chiudono SEMPRE con «Scrivi EBOOK nei commenti e ti mando il link» (EBOOK senza virgolette).
 
 Rispondi SOLO con JSON:
 {{"fonte": "link del contenuto virale scelto", "perche_virale": "1 frase: il cuore del contenuto e perche' ha funzionato", "tipo": "DOLORE oppure APPROFONDIMENTO",
@@ -101,10 +101,15 @@ Rispondi SOLO con JSON:
 prompt += "\nIMPORTANTE: JSON valido; dentro i testi non usare mai le virgolette doppie (usa « » oppure gli apici singoli)."
 for prova in range(3):   # se il JSON arriva rotto si richiede (mai pubblicare a meta')
     t = claude(prompt)
+    grezzo = t[t.find('{'):t.rfind('}') + 1]
     try:
-        x = json.loads(t[t.find('{'):t.rfind('}') + 1]); break
+        x = json.loads(grezzo); break
     except json.JSONDecodeError as e:
-        log('JSON non valido, riprovo', str(e)[:80])
+        try:   # di solito sono virgolette dentro i testi («Scrivi "EBOOK"»): si ripara senza rifare la richiesta
+            from json_repair import repair_json
+            x = json.loads(repair_json(grezzo)); log('JSON riparato'); break
+        except Exception:
+            log('JSON non valido, riprovo', str(e)[:80])
 else:
     sys.exit('testi non validi dopo 3 tentativi')
 log('TEMA:', x['tema'], '| tipo', x.get('tipo'), '| cuore:', x.get('perche_virale'), '| A:', x.get('punto_A'), '| B:', x.get('punto_B'), '| fonte', x['fonte'], '| ebook', x['ebook_slug'])
