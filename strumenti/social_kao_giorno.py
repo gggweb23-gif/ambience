@@ -206,7 +206,7 @@ def reel_parlato(rp, scene, cop, uscita):
     sc_ = [scritta(rp['scritte'][k].replace('|', ' ') if k < 3 else 'SCRIVI "EBOOK"|NEI COMMENTI', t0[min(k, len(t0) - 2)], (t0[k + 1] if k < 3 and k + 1 < len(t0) else fine),
                    y=300 if k < 3 else 1480) for k in range(4)]
     fl.append('[vc]' + ','.join(sc_) + ',' + banda(fine) + ',format=yuv420p[v]')
-    fl.append(f'[4:a]apad[vo];[5:a]atrim=0:{fine:.2f},volume=0.08,afade=t=out:st={fine - 1.5:.2f}:d=1.5[mu];[vo][mu]amix=inputs=2:duration=first:normalize=0[a]')
+    fl.append(f'[3:a]apad[vo];[4:a]atrim=0:{fine:.2f},volume=0.08,afade=t=out:st={fine - 1.5:.2f}:d=1.5[mu];[vo][mu]amix=inputs=2:duration=first:normalize=0[a]')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fl), '-map', '[v]', '-map', '[a]', '-t', f'{fine:.2f}',
                     '-c:v', 'libx264', '-crf', '19', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', uscita], check=True)
 
