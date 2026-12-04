@@ -1,0 +1,21 @@
+name: LIBRERIA - prova reel parlati
+# 4 dic 2026 (Giorgio): voce italiana + personaggio che parla (cartone o persona AI). Costi stampati alla fine.
+on:
+  workflow_dispatch:
+    inputs:
+      lavori: {description: 'JSON dei pezzi da creare', required: true, type: string}
+permissions:
+  contents: write
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: strumenti}
+      - run: python3 strumenti/libreria_prova_reel.py
+        env:
+          LAVORI: ${{ inputs.lavori }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
