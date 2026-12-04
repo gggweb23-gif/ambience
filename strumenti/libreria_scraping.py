@@ -43,6 +43,23 @@ CAT = {
     'promosso': {'nome': 'Lavoro e carriera', 'tiktok': ['colloquiodilavoro', 'lavoro', 'carriera'], 'instagram': ['colloquiodilavoro', 'carriera'], 'youtube': ['colloquio di lavoro']},
     'quiete': {'nome': 'Sonno', 'tiktok': ['dormire', 'insonnia', 'sonno'], 'instagram': ['insonnia', 'dormirebene'], 'youtube': ['dormire meglio']},
     'marmo': {'nome': 'Stoicismo e mentalita', 'tiktok': ['stoicismo', 'crescitapersonale', 'disciplina'], 'instagram': ['stoicismo', 'disciplina'], 'youtube': ['stoicismo']},
+    # 4 dic (Giorgio): i 5 brand definitivi. Hashtag del mondo (il meglio ovunque) + 2 italiani per brand
+    'balzo': {'nome': 'Fitness e dieta (BALZO Fitness)', 'tiktok': [], 'instagram': [], 'youtube': [],
+              'tiktok_mondo': ['fitness', 'weightloss', 'homeworkout', 'pilates', 'calisthenics', 'healthyrecipes', 'dimagrire', 'allenamento'],
+              'instagram_mondo': ['fitness', 'weightlossjourney', 'homeworkout', 'pilates'],
+              'youtube_mondo': ['weight loss tips', 'home workout', 'pilates at home']},
+    'saggio': {'nome': 'Soldi, risparmio e investimenti (SAGGIO Soldi)', 'tiktok': [], 'instagram': [], 'youtube': [],
+               'tiktok_mondo': ['personalfinance', 'moneytips', 'investing', 'sidehustle', 'financialfreedom', 'savingmoney', 'risparmio', 'finanzapersonale'],
+               'instagram_mondo': ['personalfinance', 'moneytips', 'investing', 'financialfreedom'],
+               'youtube_mondo': ['money tips', 'how to save money', 'investing for beginners']},
+    'sofo': {'nome': 'Mindset, filosofia e disciplina (SOFO Mindset)', 'tiktok': [], 'instagram': [], 'youtube': [],
+             'tiktok_mondo': ['stoicism', 'philosophy', 'discipline', 'mindset', 'selfimprovement', 'motivation', 'stoicismo', 'filosofia'],
+             'instagram_mondo': ['stoicism', 'philosophy', 'discipline', 'selfimprovement'],
+             'youtube_mondo': ['stoicism', 'philosophy quotes', 'discipline motivation']},
+    'volo': {'nome': 'Lavoro, curriculum e colloquio (VOLO Lavoro)', 'tiktok': [], 'instagram': [], 'youtube': [],
+             'tiktok_mondo': ['jobsearch', 'careertips', 'jobinterview', 'resume', 'remotework', 'careeradvice', 'lavoro', 'colloquiodilavoro'],
+             'instagram_mondo': ['careertips', 'jobsearch', 'jobinterview', 'resumetips'],
+             'youtube_mondo': ['job interview tips', 'resume tips', 'remote work']},
 }
 speso = 0.0
 
