@@ -88,7 +88,10 @@ for x in LAV:
         a = f"gen/{x['audio']}.mp3"
         if not os.path.exists(a):   # voce fatta in un giro precedente: la riprende dalla release
             urllib.request.urlretrieve(REL + x['audio'] + '.mp3', a); urllib.request.urlretrieve(REL + x['audio'] + '_tempi.json', f"gen/{x['audio']}_tempi.json")
-        dur = json.load(open(f"gen/{x['audio']}_tempi.json"))['allineamento']['character_end_times_seconds'][-1]   # niente ffprobe sul runner
+        dur = json.load(open(f"gen/{x['audio']}_tempi.json"))['allineamento']['character_end_times_seconds'][-1]
+        if x.get('da') is not None:   # solo un pezzo della voce (es. gancio e chiamata finale): si paga solo quel pezzo
+            pz = f"gen/{n}_voce.mp3"; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(x['da']), '-to', str(x['a']), '-i', a, pz], check=True)
+            a, dur = pz, x['a'] - x['da']
         res = fal('fal-ai/kling-video/ai-avatar/v2/standard', {'image_url': fonte(x['immagine']), 'audio_url': data_uri(a, 'audio/mpeg'),
                                                                'prompt': x.get('prompt', 'natural expressive talking, friendly, subtle head and hand movements')})
         f = f'gen/{n}.mp4'; urllib.request.urlretrieve(res['video']['url'], f); url[n] = carica(f); spesa.append([n, 'kling ai-avatar v2 standard', round(.0562 * dur, 2)])
