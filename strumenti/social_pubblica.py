@@ -343,13 +343,20 @@ def carosello():
         log('  Storia non riuscita:', str(e)[:150])
     if FB_OK:
         try:
-            ids = [api(f"{C['page_id']}/photos", 'POST', url=u, published='false')['id'] for u in urls]
-            dati = {'message': testo_fb(x)}
-            for i, fid in enumerate(ids):
-                dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
-            r = api(f"{C['page_id']}/feed", 'POST', **dati)
+            # 4 dic (Giorgio): anche su Facebook carosello vero (schede che si scorrono, ognuna porta all'ebook) e poco testo: solo il link dell'ebook
+            lk = link_ebook(x)
+            schede = [{'link': lk, 'picture': u, 'name': x.get('gancio', '')[:80] if i == 0 else "L'ebook completo", 'description': ''} for i, u in enumerate(urls)]
+            try:
+                r = api(f"{C['page_id']}/feed", 'POST', message=f"📚 L'ebook completo 👉 {lk}", link=lk, child_attachments=json.dumps(schede), multi_share_end_card='false', multi_share_optimized='false')
+            except Exception as e:
+                log('  carosello Facebook non riuscito, uso le foto:', str(e)[:200])
+                ids = [api(f"{C['page_id']}/photos", 'POST', url=u, published='false')['id'] for u in urls]
+                dati = {'message': f"📚 L'ebook completo 👉 {lk}"}
+                for i, fid in enumerate(ids):
+                    dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
+                r = api(f"{C['page_id']}/feed", 'POST', **dati)
             x['fb'] = r.get('id', ''); salva(); log('  carosello su Facebook:', x['fb'])
-            api(f"{x['fb']}/comments", 'POST', message=random.choice(DOMANDE) + f"\n📚 L'ebook completo: {link_ebook(x)}")
+            api(f"{x['fb']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook completo in privato 👉")
         except Exception as e:
             log('  Facebook non riuscito:', str(e)[:200])
     return True
