@@ -1,0 +1,22 @@
+name: LIBRERIA - parole chiave piu' cercate
+# 4 dic 2026 (Giorgio): le categorie e il posizionamento partono da cio' che la gente cerca di piu'. Gratis (Google Trends + suggerimenti Google).
+on:
+  workflow_dispatch:
+    inputs:
+      categorie: {description: 'json opzionale {categoria: [temi]}', default: '', type: string}
+permissions:
+  contents: write
+jobs:
+  parole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pytrends
+      - env:
+          CATEGORIE: ${{ inputs.categorie }}
+        run: python3 strumenti/libreria_parole.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/libreria_parole.json && git commit -qm "LIBRERIA: parole chiave" || exit 0
+          for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
