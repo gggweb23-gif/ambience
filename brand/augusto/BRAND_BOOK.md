@@ -16,7 +16,7 @@ uomo forte e calmo ~45 anni, barba, maglione blu, libro di filosofia (2D disegna
 - Montserrat: occhielli maiuscoli spaziati, testi brevi, pulsanti. Literata: testo degli ebook.
 
 ## Voce e musica
-- Voce: uomo profondo e pacato, da narratore (da scegliere, poi correggibile).
+- Voce: Marco, profonda e riflessiva (ElevenLabs 13Cuh3NuYvWOVQtLbRN8), volume -14 LUFS; correggibile.
 - Musica: epica e introspettiva; sempre bassa sotto la voce.
 
 ## Formati e regole

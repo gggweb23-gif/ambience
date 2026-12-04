@@ -16,7 +16,7 @@ uomo elegante ~55 anni, abito grigio tre pezzi, curato e rassicurante (2D disegn
 - Montserrat: occhielli maiuscoli spaziati, testi brevi, pulsanti. Literata: testo degli ebook.
 
 ## Voce e musica
-- Voce: uomo maturo, calmo e autorevole (da scegliere nella libreria italiana, poi correggibile).
+- Voce: MarcoTrox, calda ed equilibrata (ElevenLabs W71zT1VwIFFx3mMGH2uZ), volume -14 LUFS; correggibile.
 - Musica: sicura, pulita, elegante; sempre bassa sotto la voce.
 
 ## Formati e regole

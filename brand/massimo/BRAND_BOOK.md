@@ -16,7 +16,7 @@ uomo carismatico ~38 anni, abito blu, cartella in pelle (2D disegnato). Sempre i
 - Montserrat: occhielli maiuscoli spaziati, testi brevi, pulsanti. Literata: testo degli ebook.
 
 ## Voce e musica
-- Voce: uomo energico e diretto, da coach (da scegliere, poi correggibile).
+- Voce: Francesco, naturale e sicura (ElevenLabs PJucOeN3PPVPnud4XocS), volume -14 LUFS; correggibile.
 - Musica: motivante, in crescita; sempre bassa sotto la voce.
 
 ## Formati e regole
