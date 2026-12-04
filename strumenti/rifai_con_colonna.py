@@ -31,12 +31,12 @@ tot = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 
 kk = int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', base]).decode()) / 1920
 png, ding, fru, tempi, FW, FH, CW = R.colonna_ebook(L, tot, kk, COP)
 RW = FW - CW; RH = int(RW * 9 / 16) // 2 * 2
-fin = '+'.join(f'between(t,{t},{t + 5})' for t in tempi)
+fin = '+'.join(f'between(t,{t},{t + R.COL_DUR})' for t in tempi)
 ins = ['-i', base, '-loop', '1', '-t', f'{tot:.3f}', '-i', png]
 fl = (f"[0:v]split=3[vm][va][vb];[va]scale={RW}:{FH}:force_original_aspect_ratio=increase,crop={RW}:{FH},boxblur=20:2,eq=brightness=-0.12[vbg];"
       f"[vb]scale={RW}:{RH}[vfg];[vbg][vfg]overlay=0:(H-h)/2,pad={FW}:{FH}:{CW}:0[vdx];[vdx][1:v]overlay=0:0[vcol];[vm][vcol]overlay=0:0:enable='{fin}'[vce]")
 sn_ = []; k = 2
-for f_, q in [(ding, t) for t in tempi] + [(fru, t + 4.55) for t in tempi]:
+for f_, q in [(ding, t) for t in tempi] + [(fru, t + R.COL_DUR - 0.45) for t in tempi]:
     ins += ['-i', f_]; ms = int(q * 1000); fl += f";[{k}:a]adelay={ms}|{ms}[c{k}]"; sn_.append(f'[c{k}]'); k += 1
 fl += f";[0:a]{''.join(sn_)}amix=inputs={len(sn_) + 1}:duration=first:normalize=0[a]"
 out = os.path.join(L, 'con_colonna.mp4')

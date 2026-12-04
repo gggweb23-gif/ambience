@@ -4522,7 +4522,7 @@ def iscrizione(video, audio, finale):
         return False
     try:
         num = lambda v, d: float(str(v).replace(',', '.')) if str(v if v is not None else '').strip() != '' else d
-        sec = num(isc.get('sec'), 10.0); clic = num(isc.get('clic_ritardo'), 0.6)
+        sec = max(num(isc.get('sec'), 60.0), 60.0); clic = num(isc.get('clic_ritardo'), 0.6)   # 4 dic (Giorgio): Mi piace/Iscriviti dopo 1 minuto
         png = scarica(img, os.path.join(LAV, 'iscriviti.png'))
         ins = ['-i', video, '-i', audio, '-loop', '1', '-t', '%.3f' % durata(video), '-i', png]
         fl = (f"[2:v]scale=900:-1,format=rgba,fade=t=in:st={sec}:d=0.3:alpha=1,fade=t=out:st={sec + 3.6}:d=0.4:alpha=1[isc];"

@@ -27,7 +27,7 @@ def impostazioni(cfg):
     return {'img': str(cfg.get('subscribe_overlay_url') or '').strip() or STANDARD['img_it' if it else 'img_en'],
             'clic': str(cfg.get('subscribe_overlay_sound_url') or '').strip() or STANDARD['clic'],
             'campana': str(cfg.get('subscribe_overlay_bell_url') or '').strip() or STANDARD['campana'],
-            'sec': num(cfg.get('subscribe_overlay_second'), 10.0),
+            'sec': max(num(cfg.get('subscribe_overlay_second'), 60.0), 60.0),   # 4 dic (Giorgio): nei video lunghi dopo 1 minuto, separato dall'ebook
             'clic_ritardo': num(cfg.get('subscribe_overlay_sound_delay'), 0.6),
             'campana_ritardo': num(cfg.get('subscribe_overlay_bell_delay'), 1.0)}
 

@@ -607,10 +607,14 @@ def copertina_ebook(cfg, cartella):
     log('colonna ebook saltata: manca la copertina dell ebook'); return None
 
 
+# 4 dic 2026 (Giorgio): la colonna dell'ebook resta 10 s ogni volta (prima 5), per leggerla bene
+COL_DUR = 10
+
+
 def colonna_ebook(cartella, totale, kk, copertina):
     """3 dic 2026 (Giorgio, come il mockup approvato il 2 dic «mockup_colonna_ebook»): colonna chiara a sinistra con
     «L'EBOOK / DI QUESTO VIDEO», la COPERTINA dell'ebook (solo la copertina), una freccia e «LO TROVI NEL / PRIMO COMMENTO /
-    FISSATO IN ALTO»; il video si rimpicciolisce a destra. Al 10° s, al 3° e al 6° minuto, 5 s ognuna; suono quando entra,
+    FISSATO IN ALTO»; il video si rimpicciolisce a destra. Al 10° s, al 3° e al 6° minuto, 10 s ognuna (4 dic); suono quando entra,
     fruscio quando esce. Disegnata qui (PIL), suoni generati con ffmpeg: costo zero. Ritorna l'immagine a tutto schermo."""
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
     s = kk; W, H = int(1920 * s), int(1080 * s); CW = int(540 * s)
@@ -648,11 +652,15 @@ def colonna_ebook(cartella, totale, kk, copertina):
     scrivi(ya + 142 * s, 'PRIMO COMMENTO', an(70), MAG); scrivi(ya + 222 * s, 'FISSATO IN ALTO', an(70), MAG)
     png = os.path.join(cartella, 'colonna_ebook.png'); im.save(png)
     ding = os.path.join(cartella, 'col_ding.wav'); fru = os.path.join(cartella, 'col_fruscio.wav')
-    run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1318.5:d=0.7', '-f', 'lavfi', '-i', 'sine=f=1975.5:d=0.7',
-         '-filter_complex', '[0][1]amix=inputs=2,afade=t=out:st=0.05:d=0.65,volume=0.6', ding])
+    # 4 dic (Giorgio): suono piu' bello quando entra l'ebook: tre note che salgono (do-mi-sol) con coda morbida, come un "carillon"
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'sine=f=1046.5:d=1.4', '-f', 'lavfi', '-i', 'sine=f=1318.5:d=1.4', '-f', 'lavfi', '-i', 'sine=f=1568:d=1.4',
+         '-f', 'lavfi', '-i', 'sine=f=2093:d=1.4', '-filter_complex',
+         '[0]afade=t=out:st=0:d=1.2:curve=exp[a];[1]adelay=90|90,afade=t=out:st=0.09:d=1.2:curve=exp[b];'
+         '[2]adelay=180|180,afade=t=out:st=0.18:d=1.2:curve=exp[c];[3]adelay=270|270,afade=t=out:st=0.27:d=1.1:curve=exp,volume=0.5[d];'
+         '[a][b][c][d]amix=inputs=4:normalize=0,aecho=0.8:0.7:70|140:0.25|0.15,lowpass=f=7000,volume=0.32', '-t', '1.6', ding])
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anoisesrc=c=pink:d=0.45:a=0.5',
          '-af', 'highpass=f=900,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5', fru])
-    tempi = [t for t in (10, 180, 360) if t + 5 < totale - 2]
+    tempi = [t for t in (10, 180, 360) if t + COL_DUR < totale - 2]
     return png, ding, fru, tempi, W, H, CW
 
 
@@ -664,7 +672,7 @@ def componi(base, audio, ass, isc, totale, cartella, out, colonna=None):
     img = str((isc or {}).get('img') or '').strip()
     if img:
         try:
-            sec = num(isc.get('sec'), 10.0)
+            sec = max(num(isc.get('sec'), 60.0), 60.0)   # 4 dic (Giorgio): Mi piace/Iscriviti dopo 1 minuto, mai insieme alla colonna dell'ebook (10-20 s)
             png = scarica(img, os.path.join(cartella, 'iscriviti.png'))
             ins += ['-loop', '1', '-t', f'{totale:.3f}', '-i', png]
             try:   # 12 nov: il cartone arriva gia' a 2560x1440: l'invito si ingrandisce in proporzione
@@ -699,13 +707,13 @@ def componi(base, audio, ass, isc, totale, cartella, out, colonna=None):
             png, ding, fru, tempi, FW, FH, CW = colonna_ebook(cartella, totale, kk, colonna)
             ins += ['-loop', '1', '-t', f'{totale:.3f}', '-i', png]; kc = k; k += 1
             RW = FW - CW; RH = int(RW * 9 / 16) // 2 * 2
-            fin = '+'.join(f'between(t,{t},{t + 5})' for t in tempi)
+            fin = '+'.join(f'between(t,{t},{t + COL_DUR})' for t in tempi)
             # nella finestra: video rimpicciolito a destra (sopra e sotto lo stesso video sfocato), colonna a sinistra
             fl += (f";{vmap}split=3[vm][va][vb];[va]scale={RW}:{FH}:force_original_aspect_ratio=increase,crop={RW}:{FH},boxblur=20:2,eq=brightness=-0.12[vbg];"
                    f"[vb]scale={RW}:{RH}[vfg];[vbg][vfg]overlay=0:(H-h)/2,pad={FW}:{FH}:{CW}:0[vdx];[vdx][{kc}:v]overlay=0:0[vcol];"
                    f"[vm][vcol]overlay=0:0:enable='{fin}'[vce]"); vmap = '[vce]'
             sn = []
-            for f_, quando in [(ding, t) for t in tempi] + [(fru, t + 4.55) for t in tempi]:
+            for f_, quando in [(ding, t) for t in tempi] + [(fru, t + COL_DUR - 0.45) for t in tempi]:
                 ins += ['-i', f_]; ms = int(quando * 1000)
                 fl += f";[{k}:a]adelay={ms}|{ms}[cs{k}]"; sn.append(f'[cs{k}]'); k += 1
             src = amap if amap.startswith('[') else f'[{amap}]'

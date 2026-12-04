@@ -675,7 +675,7 @@ def iscrizione(isc, ingressi, filtro, amap, totale):
         return filtro, amap
     try:
         num = lambda v, d: float(str(v).replace(',', '.')) if str(v if v is not None else '').strip() != '' else d
-        sec = num(isc.get('sec'), 10.0)
+        sec = max(num(isc.get('sec'), 60.0), 60.0)   # 4 dic (Giorgio): Mi piace/Iscriviti dopo 1 minuto
         png = scarica_sicuro(img, os.path.join(LAVORO, 'iscriviti.png'))
         n = ingressi.count('-i')
         if f'fontsdir={FONT_DIR}[v]' not in filtro:

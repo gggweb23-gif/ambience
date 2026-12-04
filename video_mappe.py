@@ -2365,7 +2365,7 @@ def immagine_iscriviti():
 
 
 def invito_iscriviti(muto, audio, out, totale):
-    sec = _num(P.get('subscribe_overlay_second'), 10.0)
+    sec = max(_num(P.get('subscribe_overlay_second'), 60.0), 60.0)   # 4 dic (Giorgio): Mi piace/Iscriviti dopo 1 minuto
     clic_t = sec + _num(P.get('subscribe_overlay_sound_delay'), 0.6)
     camp_t = clic_t + _num(P.get('subscribe_overlay_bell_delay'), 1.0)
     if totale < sec + 5:
