@@ -105,3 +105,8 @@ Da applicare sempre senza che Giorgio debba ripeterle.
 - **Inserzioni**: si testano 2 versioni per ebook (A = prima il pain, B = prima il risultato con il tempo); vince quella che vende di più. Prima di scriverle si studiano le inserzioni attive da più tempo sullo stesso tema (`strategia/annunci_ricerca.json`, poi GetHookd).
 - **Qualità**: ebook a pagamento = perfetto. Il controllo finale blocca l'uscita a ogni errore (payoff, titolo in 2 parti, testi, illustrazioni senza scritte, nessuna citazione di YouTube). Copertina impaginata con spazi fissi tra brand, payoff, titolo e sottotitolo.
 - **Prezzi**: singolo 9,99 €, bundle 3 a 24,99 €, bundle 5 a 39,99 € (`strategia/bundle_gumroad.json`, mai a memoria). Ogni brand ha il suo Gumroad.
+
+## YouTube KAO: niente ebook nuovi (Giorgio, 5 dic 2026)
+- Dal 6 dicembre non si produce più un ebook al giorno per i video YouTube: si contengono i costi.
+- Ogni video promuove l'ebook IN VENDITA più coerente con il suo tema (colonna nel video, riga 📚 in descrizione, primo commento con il link), scelto in automatico da `strumenti/ebook_scelta.py` sul catalogo del sito KAO.
+- Entrano nella scelta anche gli ebook KAO nati dalla strategia social, appena sono in vendita sul Gumroad di KAO (catalogo del sito + copertina in `kao_copertine/ebook/<nome>_copertina.jpg`). Gli ebook degli altri brand no.
