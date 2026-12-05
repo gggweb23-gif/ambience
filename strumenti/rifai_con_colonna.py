@@ -50,6 +50,24 @@ if E('SOLO_PROVA', 'NO') == 'SI':
 corpo = {'snippet': {k_: sn[k_] for k_ in ('title', 'description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k_ in sn},
          'status': {'privacyStatus': 'private', 'publishAt': st.get('publishAt'), 'selfDeclaredMadeForKids': False,
                     'containsSyntheticMedia': st.get('containsSyntheticMedia', True)}}
+# 5 dic 2026 (Giorgio, «errore gravissimo»): il video ricaricato con la colonna deve avere SUBITO in descrizione la riga dello stesso ebook
+# della colonna (dopo il titolo); il primo commento con lo stesso link lo scrive primo_commento.py all'uscita.
+try:
+    import ebook_scelta as ES
+    nome_cop = os.path.basename(COP).split('_copertina')[0]
+    eb = next((x for x in ES.catalogo() if x['nome'] == nome_cop), None)
+    d_ = corpo['snippet'].get('description', '')
+    if eb and eb['link'] not in d_:
+        r_ = [x for x in d_.split('\n') if not x.startswith('📚')]
+        corpo['snippet']['description'] = r_[0] + '\n\n' + f"📚 L'EBOOK DI QUESTO VIDEO: «{eb['titolo']}» 👉 {eb['link']}" + '\n\n' + '\n'.join(r_[1:]).lstrip('\n')
+        cache = json.load(open(ES.CACHE)) if os.path.exists(ES.CACHE) else {}
+        cache[ES._chiave(sn['title'])] = {'slug': eb['slug'], 'titolo_ebook': eb['titolo'], 'video': sn['title']}
+        json.dump(cache, open(ES.CACHE, 'w'), ensure_ascii=False, indent=1)
+        print('ebook in descrizione:', eb['titolo'], flush=True)
+    elif not eb:
+        print('ATTENZIONE: ebook della colonna non trovato nel catalogo:', nome_cop, flush=True)
+except Exception as e:
+    print('ATTENZIONE: riga ebook NON messa in descrizione:', e, flush=True)
 if not corpo['status']['publishAt']:
     corpo['status'].pop('publishAt')
 loc = DICH.sessione('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', corpo,

@@ -83,8 +83,21 @@ def main():
                 # 2 dic (Giorgio): sotto i video lunghi KAO il primo commento e' SOLO quello dell'ebook. 5 dic: lo scrive questo giro appena
                 # il video esce, con la riga 📚 che motore.js ha messo in descrizione (stesso ebook della colonna nel video)
                 riga = next((r for r in (v['snippet'].get('description') or '').split('\n') if r.startswith('📚') and 'http' in r), '')
+                if not riga and (programmato or appena_uscito):
+                    # 5 dic 2026 (Giorgio, «errore gravissimo»): il video KAO del 5 dic e' uscito senza riga ebook in descrizione e quindi
+                    # senza primo commento (il video era stato ricaricato con la colonna ebook). Rete di sicurezza: se manca la riga, la
+                    # sceglie qui (stesso ebook della colonna se gia' salvato in coach/ebook_scelti.json) e la mette in descrizione all'uscita.
+                    try:
+                        import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                        from ebook_scelta import scegli
+                        eb = scegli(v['snippet']['title'])
+                    except Exception as e:
+                        eb = None; log('ebook non scelto per', v['id'], str(e)[:100])
+                    if eb:
+                        riga = f"📚 L'EBOOK DI QUESTO VIDEO: «{eb['titolo']}» 👉 {eb['link']}"
+                        v['_descr_ebook'] = riga
                 if not riga:
-                    continue
+                    log('ATTENZIONE video KAO lungo senza ebook:', v['id'], v['snippet']['title'][:60]); continue
                 v['_ebook'] = riga + '\nNel video ti ho spiegato il perché, nell\'ebook trovi il come, passo dopo passo.'
             if programmato or appena_uscito:
                 da_fare.append((quando, nome, refresh, cid, v))
@@ -105,6 +118,17 @@ def main():
         if gia_commentato(tk, v['id'], cid):
             log('gia commentato:', v['id']); continue
         testo = v.get('_ebook') or testo_commento(v)
+        if v.get('_descr_ebook') and not PROVA:   # riga ebook mancante: in descrizione subito dopo il titolo (prima riga)
+            try:
+                sn = yt(tk, 'videos', part='snippet', id=v['id'])['items'][0]['snippet']; d = sn.get('description') or ''
+                if '📚' not in d:
+                    r = d.split('\n'); sn['description'] = r[0] + '\n\n' + v['_descr_ebook'] + '\n\n' + '\n'.join(r[1:]).lstrip('\n')
+                    http('https://www.googleapis.com/youtube/v3/videos?part=snippet', {'id': v['id'], 'snippet': {k: sn[k] for k in (
+                        'title', 'description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if k in sn}},
+                         {'Authorization': 'Bearer ' + tk}, metodo='PUT')
+                    log('riga ebook aggiunta in descrizione:', v['id'])
+            except Exception as e:
+                log('descrizione ebook NON aggiornata:', v['id'], str(e)[:150])
         esito = 'PROVA'
         if not PROVA:
             for k in range(3):   # errore 400 "transient" di YouTube subito dopo l'uscita: si riprova
