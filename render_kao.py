@@ -590,7 +590,7 @@ def audio_finale(voce, totale, musica, volume, swoosh, momenti, vol_swoosh, cart
     return out
 
 
-def copertina_ebook(cfg, cartella):
+def copertina_ebook(cfg, cartella, titolo=''):
     """La copertina dell'ebook di questo video per la colonna (3 dic): colonna_ebook_copertina (link) oppure il file
     kao_copertine/ebook/prossimo_copertina.jpg preparato con l'ebook del giorno. Senza copertina la colonna NON si mette."""
     if str(cfg.get('colonna_ebook') or '').strip().upper() != 'SI':
@@ -601,9 +601,22 @@ def copertina_ebook(cfg, cartella):
             return scarica(u, os.path.join(cartella, 'copertina_ebook.jpg'))
     except Exception as e:
         log('copertina ebook non scaricata:', str(e)[:80])
-    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kao_copertine', 'ebook', 'prossimo_copertina.jpg')
+    cart = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kao_copertine', 'ebook')
+    f = os.path.join(cart, 'prossimo_copertina.jpg')
     if os.path.exists(f):
         return f
+    # 5 dic 2026 (Giorgio): la colonna NON deve mai mancare. Se nessuno ha preparato l'ebook del giorno, Claude sceglie
+    # tra le copertine degli ebook KAO gia' pronti quella piu' vicina al tema del video
+    try:
+        cop = sorted(x for x in os.listdir(cart) if '_copertina' in x and x.endswith('.jpg') and not x.startswith('prossimo'))
+        if cop and titolo and E('ANTHROPIC_API_KEY', ''):
+            r = claude(f'Video YouTube di psicologia: "{titolo}". Tra questi ebook (nome file = tema) scegli quello piu\' vicino al tema, '
+                       f'rispondi SOLO con il nome file esatto:\n' + '\n'.join(cop), 'claude-haiku-4-5-20251001', 60).strip()
+            sc = next((x for x in cop if x in r), None)
+            if sc:
+                log('colonna ebook: copertina scelta in automatico', sc); return os.path.join(cart, sc)
+    except Exception as e:
+        log('scelta automatica ebook fallita:', str(e)[:100])
     log('colonna ebook saltata: manca la copertina dell ebook'); return None
 
 
@@ -973,7 +986,7 @@ def monta(dati, cartella, out):
     audio = audio_finale(voce, totale, musica, vol, swoosh, momenti, num(cfg.get('transition_sound_volume'), 0.7), cartella, extra)
     # 8) composizione finale
     componi(base, audio, ass, dati.get('iscrizione') or {}, totale, cartella, out,
-            colonna=copertina_ebook(cfg, cartella))   # 3 dic (Giorgio): invito all'ebook nel video
+            colonna=copertina_ebook(cfg, cartella, dati.get('titolo') or ''))   # 3 dic (Giorgio): invito all'ebook nel video
     log(f'video pronto: {durata(out) / 60:.1f} minuti, {len(pezzi)} pezzi, ricerche Pexels {_conti["pexels"]}')
     return durata(out)
 
