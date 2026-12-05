@@ -5,6 +5,7 @@ on:
     inputs:
       modo: {description: 'CONTROLLA (solo elenco) o RIPARA', default: 'CONTROLLA', type: string}
       quanti: {description: 'ultimi video lunghi da controllare', default: '15', type: string}
+      cambi: {description: 'JSON {video_id: slug} per cambiare ebook a un video', default: '', type: string}
 permissions:
   contents: write
 jobs:
@@ -17,6 +18,7 @@ jobs:
         env:
           MODO: ${{ inputs.modo }}
           QUANTI: ${{ inputs.quanti }}
+          CAMBI: ${{ inputs.cambi }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}

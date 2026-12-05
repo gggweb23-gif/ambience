@@ -34,6 +34,25 @@ vids = yt('videos', part='snippet,status,contentDetails', id=','.join(ids))['ite
 lunghi = [v for v in vids if v['status']['privacyStatus'] == 'public' and 'M' in v['contentDetails']['duration']
           and '#short' not in v['snippet']['title'].lower()][:int(E('QUANTI') or 15)]
 problemi = 0
+# CAMBI = {"<video_id>": "<slug ebook>"}: cambia l'ebook di un video (riga in descrizione + testo del commento del canale, modificato, non cancellato)
+CAMBI = json.loads(E('CAMBI') or '{}')
+if CAMBI:
+    import ebook_scelta
+    cat = {c['slug']: c for c in ebook_scelta.catalogo()}
+    for v in [x for x in vids if x['id'] in CAMBI]:
+        sn, vid, x = v['snippet'], v['id'], cat[CAMBI[v['id']]]
+        riga = f"📚 L'EBOOK DI QUESTO VIDEO: «{x['titolo']}» 👉 {x['link']}"
+        righe = [r for r in sn.get('description', '').split('\n') if not r.startswith('📚')]
+        nuova = righe[0] + '\n\n' + riga + '\n\n' + '\n'.join(righe[1:]).lstrip('\n')
+        corpo = {'id': vid, 'snippet': {k: sn[k] for k in ('title', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage') if sn.get(k)}}
+        corpo['snippet'].update({'description': nuova, 'tags': sn.get('tags', [])})
+        http('https://www.googleapis.com/youtube/v3/videos?part=snippet', corpo, H, 'PUT')
+        for c in yt('commentThreads', part='snippet', videoId=vid, maxResults=100, order='time').get('items', []):
+            t = c['snippet']['topLevelComment']
+            if t['snippet'].get('authorChannelId', {}).get('value') == me and t['snippet'].get('textOriginal', '').startswith('📚'):
+                http('https://www.googleapis.com/youtube/v3/comments?part=snippet', {'id': t['id'], 'snippet': {'textOriginal': riga + '\n' + CODA}}, H, 'PUT')
+        print('CAMBIATO', vid, '->', x['titolo'], flush=True)
+    sys.exit(0)
 for v in lunghi:
     sn, vid = v['snippet'], v['id']
     desc = sn.get('description', '')
