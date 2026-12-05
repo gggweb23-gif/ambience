@@ -230,7 +230,7 @@ def difetti(file):
         u = j.get('usage') or {}
         spesa.append(['controllo immagine', 'haiku', round(u.get('input_tokens', 0) * 1e-6 + u.get('output_tokens', 0) * 5e-6, 4)])
         r = ''.join(x.get('text', '') for x in j['content'] if x.get('type') == 'text').strip()
-        return '' if r.upper().startswith('OK') else r
+        return r if re.search(r'DIFETT[OI]\W{0,4}:', r.upper()) else ''   # 5 dic: Haiku a volte risponde in markdown («# Quality Check… **OK**»)
     except Exception as e:
         log('controllo immagine non riuscito', str(e)[:80]); return ''
 
@@ -440,8 +440,10 @@ if PAYOFF and PAYOFF not in html.unescape(cb):
     PROBLEMI.append('copertina senza payoff')
 if '<i>' not in TIT_COP:
     PROBLEMI.append('titolo senza seconda parte in corsivo')
-if SOC and re.search(r'youtube|nel video|del video|questo video|il video', re.sub(r'<[^>]+>', ' ', cb + HTML), re.I):
-    PROBLEMI.append('ebook social che cita YouTube o il video')
+_testo = re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<style.*?</style>|<script.*?</script>|/\*.*?\*/|<!--.*?-->', ' ', cb + HTML))   # solo il testo che legge il cliente (non CSS/commenti)
+_yt = re.findall(r'.{0,50}(?:youtube|questo video|nel video|guarda il video|iscriviti).{0,50}', _testo, re.I)
+if SOC and _yt:
+    PROBLEMI.append('ebook social che cita YouTube o il video: ' + ' / '.join(x.strip() for x in _yt[:3]))
 try:
     subprocess.run(f"cd {OUT} && pdftoppm -r 70 -jpeg -f 1 -l 1 ebook.pdf q_cop && pdftoppm -r 60 -jpeg -f 3 -l 4 ebook.pdf q_pag", shell=True, check=True)
     imgs = sorted(glob.glob(f'{OUT}/q_*.jpg'))
@@ -450,12 +452,18 @@ try:
                  'Controlla: testi in italiano corretto e senza errori; nessuna parola in inglese; nessun testo tagliato o sovrapposto; titolo chiaro; '
                  'nessuna ripetizione inutile; illustrazioni senza scritte, loghi o difetti (mani, volti, corpi); impaginazione pulita e professionale. '
                  'Rispondi SOLO con OK oppure con DIFETTI: elenco breve dei problemi trovati.'})
-    req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({'model': 'claude-sonnet-5-5', 'max_tokens': 400,
-          'messages': [{'role': 'user', 'content': cont}]}).encode(),
-          headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
-    _r = ''.join(x.get('text', '') for x in json.loads(urllib.request.urlopen(req, timeout=180).read())['content'] if x.get('type') == 'text').strip()
-    log('CONTROLLO FINALE:', _r[:400])
-    if not _r.upper().startswith('OK'):
+    _r = ''
+    for _t in range(3):   # 5 dic: risposta vuota = si riprova (mai approvare senza aver letto un esito)
+        req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({'model': 'claude-sonnet-5-5', 'max_tokens': 3000,
+              'messages': [{'role': 'user', 'content': cont}]}).encode(),
+              headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+        _j = json.loads(urllib.request.urlopen(req, timeout=180).read())
+        _r = ''.join(x.get('text', '') for x in _j['content'] if x.get('type') == 'text').strip()
+        if _r:
+            break
+        log('controllo finale vuoto, riprovo', _j.get('stop_reason'), [x.get('type') for x in _j['content']])
+    log('CONTROLLO FINALE:', _r[:600])
+    if not _r or re.search(r'DIFETT[OI]\W{0,4}:', _r.upper()):
         PROBLEMI.append('controllo finale: ' + _r[:300])
     for f in imgs: os.remove(f)
 except Exception as e:
