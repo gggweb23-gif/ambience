@@ -72,10 +72,17 @@ def attendi(cid):
     raise RuntimeError('Instagram non ha finito di elaborare il video in 10 minuti')
 
 
+# 5 dic 2026 (Giorgio): chi ha il profilo PRIVATO non e' visto dalle automazioni sui commenti -> sempre anche la strada del messaggio
+# privato (automazione «EBOOK» nei messaggi, che risponde a tutti). Vale per tutti i brand, Instagram e Facebook.
+def privato(piattaforma='instagram'):
+    dove = f'a @{HANDLE}' if piattaforma == 'instagram' else 'alla Pagina su Messenger'
+    return f"🔒 Profilo privato? Scrivi EBOOK in un messaggio privato {dove} e ti arriva subito il link"
+
+
 def didascalia(x=None):
     """3 dic (Giorgio): come su Facebook, niente ripetizione del copy (e' gia' nel video/immagine): subito l'azione, poco testo.
     Su Instagram i link nel testo non sono cliccabili -> link in bio."""
-    return f"📚 Vuoi andare più a fondo? L'ebook di questo video ti aspetta 👉 link in bio @{HANDLE}\n\n{HASHTAG}"
+    return f"📚 Vuoi l'ebook completo? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n{privato()}\n\n{HASHTAG}"
 
 
 def link_ebook(x, fonte='facebook'):
@@ -106,7 +113,7 @@ def fb_carica(tipo, file_url, **fine):
 def testo_fb(x):
     """3 dic (Giorgio): su Facebook il testo PARTE dal link dell'ebook specifico del video (sempre visibile senza aprire il post),
     poi il sito; niente ripetizione del copy, che si legge gia' nel video o nell'immagine."""
-    return (f"📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}"
+    return (f"📚 Vuoi andare più a fondo? Scarica l'ebook di questo video 👉 {link_ebook(x)}\n{privato('facebook')}"
             + (f"\n\n🌐 Tutti gli ebook di {SB['nome']}: {PAGINA}?utm_source=facebook\n\n{HASHTAG}" if SB else
              f"\n\n🌐 Tutti gli ebook di KAO: https://{SITO}/?utm_source=facebook\n\n{HASHTAG}"))
 
@@ -331,12 +338,12 @@ def carosello():
     figli = []
     for u in urls:
         c = api(f'{ig}/media', 'POST', image_url=u, is_carousel_item='true')['id']; attendi(c); figli.append(c)
-    cap = (f"📚 Vuoi l'ebook completo? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n\n{HASHTAG}")
+    cap = (f"📚 Vuoi l'ebook completo? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n{privato()}\n\n{HASHTAG}")
     c = api(f'{ig}/media', 'POST', media_type='CAROUSEL', children=','.join(figli), caption=cap)['id']; attendi(c)
     x['ig'] = api(f'{ig}/media_publish', 'POST', creation_id=c)['id']; salva()
     log('  carosello su Instagram:', api(x['ig'], fields='permalink').get('permalink', ''))
     try:
-        api(f"{x['ig']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook in privato 👉")
+        api(f"{x['ig']}/comments", 'POST', message=(x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook in privato 👉") + '\n' + privato())
     except Exception as e:
         log('  primo commento non riuscito:', str(e)[:150])
     try:
@@ -351,12 +358,12 @@ def carosello():
             # 4 dic sera (Giorgio: «sul carosello non vedo nessuna immagine»): il carosello a link di Facebook NON mostra le immagini
             # (Meta le ignora se il dominio del link, gumroad.com, non e' verificato da noi) -> sempre post con le foto vere + link nel testo
             ids = [api(f"{C['page_id']}/photos", 'POST', url=u, published='false')['id'] for u in urls]
-            dati = {'message': f"📚 L'ebook completo 👉 {lk}"}
+            dati = {'message': f"📚 L'ebook completo 👉 {lk}\n{privato('facebook')}"}
             for i, fid in enumerate(ids):
                 dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
             r = api(f"{C['page_id']}/feed", 'POST', **dati)
             x['fb'] = r.get('id', ''); salva(); log('  carosello su Facebook:', x['fb'])
-            api(f"{x['fb']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook completo in privato 👉")
+            api(f"{x['fb']}/comments", 'POST', message=(x.get('commento') or "Scrivi EBOOK e ti mando il link dell'ebook completo in privato 👉") + '\n' + privato('facebook'))
         except Exception as e:
             log('  Facebook non riuscito:', str(e)[:200])
     return True
@@ -431,7 +438,7 @@ if __name__ == '__main__':
             dati[f'attached_media[{i}]'] = json.dumps({'media_fbid': fid})
         r = api(f"{C['page_id']}/feed", 'POST', **dati)
         log('carosello Facebook:', r); x['fb_carosello'] = r.get('id', '')
-        api(f"{r['id']}/comments", 'POST', message=x.get('commento') or "Scrivi EBOOK e ti mando il link in privato 👉")
+        api(f"{r['id']}/comments", 'POST', message=(x.get('commento') or "Scrivi EBOOK e ti mando il link in privato 👉") + '\n' + privato('facebook'))
         json.dump(coda, open(f'social/coda_{NOME}.json', 'w'), ensure_ascii=False, indent=1); sys.exit(0)
     if MODO in ('post', 'anteprima', 'tutto', 'carosello', 'recupero'):   # 4 dic: 'tutto' = recupero; i caroselli hanno la precedenza sui post immagine
         if MODO == 'anteprima' or not carosello():
