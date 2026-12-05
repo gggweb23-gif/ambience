@@ -93,3 +93,14 @@ tutto self-improvement: domande per conoscersi, mai istruzioni passo passo. Stil
 **Prezzo Etsy (Giorgio, 2 dic): 12,90 € a pacchetto (ebook + printables) = 14,99 $ nel negozio in dollari.**
 
 Sito (2 dic, Giorgio: «rimanere sempre aggiornato»): ogni ebook pubblicato su Gumroad entra SUBITO nel sito kaopsicologia.it (dati/ebook.json + img/<slug>.webp dalla copertina con «EBOOK PRATICO» + genera.py + push). Fa parte della catena automatica giornaliera.
+
+## LIBRERIA social: regole fisse per tutti i 5 progetti (Giorgio, 5 dic 2026)
+Da applicare sempre senza che Giorgio debba ripeterle.
+- **Fonte**: gli ebook nascono SOLO dai contenuti social più visti della nicchia (scraping Apify in `strategia/libreria_temi.json`), mai da YouTube. KAO incluso: i suoi ebook social vengono dai Reel/post di psicologia più visti al mondo, non dai video del canale.
+- **Lancio**: per ogni progetto i primi 3 ebook dai 3 contenuti più visti, con argomenti diversi tra loro (mai due ebook sullo stesso tema). KAO: «Le parole che feriscono» (49,8 mln views), «Chi ti usa e poi sparisce» (35,4 mln), «Genitori e figli» (14,8 mln). Elenco in `strategia/libreria_lancio.json`.
+- **Pain e trasformazione**: ogni ebook parte dal dolore concreto della persona (punto A) e porta al risultato desiderato (punto B). La persona compra per risolvere o migliorare qualcosa, non per leggere.
+- **Tempo dei primi risultati**: dire sempre in quanto tempo si ottengono almeno i primi risultati (titolo, copertina, inserzioni).
+- **Titolo chiaro**: chi legge solo il titolo, in mezzo a mille messaggi, deve capire subito la situazione concreta e l'argomento (soldi, lavoro, corpo, relazioni). Vietati concetti astratti (es. «Il tuo numero di libertà» NO, «Quanto ti serve per smettere di lavorare» SÌ). Il generatore lo controlla da solo.
+- **Inserzioni**: si testano 2 versioni per ebook (A = prima il pain, B = prima il risultato con il tempo); vince quella che vende di più. Prima di scriverle si studiano le inserzioni attive da più tempo sullo stesso tema (`strategia/annunci_ricerca.json`, poi GetHookd).
+- **Qualità**: ebook a pagamento = perfetto. Il controllo finale blocca l'uscita a ogni errore (payoff, titolo in 2 parti, testi, illustrazioni senza scritte, nessuna citazione di YouTube). Copertina impaginata con spazi fissi tra brand, payoff, titolo e sottotitolo.
+- **Prezzi**: singolo 9,99 €, bundle 3 a 24,99 €, bundle 5 a 39,99 € (`strategia/bundle_gumroad.json`, mai a memoria). Ogni brand ha il suo Gumroad.
