@@ -7,7 +7,7 @@
 Uscita in /tmp/ebook (il workflow la cifra: il repository e' pubblico e l'ebook e' un prodotto in vendita).
 Variabili: TITOLO_VIDEO, RIF (immagine di riferimento del personaggio), CANALE, LINK_CANALE,
 TIPO (CAMBIAMENTO | APPROFONDIMENTO), VIDEO_ID (+ YT_* per leggere la descrizione e i capitoli del video)"""
-import base64, html, json, os, re, subprocess, sys, time, urllib.request
+import base64, glob, html, json, os, re, subprocess, sys, time, urllib.request
 
 E = os.environ.get
 for _k, _v in json.loads(os.environ.get('OPZIONI') or '{}').items():   # opzioni facoltative passate in un solo campo
@@ -220,7 +220,7 @@ def difetti(file):
                  'Strict quality check of image 2. Check IN THIS ORDER and answer DIFETTO: <short reason> at the first problem, otherwise OK. '
                  f'0) Is {CTRL_N} clearly present in image 2, drawn in the same 2D cartoon style with thick black outlines as image 1? (character missing, or a realistic / painted / different drawing style = DIFETTO) '
                  f'1) Is {CTRL_N} drawn MORE THAN ONCE in image 2? (two or more of them = DIFETTO) '
-                 '2) Any readable text, letters, words or titles anywhere (book covers, signs, screens, labels)? = DIFETTO '
+                 '2) Any readable text, letters, words, numbers or titles anywhere, in ANY language (book covers, signs, screens, calendars, papers, labels), or any logo / brand mark? = DIFETTO '
                  '3) A body without head, a floating or detached head, extra or missing arms/hands/legs/fingers, merged bodies, deformed faces or objects = DIFETTO '
                  f'4) {CTRL_N[0].upper() + CTRL_N[1:]} clearly off model compared to image 1: a clearly longer thin visible neck, or a clearly stretched/elongated body = DIFETTO. '
                  'The POSE is free and expected to differ from image 1: sitting, kneeling, walking, hugging, close-up or with other people are all correct; '
@@ -235,8 +235,11 @@ def difetti(file):
         log('controllo immagine non riuscito', str(e)[:80]); return ''
 
 
+PROBLEMI = []   # 5 dic (Giorgio: «la gente paga, deve essere tutto perfetto»): se resta un difetto l'ebook NON esce
 def immagine(prompt, nome, ar):
-    for _ in range(int(E('TENTATIVI') or 2)):   # 3 dic: fino a 3 tentativi se il controllo trova un difetto (TENTATIVI per stare nel budget)
+    d = ''
+    prompt += ' Absolutely no text, letters, numbers, words or logos anywhere in the image.'
+    for _ in range(int(E('TENTATIVI') or 3)):   # 3 dic: fino a 3 tentativi se il controllo trova un difetto (TENTATIVI per stare nel budget)
         try:
             r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [rif], 'aspect_ratio': ar, 'resolution': '2K',
                                                   'output_format': 'jpeg', 'num_images': 1})
@@ -247,6 +250,8 @@ def immagine(prompt, nome, ar):
             log('immagine con difetto, la rifaccio:', nome, d[:120])
         except Exception as e:
             log('immagine non riuscita', nome, str(e)[:80])
+    if d:
+        PROBLEMI.append(f'immagine {nome}: {d[:150]}')
     return os.path.exists(f'{OUT}/{nome}.jpg')
 # 1 dic (Giorgio, soluzione B): copertina = stessa scena della miniatura del video ma a problema risolto ("il dopo"), senza la sua scritta
 MV = f'{OUT}/miniatura_video.jpg'
@@ -338,7 +343,11 @@ def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola
     if m and m.start() > 3:
         return html.escape(t[:m.start()]) + '<br><i>' + html.escape(t[m.start() + 1:]) + '</i>'
     w = t.split()
-    return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>' if len(w) > 3 else html.escape(t)
+    if len(w) > 3:
+        return html.escape(' '.join(w[:-2])) + '<br><i>' + html.escape(' '.join(w[-2:])) + '</i>'
+    if len(w) >= 2:   # 5 dic (Giorgio): sempre la seconda parte in corsivo colorato, come da brand book (anche titoli di 2-3 parole)
+        return html.escape(' '.join(w[:-1])) + '<br><i>' + html.escape(w[-1]) + '</i>'
+    return html.escape(t)
 TIT_COP = _divid(P['titolo'])
 P['titolo'] = P['titolo'].replace('|', ' ').replace('  ', ' ')
 PERCORSO = ("<li><b>Giorni 1-7:</b> leggi un capitolo al giorno (circa 20 minuti) e fai la sua riflessione.</li>\n"
@@ -415,12 +424,43 @@ if BR:
     _c = BR['colori']
     for a, b in {'#C0177F': _c['primario'], '#c9a24a': _c['accento'], '#9b7a35': _c['accento2'], '#e3d3a8': _c['tenue'], '#fdfbf7': _c['fondo'], '#1f1a17': _c['ink'], '#ead7ee': _c['box'], '#4a423c': _c['ink']}.items():
         cb = cb.replace(a, b)
-if SOC:
-    cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'DAL VIDEO PIÙ AMATO SUI SOCIAL')
+if SOC:   # 5 dic (Giorgio): sui social niente «dal video»: in basso la promessa concreta, mai la ripetizione del titolo
+    cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'COSA OTTIENI').replace(f'«{html.escape(TIT)}»', html.escape([x for x in re.split(r'(?<=[.!?])\s+', (P.get('promessa') or P['sottotitolo']).strip()) if x][-1]))
+if PAYOFF:   # 5 dic (Giorgio): nome intero + payoff SEMPRE, anche in copertina
+    cb = cb.replace(f'<div class="m">{html.escape(CAN.upper())}</div>',
+                    f'<div class="m">{html.escape(CAN.upper())}</div><div style="font-family:MS,Montserrat,sans-serif;font-size:7.5pt;text-align:center;opacity:.8;margin:-1mm 0 2mm">{html.escape(PAYOFF)}</div>', 1)
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.waitForSelector('body[data-ok]',{{timeout:8000}}).catch(()=>{{}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
 subprocess.run(f"cd {OUT} && pdfseparate -f 2 ebook.pdf r_%03d.pdf && pdfunite copertina.pdf r_*.pdf libro.pdf && rm r_*.pdf && mv libro.pdf ebook.pdf", shell=True, check=True)
+# 5 dic (Giorgio): CONTROLLO FINALE obbligatorio. Copertina e pagine si guardano come le vede il cliente; un solo errore = l'ebook non esce
+if PAYOFF and PAYOFF not in html.unescape(cb):
+    PROBLEMI.append('copertina senza payoff')
+if '<i>' not in TIT_COP:
+    PROBLEMI.append('titolo senza seconda parte in corsivo')
+if SOC and re.search(r'youtube|nel video|del video|questo video|il video', re.sub(r'<[^>]+>', ' ', cb + HTML), re.I):
+    PROBLEMI.append('ebook social che cita YouTube o il video')
+try:
+    subprocess.run(f"cd {OUT} && pdftoppm -r 70 -jpeg -f 1 -l 1 ebook.pdf q_cop && pdftoppm -r 60 -jpeg -f 3 -l 4 ebook.pdf q_pag", shell=True, check=True)
+    imgs = sorted(glob.glob(f'{OUT}/q_*.jpg'))
+    cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(open(f, 'rb').read()).decode()}} for f in imgs]
+    cont.append({'type': 'text', 'text': f'Sei il controllo qualita\' di un ebook a pagamento ({CAN}, payoff «{PAYOFF}»). La prima immagine e\' la copertina, le altre pagine interne. '
+                 'Controlla: testi in italiano corretto e senza errori; nessuna parola in inglese; nessun testo tagliato o sovrapposto; titolo chiaro; '
+                 'nessuna ripetizione inutile; illustrazioni senza scritte, loghi o difetti (mani, volti, corpi); impaginazione pulita e professionale. '
+                 'Rispondi SOLO con OK oppure con DIFETTI: elenco breve dei problemi trovati.'})
+    req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({'model': 'claude-sonnet-5-5', 'max_tokens': 400,
+          'messages': [{'role': 'user', 'content': cont}]}).encode(),
+          headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+    _r = ''.join(x.get('text', '') for x in json.loads(urllib.request.urlopen(req, timeout=180).read())['content'] if x.get('type') == 'text').strip()
+    log('CONTROLLO FINALE:', _r[:400])
+    if not _r.upper().startswith('OK'):
+        PROBLEMI.append('controllo finale: ' + _r[:300])
+    for f in imgs: os.remove(f)
+except Exception as e:
+    PROBLEMI.append('controllo finale non eseguito: ' + str(e)[:100])
+if PROBLEMI:
+    json.dump({'esito': 'DA RIVEDERE', 'problemi': PROBLEMI}, open(f'{OUT}/scheda.json', 'w'), ensure_ascii=False, indent=1)
+    log('EBOOK BLOCCATO (non esce):', ' | '.join(PROBLEMI)); sys.exit(1)
 pag = subprocess.run(['pdfinfo', f'{OUT}/ebook.pdf'], capture_output=True, text=True).stdout
 json.dump({'tipo': 'APPROFONDIMENTO' if AP else 'CAMBIAMENTO', 'titolo': P['titolo'], 'sottotitolo': P['sottotitolo'], 'promessa': P['promessa'], 'video': TIT, 'spesa': spesa,
            'totale_dollari': round(sum(x[2] for x in spesa), 2), 'pagine': re.search(r'Pages:\s+(\d+)', pag).group(1) if 'Pages' in pag else '?'},
