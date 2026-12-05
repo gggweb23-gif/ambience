@@ -371,7 +371,10 @@ def risposte():
     coda_tutta = json.load(open(f'social/coda_{NOME}.json')) if os.path.exists(f'social/coda_{NOME}.json') else []
     n = 0
     for m in api(f"{C['ig_id']}/media", fields='id,caption', limit=10).get('data', []):
-        for cm in api(f"{m['id']}/comments", fields='id,text,username,replies{username}', limit=50).get('data', []):
+        _cs = api(f"{m['id']}/comments", fields='id,text,username,replies{username}', limit=50)
+        log('  post', m['id'], '| commenti:', len(_cs.get('data', [])), '| errore:', str(_cs.get('error') or _cs.get('errore') or '')[:150])
+        for cm in _cs.get('data', []):
+            log('    -', cm.get('username'), repr(cm.get('text', '')[:40]), '| gia fatto' if cm['id'] in fatte else '')
             if cm['id'] in fatte or cm.get('username') == io or any(r.get('username') == io for r in cm.get('replies', {}).get('data', [])):
                 continue
             testo = cm.get('text', '').strip()
