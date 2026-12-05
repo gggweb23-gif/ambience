@@ -70,7 +70,7 @@ h2{{font-family:PF;font-weight:700;font-size:70px;line-height:1.1;text-align:cen
     durate = [tempi[k + 1] - tempi[k] for k in range(n)]
     for k in range(n):   # mai fermo immagine: leggero zoom continuo su ogni fotogramma
         inp += ['-framerate', '30', '-loop', '1', '-t', f'{durate[k]:.2f}', '-i', f'{OUT}/{p}_{k}.png']   # 30 fps in ingresso = durata giusta con zoompan
-        fl.append(f"[{k}:v]scale=1188:2112,zoompan=z='1+0.0006*on':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,setsar=1[v{k}]")
+        fl.append(f"[{k}:v]scale=1080:1920,zoompan=z='min(1+0.0004*on,1.03)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,setsar=1[v{k}]")
     fine = sum(durate)
     mus = sorted(glob.glob(f"{R}/libreria_musica/{s['musica']}_*.mp3"))
     inp += ['-i', mp3, '-i', random.choice(mus)]
