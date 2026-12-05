@@ -162,6 +162,16 @@ except Exception as e:  # testo con virgolette non valide: chiedo di riscriverlo
     P = _json(claude('Correggi questo testo in JSON valido (usa le virgolette «» dentro i testi, mai "), rispondi SOLO con il JSON:\n' + piano, 6000))
 if E('TITOLO_EBOOK'):
     P['titolo'] = E('TITOLO_EBOOK')   # 1 dic (Giorgio): titolo scelto da lui
+# 5 dic (Giorgio: «focus, chiarezza»): il titolo deve far capire SUBITO il problema concreto che risolve (chi lo vede tra 1000 messaggi);
+# mai concetti astratti tipo «Il tuo numero di liberta'». Si salta solo se lui ha fissato il titolo (TITOLO_FISSO=SI)
+if E('TITOLO_FISSO', '').upper() != 'SI':
+    _v = claude('Titolo di un ebook da 9,99 € che verra\' pubblicizzato sui social: «' + P['titolo'] + '». Sottotitolo: «' + P.get('sottotitolo', '') + '». '
+                'Promessa: ' + str(P.get('promessa', ''))[:400] + '\nREGOLA: chi legge SOLO il titolo, in mezzo a mille altri messaggi, deve capire subito la situazione concreta '
+                '(il problema che vive o il risultato che vuole) e di cosa parla (soldi, lavoro, corpo, relazioni...). Vietate metafore e concetti astratti '
+                '(es. «Il tuo numero di liberta\'» NO -> «Quanto ti serve per smettere di lavorare» SI). Massimo 6 parole, in italiano naturale. '
+                'Se il titolo rispetta la regola rispondi solo OK, altrimenti rispondi SOLO con il titolo nuovo.', 2000).strip().strip('«»"').rstrip('.')
+    if _v and _v.upper() != 'OK' and len(_v.split()) <= 9:
+        log('titolo poco chiaro, cambiato:', P['titolo'], '->', _v); P['titolo'] = _v
 log('piano:', P['titolo'])
 
 REG_CAP = ("Il riquadro finale e' una breve riflessione o attivita' di scoperta di se' (10 minuti) legata all'argomento: aiuta il lettore a riconoscersi "
