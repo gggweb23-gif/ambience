@@ -620,8 +620,8 @@ def copertina_ebook(cfg, cartella, titolo=''):
     log('colonna ebook saltata: manca la copertina dell ebook'); return None
 
 
-# 4 dic 2026 (Giorgio): la colonna dell'ebook resta 10 s ogni volta (prima 5), per leggerla bene
-COL_DUR = 10
+# 5 dic 2026 (Giorgio): la colonna dell'ebook resta 8 s ogni volta, 3 volte nel video: al secondo 10, a meta' e verso la fine
+COL_DUR = 8
 
 
 def colonna_ebook(cartella, totale, kk, copertina):
@@ -673,7 +673,7 @@ def colonna_ebook(cartella, totale, kk, copertina):
          '[a][b][c][d]amix=inputs=4:normalize=0,aecho=0.8:0.7:70|140:0.25|0.15,lowpass=f=7000,volume=0.32', '-t', '1.6', ding])
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anoisesrc=c=pink:d=0.45:a=0.5',
          '-af', 'highpass=f=900,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.2:d=0.25,volume=0.5', fru])
-    tempi = [t for t in (10, 180, 360) if t + COL_DUR < totale - 2]
+    tempi = [t for t in (10, round(totale * 0.5), round(totale * 0.85)) if t + COL_DUR < totale - 2]
     return png, ding, fru, tempi, W, H, CW
 
 
