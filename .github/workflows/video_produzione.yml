@@ -183,11 +183,12 @@ jobs:
       - name: Salva i nuovi ritratti nel repository (canali con statue/filosofi)
         if: ${{ always() }}
         run: |
-          if [ -n "$(git status --porcelain ritratti libreria_agora kao_copertine/registri 2>/dev/null)" ]; then
+          if [ -n "$(git status --porcelain ritratti libreria_agora kao_copertine/registri coach/ebook_scelti.json 2>/dev/null)" ]; then
             git config user.name "render-bot"
             git config user.email "render-bot@users.noreply.github.com"
             git add ritratti libreria_agora 2>/dev/null || git add ritratti
             git add kao_copertine/registri 2>/dev/null || true
+            git add coach/ebook_scelti.json 2>/dev/null || true
             git commit -m "Ritratti e registro copertina"
             git pull --rebase -q || true
             git push || echo "ritratto non salvato (verra' ricreato la prossima volta)"

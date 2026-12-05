@@ -622,6 +622,19 @@ async function main() {
   }
   if (colonne.frase_commento) { try { await yt('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', { metodo: 'POST',
     corpo: { snippet: { videoId: vid, topLevelComment: { snippet: { textOriginal: colonne.frase_commento } } } } }); } catch (e) { note.push('primo commento non pubblicato'); } }
+  // 5 dic 2026 (Giorgio): KAO promuove l'ebook in vendita piu' coerente (scelto da render_kao.py, ebook_scelto.json): link in descrizione subito,
+  // il primo commento con lo stesso link lo scrive primo_commento.py appena il video esce
+  try {
+    const fe = path.join(ROOT, 'ebook_scelto.json');
+    if (!PROVA && fs.existsSync(fe)) {
+      const eb = JSON.parse(fs.readFileSync(fe, 'utf8'));
+      const blocco = `📚 L'EBOOK DI QUESTO VIDEO: «${eb.titolo}» 👉 ${eb.link}`;
+      await richiesta(`https://api.github.com/repos/${E('GITHUB_REPOSITORY', 'gggweb23-gif/ambience')}/actions/workflows/promo_ebook.yml/dispatches`, { metodo: 'POST',
+        headers: { Authorization: 'Bearer ' + E('GH_TOKEN'), Accept: 'application/vnd.github+json' },
+        corpo: { ref: 'main', inputs: { canale: 'KAO', video_id: vid, link: eb.link, blocco, commento: blocco + '\nNel video ti ho spiegato il perché, nell\'ebook trovi il come, passo dopo passo.', modo: 'APPLICA' } } });
+      log('ebook nel video:', eb.titolo);
+    }
+  } catch (e) { note.push('link ebook non messo in descrizione: ' + e.message.slice(0, 100)); }
   if (!PROVA) { try { extra.playlist = await playlist(vid, cfg, extra.titolo, extra.descrizione); } catch (e) { note.push('playlist: ' + e.message.slice(0, 100)); } }
   await avvisa({ stato: PROVA ? 'PROVA OK' : 'PUBBLICATO', video_id: vid, link: 'https://www.youtube.com/watch?v=' + vid,
     pubblica_il: PROVA ? '' : (P.pubblica_il || ''), errore: note.join('; '), ...extra });

@@ -601,22 +601,19 @@ def copertina_ebook(cfg, cartella, titolo=''):
             return scarica(u, os.path.join(cartella, 'copertina_ebook.jpg'))
     except Exception as e:
         log('copertina ebook non scaricata:', str(e)[:80])
-    cart = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kao_copertine', 'ebook')
-    f = os.path.join(cart, 'prossimo_copertina.jpg')
-    if os.path.exists(f):
-        return f
-    # 5 dic 2026 (Giorgio): la colonna NON deve mai mancare. Se nessuno ha preparato l'ebook del giorno, Claude sceglie
-    # tra le copertine degli ebook KAO gia' pronti quella piu' vicina al tema del video
+    # 5 dic 2026 (Giorgio): niente piu' ebook nuovo al giorno per YouTube. Si promuove l'ebook IN VENDITA piu' coerente con il tema del video
+    # (catalogo del sito KAO, compresi gli ebook nati dalla strategia social appena sono in vendita); la scelta resta salvata
+    # (coach/ebook_scelti.json) cosi' descrizione e primo commento usano lo stesso ebook.
     try:
-        cop = sorted(x for x in os.listdir(cart) if '_copertina' in x and x.endswith('.jpg') and not x.startswith('prossimo'))
-        if cop and titolo and E('ANTHROPIC_API_KEY', ''):
-            r = claude(f'Video YouTube di psicologia: "{titolo}". Tra questi ebook (nome file = tema) scegli quello piu\' vicino al tema, '
-                       f'rispondi SOLO con il nome file esatto:\n' + '\n'.join(cop), 'claude-haiku-4-5-20251001', 60).strip()
-            sc = next((x for x in cop if x in r), None)
-            if sc:
-                log('colonna ebook: copertina scelta in automatico', sc); return os.path.join(cart, sc)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'strumenti'))
+        from ebook_scelta import scegli
+        x = scegli(titolo) if titolo else None
+        if x:
+            log('colonna ebook:', x['titolo'], x['link'])
+            json.dump({k: x.get(k) for k in ('slug', 'titolo', 'link')}, open(os.path.join(os.getcwd(), 'ebook_scelto.json'), 'w'), ensure_ascii=False)
+            return x['copertina']
     except Exception as e:
-        log('scelta automatica ebook fallita:', str(e)[:100])
+        log('scelta ebook fallita:', str(e)[:120])
     log('colonna ebook saltata: manca la copertina dell ebook'); return None
 
 

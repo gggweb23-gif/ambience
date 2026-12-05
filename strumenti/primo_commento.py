@@ -80,7 +80,12 @@ def main():
             programmato = st.get('privacyStatus') == 'private' and pub and 0 <= mancano <= FINESTRA
             appena_uscito = st.get('privacyStatus') == 'public' and -RECUPERO <= mancano <= 0   # uscito da poco (anche se il giro e' partito in ritardo)
             if 'KAO' in nome.upper() and '#short' not in v['snippet']['title'].lower():
-                continue   # 2 dic (Giorgio): sotto i video lunghi KAO il primo commento e' SOLO quello dell'ebook (lo mette promo_ebook)
+                # 2 dic (Giorgio): sotto i video lunghi KAO il primo commento e' SOLO quello dell'ebook. 5 dic: lo scrive questo giro appena
+                # il video esce, con la riga 📚 che motore.js ha messo in descrizione (stesso ebook della colonna nel video)
+                riga = next((r for r in (v['snippet'].get('description') or '').split('\n') if r.startswith('📚') and 'http' in r), '')
+                if not riga:
+                    continue
+                v['_ebook'] = riga + '\nNel video ti ho spiegato il perché, nell\'ebook trovi il come, passo dopo passo.'
             if programmato or appena_uscito:
                 da_fare.append((quando, nome, refresh, cid, v))
     da_fare.sort(key=lambda x: x[0])
@@ -99,7 +104,7 @@ def main():
             log('non ancora pubblico, salto:', v['id']); continue
         if gia_commentato(tk, v['id'], cid):
             log('gia commentato:', v['id']); continue
-        testo = testo_commento(v)
+        testo = v.get('_ebook') or testo_commento(v)
         esito = 'PROVA'
         if not PROVA:
             for k in range(3):   # errore 400 "transient" di YouTube subito dopo l'uscita: si riprova
