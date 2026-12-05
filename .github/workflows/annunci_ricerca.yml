@@ -1,0 +1,28 @@
+name: LIBRERIA - ricerca inserzioni Meta
+# 5 dic 2026 (Giorgio): cosa vende gia' nella Libreria inserzioni Meta sugli argomenti dei nostri ebook, per copiare i pattern (Apify account personale).
+on:
+  workflow_dispatch:
+    inputs:
+      progetti: {description: 'massimo,kao,valeria', default: 'massimo,kao,valeria', type: string}
+      per_ricerca: {description: 'inserzioni per ricerca', default: '30', type: string}
+      budget: {description: 'tetto crediti Apify ($)', default: '3', type: string}
+permissions:
+  contents: write
+jobs:
+  ricerca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PROGETTI: ${{ inputs.progetti }}
+          PER_RICERCA: ${{ inputs.per_ricerca }}
+          BUDGET_USD: ${{ inputs.budget }}
+        run: python3 strumenti/annunci_ricerca.py
+      - if: ${{ always() }}
+        run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/annunci_ricerca.json && git commit -qm "Ricerca inserzioni Meta" || exit 0
+          for i in $(seq 1 15); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
