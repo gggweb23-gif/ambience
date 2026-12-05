@@ -1,0 +1,28 @@
+name: KAO - controllo ebook sotto i video lunghi
+# 5 dic 2026 (Giorgio): ogni video lungo KAO deve avere la riga 📚 in descrizione e il primo commento con lo stesso link.
+on:
+  workflow_dispatch:
+    inputs:
+      modo: {description: 'CONTROLLA (solo elenco) o RIPARA', default: 'CONTROLLA', type: string}
+      quanti: {description: 'ultimi video lunghi da controllare', default: '15', type: string}
+permissions:
+  contents: write
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/controlla_ebook_video.py
+        env:
+          MODO: ${{ inputs.modo }}
+          QUANTI: ${{ inputs.quanti }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_KAO: ${{ secrets.YT_REFRESH_TOKEN_KAO }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - if: ${{ always() }}
+        run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add coach/ebook_scelti.json 2>/dev/null; git commit -qm "Ebook scelti per i video KAO" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done
