@@ -352,6 +352,8 @@ def _divid(t):  # titolo su 2 righe: seconda riga in corsivo magenta; la virgola
         a, b = t.split('|', 1); return html.escape(a.strip()) + '<br><i>' + html.escape(b.strip()) + '</i>'
     if '«' in t and t.index('«') > 3:
         i = t.index('«'); return html.escape(t[:i].strip()) + '<br><i>' + html.escape(t[i:].strip()) + '</i>'
+    if ':' in t:   # 5 dic: «Lavoro da casa: le piattaforme serie» si spezza dopo i due punti
+        a, b = t.split(':', 1); return html.escape(a.strip()) + ':<br><i>' + html.escape(b.strip()) + '</i>'
     if ',' in t:
         a, b = t.split(',', 1); return html.escape(a.strip()) + ',<br><i>' + html.escape(b.strip()) + '</i>'
     m = None
