@@ -2117,8 +2117,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UC4dIhwRoAou5FctuzyhZZcQ": {
 "esito_replica": "SCARTA",
@@ -2730,6 +2730,12 @@
 "nicchia": "",
 "motivo_replica": "storia con animali specifici (titolo: protect)",
 "rpm_stimato": 4.0,
+"percentuale_materiale": "",
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"da_contare": false,
 "valutato_il": "2026-12-04"
 },
 "UC6UjvJEdAHtDWR1gHBI7nrw": {
@@ -3101,8 +3107,8 @@
 "rural family daily activities",
 "cave dwelling mountain communities"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UC7I6EhOvrVqw9M4h0lSKbVw": {
 "esito_replica": "COPIA",
@@ -4040,9 +4046,9 @@
 "USS destroyer World War 2 archive",
 "Operation Overlord 1944 naval combat"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-04",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Storia militare"
 },
 "UC9T0uCzUIMAOZQ7xZeZNzrw": {
@@ -5011,9 +5017,9 @@
 "thunderstorm dark sky atmospheric",
 "rainfall water drops close-up"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-04",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Musica rilassante e ambiance"
 },
 "UCCNlQFMkGcMRPjw1abTD37Q": {
@@ -5183,6 +5189,25 @@
 "da_contare": false,
 "valutato_il": "2026-11-28",
 "argomento": "Musica rilassante e ambiance"
+},
+"UCCw-RGSf4idTvVxYbT4xWwg": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "meteo e previsioni meteorologiche",
+"motivo_replica": "Video composto principalmente da grafici animati, infografiche e dati meteorologici",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"weather forecast animation graphics",
+"rain storm data visualization",
+"meteorology infographic templates"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Disastri naturali"
 },
 "UCCyi-J5J244j-4YbotcBCSw": {
 "esito_replica": "SCARTA",
@@ -5365,6 +5390,12 @@
 "nicchia": "",
 "motivo_replica": "storia con animali specifici (titolo: hunt)",
 "rpm_stimato": 4.0,
+"percentuale_materiale": "",
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"da_contare": false,
 "valutato_il": "2026-12-04"
 },
 "UCDWYK3T672DbclCyqfU6Mrw": {
@@ -5749,6 +5780,24 @@
 "valutato_il": "2026-11-28",
 "argomento": "Storia americana"
 },
+"UCENuMMevjeP0Ycm9VLLM-CQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "meteorologia e allerte meteo",
+"motivo_replica": "Interviste a persone reali, reportage da campo, giornalista in primo piano",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"California storm atmospheric river",
+"flood emergency preparedness",
+"extreme weather infrastructure damage"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
+},
 "UCEPInkVIREqE68AqFt_MLLw": {
 "esito_replica": "SCARTA",
 "formato_replica": "ARCHIVIO",
@@ -5976,8 +6025,8 @@
 "Real road incidents compilation",
 "Traffic violations caught on camera"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCEvci7TmHR1DoO1EIlDPjpw": {
 "esito_replica": "COPIA",
@@ -6340,6 +6389,26 @@
 "valutato_il": "2026-11-28",
 "argomento": "Musica rilassante e ambiance"
 },
+"UCFgz8jHiWHLJi9rxHf5WKlQ": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "natura wildlife uccelli colorati",
+"motivo_replica": "Clip stock generiche di animali in habitat naturali, nessun evento specifico",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "colorful parrots nature 4k: 8000 | tropical birds wildlife footage: 8000 | macaw rainforest animals: 8000",
+"ricerche": [
+"colorful parrots nature 4k",
+"tropical birds wildlife footage",
+"macaw rainforest animals"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Natura e animali"
+},
 "UCFjAMZAz1sjbBhKl7MZN5-w": {
 "esito_replica": "SCARTA",
 "formato_replica": "",
@@ -6520,8 +6589,8 @@
 "Real road accidents Britain",
 "Traffic incident recordings"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCG9QlC2QrEmuRMKPaaorWYA": {
 "esito_replica": "POCO MATERIALE",
@@ -6701,6 +6770,24 @@
 "valutato_il": "2026-11-30",
 "argomento": "Economia e finanza"
 },
+"UCGnvbo0dNJRyYX9_oT3LIhA": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "reunion animali domestici proprietari",
+"motivo_replica": "Protagonisti specifici in azioni precise, eventi reali documentati, volti identificabili",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"animal owner reunion emotional",
+"pet recognition after years",
+"animals remember owners"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
+},
 "UCGomcEyoESYFSePNdSMuHyQ": {
 "esito_replica": "POCO MATERIALE",
 "formato_replica": "ARCHIVIO",
@@ -6832,6 +6919,25 @@
 "ricerche": [],
 "da_contare": false,
 "valutato_il": "2026-11-22"
+},
+"UCHINCfOmjaiDHla13gKGDtQ": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "misteri spaziali e teorie cospirative",
+"motivo_replica": "Fotogrammi con testi animati, numeri, interfacce retro-futuristiche e datate. Zero riprese reali.",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"retro computer interface animation",
+"space mission data screen graphics",
+"sci-fi text overlay vhs effect"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Spazio e astronomia"
 },
 "UCHJYbBkjAJtKRWgC31SqBiA": {
 "esito_replica": "COPIA",
@@ -6969,6 +7075,24 @@
 "valutato_il": "2026-11-30",
 "conteggio_v": 2,
 "argomento": "Disastri naturali"
+},
+"UCHk0CtKNznRCLbQoipkegUw": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "Cronaca disastri naturali in tempo reale",
+"motivo_replica": "Riprese reali di eventi precisi, cronaca, alluvioni documentate con bodycam/street view",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 15.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"flash flood emergency response",
+"heavy rainfall street flooding",
+"hurricane storm surge damage"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
 },
 "UCHmSn6ntLfSO-hzpvxJ8H4Q": {
 "esito_replica": "SCARTA",
@@ -7356,8 +7480,8 @@
 "spiritual awakening documentary",
 "continuity of existence"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCIQHj_52INwoG13JUP9q3VA": {
 "esito_replica": "SCARTA",
@@ -7415,6 +7539,24 @@
 "valutato_il": "2026-11-18",
 "conteggio_v": 2,
 "argomento": "Musica rilassante e ambiance"
+},
+"UCIZ_UmT2U50YMtU0G-M2zfg": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "Aviation accident investigation analysis",
+"motivo_replica": "Intervista diretta a persona specifica (Nathalia Gadelha), foto ufficiale di persona (Jared Isaacman), contenuto cronaca aeronautica reale",
+"rpm_stimato": 8.5,
+"percentuale_materiale": 45.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"aircraft accident investigation NTSB",
+"learjet crash analysis aeronautics",
+"aviation safety incidents documentary"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
 },
 "UCIbUjmzJJcm3vdDcemVVA9g": {
 "esito_replica": "SCARTA",
@@ -7956,6 +8098,25 @@
 "valutato_il": "2026-11-09",
 "argomento": "Mitologia e storia antica"
 },
+"UCK2-ZgdYcaz53drtwogzAmw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "storia culturale e civiltà antiche",
+"motivo_replica": "Illustrazioni animate e cartoni storici ricreano scene Deepavali a Hampi 600 anni fa",
+"rpm_stimato": 3.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Hampi history 16th century",
+"Deepavali ancient India celebrations",
+"Vijayanagara Empire daily life"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Mitologia e storia antica"
+},
 "UCK2GAzCSctpXFqxEdtifVLA": {
 "esito_replica": "SCARTA",
 "formato_replica": "PEXELS",
@@ -7985,9 +8146,9 @@
 "highway infrastructure building site",
 "concrete paving equipment work"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-04",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Innovazione e progresso"
 },
 "UCK3tay81CNbd7e_KObyxDKA": {
@@ -8005,8 +8166,8 @@
 "urban decay America 1950s animation",
 "redlining covenants historical maps USA"
 ],
-"valutato_il": "2026-12-04",
 "da_contare": false,
+"valutato_il": "2026-12-04",
 "argomento": "Architettura e storia urbana"
 },
 "UCK5vjUsEmKNONlqXbrSc4-Q": {
@@ -9232,6 +9393,20 @@
 "valutato_il": "2026-11-08",
 "argomento": "Geografia e curiosità"
 },
+"UCNBP2HA2hGBs7ZwkaPXzhxg": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "UFO e alieni avvistamenti",
+"motivo_replica": "Volto del creatore che parla nel video principale, intervista narrativa con persona specifica",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-05",
+"da_contare": false
+},
 "UCNCZl8OFATcIA18edDGHw3A": {
 "esito_replica": "SCARTA",
 "formato_replica": "",
@@ -9396,8 +9571,27 @@
 "mountain storm shelter survival",
 "primitive cooking fire techniques"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
+},
+"UCN_-zwADfz1N85es9GZVH-Q": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "divulgazione spazio astronomia scienza",
+"motivo_replica": "Grafici animati heliopause Voyager 1, timeline interstellare, schemi visualizzazione dati",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"animated solar system heliopause",
+"voyager 1 space diagram",
+"interstellar space visualization"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Spazio e astronomia"
 },
 "UCNf7mkJcxyUk3nNkQpcn6jw": {
 "esito_replica": "POCO MATERIALE",
@@ -9433,8 +9627,8 @@
 "deer raccoon woods nature footage",
 "forest animals eating ground level"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCNkB-r_ewohPTmvXQMA5K9A": {
 "esito_replica": "COPIA",
@@ -9791,8 +9985,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCOwa_1Hzvk4D6GC-2bAZ-kA": {
 "esito_replica": "SCARTA",
@@ -10633,6 +10827,24 @@
 "valutato_il": "2026-11-17",
 "argomento": "Storia americana"
 },
+"UCR-P4ndpZiDv39sefUNXZhw": {
+"esito_replica": "SCARTA",
+"formato_replica": "AI",
+"nicchia": "Animazioni comiche assurde",
+"motivo_replica": "Personaggi protagonisti specifici (coniglio e compagno) in azioni narrative precise",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"funny cartoon animation characters",
+"absurd comedy animated stories",
+"cute character animation short clips"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
+},
 "UCR0-VsJU-b4n9U22yBUaIxw": {
 "esito_replica": "SCARTA",
 "formato_replica": "PEXELS",
@@ -10713,6 +10925,25 @@
 "da_contare": false,
 "argomento": "Mitologia e storia antica",
 "conteggio_v": 2
+},
+"UCRBABtZV317Sbo7sGXkh1mw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "leggende urbane filippine horror",
+"motivo_replica": "Animazioni stilizzate e illustrazioni generate per raccontare leggende folk",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Filipino urban legends folklore",
+"creepy creatures Philippine mythology",
+"horror animation storytelling"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Misteri e folklore"
 },
 "UCRCIltiv0umgmv6koBiWucQ": {
 "esito_replica": "COPIA",
@@ -11321,8 +11552,8 @@
 "Chinese space mission infographic",
 "orbital rendezvous 3D animation"
 ],
-"valutato_il": "2026-12-04",
 "da_contare": false,
+"valutato_il": "2026-12-04",
 "argomento": "Spazio e astronomia"
 },
 "UCSv27tFOACYaz92MfMp3uig": {
@@ -11438,6 +11669,25 @@
 "materiale_dettaglio": "",
 "ricerche": [],
 "da_contare": false
+},
+"UCTAJo_cMFgnfARXKCoo_5Fw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "preparazione economica e sopravvivenza",
+"motivo_replica": "Illustrazioni AI di oggetti e scenari post-apocalittici, grafici di prezzi, materiale d'archivio storico",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"survival supplies illustration",
+"economic collapse preparation items",
+"prepper resources and storage"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Economia e finanza"
 },
 "UCTBTBAl0bULVCmMnB8SlQ_g": {
 "esito_replica": "COPIA",
@@ -11658,6 +11908,25 @@
 "valutato_il": "2026-11-17",
 "conteggio_v": 2,
 "argomento": "Spazio e astronomia"
+},
+"UCTbU4IUn3I3zi_vqZH3DQaw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "Musica rilassante natalizia ambientale",
+"motivo_replica": "Render 3D/AI di interni natalizi con camino, decorazioni, neve esterna, luci animate",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Christmas fireplace ambience 3D",
+"cozy winter room animation",
+"relaxing holiday interior digital art"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Ambiance e suoni stagionali"
 },
 "UCTfL1zXuYCLnACaGcdss3SQ": {
 "esito_replica": "COPIA",
@@ -12520,8 +12789,8 @@
 "animals you should never touch",
 "weird animal facts"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCVp6d0gLUJ9xawYuTvIs9Hw": {
 "esito_replica": "COPIA",
@@ -13386,8 +13655,8 @@
 "NASA space shuttle archive footage",
 "Space exploration historical documents"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCYO3YakbHykNaPdQMKuNHSw": {
 "esito_replica": "SCARTA",
@@ -13684,8 +13953,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCZIpPkxjeDxfaF2EcmkbpPw": {
 "esito_replica": "COPIA",
@@ -14504,8 +14773,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCaJrwQx49Vn1bTNLQJixCMw": {
 "esito_replica": "COPIA",
@@ -14524,6 +14793,25 @@
 ],
 "da_contare": false,
 "argomento": "Musica rilassante e ambiance"
+},
+"UCaNg7Sqm3paUVHJMHfr-TPA": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "Astronomia e pianeti strani",
+"motivo_replica": "Illustrazioni AI di pianeti e corpi celesti con grafica 3D",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"strangest exoplanets illustration",
+"planet comparison 3D render",
+"unusual celestial bodies animation"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Spazio e astronomia"
 },
 "UCaPYX6H40xQ-uOmuB52j3mQ": {
 "esito_replica": "COPIA",
@@ -15100,6 +15388,43 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCbtmDYz9-FRwz68ONtc2sAw": {
+"esito_replica": "SCARTA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "engineering spaziale NASA",
+"motivo_replica": "Interviste a persone specifiche, volti identificabili, evento reale documentato",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 45.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"NASA Mars rover engineering",
+"nuclear power space missions",
+"Curiosity rover technology"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
+},
+"UCbuIwamwduCLtuiG2NYVMQw": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "misteri aviazione e incidenti aerei",
+"motivo_replica": "Timeline, numeri animati, ricostruzioni 3D e infografiche su incidenti aerei",
+"rpm_stimato": 4.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"aircraft accident investigation",
+"aviation mystery timeline",
+"plane crash documentary graphics"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Disastri naturali"
+},
 "UCbvmhRY2Ay6er_RCfaNoEeg": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -15409,6 +15734,26 @@
 "materiale_dettaglio": "",
 "ricerche": [],
 "da_contare": false
+},
+"UCci-DUQLGF7ChEc0V3PDu5A": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "turismo e paesaggi naturali 4K",
+"motivo_replica": "Riprese aeree drone, paesaggi naturali, laghi, montagne e architettura tradizionale giapponese",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "Mount Fuji autumn drone 4K: 8000 | Lake Kawaguchi scenic landscape: 8000 | Japanese temple red maple fall: 8000",
+"ricerche": [
+"Mount Fuji autumn drone 4K",
+"Lake Kawaguchi scenic landscape",
+"Japanese temple red maple fall"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Turismo e paesaggi"
 },
 "UCciU79rZfE90hYGbg1IJA1A": {
 "esito_replica": "SCARTA",
@@ -15899,8 +16244,8 @@
 "prehistoric footprints fossil evidence",
 "ancient human settlements North America"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCdy0ZdqZeF8E5jbuGPAokfw": {
 "esito_replica": "COPIA",
@@ -16282,8 +16627,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UCf3Tahksap1DDjyKT2qL7ng": {
 "esito_replica": "COPIA",
@@ -16595,6 +16940,24 @@
 "da_contare": false,
 "valutato_il": "2026-11-11",
 "argomento": "Disastri naturali"
+},
+"UCftUfnyM_q5bqmYMryynwdw": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "Wildlife documentari animali selvatici",
+"motivo_replica": "Animali specifici protagonisti azioni precise: leonessa e cucciolo perso ritrovato",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"lion pride cubs wildlife",
+"African lions family behavior",
+"wildlife documentary predators"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
 },
 "UCfykkko1Wf5MqQ5DKVGqJcQ": {
 "esito_replica": "COPIA",
@@ -16941,9 +17304,9 @@
 "Native American historical portraits 1800s",
 "Battle of Little Bighorn historical images"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-04",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Storia americana"
 },
 "UCh2AVo3mAwI8D-ZW-PY6f_A": {
@@ -17118,8 +17481,8 @@
 "survival water collection techniques",
 "creating wells in sand"
 ],
-"valutato_il": "2026-12-04",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-04"
 },
 "UChRQZlLtZiSaAxLqCyrO6gA": {
 "esito_replica": "SCARTA",
@@ -17617,6 +17980,25 @@
 "da_contare": false,
 "valutato_il": "2026-11-09"
 },
+"UCipG_fyjXIn-b4-V8ias8xw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "Ambience rilassante natalizia",
+"motivo_replica": "Render 3D/AI di interni natalizi con effetti sonori, non video reale",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"cozy Christmas fireplace ambience",
+"relaxing winter evening 3D render",
+"snowfall crackling fire ASMR"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Ambiance e suoni stagionali"
+},
 "UCisD5ZjSXjh26DUaud6kZIg": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -17800,6 +18182,25 @@
 "da_contare": false,
 "valutato_il": "2026-11-17",
 "argomento": "Storia alternativa e controffattuale"
+},
+"UCjRUFkCATFsZ3quD6NbWxow": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "geografia infrastrutture storia Canada",
+"motivo_replica": "Mappe animate, timeline storiche, grafici infrastrutture. Foto archivio persone generiche.",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Canada highway infrastructure maps",
+"Trans-Canada route animated graphics",
+"Canadian geography 1940s historical photos"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Geografia e curiosità"
 },
 "UCjXp3qTik10xxISizDf3XHw": {
 "esito_replica": "COPIA",
@@ -18943,10 +19344,30 @@
 "marine life coral reef footage",
 "colorful tropical fish swimming"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-04",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Natura e animali"
+},
+"UCm6hu_ieHXSzOftpHc6ZxMQ": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "Atmosfera rilassante fireplace natale",
+"motivo_replica": "Video stock fireplace con decorazioni natalizie, candele e neve sintetica ricreabile con clip generiche",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "fireplace crackling fire christmas: 8000 | cozy winter fireplace decoration: 8000 | relaxing ambient fireplace snow: 8000",
+"ricerche": [
+"fireplace crackling fire christmas",
+"cozy winter fireplace decoration",
+"relaxing ambient fireplace snow"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Ambiance e suoni stagionali"
 },
 "UCm94NYUifTdTX0-oJKbVg1A": {
 "esito_replica": "COPIA",
@@ -19207,6 +19628,26 @@
 "da_contare": false,
 "valutato_il": "2026-11-04"
 },
+"UCmqYq3YmxWd52s_CNQm0WFQ": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia militare nativi americani",
+"motivo_replica": "Dipinti storici d'archivio e materiale pubblico dominio su Comanche e conflitti coloniali",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 3,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Comanche warriors historical paintings: 0 | 19th century Native American archive: 520 | colonial period frontier conflict imagery: 3",
+"ricerche": [
+"Comanche warriors historical paintings",
+"19th century Native American archive",
+"colonial period frontier conflict imagery"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
+},
 "UCmtZZBRor3jEvly5142PZzA": {
 "esito_replica": "SCARTA",
 "formato_replica": "AI",
@@ -19254,6 +19695,14 @@
 "snake lizard reptile"
 ],
 "da_contare": false
+},
+"UCn-8qwb-H90aMmJRXVsMyGQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "",
+"motivo_replica": "storia con animali specifici (titolo: gives birth)",
+"rpm_stimato": 4.0,
+"valutato_il": "2026-12-05"
 },
 "UCn1LwAFks21Ir0xjh2GeTFw": {
 "esito_replica": "COPIA",
@@ -19453,6 +19902,26 @@
 "ricerche": [],
 "da_contare": false,
 "valutato_il": "2026-11-04"
+},
+"UCnU4hPr24nb1MPk0Qk-RCYw": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "documentari natura paesaggi 4K",
+"motivo_replica": "Video stock drone e paesaggi New Zealand, nessun elemento escludente rilevato",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "New Zealand South Island aerial drone: 8000 | Milford Sound mountain landscape 4K: 8000 | Mount Cook alpine scenery footage: 8000",
+"ricerche": [
+"New Zealand South Island aerial drone",
+"Milford Sound mountain landscape 4K",
+"Mount Cook alpine scenery footage"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Turismo e paesaggi"
 },
 "UCnWFXYPRMCPeb6Vw7I28jRQ": {
 "esito_replica": "COPIA",
@@ -19738,8 +20207,8 @@
 "philosophy infographics motivation",
 "Marcus Aurelius statue background"
 ],
-"valutato_il": "2026-12-04",
 "da_contare": false,
+"valutato_il": "2026-12-04",
 "argomento": "Sviluppo personale e spiritualità"
 },
 "UCoHvqX95pfdxYNTM-rYxk-g": {
@@ -20094,6 +20563,26 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-11-17"
+},
+"UCozwXWsrkRR75BhoS-fxV5A": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia culti e movimenti sociali",
+"motivo_replica": "Fotogrammi da archivi storici, foto d'epoca B/N, documenti storici pubblico dominio",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 9,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Reverend Jim Jones People's Temple history: 1 | 1970s cult movements archive photographs: 9 | California religious movements 1960s 1970s: 9",
+"ricerche": [
+"Reverend Jim Jones People's Temple history",
+"1970s cult movements archive photographs",
+"California religious movements 1960s 1970s"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Personaggi ricchi e influenti"
 },
 "UCp-98kd7HZU6vo9AJoqTw4g": {
 "esito_replica": "SCARTA",
@@ -20496,6 +20985,25 @@
 "da_contare": false,
 "valutato_il": "2026-11-11"
 },
+"UCq8rVKhgERlnS9WrRH5Djhw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "fenomeni meteorologici estremi spiegati",
+"motivo_replica": "Animazioni AI di tornado, grafica 3D e infografiche didattiche sul tema meteo",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"tornado animation 3D",
+"extreme weather phenomena graphics",
+"meteorological events illustration"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false,
+"argomento": "Disastri naturali"
+},
 "UCqBbh32dWt2fSJev8OS6kdg": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -20787,9 +21295,9 @@
 "Stalin historical photographs 1950s",
 "Austria Soviet occupation history"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-04",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Geopolitica e conflitti"
 },
 "UCr0lFGO5oo4XtJSGdqWe8Yw": {
@@ -21080,6 +21588,26 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-11-19"
+},
+"UCrsmKfaFqJz0I5FdvqIE8zw": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "Strade panoramiche e paesaggi montani",
+"motivo_replica": "Riprese drone di strade di montagna, paesaggi naturali e infrastrutture rifacibili con stock footage",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "mountain road aerial drone: 8000 | ridge road landscape scenery: 8000 | winding mountain pass aerial: 8000",
+"ricerche": [
+"mountain road aerial drone",
+"ridge road landscape scenery",
+"winding mountain pass aerial"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Turismo e paesaggi"
 },
 "UCrtySbFNnXsKqj1KI4jZhDg": {
 "esito_replica": "SCARTA",
@@ -21419,6 +21947,26 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCt9DrkGiZnPK1c0ONEEZbrQ": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia stradale americana infrastrutture",
+"motivo_replica": "Fotogrammi da archivio storico: foto 1909, gruppo persone storiche, mappa antica strada 1931 Iowa",
+"rpm_stimato": 4.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 61,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "historical US road maps 1930s: 7 | early American highway infrastructure photographs: 61 | vintage transportation history documents: 303",
+"ricerche": [
+"historical US road maps 1930s",
+"early American highway infrastructure photographs",
+"vintage transportation history documents"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia americana"
+},
 "UCtFw0JWPNqJJsKOvkJAOYQg": {
 "esito_replica": "COPIA",
 "formato_replica": "ARCHIVIO",
@@ -21699,6 +22247,26 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCuFABAQn8DYN-GF7v1JtOZw": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "Ambience rilassante e sonno profondo",
+"motivo_replica": "Interno cabin innevato con camino e piano soft ripetibile da stock footage",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "cozy cabin fireplace snow: 8000 | winter night ambience interior: 8000 | snowy cabin window view: 8000",
+"ricerche": [
+"cozy cabin fireplace snow",
+"winter night ambience interior",
+"snowy cabin window view"
+],
+"valutato_il": "2026-12-05",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Musica rilassante e ambiance"
+},
 "UCuHIcktZnAqeN2XYYVDmVHw": {
 "esito_replica": "COPIA",
 "formato_replica": "GRAFICI",
@@ -21762,6 +22330,24 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-11-22"
+},
+"UCuVXyEANaxSY9uKkw_UUODQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "misteri spaziali cronaca storica",
+"motivo_replica": "Video su evento/persone specifiche reali (astronauti missione Apollo). Contenuto cronaca.",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Apollo astronauts historical archive",
+"NASA space mission declassified documents",
+"1970s space program investigation"
+],
+"valutato_il": "2026-12-05",
+"da_contare": false
 },
 "UCuXKvXjbFXWmXMJ3JzKF9aA": {
 "esito_replica": "SCARTA",
@@ -23510,8 +24096,8 @@
 "Nazi Germany counterfactual 1959",
 "what if Hitler won animation"
 ],
-"valutato_il": "2026-12-04",
 "da_contare": false,
+"valutato_il": "2026-12-04",
 "argomento": "Storia alternativa e controffattuale"
 },
 "UCyH-7upIiV_OlNzycymymow": {
