@@ -1,0 +1,23 @@
+name: LIBRERIA - reel per le sponsorizzate
+# 5 dic 2026 (Giorgio): Reel delle inserzioni (personaggio + scritte + voce, copertina e «Link qui sotto»). Costo: solo voce ElevenLabs.
+on:
+  workflow_dispatch:
+    inputs:
+      progetti: {description: 'massimo,kao,valeria', default: 'massimo,kao,valeria', type: string}
+permissions:
+  contents: write
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          npm i -s playwright@1.49.1 @fontsource/montserrat @fontsource/playfair-display >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - run: python3 strumenti/annunci_reel.py
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PROGETTI: ${{ inputs.progetti }}
+          GH_TOKEN: ${{ github.token }}
