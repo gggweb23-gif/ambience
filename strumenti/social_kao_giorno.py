@@ -77,6 +77,10 @@ PRIMA DI SCRIVERE capisci (4 dic, Giorgio):
   l'ebook e' cio' che la aiuta a fare il viaggio da A a B) oppure APPROFONDIMENTO (non c'e' nulla da risolvere, es. chi ama i gatti: si spiega PERCHE' succede,
   con curiosita', mai inventare un dolore). Serve finezza: scegli il tipo giusto e usa le parole giuste per quel tipo.
 Ogni titolo deve colpire e far capire subito di cosa parliamo e cosa ci guadagna chi legge.
+CHIAREZZA (5 dic, Giorgio: «Nessuno vede quanto porti» non si capisce: porti cosa? quale peso?): ogni titolo deve nominare il SOGGETTO CONCRETO
+e la situazione reale, capibile in 1 secondo da chi scorre, senza contesto. Mai metafore vaghe o parole generiche (peso, porti, tutto, qualcosa, dentro,
+nessuno vede) se non dici esattamente COSA: nomina la persona e la situazione (es. «Fai tutto tu in famiglia e nessuno se ne accorge»,
+«Sempre forte per gli altri, stanco per te», «Ti chiedono aiuto ma nessuno chiede come stai»). Chi legge deve pensare subito «parla di me».
 Domani KAO ne parla 4 volte, ogni volta con un angolo diverso (mai ripetere le stesse frasi). Regole (brand book):
 - tu al lettore, frasi brevi, parole semplici, positivo e incuriosente, mai colpevolizzante, niente diagnosi; mai «problema», «manuale», «guida»;
 - ganci forti e specifici, numeri quando possibile; niente punto finale nei titoli; niente emoji nei testi delle immagini;
@@ -112,6 +116,31 @@ for prova in range(3):   # se il JSON arriva rotto si richiede (mai pubblicare a
             log('JSON non valido, riprovo', str(e)[:80])
 else:
     sys.exit('testi non validi dopo 3 tentativi')
+# 5 dic (Giorgio): controllo chiarezza dei titoli prima di produrre (si rifanno quelli vaghi)
+def _titoli(x):
+    return {'carosello1': f"{x['carosello1']['titolo1']} {x['carosello1']['titolo2']}", 'carosello2': f"{x['carosello2']['titolo1']} {x['carosello2']['titolo2']}",
+            'reel': x['reel_parlato']['scritte'][0], 'pinguino': x['pinguino']['titolo']}
+for _g in range(2):
+    _c = claude('Sei un esperto di social. Per ognuno di questi titoli di post (pubblico italiano, psicologia) rispondi se chi scorre il feed capisce in 1 secondo, '
+                'senza contesto, DI CHE SITUAZIONE CONCRETA si parla (soggetto chiaro, niente metafore vaghe tipo «quanto porti», «il peso», «quello che hai dentro»). '
+                'Rispondi SOLO JSON {"chiave": "OK" oppure "una versione chiara, stessa lunghezza, stesso tema"}:\n' + json.dumps(_titoli(x), ensure_ascii=False))
+    try:
+        _v = json.loads(_c[_c.find('{'):_c.rfind('}') + 1])
+    except Exception:
+        break
+    _cambi = {k: v for k, v in _v.items() if isinstance(v, str) and v.strip().upper() != 'OK'}
+    if not _cambi:
+        break
+    log('titoli poco chiari, riscritti:', _cambi)
+    for k, v in _cambi.items():
+        v = v.strip().rstrip('.')
+        if k in ('carosello1', 'carosello2'):
+            w = v.split(); m = max(1, len(w) // 2)
+            x[k]['titolo1'], x[k]['titolo2'] = ' '.join(w[:m]), ' '.join(w[m:])
+        elif k == 'reel':
+            x['reel_parlato']['scritte'][0] = v
+        elif k == 'pinguino':
+            x['pinguino']['titolo'] = v
 log('TEMA:', x['tema'], '| tipo', x.get('tipo'), '| cuore:', x.get('perche_virale'), '| A:', x.get('punto_A'), '| B:', x.get('punto_B'), '| fonte', x['fonte'], '| ebook', x['ebook_slug'])
 
 # ---------------------------------------------------------------- 2) scene (KAO identico, controllo difetti)
