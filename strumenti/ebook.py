@@ -398,7 +398,7 @@ body{{font-family:Literata,Georgia,serif;font-size:10.6pt;line-height:1.62;color
 .cover .sigillo b{{font-family:PF;font-size:15pt;letter-spacing:0;color:#ff5ad9;display:block}}
 .cover .piede{{position:absolute;bottom:0;left:0;right:0;height:13mm;background:#1f1a17;color:#f7efe3;font-family:MS;font-weight:600;font-size:7.5pt;letter-spacing:4px;display:flex;align-items:center;justify-content:center}}
 h2{{font-family:Anton;font-weight:normal;color:#E010C8;font-size:22pt;line-height:1.1;margin:2mm 0 5mm}}
-h3{{font-size:12pt;margin:6mm 0 2mm;color:#111}}
+h3{{font-size:12pt;margin:6mm 0 2mm;color:#111;break-after:avoid;page-break-after:avoid}}h2,h4{{break-after:avoid;page-break-after:avoid}}p,li{{orphans:3;widows:3}}
 .num{{font-family:Anton;color:#999;letter-spacing:2px;font-size:10pt;text-transform:uppercase}}
 .cap{{page-break-before:always}}
 p{{margin:0 0 3mm;text-align:justify;hyphens:auto}}
