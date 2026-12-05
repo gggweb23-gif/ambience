@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           K=$(jq -r '.inputs.chiave' "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"; printf '%s' "$K" > /tmp/k
-          sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils >/dev/null
+          sudo apt-get -qq update && sudo apt-get -qq install -y poppler-utils qpdf >/dev/null
           npm i -s playwright@1.49.1 @fontsource/playfair-display@5.1.0 @fontsource/montserrat@5.1.0 @fontsource/literata@5.1.0 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -450,7 +450,7 @@ if PAYOFF:   # 5 dic (Giorgio): nome intero + payoff SEMPRE, anche in copertina
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.waitForSelector('body[data-ok]',{{timeout:8000}}).catch(()=>{{}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
-subprocess.run(f"cd {OUT} && pdfseparate -f 2 ebook.pdf r_%03d.pdf && pdfunite copertina.pdf r_*.pdf libro.pdf && rm r_*.pdf && mv libro.pdf ebook.pdf", shell=True, check=True)
+subprocess.run(f"cd {OUT} && qpdf --warning-exit-0 --object-streams=generate --empty --pages copertina.pdf ebook.pdf 2-z -- libro.pdf && mv libro.pdf ebook.pdf", shell=True, check=True)
 # 5 dic (Giorgio): CONTROLLO FINALE obbligatorio. Copertina e pagine si guardano come le vede il cliente; un solo errore = l'ebook non esce
 if PAYOFF and PAYOFF not in html.unescape(cb):
     PROBLEMI.append('copertina senza payoff')
