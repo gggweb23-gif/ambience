@@ -11,6 +11,9 @@ def get(path, **p):
     except urllib.error.HTTPError as e:
         return {'errore': json.loads(e.read().decode() or '{}').get('error', {}).get('message', str(e))}
 d = get('debug_token', input_token=UT, access_token=UT).get('data', {})
+print('app del token:', d.get('application'), d.get('app_id'))
+_m = get(str(d.get('app_id')), fields='name', access_token=UT)
+print('app:', _m)
 print('USER token: valido', d.get('is_valid'), 'scade', d.get('expires_at'), 'dati fino', d.get('data_access_expires_at'))
 print('ambiti:', d.get('scopes'))
 acc = get('me/accounts', fields='id,name,access_token,instagram_business_account{id,username}', access_token=UT)
@@ -28,6 +31,9 @@ for p in acc.get('data', []):
     if not ig and PT:
         ig = get(p['id'], fields='instagram_business_account{id,username}', access_token=PT).get('instagram_business_account') or {}
     dp = get('debug_token', input_token=PT, access_token=UT).get('data', {}) if PT else {}
+    vis = get(p['id'], fields='is_published,link,fan_count', access_token=PT) if PT else {}
+    app = dp.get('application')
+    print(f"   visibilita {b}: pagina pubblicata={vis.get('is_published')} link={vis.get('link')} | token emesso dall'app {app} | errore={vis.get('errore')}")
     print(f"{b}: pagina {p['name']} | token pagina {bool(PT)} scade {dp.get('expires_at')} (0 = mai) | Instagram {ig.get('username') or 'NON COLLEGATO'}")
     if PT:
         cfg = json.dumps({'page_id': p['id'], 'page_token': PT, 'ig_id': ig.get('id') or '', 'ig_user': ig.get('username') or ''})
