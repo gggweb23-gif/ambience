@@ -223,13 +223,13 @@ if BR:
              "Exactly two arms, two hands, no text, no letters, no watermark. ")
 CTRL = BR.get('controllo', 'bald round head, magenta sweater')
 CTRL_N = ('the ' + BR['controllo']) if BR else 'the bald magenta character'
-def difetti(file):
+def difetti(file, modello='claude-haiku-4-5-20251001'):
     """3 dic 2026 (Giorgio: mai difetti anatomici): Claude guarda l'immagine e dice se ci sono corpi senza testa, teste staccate,
     personaggio doppio, braccia/mani/gambe in piu' o in meno, oggetti deformi, scritte. Ritorna '' se va bene, altrimenti il difetto."""
     try:
         b64 = base64.b64encode(open(file, 'rb').read()).decode()
         req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
-            'model': 'claude-haiku-4-5-20251001', 'max_tokens': 200, 'messages': [{'role': 'user', 'content': [
+            'model': modello, 'max_tokens': 1500, 'messages': [{'role': 'user', 'content': [
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': RIF_KAO}},
                 {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': b64}},
                 {'type': 'text', 'text': f'Image 1 is the reference of the channel character ({CTRL}). Image 2 is a new cartoon book illustration. '
@@ -261,7 +261,7 @@ def immagine(prompt, nome, ar):
             r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [rif], 'aspect_ratio': ar, 'resolution': '2K',
                                                   'output_format': 'jpeg', 'num_images': 1})
             urllib.request.urlretrieve(r['images'][0]['url'], f'{OUT}/{nome}.jpg'); spesa.append(['immagine', nome, 0.12])
-            d = difetti(f'{OUT}/{nome}.jpg')
+            d = difetti(f'{OUT}/{nome}.jpg', 'claude-sonnet-5-5' if nome == 'copertina' else 'claude-haiku-4-5-20251001')   # 5 dic: in copertina Haiku non vede le scritte piccole
             if not d:
                 return True
             log('immagine con difetto, la rifaccio:', nome, d[:120])
