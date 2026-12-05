@@ -97,7 +97,7 @@ Sito (2 dic, Giorgio: «rimanere sempre aggiornato»): ogni ebook pubblicato su 
 ## LIBRERIA social: regole fisse per tutti i 5 progetti (Giorgio, 5 dic 2026)
 Da applicare sempre senza che Giorgio debba ripeterle.
 - **Fonte**: gli ebook nascono SOLO dai contenuti social più visti della nicchia (scraping Apify in `strategia/libreria_temi.json`), mai da YouTube. KAO incluso: i suoi ebook social vengono dai Reel/post di psicologia più visti al mondo, non dai video del canale.
-- **Lancio**: per ogni progetto i primi 3 ebook dai 3 contenuti più visti, con argomenti diversi tra loro (mai due ebook sullo stesso tema). KAO: «Le parole che feriscono» (49,8 mln views), «Chi ti usa e poi sparisce» (35,4 mln), «Genitori e figli» (14,8 mln). Elenco in `strategia/libreria_lancio.json`.
+- **Lancio**: per ogni progetto i primi 3 ebook dai 3 contenuti più visti, con argomenti diversi tra loro (mai due ebook sullo stesso tema). KAO: «Le parole che feriscono» (49,8 mln views), «Chi ti usa e poi sparisce» (35,4 mln), «I piccoli segreti dei figli» (14,8 mln, «Kids test you with the small secrets first»). Elenco in `strategia/libreria_lancio.json`.
 - **Pain e trasformazione**: ogni ebook parte dal dolore concreto della persona (punto A) e porta al risultato desiderato (punto B). La persona compra per risolvere o migliorare qualcosa, non per leggere.
 - **Tempo dei primi risultati**: dire sempre in quanto tempo si ottengono almeno i primi risultati (titolo, copertina, inserzioni).
 - **Fedeltà al virale**: non si inventa niente. Argomento, angolo e parole chiave sono quelli del contenuto virale che ha funzionato; lo si trasforma solo in ebook e inserzioni.
