@@ -24,5 +24,5 @@ jobs:
       - if: ${{ always() }}
         run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
-          git add coach/ebook_scelti.json 2>/dev/null; git commit -qm "Ebook scelti per i video KAO" || exit 0
+          git add coach/ebook_scelti.json 2>/dev/null || true; git commit -qm "Ebook scelti per i video KAO" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

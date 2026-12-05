@@ -37,7 +37,8 @@ problemi = 0
 for v in lunghi:
     sn, vid = v['snippet'], v['id']
     desc = sn.get('description', '')
-    riga = next((r for r in desc.split('\n') if r.startswith('📚') and 'http' in r), '')
+    riga = next((r for r in desc.split('\n') if r.startswith('📚') and 'http' in r), '') or \
+        next((r for r in desc.split('\n') if 'gumroad.com' in r or 'kaopsicologia.it' in r), '')   # righe ebook dei giorni prima del 📚
     link = re.search(r'https?://\S+', riga).group(0) if riga else ''
     coms = yt('commentThreads', part='snippet', videoId=vid, maxResults=100, order='time').get('items', [])
     mio = [c for c in coms if c['snippet']['topLevelComment']['snippet'].get('authorChannelId', {}).get('value') == me
