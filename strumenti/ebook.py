@@ -168,7 +168,9 @@ if E('TITOLO_FISSO', '').upper() != 'SI':
     _v = claude('Titolo di un ebook da 9,99 € che verra\' pubblicizzato sui social: «' + P['titolo'] + '». Sottotitolo: «' + P.get('sottotitolo', '') + '». '
                 'Promessa: ' + str(P.get('promessa', ''))[:400] + '\nREGOLA: chi legge SOLO il titolo, in mezzo a mille altri messaggi, deve capire subito la situazione concreta '
                 '(il problema che vive o il risultato che vuole) e di cosa parla (soldi, lavoro, corpo, relazioni...). Vietate metafore e concetti astratti '
-                '(es. «Il tuo numero di liberta\'» NO -> «Quanto ti serve per smettere di lavorare» SI). Massimo 6 parole, in italiano naturale. '
+                '(es. «Il tuo numero di liberta\'» NO -> «Quanti soldi ti servono per essere libero» SI). Massimo 6 parole, in italiano naturale. '
+                'VIETATO cambiare argomento: il titolo viene da un contenuto virale che ha funzionato, si resta ESATTAMENTE sul suo tema e sulle sue parole chiave, '
+                'si rende solo piu\' chiaro. Nel dubbio rispondi OK. '
                 'Se il titolo rispetta la regola rispondi solo OK, altrimenti rispondi SOLO con il titolo nuovo.', 2000).strip().strip('«»"').rstrip('.')
     if _v and _v.upper() != 'OK' and len(_v.split()) <= 9:
         log('titolo poco chiaro, cambiato:', P['titolo'], '->', _v); P['titolo'] = _v
