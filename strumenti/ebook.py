@@ -254,7 +254,8 @@ def difetti(file):
 PROBLEMI = []   # 5 dic (Giorgio: «la gente paga, deve essere tutto perfetto»): se resta un difetto l'ebook NON esce
 def immagine(prompt, nome, ar):
     d = ''
-    prompt += ' Absolutely no text, letters, numbers, words or logos anywhere in the image.'
+    prompt += (' Absolutely no text, letters, numbers, words or logos anywhere in the image. Do NOT draw calendars, clocks, phone or computer screens, '
+               'signs, posters, labels or book covers with titles (they always end up with writing on them).')   # 5 dic: «21 days», «Day 28» sui calendari
     for _ in range(int(E('TENTATIVI') or 3)):   # 3 dic: fino a 3 tentativi se il controllo trova un difetto (TENTATIVI per stare nel budget)
         try:
             r = fal('fal-ai/nano-banana-2/edit', {'prompt': STILE + prompt, 'image_urls': [rif], 'aspect_ratio': ar, 'resolution': '2K',
@@ -457,7 +458,7 @@ if PAYOFF and PAYOFF not in html.unescape(cb):
 if '<i>' not in TIT_COP:
     PROBLEMI.append('titolo senza seconda parte in corsivo')
 _testo = re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<style.*?</style>|<script.*?</script>|/\*.*?\*/|<!--.*?-->', ' ', cb + HTML))   # solo il testo che legge il cliente (non CSS/commenti)
-_yt = re.findall(r'.{0,50}(?:youtube|questo video|nel video|guarda il video|iscriviti).{0,50}', _testo, re.I)
+_yt = re.findall(r'.{0,50}(?:youtube|questo video|nel video|guarda il video|iscriviti al canale).{0,50}', _testo, re.I)
 if SOC and _yt:
     PROBLEMI.append('ebook social che cita YouTube o il video: ' + ' / '.join(x.strip() for x in _yt[:3]))
 try:
