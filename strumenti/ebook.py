@@ -51,7 +51,7 @@ if E('VIDEO_ID') and E('YT_CLIENT_ID'):
         log('descrizione del video non letta:', str(e)[:80])
 
 
-def claude(prompt, max_tokens=9000):
+def claude(prompt, max_tokens=9000, _vuoto=False):
     if SOC:   # 4 dic (Giorgio): social e YouTube sono due linee separate, l'ebook social non cita mai video o YouTube
         prompt = prompt.replace('sul tema del video YouTube', 'sul tema di un contenuto social molto seguito') + (
             "\nIMPORTANTE: questo ebook nasce da un contenuto social. Nei testi non citare MAI video, YouTube, canali, 'nel video' o 'chi ha visto il video': "
@@ -63,7 +63,11 @@ def claude(prompt, max_tokens=9000):
     u = j.get('usage') or {}
     d = u.get('input_tokens', 0) * 3e-6 + u.get('output_tokens', 0) * 15e-6
     spesa.append(['testo Claude', MODELLO, round(d, 4)]); log(f'Claude {d:.3f} $')
-    return ''.join(b.get('text', '') for b in j['content'] if b.get('type') == 'text')
+    t = ''.join(b.get('text', '') for b in j['content'] if b.get('type') == 'text')
+    if not t.strip() and not _vuoto:   # 5 dic: con pochi token il modello a volte non scrive nulla: si riprova con piu' spazio
+        log('risposta vuota, riprovo', j.get('stop_reason'))
+        return claude(prompt, max(4000, max_tokens * 4), True)
+    return t
 
 
 def fal(ep, dati, attesa=600):
@@ -426,7 +430,7 @@ if BR:
         cb = cb.replace(a, b)
 if SOC:   # 5 dic (Giorgio): sui social niente «dal video»: in basso la promessa concreta, mai la ripetizione del titolo
     _ott = claude('Riassumi in UNA frase di massimo 14 parole il risultato concreto che ottiene chi legge questo ebook (niente punto finale, tono positivo, seconda persona): '
-                  + (P.get('promessa') or P['sottotitolo']), 300).strip().strip('«»"').rstrip('.')
+                  + (P.get('promessa') or P['sottotitolo']), 2000).strip().strip('«»"').rstrip('.') or P['sottotitolo'].rstrip('.')
     cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'COSA OTTIENI').replace(f'«{html.escape(TIT)}»', html.escape(_ott))
 if PAYOFF:   # 5 dic (Giorgio): nome intero + payoff SEMPRE, anche in copertina
     cb = cb.replace(f'<div class="m">{html.escape(CAN.upper())}</div>',
