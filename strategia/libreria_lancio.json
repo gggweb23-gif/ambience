@@ -1,6 +1,50 @@
-{"_nota": "5 dic 2026 (Giorgio): lancio LIBRERIA social. Per ogni progetto 3 ebook dai contenuti piu' visti, con argomenti diversi tra loro (mai due ebook sullo stesso tema, es. due modi di dimagrire). Post e Reel dei prossimi giorni collegati solo a questi 3. Si sponsorizza (2-3 inserzioni) l'ebook nato dal contenuto con piu' visualizzazioni; nel carrello Gumroad si propone il bundle da 3 (24,99 EUR). Bundle solo da 3 e da 5 (39,99 EUR, quando ci saranno 5 ebook).",
- "kao":     {"ebook": ["social_parole_feriscono", "social_usa_sparisce", "social_genitori_figli"], "da_sponsorizzare": "social_parole_feriscono"},
- "valeria": {"ebook": ["valeria_cammina_dimagrisci", "valeria_flessibile_21_giorni", "valeria_pilates_casa"], "da_sponsorizzare": "valeria_cammina_dimagrisci", "di_riserva": ["valeria_dimagrire_casa_15"]},
- "lorenzo": {"ebook": ["lorenzo_numero_liberta", "lorenzo_stessi_soldi_due_vite", "lorenzo_primi_1000_euro"], "da_sponsorizzare": "lorenzo_numero_liberta"},
- "augusto": {"ebook": ["augusto_dieci_abitudini", "augusto_disciplina_motivazione", "augusto_non_mollare"], "da_sponsorizzare": "augusto_dieci_abitudini"},
- "massimo": {"ebook": ["massimo_colloquio_perfetto", "massimo_cv_ti_fa_chiamare", "massimo_lavoro_da_casa"], "da_sponsorizzare": "massimo_colloquio_perfetto"}}
+{
+ "_nota": "5 dic 2026 (Giorgio): lancio LIBRERIA social. Per ogni progetto 3 ebook dai contenuti piu' visti, con argomenti diversi tra loro (mai due ebook sullo stesso tema, es. due modi di dimagrire). Post e Reel dei prossimi giorni collegati solo a questi 3. Si sponsorizza (2-3 inserzioni) l'ebook nato dal contenuto con piu' visualizzazioni; nel carrello Gumroad si propone il bundle da 3 (24,99 EUR). Bundle solo da 3 e da 5 (39,99 EUR, quando ci saranno 5 ebook).",
+ "kao": {
+  "ebook": [
+   "social_parole_feriscono",
+   "social_usa_sparisce",
+   "social_figli_segreti"
+  ],
+  "da_sponsorizzare": "social_parole_feriscono",
+  "di_riserva": [
+   "social_genitori_figli"
+  ],
+  "nota": "5 dic: il 3o virale (14,8 mln) parla dei FIGLI che ti mettono alla prova con i piccoli segreti; social_genitori_figli (figli adulti) non era fedele al virale, resta di riserva"
+ },
+ "valeria": {
+  "ebook": [
+   "valeria_cammina_dimagrisci",
+   "valeria_flessibile_21_giorni",
+   "valeria_pilates_casa"
+  ],
+  "da_sponsorizzare": "valeria_cammina_dimagrisci",
+  "di_riserva": [
+   "valeria_dimagrire_casa_15"
+  ]
+ },
+ "lorenzo": {
+  "ebook": [
+   "lorenzo_numero_liberta",
+   "lorenzo_stessi_soldi_due_vite",
+   "lorenzo_primi_1000_euro"
+  ],
+  "da_sponsorizzare": "lorenzo_numero_liberta"
+ },
+ "augusto": {
+  "ebook": [
+   "augusto_dieci_abitudini",
+   "augusto_disciplina_motivazione",
+   "augusto_non_mollare"
+  ],
+  "da_sponsorizzare": "augusto_dieci_abitudini"
+ },
+ "massimo": {
+  "ebook": [
+   "massimo_colloquio_perfetto",
+   "massimo_cv_ti_fa_chiamare",
+   "massimo_lavoro_da_casa"
+  ],
+  "da_sponsorizzare": "massimo_colloquio_perfetto"
+ }
+}
