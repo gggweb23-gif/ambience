@@ -467,6 +467,12 @@ try:
     cont.append({'type': 'text', 'text': f'Sei il controllo qualita\' di un ebook a pagamento ({CAN}, payoff «{PAYOFF}»). La prima immagine e\' la copertina, le altre pagine interne. '
                  'Controlla: testi in italiano corretto e senza errori; nessuna parola in inglese; nessun testo tagliato o sovrapposto; titolo chiaro; '
                  'nessuna ripetizione inutile; illustrazioni senza scritte, loghi o difetti (mani, volti, corpi); impaginazione pulita e professionale. '
+                 'SONO SCELTE DI DESIGN VOLUTE, NON difetti (non segnalarle): la parola «ebook» (anche ripetuta), il bollino rotondo che copre un angolo dell\'illustrazione, '
+                 'il nome del brand con il suo payoff in alto (vale per tutti gli ebook del brand, anche se il tema e\' diverso), i 3 riquadri numerici, '
+                 'i «primi risultati» in un tempo piu\' breve della durata del percorso (es. 2 settimane dentro un piano di 21 o 30 giorni), '
+                 'parole entrate nell\'italiano (smart working, freelance, online, app, ETF), lo stile semplice a cartone del personaggio (es. KAO calvo con viso semplice), '
+                 'scelte di font. Segnala SOLO errori veri che un cliente pagante noterebbe: scritte o lettere dentro le illustrazioni, sezioni vuote, testo tagliato o '
+                 'sovrapposto a altro testo, errori di italiano, frasi in inglese, numeri che si contraddicono davvero, corpi/mani/volti deformi. '
                  'Rispondi SOLO con OK oppure con DIFETTI: elenco breve dei problemi trovati.'})
     _r = ''
     for _t in range(3):   # 5 dic: risposta vuota = si riprova (mai approvare senza aver letto un esito)
