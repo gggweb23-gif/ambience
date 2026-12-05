@@ -342,6 +342,11 @@ r2 = f'{OUT}/kao_pinguino_{G}.mp4'; reel_pinguino(x['pinguino'], r2); carica(r2)
 coda.append(dict(base, tipo='reel', file=os.path.basename(r2), gancio=x['pinguino']['titolo'].upper(), titolo=x['pinguino']['titolo'], dopo=f'{GIORNO} 20:00'))
 usati.append(x['fonte'])
 log('PRONTO', GIORNO, '| tema', x['tema'], '| ebook', eb['titolo'])
+if (E('SOSTITUISCI') or '').upper() == 'SI':   # 5 dic: rifacendo oggi, cio' che e' gia' passato non si ripubblica
+    _ora = dt.datetime.now(ZoneInfo('Europe/Rome')).strftime('%Y-%m-%d %H:%M')
+    for c in coda:
+        if c.get('dopo', '') <= _ora and not c.get('ig') and c.get('tipo') in ('reel', 'carosello') and c.get('tema') == x['tema']:
+            c['tipo'] = 'saltato'; c['nota'] = 'rifatto in giornata: orario gia passato'
 json.dump(coda, open(CODA_F, 'w'), ensure_ascii=False, indent=1)
 json.dump(usati, open(USATI_F, 'w'), ensure_ascii=False, indent=1)
 print('SPESA $', round(sum(s[-1] for s in spesa), 2), spesa)
