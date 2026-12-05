@@ -24,7 +24,7 @@ spesa = []
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def claude(prompt, max_tokens=6000, modello='claude-sonnet-5-5'):
+def claude(prompt, max_tokens=12000, modello='claude-sonnet-5-5'):
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
         'model': E('MODELLO') or modello, 'max_tokens': max_tokens, 'messages': [{'role': 'user', 'content': prompt}]}).encode(),
         headers={'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -107,11 +107,16 @@ for prova in range(3):   # se il JSON arriva rotto si richiede (mai pubblicare a
     t = claude(prompt)
     grezzo = t[t.find('{'):t.rfind('}') + 1]
     try:
-        x = json.loads(grezzo); break
+        x = json.loads(grezzo)
+        if all(k in x for k in ('carosello1', 'carosello2', 'reel_parlato', 'pinguino', 'scene')): break
+        log('JSON incompleto, riprovo'); continue
     except json.JSONDecodeError as e:
         try:   # di solito sono virgolette dentro i testi («Scrivi "EBOOK"»): si ripara senza rifare la richiesta
             from json_repair import repair_json
-            x = json.loads(repair_json(grezzo)); log('JSON riparato'); break
+            x = json.loads(repair_json(grezzo))
+            if all(k in x for k in ('carosello1', 'carosello2', 'reel_parlato', 'pinguino', 'scene')):
+                log('JSON riparato'); break
+            log('JSON riparato ma incompleto, riprovo')
         except Exception:
             log('JSON non valido, riprovo', str(e)[:80])
 else:
