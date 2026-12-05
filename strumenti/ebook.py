@@ -425,10 +425,12 @@ if BR:
     for a, b in {'#C0177F': _c['primario'], '#c9a24a': _c['accento'], '#9b7a35': _c['accento2'], '#e3d3a8': _c['tenue'], '#fdfbf7': _c['fondo'], '#1f1a17': _c['ink'], '#ead7ee': _c['box'], '#4a423c': _c['ink']}.items():
         cb = cb.replace(a, b)
 if SOC:   # 5 dic (Giorgio): sui social niente «dal video»: in basso la promessa concreta, mai la ripetizione del titolo
-    cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'COSA OTTIENI').replace(f'«{html.escape(TIT)}»', html.escape([x for x in re.split(r'(?<=[.!?])\s+', (P.get('promessa') or P['sottotitolo']).strip()) if x][-1]))
+    _ott = claude('Riassumi in UNA frase di massimo 14 parole il risultato concreto che ottiene chi legge questo ebook (niente punto finale, tono positivo, seconda persona): '
+                  + (P.get('promessa') or P['sottotitolo']), 300).strip().strip('«»"').rstrip('.')
+    cb = cb.replace("L'APPROFONDIMENTO DEL VIDEO SU YOUTUBE", 'COSA OTTIENI').replace(f'«{html.escape(TIT)}»', html.escape(_ott))
 if PAYOFF:   # 5 dic (Giorgio): nome intero + payoff SEMPRE, anche in copertina
     cb = cb.replace(f'<div class="m">{html.escape(CAN.upper())}</div>',
-                    f'<div class="m">{html.escape(CAN.upper())}</div><div style="font-family:MS,Montserrat,sans-serif;font-size:7.5pt;text-align:center;opacity:.8;margin:-1mm 0 2mm">{html.escape(PAYOFF)}</div>', 1)
+                    f'<div class="m">{html.escape(CAN.upper())}<span style="display:block;letter-spacing:.02em;font-size:6.6pt;margin-top:1.2mm;text-transform:none;opacity:.85">{html.escape(PAYOFF)}</span></div>', 1)
 open(f'{OUT}/copertina.html', 'w').write(cb)
 subprocess.run(['node', '-e', f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{OUT}/copertina.html',{{waitUntil:'networkidle'}});await p.waitForSelector('body[data-ok]',{{timeout:8000}}).catch(()=>{{}});await p.pdf({{path:'{OUT}/copertina.pdf',format:'A5',printBackground:true,preferCSSPageSize:true,pageRanges:'1'}});await b.close();}})()"""], check=True)
