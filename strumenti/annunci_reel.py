@@ -69,7 +69,7 @@ h2{{font-family:PF;font-weight:700;font-size:70px;line-height:1.1;text-align:cen
     inp, fl = [], []
     durate = [tempi[k + 1] - tempi[k] for k in range(n)]
     for k in range(n):   # mai fermo immagine: leggero zoom continuo su ogni fotogramma
-        inp += ['-loop', '1', '-t', f'{durate[k]:.2f}', '-i', f'{OUT}/{p}_{k}.png']
+        inp += ['-framerate', '30', '-loop', '1', '-t', f'{durate[k]:.2f}', '-i', f'{OUT}/{p}_{k}.png']   # 30 fps in ingresso = durata giusta con zoompan
         fl.append(f"[{k}:v]scale=1188:2112,zoompan=z='1+0.0006*on':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,setsar=1[v{k}]")
     fine = sum(durate)
     mus = sorted(glob.glob(f"{R}/libreria_musica/{s['musica']}_*.mp3"))
@@ -79,5 +79,8 @@ h2{{font-family:PF;font-weight:700;font-size:70px;line-height:1.1;text-align:cen
     usc = f'{OUT}/annuncio_reel_{s["nome"]}.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fl), '-map', '[v]', '-map', '[a]', '-t', f'{fine:.2f}',
                     '-c:v', 'libx264', '-crf', '19', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', usc], check=True)
+    dv = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', usc], capture_output=True, text=True).stdout or 0)
+    if abs(dv - fine) > 0.5:   # 5 dic: video piu' corto dell'audio = scritte fuori tempo e copertina tagliata: non esce
+        raise SystemExit(f'{p}: video {dv:.1f} s contro audio {fine:.1f} s')
     subprocess.run(['gh', 'release', 'upload', 'social', usc, '--clobber', '-R', E('GITHUB_REPOSITORY')], check=True)
     print(p, 'REEL PRONTO', round(fine, 1), 's', flush=True)

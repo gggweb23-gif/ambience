@@ -258,7 +258,7 @@ def reel_parlato(rp, scene, cop, uscita):
             inp += ['-i', cl]; fl.append(f"[{i}:v]setpts=PTS*{lento:.3f},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,"
                                          f"tpad=stop_mode=clone:stop_duration=1,trim=0:{pezzo:.2f},setpts=PTS-STARTPTS[v{i}]")
         else:   # riserva: l'immagine con un lento zoom (mai ferma)
-            inp += ['-loop', '1', '-t', f'{pezzo:.2f}', '-i', sc]
+            inp += ['-framerate', '30', '-loop', '1', '-t', f'{pezzo:.2f}', '-i', sc]
             fl.append(f"[{i}:v]scale=1188:2112:force_original_aspect_ratio=increase,crop=1188:2112,zoompan=z='1+0.0008*on':d=1:s=1080x1920:fps=30,setsar=1[v{i}]")
     inp += ['-loop', '1', '-t', '2.5', '-i', cop, '-i', mp3, '-i', random.choice(MUS)]
     fl.append(f"[{n_cl}:v]scale=-2:1250,pad=1080:1920:(ow-iw)/2:140:color=0xF7F4EF,fps=30,setsar=1[v{n_cl}]")
