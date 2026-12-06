@@ -58,8 +58,8 @@ for c in C:
         v = apify(url('IT', c['query'])); spesa += len(v) * PREZZO
         mie = [pulisci(a, 'IT', c['query']) for a in v]
         mie = [x for x in mie if c['pagina'].lower() in (x['pagina'] or '').lower()]
-        g = [x['giorni_attiva'] for x in mie if x['giorni_attiva'] is not None]
-        r.update({'inserzioni_attive': len(mie), 'giorni_piu_vecchia': max(g) if g else None, 'formati': sorted({x['formato'] for x in mie}),
+        gg = [x['giorni_attiva'] for x in mie if x['giorni_attiva'] is not None]
+        r.update({'inserzioni_attive': len(mie), 'giorni_piu_vecchia': max(gg) if gg else None, 'formati': sorted({x['formato'] for x in mie}),
                   'link_pubblicizzati': sorted({x['link'].split('?')[0] for x in mie if x['link']}),
                   'esempi_id': [x['id'] for x in sorted(mie, key=lambda x: -(x['giorni_attiva'] or 0))[:3]]})
     pf, pr = prodotti(c['sito'])
