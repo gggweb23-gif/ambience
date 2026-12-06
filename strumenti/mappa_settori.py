@@ -127,12 +127,8 @@ for st in SETTORI:
             pf, pr = prodotti(r['link'][0]); r['negozio'] = pf; r['prodotti'] = pr[:30]
             r['pagine'] = [prezzi_pagina(l) for l in r['link'][:4] if l.startswith('http')]
     mappa[st] = ordine
-OUTF = 'strategia/mappa_settori.json'   # si somma ai settori gia' fatti (ogni lancio aggiunge/aggiorna i suoi)
-try:
-    vecchio = json.load(open(OUTF))
-except Exception:
-    vecchio = {'settori': {}}
-vecchio['settori'].update(mappa)
-json.dump({'data': time.strftime('%Y-%m-%d'), 'spesa_usd': round(spesa + (vecchio.get('spesa_usd') or 0), 2), 'chiavi_apify': chiavi_viste,
-           'settori': vecchio['settori']}, open(OUTF, 'w'), ensure_ascii=False, indent=1)
+os.makedirs('strategia/mappa', exist_ok=True)   # un file per settore: lanci diversi non si pestano
+for st, righe in mappa.items():
+    json.dump({'data': time.strftime('%Y-%m-%d'), 'settore': st, 'chiavi_apify': chiavi_viste, 'venditori': righe},
+              open(f'strategia/mappa/{st}.json', 'w'), ensure_ascii=False, indent=1)
 log('FATTO spesa $', round(spesa, 2))
