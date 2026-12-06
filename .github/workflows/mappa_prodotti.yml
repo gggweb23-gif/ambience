@@ -1,0 +1,21 @@
+name: Mappa - prodotti e pagine di vendita di ogni venditore (gratis Apify)
+on:
+  workflow_dispatch:
+    inputs:
+      solo: {description: 'solo questi venditori, separati da |', default: '', type: string}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/mappa_tema.py
+        env: {APIFY_TOKEN: '${{ secrets.APIFY_TOKEN }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}'}
+      - run: python3 strumenti/mappa_prodotti.py
+        env: {APIFY_TOKEN: '${{ secrets.APIFY_TOKEN }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', SOLO: '${{ inputs.solo }}'}
+      - if: always()
+        run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/mappa || true; git commit -qm "Mappa prodotti" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
