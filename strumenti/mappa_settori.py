@@ -13,7 +13,9 @@ BUDGET = float(os.environ.get('BUDGET_USD') or 3)
 SETTORI = (os.environ.get('SETTORI') or 'psicologia,fitness,lavoro').split(',')
 TOP = int(os.environ.get('PAGINE_PER_SETTORE') or 5)
 SOLO = set(filter(None, (os.environ.get('PAGINE_ID') or '').split(',')))   # se dato: si misurano queste pagine (oltre a quelle gia' in cache)
-NS, NP = 30, 30          # inserzioni lette per ricerca / per pagina venditore
+NS = int(os.environ.get('PER_RICERCA') or 30)   # inserzioni lette per ricerca (30 = leggera, 100 = profonda)
+NP = 30                  # inserzioni lette per pagina venditore
+QUOTA_SCAN = float(os.environ.get('QUOTA_SCAN') or 0.55)   # parte del budget per le ricerche, il resto per misurare i venditori
 CPM = (4.0, 9.0)         # euro ogni 1000 impression in Italia (forchetta prudente)
 FREQ = 1.4               # impression per persona raggiunta
 RICERCHE = {
@@ -28,6 +30,12 @@ RICERCHE = {
     'ecommerce_coaching': ['coaching ecommerce', 'consulenza ecommerce', 'mentor ecommerce', 'consulenza shopify',
                            'aumentare vendite online consulenza', 'call gratuita ecommerce'],
     'soldi': ['ebook finanza personale', 'corso online investire', 'risparmiare guida pdf', 'corso trading'],
+    # 6 dic (Giorgio): ricerca PROFONDA psicologia, 20 parole, per capire se la leggera basta
+    'psicologia_profonda': ['ebook autostima', 'corso online autostima', 'videocorso relazioni', 'dipendenza affettiva corso',
+                            'farlo tornare', 'corso online ansia', 'relazione tossica', 'narcisista', 'riconquistare ex',
+                            'attacchi di panico corso', 'guida gratuita psicologia', 'ebook psicologia', 'corso gelosia',
+                            'superare una separazione', 'amore non corrisposto', 'manipolazione emotiva', 'videocorso ansia',
+                            'crescita personale ebook', 'intelligenza emotiva corso', 'corso online psicologia'],
     'mindset': ['ebook mindset', 'corso crescita personale', 'videocorso motivazione', 'abitudini ebook', 'ebook filosofia', 'stoicismo'],
 }
 DIGITALE = re.compile(r'e-?book|pdf|corso|videocors|guida|workshop|webinar|masterclass|metodo|percorso|programma|academy|lezion|libro|kindle|protocollo|schede|coach|consulen|mentor|call gratuita|chiamata gratuita|sessione strategica', re.I)
@@ -121,7 +129,7 @@ spesa, mappa, chiavi_viste = 0.0, {}, None
 for st in SETTORI:
     vend = {}
     for q in RICERCHE[st]:
-        if spesa + NS * PREZZO > BUDGET * 0.55:
+        if spesa + NS * PREZZO > BUDGET * QUOTA_SCAN:
             break
         g0 = apify2.gratis; v = apify2(url('IT', q), NS, False); spesa += 0 if apify2.gratis > g0 else len(v) * PREZZO
         for a in v:
