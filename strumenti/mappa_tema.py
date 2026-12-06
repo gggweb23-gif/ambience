@@ -16,6 +16,32 @@ TEMA = {
     'ecommerce': r'e-?commerce|shop|store|negozio online|vendere online|dropshipping|amazon|shopify|prodott',
 }
 TEMA['ecommerce_coaching'] = TEMA['ecommerce']
+NOMI_TEMA = {'psicologia': 'psicologia, relazioni, amore, autostima, ansia, emozioni', 'fitness': 'dimagrimento, allenamento, dieta, forma fisica',
+             'lavoro': 'trovare lavoro, colloqui, CV, carriera, concorsi, imparare un mestiere', 'soldi': 'soldi, risparmio, investimenti, trading, finanza personale',
+             'mindset': 'mindset, filosofia, crescita personale, abitudini', 'ecommerce': 'e-commerce, vendere online, negozi online',
+             'ecommerce_coaching': 'e-commerce, vendere online, negozi online'}
+
+
+def giudice(st, testi):
+    """6 dic: Claude Haiku dice quali inserzioni VENDONO un ebook/corso/percorso sul tema (le parole chiave sbagliavano: annunci di lavoro contati come psicologia)"""
+    k = os.environ.get('ANTHROPIC_API_KEY')
+    if not k or not testi:
+        return None
+    elenco = '\n'.join(f'{i}. {t[:350]}' for i, t in enumerate(testi))
+    prompt = (f'Ecco {len(testi)} inserzioni Facebook di uno stesso inserzionista italiano. Per ognuna decidi se PROMUOVE un prodotto da comprare '
+              f'(ebook, libro, guida, corso, videocorso, percorso, coaching, anche gratis come primo passo) sul tema: {NOMI_TEMA[st]}. '
+              'Annunci di lavoro/ricerca di personale, prodotti fisici o temi diversi = NO. '
+              'Rispondi SOLO con JSON: {"si":[numeri],"altro":"in 6 parole cosa promuovono le inserzioni NO"}\n\n' + elenco)
+    req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
+        'model': 'claude-haiku-4-5-20251001', 'max_tokens': 400, 'messages': [{'role': 'user', 'content': prompt}]}).encode(),
+        headers={'x-api-key': k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+    try:
+        t = json.loads(urllib.request.urlopen(req, timeout=120).read())['content'][0]['text']
+        return json.loads(t[t.index('{'):t.rindex('}') + 1])
+    except Exception as e:
+        log('giudice non riuscito', str(e)[:80]); return None
+
+
 URLP = lambda pid: ('https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id='
                     + pid + '&search_type=page&media_type=all')
 
@@ -61,9 +87,12 @@ for st, V in TUTTI.items():
         ds = C.get((URLP(r['page_id']), True))
         v = items(ds) if ds else []
         tot, sul, sp = len(v), 0, [0.0, 0.0]
-        for a in v:
-            x = pulisci(a, 'IT', '')
-            ok = re.search(TEMA[st], (x['testo'] + ' ' + x['titolo'] + ' ' + x['link']), re.I)
+        xs = [pulisci(a, 'IT', '') for a in v]
+        gj = giudice(st, [(x['titolo'] + ' / ' + x['testo']).replace(chr(10), ' ') for x in xs])
+        si = set(gj.get('si') or []) if gj else None
+        for i, a in enumerate(v):
+            x = xs[i]
+            ok = (i in si) if si is not None else re.search(TEMA[st], (x['testo'] + ' ' + x['titolo'] + ' ' + x['link']), re.I)
             if r['pagina'] in (os.environ.get('MOSTRA') or ''):
                 log('   ', st, 'SI' if ok else 'no', (x['pagina'] or '')[:25], '|', (x['titolo'] + ' / ' + x['testo'])[:150].replace(chr(10), ' '))
             if ok:
@@ -72,7 +101,8 @@ for st, V in TUTTI.items():
                 if rc and x['giorni_attiva'] is not None:
                     imp = max(rc) * FREQ / (max(x['giorni_attiva'], 1) / 30)
                     sp[0] += imp * CPM[0] / 1000; sp[1] += imp * CPM[1] / 1000
-        out['tema'].setdefault(st, {})[r['pagina']] = {'lette': tot, 'sul_tema': sul, 'spesa_tema': [round(sp[0]), round(sp[1])]}
-        log(st, r['pagina'], '| lette', tot, '| sul tema', sul, '| spesa tema', [round(sp[0]), round(sp[1])])
+        out['tema'].setdefault(st, {})[r['pagina']] = {'lette': tot, 'sul_tema': sul, 'spesa_tema': [round(sp[0]), round(sp[1])],
+                                                       'altro': (gj or {}).get('altro', '')}
+        log(st, r['pagina'], '| lette', tot, '| sul tema', sul, '| spesa tema', [round(sp[0]), round(sp[1])], '| altro:', (gj or {}).get('altro', ''))
 json.dump(out, open('strategia/mappa/tema.json', 'w'), ensure_ascii=False, indent=1)
 log('FATTO')
