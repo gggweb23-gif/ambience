@@ -24,10 +24,12 @@ RICERCHE = {
     'lavoro': ['corso colloquio di lavoro', 'curriculum vitae guida', 'corso online trovare lavoro', 'corso concorso pubblico',
                'corso linkedin', 'lavoro da casa corso'],
     'ecommerce': ['corso ecommerce', 'ebook ecommerce', 'vendere online corso', 'corso shopify', 'corso dropshipping', 'corso amazon fba'],
+    'ecommerce_coaching': ['coaching ecommerce', 'consulenza ecommerce', 'mentor ecommerce', 'consulenza shopify',
+                           'aumentare vendite online consulenza', 'call gratuita ecommerce'],
     'soldi': ['ebook finanza personale', 'corso online investire', 'risparmiare guida pdf', 'corso trading'],
     'mindset': ['ebook mindset', 'corso crescita personale', 'videocorso motivazione', 'abitudini ebook', 'ebook filosofia', 'stoicismo'],
 }
-DIGITALE = re.compile(r'e-?book|pdf|corso|videocors|guida|workshop|webinar|masterclass|metodo|percorso|programma|academy|lezion|libro|kindle|protocollo|schede', re.I)
+DIGITALE = re.compile(r'e-?book|pdf|corso|videocors|guida|workshop|webinar|masterclass|metodo|percorso|programma|academy|lezion|libro|kindle|protocollo|schede|coach|consulen|mentor|call gratuita|chiamata gratuita|sessione strategica', re.I)
 IT = re.compile(r'\b(il|di|che|per|non|una|della|sono|come|questo|anche|più|tuo|tua)\b', re.I)
 NO = re.compile(r'play\.google|apps\.apple|itunes\.apple', re.I)
 FIRME = [('Gumroad', 'gumroad'), ('Kajabi', 'kajabi'), ('Shopify', 'cdn.shopify|myshopify'), ('WooCommerce', 'woocommerce'),
