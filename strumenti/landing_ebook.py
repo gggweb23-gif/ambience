@@ -55,7 +55,7 @@ def corpo(img):
     <p class="lead">{T["lead"]}</p>
     <ul class="chips">{li(T["chips"])}</ul>
     <div class="price-row"><span class="price" data-gumroad-field="price">{{{{PREZZO}}}}</span><span class="price-note">Ebook PDF · download immediato</span></div>
-    <a class="btn" href="#" data-gumroad-action="buy">{e(T["cta"])} <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn" href="#" data-gumroad-action="buy">Compra adesso <span class="arr" aria-hidden="true">→</span></a>
     <div class="trust"><span aria-hidden="true">🔒</span> Pagamento sicuro con Gumroad · carta, PayPal, Apple Pay</div>
   </div>
   <div class="cover"><img src="{img['cop']}" alt="Copertina: {e(T['titolo1'] + ' ' + T['titolo2'])}" width="640" height="906"></div>
@@ -109,7 +109,7 @@ def corpo(img):
   <div class="eyebrow">Inizia oggi</div>
   <h2 class="serif" style="margin-top:.4em">{e(T["chiusura"])}</h2>
   <div class="price-row" style="justify-content:center"><span class="price" data-gumroad-field="price">{{{{PREZZO}}}}</span></div>
-  <a class="btn" href="#" data-gumroad-action="buy">{e(T["cta"])} <span class="arr" aria-hidden="true">→</span></a>
+  <a class="btn" href="#" data-gumroad-action="buy">Compra adesso <span class="arr" aria-hidden="true">→</span></a>
   <div class="trust" style="justify-content:center"><span aria-hidden="true">🔒</span> Pagamento sicuro con Gumroad · download immediato</div>
 </div></section>'''
 
