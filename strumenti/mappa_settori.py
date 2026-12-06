@@ -39,7 +39,42 @@ FIRME = [('Gumroad', 'gumroad'), ('Kajabi', 'kajabi'), ('Shopify', 'cdn.shopify|
 ORA_ = time.time()
 
 
+CACHE = None
+
+
+def cache():
+    """6 dic: ricerche gia' pagate negli ultimi 3 giorni (stesso indirizzo, stessi dettagli) -> si rileggono gratis da Apify"""
+    global CACHE
+    if CACHE is not None:
+        return CACHE
+    CACHE = {}
+    try:
+        r = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/acts/{ATTORE}/runs?token={TOK}&desc=1&limit=300', timeout=60).read())
+        for x in r['data']['items']:
+            if x.get('status') != 'SUCCEEDED' or ts(x.get('startedAt')) < ORA_ - 3 * 86400:
+                continue
+            try:
+                inp = json.loads(urllib.request.urlopen(f"https://api.apify.com/v2/key-value-stores/{x['defaultKeyValueStoreId']}/records/INPUT?token={TOK}", timeout=30).read())
+                k = (inp['startUrls'][0]['url'], bool(inp.get('isDetailsPerAd')))
+                CACHE.setdefault(k, x['defaultDatasetId'])
+            except Exception:
+                pass
+    except Exception as e:
+        log('cache non letta', str(e)[:80])
+    log('ricerche in cache', len(CACHE))
+    return CACHE
+
+
 def apify2(u, n, dettagli):
+    ds = cache().get((u, bool(dettagli)))
+    if ds:
+        try:
+            v = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/datasets/{ds}/items?token={TOK}&clean=true', timeout=120).read())
+            if v:
+                apify2.gratis += 1
+                return v
+        except Exception:
+            pass
     req = urllib.request.Request(f'https://api.apify.com/v2/acts/{ATTORE}/run-sync-get-dataset-items?token={TOK}&timeout=600'
                                  f'&maxItems={n}&maxTotalChargeUsd={round(n * PREZZO * 2, 2)}', method='POST',
                                  data=json.dumps({'startUrls': [{'url': u}], 'resultsLimit': n, 'activeStatus': 'active',
@@ -50,6 +85,9 @@ def apify2(u, n, dettagli):
         return r if isinstance(r, list) else []
     except Exception as e:
         log('non riuscita', str(e)[:120]); return []
+
+
+apify2.gratis = 0
 
 
 def cerca(d, pat, path=''):
@@ -84,7 +122,7 @@ for st in SETTORI:
     for q in RICERCHE[st]:
         if spesa + NS * PREZZO > BUDGET * 0.55:
             break
-        v = apify2(url('IT', q), NS, False); spesa += len(v) * PREZZO
+        g0 = apify2.gratis; v = apify2(url('IT', q), NS, False); spesa += 0 if apify2.gratis > g0 else len(v) * PREZZO
         for a in v:
             x = pulisci(a, 'IT', q); pid = str(g(a, 'pageId', 'page_id', 'snapshot.pageId') or '')
             t = ' '.join([x['testo'], x['titolo'], x['link']])
@@ -107,7 +145,7 @@ for st in SETTORI:
         if i < TOP and not r['page_id'].startswith('nome:') and spesa + NP * PREZZO * 1.5 <= BUDGET:
             u = ('https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id='
                  + r['page_id'] + '&search_type=page&media_type=all')
-            v = apify2(u, NP, True); spesa += len(v) * PREZZO * 1.5
+            g0 = apify2.gratis; v = apify2(u, NP, True); spesa += 0 if apify2.gratis > g0 else len(v) * PREZZO * 1.5
             if v and not str(chiavi_viste).startswith('det:'):
                 chiavi_viste = 'det:' + ','.join(sorted(v[0].keys())); log('CHIAVI', chiavi_viste); log('REACH', cerca(v[0], 'reach|spend|impression')[:10])
             gg, mese_min, mese_max, cop = [], 0.0, 0.0, 0
