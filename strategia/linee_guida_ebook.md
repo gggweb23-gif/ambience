@@ -124,3 +124,4 @@ Da applicare sempre senza che Giorgio debba ripeterle.
 
 ## Copertine della collana (Giorgio, 6 dic 2026) — TUTTI i brand
 - In copertina il personaggio FA l'azione piu' coerente con il titolo, mostrato a risultato raggiunto (in forma, sereno, positivo). Mai la stessa posa da un ebook all'altro, mai in piedi fermo con le mani sui fianchi: ogni ebook deve sembrare un contenuto diverso della stessa collana.
+- (6 dic, Giorgio) Font SOLO quelli del brand book, uguali a sito e ebook: Playfair Display 700 + corsivo 400 per i titoli, Montserrat per testi e pulsanti. Su Gumroad (font esterni bloccati) vanno dentro la pagina; se la pagina supera il limite si ricomprimono le immagini. Call to action unica: «Compra adesso».
