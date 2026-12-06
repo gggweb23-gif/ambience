@@ -1,0 +1,22 @@
+name: Mappa settori (venditori di ebook e corsi su Meta, per settore)
+on:
+  workflow_dispatch:
+    inputs:
+      budget: {description: 'tetto Apify in dollari', default: '3', type: string}
+      settori: {description: 'settori separati da virgola', default: 'psicologia,fitness,lavoro', type: string}
+permissions: {contents: write}
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/mappa_settori.py
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          BUDGET_USD: ${{ inputs.budget }}
+          SETTORI: ${{ inputs.settori }}
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/mappa_settori.json; git commit -qm "Mappa settori" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
