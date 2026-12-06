@@ -24,7 +24,10 @@ def aggiungi(a, st, origine):
 
 
 for st in SETT:
-    d = json.load(open(f'strategia/mappa/{st}.json'))
+    try:
+        d = json.load(open(f'strategia/mappa/{st}.json'))
+    except FileNotFoundError:   # primi lanci: psicologia, fitness, lavoro stanno in mappa_settori.json
+        d = {'venditori': json.load(open('strategia/mappa_settori.json'))['settori'][st]}
     nomi = {r['pagina'] for r in d['venditori']}
     for q in RICERCHE.get(st, []):        # tutte le inserzioni trovate con le parole della categoria
         ds = C.get((url('IT', q), False))
