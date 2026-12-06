@@ -2,12 +2,12 @@ name: Social (Instagram + Facebook)
 
 # strumenti/social_pubblica.py: Reel dagli Short (13:00 e 20:00), Storia, primo commento; risposte ai commenti (Claude Haiku).
 on:
-  schedule:
-    - cron: '3 8 * * *'     # 09:03 ora italiana: post immagine (KAO + frase) + risposte
-    - cron: '3 12 * * *'    # 13:03: Reel + risposte
-    - cron: '3 16 * * *'    # 17:03: post immagine + risposte
-    - cron: '3 19 * * *'    # 20:03: Reel + risposte
-    - cron: '33 8,12,16,19 * * *'   # 4 dic: recupero mezz'ora dopo (GitHub a volte salta gli orari): pubblica solo cio' che e' dovuto e non ancora uscito
+  # schedule:   PAUSA 6 dic 2026
+    # PAUSA 6 dic 2026 (Giorgio: niente post social, solo sponsorizzate) - cron: '3 8 * * *'     # 09:03 ora italiana: post immagine (KAO + frase) + risposte
+    # PAUSA 6 dic 2026 (Giorgio: niente post social, solo sponsorizzate) - cron: '3 12 * * *'    # 13:03: Reel + risposte
+    # PAUSA 6 dic 2026 (Giorgio: niente post social, solo sponsorizzate) - cron: '3 16 * * *'    # 17:03: post immagine + risposte
+    # PAUSA 6 dic 2026 (Giorgio: niente post social, solo sponsorizzate) - cron: '3 19 * * *'    # 20:03: Reel + risposte
+    # PAUSA 6 dic 2026 (Giorgio: niente post social, solo sponsorizzate) - cron: '33 8,12,16,19 * * *'   # 4 dic: recupero mezz'ora dopo (GitHub a volte salta gli orari): pubblica solo cio' che e' dovuto e non ancora uscito
   workflow_dispatch:
     inputs:
       modo:

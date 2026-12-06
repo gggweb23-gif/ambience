@@ -42,4 +42,4 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 strumenti/guardiano_social.py
+        run: echo "PAUSA 6 dic 2026 social fermi, solo sponsorizzate"   # era: python3 strumenti/guardiano_social.py

@@ -2,8 +2,8 @@ name: Social KAO - contenuti del giorno dopo (dai virali)
 # 4 dic 2026 (Giorgio): sui social KAO prende gli argomenti dai contenuti piu' virali della psicologia (non da YouTube),
 # aggancia l'ebook gia' fatto piu' affine, 2 scene nuove al giorno (piano B), carosello 09/17 e Reel 13/20.
 on:
-  schedule:
-    - cron: '13 18 * * *'   # 19:13 ora italiana: prepara il giorno dopo (il guardiano lo rilancia se GitHub salta l'orario)
+  # schedule:   PAUSA 6 dic 2026
+    # PAUSA 6 dic 2026 (Giorgio: niente post social, solo sponsorizzate) - cron: '13 18 * * *'   # 19:13 ora italiana: prepara il giorno dopo (il guardiano lo rilancia se GitHub salta l'orario)
   workflow_dispatch:
     inputs:
       giorno: {description: 'giorno da preparare YYYY-MM-DD (vuoto = domani)', default: '', type: string}
