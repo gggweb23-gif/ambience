@@ -110,3 +110,12 @@ Da applicare sempre senza che Giorgio debba ripeterle.
 - Dal 6 dicembre non si produce più un ebook al giorno per i video YouTube: si contengono i costi.
 - Ogni video promuove l'ebook IN VENDITA più coerente con il suo tema (colonna nel video, riga 📚 in descrizione, primo commento con il link), scelto in automatico da `strumenti/ebook_scelta.py` sul catalogo del sito KAO.
 - Entrano nella scelta anche gli ebook KAO nati dalla strategia social, appena sono in vendita sul Gumroad di KAO (catalogo del sito + copertina in `kao_copertine/ebook/<nome>_copertina.jpg`). Gli ebook degli altri brand no.
+
+## Landing page Gumroad (Giorgio, 6 dic 2026) — TUTTI gli ebook, tutti i brand
+- Ogni ebook messo su Gumroad ha la sua landing page grafica (custom_html), mai la pagina di default di Gumroad. Modello: «Cammina e dimagrisci» (VALERIA).
+- Stessi colori e stessa pagina su computer e telefono, SEMPRE: niente tema scuro automatico. Chi apre da computer e compra da telefono deve ritrovare la stessa pagina.
+- Struttura: gancio con pain + risultato con tempo dei primi risultati, «Ti riconosci?», cosa ottieni e in quanto tempo, indice vero, per chi è / non è, domande frequenti, pulsante finale; barra «Lo voglio» fissa su telefono. Prezzo sempre con data-gumroad-field="price", mai scritto a mano. Niente recensioni o numeri inventati.
+- Prima anteprima a Giorgio, poi pubblicazione, poi prova dal vivo fino al checkout.
+
+## YouTube KAO: primo commento puntuale (Giorgio, 6 dic 2026: «ogni giorno deve essere preciso, puntuale»)
+- Il 6 dic GitHub non ha fatto partire i suoi orari (cron 16:35 saltato): commento mancante. Gli orari GitHub non bastano: un'attivita' pianificata esterna alle 17:05 lancia primo commento + controllo ebook (RIPARA) ogni giorno.
