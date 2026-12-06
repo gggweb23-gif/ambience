@@ -46,7 +46,8 @@ def estratto(u, h):
     t = re.search(r'(?is)<title[^>]*>(.*?)</title>', h)
     tt = testo(h)
     pezzi = [m.group(0) for m in re.finditer(r'.{0,90}(?:€|EUR|euro)\s?\d|.{0,60}\d+[.,]?\d*\s?(?:€|EUR|euro).{0,40}', tt)][:12]
-    return {'link': u, 'titolo': H.unescape(t.group(1)).strip()[:120] if t else '', 'inizio': tt[:500], 'prezzi': pezzi}
+    return {'link': u, 'titolo': H.unescape(t.group(1)).strip()[:120] if t else '', 'parole': len(tt.split()), 'immagini': len(re.findall(r'(?i)<img', h)),
+            'inizio': tt[:500], 'prezzi': pezzi}
 
 
 def claude(prompt):
@@ -126,7 +127,8 @@ for nome, r in V.items():
         pr = claude(prompt)
     except Exception as e:
         pr = []; log('lettura non riuscita', nome, str(e)[:80])
-    out[nome] = {'page_id': r['page_id'], 'prodotti': pr, 'pagine_lette': len(pagine)}
+    out[nome] = {'page_id': r['page_id'], 'prodotti': pr, 'pagine_lette': len(pagine),
+                 'pagine': [{k: p.get(k) for k in ('link', 'titolo', 'parole', 'immagini', 'pulsante')} for p in pagine]}
     log(nome, '| pagine', len(pagine), '| prodotti', len(pr), '|', '; '.join(f"{p.get('nome','')[:30]} {p.get('prezzo','')}" for p in pr[:6]))
     json.dump(out, open('strategia/mappa/prodotti.json', 'w'), ensure_ascii=False, indent=1)
 json.dump(out, open('strategia/mappa/prodotti.json', 'w'), ensure_ascii=False, indent=1)
