@@ -16,7 +16,8 @@ E = os.environ.get
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = E('GITHUB_REPOSITORY', 'gggweb23-gif/ambience')
 ROMA = ZoneInfo('Europe/Rome')
-GIORNO = (E('GIORNO') or '').strip() or (dt.datetime.now(ROMA) + dt.timedelta(days=1)).strftime('%Y-%m-%d')
+_ora = dt.datetime.now(ROMA)   # 6 dic: GitHub ha fatto partire il giro delle 19:13 alle 00:59 -> ha preparato il 7 e saltato il 6. Dopo mezzanotte (prima delle 6) si prepara OGGI
+GIORNO = (E('GIORNO') or '').strip() or (_ora + dt.timedelta(days=0 if _ora.hour < 6 else 1)).strftime('%Y-%m-%d')
 G = GIORNO.replace('-', '')
 OUT = f'{R}/social/out'; os.makedirs(OUT, exist_ok=True)
 CODA_F = f'{R}/social/coda_kao.json'; USATI_F = f'{R}/social/usati_kao.json'
