@@ -66,10 +66,10 @@
   "psicologia": {
    "Corsi.it": {
     "lette": 30,
-    "sul_tema": 9,
+    "sul_tema": 7,
     "spesa_tema": [
-     7041,
-     15843
+     4638,
+     10435
     ],
     "altro": "Annunci di lavoro nella vendita per Corsi.it"
    },
@@ -80,7 +80,7 @@
      2117,
      4763
     ],
-    "altro": "Placeholder vuoti, contenuto educativo mindfulness"
+    "altro": "Placeholder vuoti e post educativo mindfulness"
    },
    "Aldo Masolo": {
     "lette": 30,
@@ -89,7 +89,7 @@
      0,
      0
     ],
-    "altro": "Protocolli dimagrimento e trasformazione fisica."
+    "altro": "Protocolli dimagrimento e trasformazione fisica"
    },
    "Dott. Michele Mezzanotte Psicologo Psicoterapeuta Chieti": {
     "lette": 30,
@@ -98,27 +98,27 @@
      225,
      507
     ],
-    "altro": "Spettacoli teatrali in vari teatri"
+    "altro": "Spettacoli teatrali in varie città"
    },
    "Federico Picchianti": {
     "lette": 30,
-    "sul_tema": 19,
+    "sul_tema": 22,
     "spesa_tema": [
-     2741,
-     6167
+     2975,
+     6694
     ],
-    "altro": "Contenuti editoriali generici su relazioni"
+    "altro": "Contenuti psicologici su dinamiche relazionali senza prodotto esplicito"
    }
   },
   "fitness": {
    "Dott. Franco Berrino": {
     "lette": 30,
-    "sul_tema": 20,
+    "sul_tema": 30,
     "spesa_tema": [
-     913,
-     2055
+     1526,
+     3433
     ],
-    "altro": "Corsi alimentazione bambini e gravidanza"
+    "altro": "Tutti gli annunci promuovono corsi online"
    },
    "Maria Sole Barbieri MST": {
     "lette": 30,
@@ -127,7 +127,7 @@
      4049,
      9109
     ],
-    "altro": "Integratori, quiz, piani nutrizionali personalizzati"
+    "altro": "Integratori, quiz valutazione, nutrizione personalizzata"
    },
    "Imprenditoria Sanitaria": {
     "lette": 13,
@@ -145,7 +145,7 @@
      190,
      427
     ],
-    "altro": "Tutti promuovono percorsi alimentari con nutrizionista"
+    "altro": "Tutti e tre promuovono percorsi alimentari online"
    },
    "Prevenzione a tavola": {
     "lette": 30,
@@ -154,7 +154,7 @@
      3887,
      8746
     ],
-    "altro": "Prodotti fisici: spirulina e superfood biologici"
+    "altro": "Prodotti fisici: spirulina e superfood"
    }
   },
   "lavoro": {
@@ -165,7 +165,7 @@
      6159,
      13858
     ],
-    "altro": "Annunci di lavoro e recruiting presso Corsi.it"
+    "altro": "Annunci di lavoro per venditori Corsi.it"
    },
    "TeachCorner Concorsi": {
     "lette": 30,
@@ -174,7 +174,7 @@
      3142,
      7069
     ],
-    "altro": "Placeholder template senza contenuto promozionale reale"
+    "altro": "Placeholder template non rilevante o non leggibile"
    },
    "FLA Medical Academy - Corsi Socio Sanitari": {
     "lette": 30,
@@ -192,7 +192,7 @@
      4415,
      9935
     ],
-    "altro": "Placeholder template non validi senza contenuto"
+    "altro": "Placeholder vuoti, non contengono contenuto promozionale"
    },
    "Mind Academy": {
     "lette": 27,
@@ -201,7 +201,7 @@
      646,
      1453
     ],
-    "altro": "Corsi professionali grafica design interior"
+    "altro": "Corsi di grafica, design, interior design"
    }
   },
   "ecommerce": {
@@ -212,7 +212,7 @@
      3905,
      8785
     ],
-    "altro": "Annunci di ricerca personale, posizioni lavorative"
+    "altro": "Annunci di ricerca personale per posizione setter"
    },
    "Mirco Gasparotto": {
     "lette": 30,
@@ -257,7 +257,7 @@
      96,
      217
     ],
-    "altro": "Servizio di costruzione store e-commerce con consulenza"
+    "altro": "Consulenza e servizio costruzione e-commerce"
    },
    "Matteo Milone": {
     "lette": 30,
@@ -275,7 +275,7 @@
      2423,
      5451
     ],
-    "altro": "Contenuti generici, emoticon, frasi motivazionali"
+    "altro": "Contenuto generico, emoticon, messaggi vuoti"
    },
    "We are Uncommon": {
     "lette": 19,
@@ -284,7 +284,7 @@
      0,
      0
     ],
-    "altro": "Guida checklist per Facebook Ads advertising"
+    "altro": "Guida checklist Facebook Ads advertising"
    },
    "Andrea Chiarucci": {
     "lette": 23,
@@ -302,7 +302,7 @@
      45,
      102
     ],
-    "altro": ""
+    "altro": "Tutti promuovono coaching e servizi e-commerce"
    },
    "EG Formazione": {
     "lette": 1,
@@ -320,7 +320,7 @@
      109,
      245
     ],
-    "altro": "Servizi di marketing, video e comunicazione online"
+    "altro": "Servizi video marketing e consulenza aziendale"
    }
   },
   "ecommerce_coaching": {
@@ -349,7 +349,7 @@
      134,
      301
     ],
-    "altro": "Servizio realizzazione e-commerce Shopify specializzati"
+    "altro": "Servizio realizzazione e-commerce Shopify TCG"
    },
    "Startup Geeks - Italia": {
     "lette": 30,
@@ -367,7 +367,7 @@
      225,
      507
     ],
-    "altro": "Formazione su Meta Ads e advertising digitale"
+    "altro": "Inserzione 0 è placeholder vuoto"
    },
    "We are Uncommon": {
     "lette": 19,
@@ -385,7 +385,7 @@
      96,
      217
     ],
-    "altro": "Consulenza e servizio costruzione e-commerce"
+    "altro": "Servizio agenzia costruzione e-commerce gratuito"
    },
    "I Sarti del Web": {
     "lette": 15,
@@ -403,7 +403,7 @@
      1165,
      2621
     ],
-    "altro": "Annunci di lavoro e prodotti fisici non specifici"
+    "altro": "Annunci di lavoro per coach vendite"
    },
    "Top Scaling ": {
     "lette": 28,
@@ -421,16 +421,16 @@
      0,
      0
     ],
-    "altro": "Servizi di consulenza e realizzazione siti web"
+    "altro": "Servizi di consulenza e gestione Amazon, siti web"
    },
    "Leonardo_Adv": {
     "lette": 30,
-    "sul_tema": 12,
+    "sul_tema": 13,
     "spesa_tema": [
-     575,
-     1293
+     616,
+     1385
     ],
-    "altro": "Coaching per professionisti, lead generation, social media"
+    "altro": "Coaching e mentoring per professionisti servizi"
    }
   },
   "mindset": {
@@ -459,7 +459,7 @@
      0,
      0
     ],
-    "altro": "Braccialetto smartwatch monitoraggio salute fisica"
+    "altro": "Braccialetto smartwatch per monitoraggio salute"
    },
    "LIBRARSI DA SOLI": {
     "lette": 5,
@@ -515,7 +515,7 @@
      3358,
      7556
     ],
-    "altro": "Annunci di lavoro e placeholder vuoti"
+    "altro": "Annunci di lavoro e placeholder prodotti"
    },
    "Gabriele Stoppello": {
     "lette": 30,
@@ -524,7 +524,7 @@
      2423,
      5451
     ],
-    "altro": "Contenuti generici e post emotivi senza valore"
+    "altro": "Generici senza contenuto specifico promozionale"
    }
   }
  }
