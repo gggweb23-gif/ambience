@@ -353,6 +353,7 @@
     "corso shopify"
    ],
    "link": [
+    "http://fb.me/",
     "https://start.automaticecom.com/",
     "https://start.automaticecom.com/inizia"
    ],
@@ -376,10 +377,23 @@
      "formato": "IMAGE"
     }
    ],
+   "attive": 29,
+   "attive_oltre": false,
+   "giorni_piu_vecchia": 22,
+   "copertura_ue_totale": 14294,
+   "spesa_mese_eur": [
+    126,
+    284
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=1370346139488157&search_type=page&media_type=all",
    "piattaforma": [],
    "negozio": null,
    "prodotti": [],
    "pagine": [
+    {
+     "link": "http://fb.me/",
+     "errore": "HTTP Error 400: Bad Request"
+    },
     {
      "link": "https://start.automaticecom.com/",
      "titolo": "AutomaticEcom — Ottieni il tuo e-commerce gratis",
@@ -464,6 +478,15 @@
      "formato": "DCO"
     }
    ],
+   "attive": 30,
+   "attive_oltre": true,
+   "giorni_piu_vecchia": 2,
+   "copertura_ue_totale": 11658,
+   "spesa_mese_eur": [
+    1119,
+    2518
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=196159300254689&search_type=page&media_type=all",
    "piattaforma": [],
    "negozio": null,
    "prodotti": [],
@@ -490,7 +513,8 @@
     "vendere online corso"
    ],
    "link": [
-    "https://gabrielestoppello.com/optin1-agosto-2025-fb"
+    "https://gabrielestoppello.com/optin1-agosto-2025-fb",
+    "https://www.instagram.com/_u/gabriele.stoppello"
    ],
    "esempi": [
     {
@@ -512,8 +536,18 @@
      "formato": "VIDEO"
     }
    ],
+   "attive": 30,
+   "attive_oltre": true,
+   "giorni_piu_vecchia": 250,
+   "copertura_ue_totale": 1901901,
+   "spesa_mese_eur": [
+    3743,
+    8422
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=240182685842177&search_type=page&media_type=all",
    "piattaforma": [
-    "HighLevel"
+    "HighLevel",
+    "Amazon"
    ],
    "negozio": null,
    "prodotti": [],
@@ -529,6 +563,10 @@
       997.0,
       3000.0
      ]
+    },
+    {
+     "link": "https://www.instagram.com/_u/gabriele.stoppello",
+     "errore": "HTTP Error 429: Too Many Requests"
     }
    ]
   },
@@ -598,6 +636,15 @@
      "formato": "VIDEO"
     }
    ],
+   "attive": 19,
+   "attive_oltre": false,
+   "giorni_piu_vecchia": 743,
+   "copertura_ue_totale": 1122892,
+   "spesa_mese_eur": [
+    506,
+    1139
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=100140116247839&search_type=page&media_type=all",
    "piattaforma": [
     "WooCommerce",
     "WordPress"
@@ -743,7 +790,16 @@
      "testo": "Lavori 8-10 ore al giorno, come potresti gestire seriamente anche un business online?\n\nLa verità è che non puoi. O almeno, non con i metodi tradizionali che ti costringono a studiare marketing, creare",
      "formato": "IMAGE"
     }
-   ]
+   ],
+   "attive": 23,
+   "attive_oltre": false,
+   "giorni_piu_vecchia": 200,
+   "copertura_ue_totale": 129424,
+   "spesa_mese_eur": [
+    432,
+    972
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=115619043509351&search_type=page&media_type=all"
   },
   {
    "pagina": "BG Consulting",
@@ -794,7 +850,16 @@
      "testo": "Ti piacerebbe aprire un e-commerce senza dover costruire tutto da solo?\n\nEcom Pro ti crea lo store e ti segue per 90 giorni con un coach, fino all’obiettivo dei 10.000€ di vendite, senza studiare stup",
      "formato": "DCO"
     }
-   ]
+   ],
+   "attive": 6,
+   "attive_oltre": false,
+   "giorni_piu_vecchia": 8,
+   "copertura_ue_totale": 2422,
+   "spesa_mese_eur": [
+    51,
+    115
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=638747292664939&search_type=page&media_type=all"
   },
   {
    "pagina": "Artuffo Modellismo",
@@ -925,7 +990,16 @@
      "testo": "🚀 IL FUTURO DEL DIGITALE È QUI.\nDiventa protagonista con il corso GRATUITO\n🔥 AI & WORDPRESS MASTERY 🔥\n\nImpara a creare, gestire e far crescere un eCommerce utilizzando l’Intelligenza Artificiale.\n\n💡 C",
      "formato": "IMAGE"
     }
-   ]
+   ],
+   "attive": 1,
+   "attive_oltre": false,
+   "giorni_piu_vecchia": 199,
+   "copertura_ue_totale": 43413,
+   "spesa_mese_eur": [
+    37,
+    82
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=207965252398474&search_type=page&media_type=all"
   },
   {
    "pagina": "Musa Formazione.it",
@@ -1010,7 +1084,10 @@
    "ricerche": [
     "vendere online corso"
    ],
-   "link": [],
+   "link": [
+    "https://isartidelweb.it/tutor/",
+    "https://linktr.ee/isartidelweb"
+   ],
    "esempi": [
     {
      "id": "1936855677255538",
@@ -1018,7 +1095,16 @@
      "testo": "📌 66.360€ in 3 mesi con le Campagne di Comunicazione Online!\n\n👉 Quando un’azienda collabora con i Sarti del Web, spesso chiede di “fare qualche cliente in più”\n\nMa poi succede altro...\n\nSuccede che si",
      "formato": "VIDEO"
     }
-   ]
+   ],
+   "attive": 15,
+   "attive_oltre": false,
+   "giorni_piu_vecchia": 368,
+   "copertura_ue_totale": 389193,
+   "spesa_mese_eur": [
+    482,
+    1085
+   ],
+   "libreria": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id=353092318730279&search_type=page&media_type=all"
   },
   {
    "pagina": "A-Kube ADV",
