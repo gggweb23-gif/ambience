@@ -23,6 +23,7 @@ RICERCHE = {
                 'piano alimentare pdf', 'allenamento over 50'],
     'lavoro': ['corso colloquio di lavoro', 'curriculum vitae guida', 'corso online trovare lavoro', 'corso concorso pubblico',
                'corso linkedin', 'lavoro da casa corso'],
+    'ecommerce': ['corso ecommerce', 'ebook ecommerce', 'vendere online corso', 'corso shopify', 'corso dropshipping', 'corso amazon fba'],
     'soldi': ['ebook finanza personale', 'corso online investire', 'risparmiare guida pdf', 'corso trading'],
     'mindset': ['ebook mindset', 'corso crescita personale', 'videocorso motivazione', 'abitudini ebook', 'ebook filosofia', 'stoicismo'],
 }
