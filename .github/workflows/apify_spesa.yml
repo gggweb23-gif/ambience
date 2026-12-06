@@ -1,0 +1,10 @@
+name: Apify spesa del mese
+on: {workflow_dispatch: {}}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s "https://api.apify.com/v2/users/me/usage/monthly?token=$T" | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print('SPESA_MESE_USD', round(d.get('totalUsageCreditsUsdAfterVolumeDiscount') or 0,2), d.get('usageCycle'))"
+          curl -s "https://api.apify.com/v2/users/me/limits?token=$T" | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print('LIMITE', d.get('limits',{}).get('maxMonthlyUsageUsd'), 'USATO', d.get('current',{}).get('monthlyUsageUsd'))"
+        env: {T: '${{ secrets.APIFY_TOKEN }}'}
