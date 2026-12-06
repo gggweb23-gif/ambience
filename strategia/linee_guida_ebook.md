@@ -119,3 +119,8 @@ Da applicare sempre senza che Giorgio debba ripeterle.
 
 ## YouTube KAO: primo commento puntuale (Giorgio, 6 dic 2026: «ogni giorno deve essere preciso, puntuale»)
 - Il 6 dic GitHub non ha fatto partire i suoi orari (cron 16:35 saltato): commento mancante. Gli orari GitHub non bastano: un'attivita' pianificata esterna alle 17:05 lancia primo commento + controllo ebook (RIPARA) ogni giorno.
+- (6 dic, Giorgio: «gravissimo errore») OGNI prodotto Gumroad, singolo o bundle, in bozza o pubblicato, ha SEMPRE la sua landing grafica: la landing si mette subito alla creazione, e lo script di pubblicazione si rifiuta di pubblicare un prodotto senza landing. Controllo: controlla_landing.py su tutti gli account.
+- Ogni bundle: riquadro «Oppure prendi tutti e N» nella landing di ogni singolo del bundle + offerta nel carrello (cross-sell che sostituisce il singolo con il bundle).
+
+## Copertine della collana (Giorgio, 6 dic 2026) — TUTTI i brand
+- In copertina il personaggio FA l'azione piu' coerente con il titolo, mostrato a risultato raggiunto (in forma, sereno, positivo). Mai la stessa posa da un ebook all'altro, mai in piedi fermo con le mani sui fianchi: ogni ebook deve sembrare un contenuto diverso della stessa collana.
