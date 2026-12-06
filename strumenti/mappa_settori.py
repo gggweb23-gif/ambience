@@ -16,6 +16,7 @@ NS, NP = 30, 30          # inserzioni lette per ricerca / per pagina venditore
 CPM = (4.0, 9.0)         # euro ogni 1000 impression in Italia (forchetta prudente)
 FREQ = 1.4               # impression per persona raggiunta
 RICERCHE = {
+    'generale': ['ebook', 'scarica ebook', 'ebook pdf', 'guida pdf', 'videocorso', 'corso online', 'masterclass', 'workbook'],
     'psicologia': ['ebook autostima', 'corso online autostima', 'videocorso relazioni', 'dipendenza affettiva corso',
                    'farlo tornare', 'corso online ansia'],
     'fitness': ['ebook dimagrire', 'programma allenamento a casa', 'videocorso pilates', 'corso online dimagrire',
@@ -23,7 +24,7 @@ RICERCHE = {
     'lavoro': ['corso colloquio di lavoro', 'curriculum vitae guida', 'corso online trovare lavoro', 'corso concorso pubblico',
                'corso linkedin', 'lavoro da casa corso'],
     'soldi': ['ebook finanza personale', 'corso online investire', 'risparmiare guida pdf', 'corso trading'],
-    'mindset': ['ebook mindset', 'corso crescita personale', 'videocorso motivazione', 'abitudini ebook'],
+    'mindset': ['ebook mindset', 'corso crescita personale', 'videocorso motivazione', 'abitudini ebook', 'ebook filosofia', 'stoicismo'],
 }
 DIGITALE = re.compile(r'e-?book|pdf|corso|videocors|guida|workshop|webinar|masterclass|metodo|percorso|programma|academy|lezion|libro|kindle|protocollo|schede', re.I)
 IT = re.compile(r'\b(il|di|che|per|non|una|della|sono|come|questo|anche|più|tuo|tua)\b', re.I)
