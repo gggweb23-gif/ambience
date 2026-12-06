@@ -12,6 +12,7 @@ exec(open(f'{_d}/concorrenti.py').read().split('spesa, out = 0.0, []')[0])   # a
 BUDGET = float(os.environ.get('BUDGET_USD') or 3)
 SETTORI = (os.environ.get('SETTORI') or 'psicologia,fitness,lavoro').split(',')
 TOP = int(os.environ.get('PAGINE_PER_SETTORE') or 5)
+SOLO = set(filter(None, (os.environ.get('PAGINE_ID') or '').split(',')))   # se dato: si misurano queste pagine (oltre a quelle gia' in cache)
 NS, NP = 30, 30          # inserzioni lette per ricerca / per pagina venditore
 CPM = (4.0, 9.0)         # euro ogni 1000 impression in Italia (forchetta prudente)
 FREQ = 1.4               # impression per persona raggiunta
@@ -142,7 +143,7 @@ for st in SETTORI:
     ordine = sorted(mappa[st].values(), key=lambda r: -r['trovate'])
     for i, r in enumerate(ordine):
         r['ricerche'] = sorted(r['ricerche']); r['link'] = sorted(r['link'])[:8]
-        if i < TOP and not r['page_id'].startswith('nome:') and spesa + NP * PREZZO * 1.5 <= BUDGET:
+        if ((r['page_id'] in SOLO) if SOLO else i < TOP) and not r['page_id'].startswith('nome:') and spesa + NP * PREZZO * 1.5 <= BUDGET:
             u = ('https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IT&view_all_page_id='
                  + r['page_id'] + '&search_type=page&media_type=all')
             g0 = apify2.gratis; v = apify2(u, NP, True); spesa += 0 if apify2.gratis > g0 else len(v) * PREZZO * 1.5
