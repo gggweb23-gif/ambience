@@ -151,6 +151,7 @@ il sottotitolo approfondisce il titolo descrivendo meglio il risultato (senza ri
 (es. 'in 2 settimane', '7 giorni', '8 esercizi'): chi soffre vuole sapere entro quando vedra' i primi risultati. I titoli dei capitoli sono tappe verso il risultato.
 Rispondi SOLO con JSON: {{"titolo": "il risultato che ottiene il lettore (punto B), max 6 parole, concreto e positivo", "sottotitolo": "approfondisce il titolo: descrive il punto B, cio' che il lettore ottiene (da ... a ...), max 14 parole, su 2 righe; parla a CHI COMPRA e al suo risultato personale; cita partner, genitori o familiari SOLO se il problema riguarda proprio loro (es. coppia, genitori), altrimenti no (chi compra puo' vivere da solo); frase fluida con lo schema: cosa fai + il blocco che togli + il risultato che senti (es. «Lascia andare cio' che non ti serve, senza sensi di colpa, e torna a respirare in casa tua»), niente elenchi di cose simili; NON ripetere numeri di capitoli, esercizi o giorni, sono gia' nei riquadri della copertina", "promessa": "2 frasi: da dove parte il lettore e dove arriva",
 "capitoli": [{{"titolo": "una tappa verso il risultato, formulata come conquista", "contenuto": "cosa spiega e cosa ottiene il lettore in 3-4 righe", "esercizio": "idea dell'esercizio pratico"}}] (8 capitoli),
+"scena_copertina": "6 dic (Giorgio): 1 descrizione in inglese della scena di COPERTINA: il personaggio mentre FA l'azione piu' coerente con il titolo (es. cammina a passo svelto in un parco, fa uno stretching della schiena sul tappetino, esercizio di pilates, colloquio di lavoro sorridente), mostrato quando il risultato e' gia' raggiunto (in forma, sereno, sicuro, bello), posa dinamica e specifica dell'ebook, MAI in piedi fermo con le mani sui fianchi, ambiente coerente, personaggio grande e una sola volta",
 "illustrazioni": ["3 descrizioni in inglese di scene da illustrare, ciascuna con il personaggio che fa qualcosa legato a un capitolo; 4 dic (Giorgio): scene EMOTIVE e coerenti con il testo del capitolo e il titolo, ogni volta una posa e una situazione diversa (seduto, in ginocchio, che cammina, abbracciato, con il partner, con amici o famiglia, primo piano), mai statico, il personaggio UNA sola volta per scena, nessuna scritta"]}}
 Dentro i testi non usare mai le virgolette doppie ": usa «».""", 6000)
 def _json(t):
@@ -294,7 +295,10 @@ if os.path.exists(MV):
         immagine((DOPO_AP if AP else DOPO).format(t=TIT), 'copertina', '4:3')
     rif = _r
 else:
-    immagine(f'Book cover illustration, centered composition, the character in a positive, solved scene after applying the advice about: {TIT}.', 'copertina', '4:3')
+    # 6 dic (Giorgio): collana, non copie: in copertina il personaggio FA l'azione del titolo, a risultato raggiunto, mai la stessa posa in piedi
+    _sc = P.get('scena_copertina') or f'the character actively doing the main activity of this book ({TIT}), result already reached, dynamic pose'
+    immagine(f'Book cover illustration, centered composition, character large. Scene: {_sc}. The character looks fit, happy and confident (result reached). '
+             'Dynamic, specific pose for this book: NEVER standing still facing the viewer, NEVER hands on hips.', 'copertina', '4:3')
 for k, d in enumerate(P['illustrazioni'][:3], 1):
     immagine(d, f'illustrazione_{k}', '4:3')
 

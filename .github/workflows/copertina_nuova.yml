@@ -1,0 +1,22 @@
+name: Ebook - rifai illustrazione di copertina
+# 6 dic 2026 (Giorgio): copertine della collana con pose diverse, coerenti con il titolo, a risultato raggiunto
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'cartella brand (es. valeria)', required: true, type: string}
+      lista: {description: 'JSON [{"nome": "...", "scena": "..."}]', required: true, type: string}
+permissions:
+  contents: write
+jobs:
+  copertina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/copertina_nuova.py
+        env:
+          BRAND: ${{ inputs.brand }}
+          LISTA: ${{ inputs.lista }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
