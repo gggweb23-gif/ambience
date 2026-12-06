@@ -1004,9 +1004,12 @@ def fai(i):
                     zb[1] += dy
                     scritta_cartoncino(im, f"{t['riga1']} {t['riga2']}", lato, zb, limite).save(p, quality=90)
                     log('  riquadro ristretto', dx, dy)
-                if copre_soggetti(p, im) and not t.get('composizione'):   # immagine rifatta UNA volta: tutte le persone lontane dal lato della scritta
-                    lt, lp = ('LEFT', 'RIGHT') if lato == 'sinistra' else ('RIGHT', 'LEFT')
-                    log('  rifaccio l\'immagine una volta: persone tutte a', lp)
+                for _rif in range(2):   # 6 dic (Giorgio: «le scritte coprono ancora l'uomo»): fino a 2 immagini rifatte con TUTTE le persone dal lato opposto
+                  if not (copre_soggetti(p, im) and not t.get('composizione')):
+                    break
+                  lt, lp = ('LEFT', 'RIGHT') if lato == 'sinistra' else ('RIGHT', 'LEFT')
+                  log('  rifaccio l\'immagine (tentativo', _rif + 1, '): persone tutte a', lp)
+                  if True:
                     try:
                         r2 = fal('fal-ai/nano-banana-2/edit', {'prompt': f'IMPORTANT: ALL people and characters (KAO and every other person, also people sitting on benches or in the background) '
                                                                f'stay in the {lp} 50% of the image. The {lt} 50% shows ONLY empty background (sky, trees, wall, grass): '
