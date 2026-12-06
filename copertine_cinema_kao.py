@@ -764,13 +764,28 @@ def tocca_personaggio(path):
         log('  controllo sagoma non riuscito:', str(e)[:100]); return None
 
 
-def copre_soggetti(path):
+def copre_soggetti(path, base=None):
     """4 nov (Giorgio): controllo finale della copertina (~0,002 $). True se il riquadro della scritta copre persone, volti
     o oggetti che danno senso alla scena (anche in parte). None se il controllo non riesce."""
     if tocca_personaggio(path):
         log('  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)'); return True
     try:
         buf = io.BytesIO(); Image.open(path).convert('RGB').resize((768, 432)).save(buf, 'JPEG', quality=85)
+        if base is not None:   # 6 dic (Giorgio, «LE VISITE TI STREMANO?»: il cartoncino copriva l'ospite e Haiku diceva di no):
+            # Sonnet confronta l'immagine SENZA scritta con quella CON la scritta: ogni persona visibile prima deve restare visibile dopo
+            b0 = io.BytesIO(); base.convert('RGB').resize((768, 432)).save(b0, 'JPEG', quality=85)
+            rr = http('https://api.anthropic.com/v1/messages', {'model': 'claude-sonnet-5-5', 'max_tokens': 1500, 'messages': [{'role': 'user', 'content': [
+                {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(b0.getvalue()).decode()}},
+                {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
+                {'type': 'text', 'text': 'Image 1 is a YouTube thumbnail WITHOUT the title. Image 2 is the same thumbnail WITH a title on a white card. '
+                                         'List every person or character visible in image 1 (main character, guests, partner, friends, people in the background). '
+                                         'For each one: is ANY part of their face, head or body (or the object they hold) hidden or cut by the white card in image 2, even a small part? '
+                                         'Also: is an important object or the tip of an arrow hidden? Answer ONLY JSON: {"copre": true|false, "cosa": "who or what is hidden"}'}]}]},
+                      {'x-api-key': E('ANTHROPIC_API_KEY', ''), 'anthropic-version': '2023-06-01'}, timeout=200)
+            tt = ''.join(b.get('text', '') for b in rr.get('content', []))
+            z = json.loads(tt[tt.find('{'): tt.rfind('}') + 1])
+            log('  controllo finale scritta (confronto prima/dopo):', json.dumps(z, ensure_ascii=False))
+            return bool(z.get('copre'))
         rr = http('https://api.anthropic.com/v1/messages', {'model': 'claude-haiku-4-5-20251001', 'max_tokens': 200, 'messages': [{'role': 'user', 'content': [
             {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
             {'type': 'text', 'text': 'This YouTube thumbnail has a title on a white card. Does the white card hide or cut any PERSON (face, body, legs, hands), '
@@ -974,12 +989,12 @@ def fai(i):
                 th_ = float(ck['testa_alta']); th_ = th_ / 100 if th_ > 1 else th_
                 limite = max(.14, th_ - .03)
             scritta_cartoncino(im, f"{t['riga1']} {t['riga2']}", lato, None if lato in ('alto', 'basso') else zona_libera(im, lato), limite).save(p, quality=90)
-            if lato not in ('alto', 'basso') and copre_soggetti(p):   # 4 nov (Giorgio): la scritta non deve mai coprire chi da' senso alla scena
+            if lato not in ('alto', 'basso') and copre_soggetti(p, im):   # 4 nov (Giorgio): la scritta non deve mai coprire chi da' senso alla scena
                 z2 = zona_libera(im, lato)
                 if z2:
                     scritta_cartoncino(im, f"{t['riga1']} {t['riga2']}", lato, z2, limite).save(p, quality=90)
                 for dx, dy in ((.08, 0), (.16, 0)):   # prima si prova a restringere il riquadro (gratis) SOLO dal bordo interno: 18 nov (Giorgio, "scritta troppo piccola, non si vede da mobile") l'altezza resta tutta, le parole vanno a capo e restano grandi
-                    if not copre_soggetti(p):
+                    if not copre_soggetti(p, im):
                         break
                     zb = list(z2) if z2 else ([.47, .04, .975, .76] if lato != 'sinistra' else [.025, .04, .53, .90])
                     if lato == 'sinistra':
@@ -989,7 +1004,7 @@ def fai(i):
                     zb[1] += dy
                     scritta_cartoncino(im, f"{t['riga1']} {t['riga2']}", lato, zb, limite).save(p, quality=90)
                     log('  riquadro ristretto', dx, dy)
-                if copre_soggetti(p) and not t.get('composizione'):   # immagine rifatta UNA volta: tutte le persone lontane dal lato della scritta
+                if copre_soggetti(p, im) and not t.get('composizione'):   # immagine rifatta UNA volta: tutte le persone lontane dal lato della scritta
                     lt, lp = ('LEFT', 'RIGHT') if lato == 'sinistra' else ('RIGHT', 'LEFT')
                     log('  rifaccio l\'immagine una volta: persone tutte a', lp)
                     try:
@@ -1007,7 +1022,7 @@ def fai(i):
                                 im.save(os.path.join(NUOVE, c['id'] + '_base.jpg'), quality=92)
                     except Exception as e2:
                         log('  immagine rifatta non riuscita:', str(e2)[:100])
-                if copre_soggetti(p):   # ultima strada: fascia in alto sopra le teste
+                if copre_soggetti(p, im):   # ultima strada: fascia in alto sopra le teste
                     th_ = None
                     if ck and isinstance(ck.get('testa_alta'), (int, float)):
                         th_ = float(ck['testa_alta']); th_ = th_ / 100 if th_ > 1 else th_
@@ -1026,7 +1041,7 @@ def fai(i):
                                         ('basso', lambda: scritta_cartoncino(im, f"{t['riga1']} {t['riga2']}", 'basso', None, None))):
                             fz().save(p, quality=90)
                             log('  provo la scritta', lt2)
-                            if not copre_soggetti(p):
+                            if not copre_soggetti(p, im):
                                 break
                         else:
                             log('  ATTENZIONE: la scritta copre ancora parte della scena (fascia in basso, teste visibili), copertina da controllare a mano')
