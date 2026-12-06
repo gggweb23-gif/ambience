@@ -8,7 +8,7 @@ import json, os, re, sys, urllib.request
 _d = os.path.dirname(os.path.abspath(__file__))
 exec(open(f'{_d}/mappa_settori.py').read().split('spesa, mappa, chiavi_viste = 0.0, {}, None')[0])
 TEMA = {
-    'psicologia': r'ansia|autostima|relazion|amore|ex\b|partner|narcis|dipendenza affettiva|emozion|panico|psicolog|coppia|tradiment|gelosi|separazion|manipola|trauma|mindfulness|stress|felicit|sentiment',
+    'psicologia': r'tornare|torni|lui\b|uomo|donna|lasciat|ferit|evitante|cuore|ti ama|rapport|famiglia|figli|solitud|insicur|paura|ansia|autostima|relazion|amore|ex\b|partner|narcis|dipendenza affettiva|emozion|panico|psicolog|coppia|tradiment|gelosi|separazion|manipola|trauma|mindfulness|stress|felicit|sentiment',
     'fitness': r'dimagr|peso|allenament|fitness|dieta|addome|pancia|metabolism|muscol|palestra|alimentazion|nutrizion|grasso|forma fisica|pilates|camminat|calorie',
     'lavoro': r'lavoro|colloquio|curriculum|\bcv\b|carriera|concorso|stipendio|assunt|professione|mestiere|azienda|capo\b|linkedin|selezione',
     'soldi': r'soldi|risparm|investi|trading|finanz|patrimon|rendita|guadagn|debit|immobil|borsa|pension|euro al mese',
@@ -63,7 +63,10 @@ for st, V in TUTTI.items():
         tot, sul, sp = len(v), 0, [0.0, 0.0]
         for a in v:
             x = pulisci(a, 'IT', '')
-            if re.search(TEMA[st], (x['testo'] + ' ' + x['titolo'] + ' ' + x['link']), re.I):
+            ok = re.search(TEMA[st], (x['testo'] + ' ' + x['titolo'] + ' ' + x['link']), re.I)
+            if r['pagina'] in (os.environ.get('MOSTRA') or ''):
+                log('   ', st, 'SI' if ok else 'no', (x['pagina'] or '')[:25], '|', (x['titolo'] + ' / ' + x['testo'])[:150].replace(chr(10), ' '))
+            if ok:
                 sul += 1
                 rc = [val for k, val in cerca(a, 'reach') if 'lower' not in k]
                 if rc and x['giorni_attiva'] is not None:
