@@ -1,0 +1,20 @@
+name: Scheda concorrenti (inserzioni attive + prodotti e prezzi)
+on:
+  workflow_dispatch:
+    inputs:
+      budget: {description: 'tetto Apify in dollari', default: '2', type: string}
+permissions: {contents: write}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 strumenti/concorrenti.py
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          BUDGET_USD: ${{ inputs.budget }}
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/concorrenti.json; git commit -qm "Scheda concorrenti" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
