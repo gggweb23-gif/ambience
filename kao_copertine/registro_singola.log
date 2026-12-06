@@ -1,8 +1,42 @@
 Canale: KAO PSICOLOGIA
-Competitor letti dal foglio: 49 video
+Competitor letti dal foglio: 53 video
 Video dal 2026-09-21 senza copertina nuova: 1
-              yerufrqoQVU  La psicologia delle persone che NON si sentono a propri  [nuovo stile]
-copia competitor dBxImk4X1UM -> yerufrqoQVU (100% uguale): NON MI SENTO / PARTE
-copertina approvata in prova: yerufrqoQVU
-CARICATA yerufrqoQVU La psicologia delle persone che NON si sentono a p
-FATTO: 1 caricate su 1 | APPLICA = True
+              6U2ZUY09xPc  La psicologia delle persone a cui non piace avere ospit  [nuovo stile]
+copia competitor hGH9hJDWI-8 -> 6U2ZUY09xPc (100% uguale): TI STANCANO LE / VISITE?
+  controllo immagine: {"testa_alta": 7.5, "scritte": false}
+[0;93m2026-12-06 16:44:09.906803744 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx' to file '/home/runner/.rembg/models/isnet-anime/isnet-anime.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  6%|██▎                                    | 10.7M/176M [00:00<00:01, 107MB/s] 14%|█████▎                                 | 24.0M/176M [00:00<00:01, 122MB/s] 21%|████████▎                              | 37.3M/176M [00:00<00:01, 127MB/s] 29%|███████████▏                           | 50.6M/176M [00:00<00:00, 130MB/s] 36%|██████████████▏                        | 64.0M/176M [00:00<00:00, 131MB/s] 44%|█████████████████▏                     | 77.4M/176M [00:00<00:00, 132MB/s] 52%|████████████████████                   | 90.8M/176M [00:00<00:00, 133MB/s] 59%|███████████████████████▋                | 104M/176M [00:00<00:00, 134MB/s] 67%|██████████████████████████▊             | 118M/176M [00:00<00:00, 135MB/s] 75%|█████████████████████████████▉          | 132M/176M [00:01<00:00, 134MB/s] 82%|████████████████████████████████▉       | 145M/176M [00:01<00:00, 134MB/s] 90%|███████████████████████████████████▉    | 158M/176M [00:01<00:00, 134MB/s] 98%|███████████████████████████████████████ | 172M/176M [00:01<00:00, 134MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|███████████████████████████████████████| 176M/176M [00:00<00:00, 1.05TB/s]
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx' to file '/home/runner/.rembg/models/u2net_human_seg/u2net_human_seg.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  7%|██▌                                    | 11.5M/176M [00:00<00:01, 115MB/s] 13%|████▉                                 | 23.0M/176M [00:00<00:02, 67.1MB/s] 21%|███████▉                              | 37.0M/176M [00:00<00:01, 91.1MB/s] 29%|███████████▎                           | 51.1M/176M [00:00<00:01, 107MB/s] 36%|█████████████▉                         | 63.1M/176M [00:00<00:01, 111MB/s] 44%|█████████████████                      | 77.2M/176M [00:00<00:00, 120MB/s] 51%|███████████████████▉                   | 89.8M/176M [00:00<00:00, 112MB/s] 59%|███████████████████████▌                | 104M/176M [00:00<00:00, 120MB/s] 67%|██████████████████████████▊             | 118M/176M [00:01<00:00, 126MB/s] 75%|█████████████████████████████▉          | 132M/176M [00:01<00:00, 130MB/s] 83%|█████████████████████████████████▏      | 146M/176M [00:01<00:00, 133MB/s] 91%|████████████████████████████████████▍   | 160M/176M [00:01<00:00, 136MB/s] 99%|███████████████████████████████████████▌| 174M/176M [00:01<00:00, 135MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|███████████████████████████████████████| 176M/176M [00:00<00:00, 1.23TB/s]
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta (confronto prima/dopo): {"copre": true, "cosa": "Main character (magenta shirt): nothing hidden; the head, body and the arrow tip pointing at the head are all still visible. Guest (gray shirt, laughing): partly hidden. The card covers the outstretched right hand and part of the arm and chest, and it clips the right edge of the head and face. Other: the dot and lower part of the red question mark are covered, and the plant on the right is partly covered. The arrow tip is not hidden."}
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta (confronto prima/dopo): {"copre": true, "cosa": "Image 1 shows two characters: the main one in the pink sweater on the left, and a laughing guest in a gray sweater on the sofa. The main character is fully visible in image 2. The guest is partly covered: the card cuts off the right edge of his head and hides his outstretched right hand, which was gesturing toward the main character. The card also covers the dot and lower part of the question mark at the start of the red arrow. The arrow tip pointing at the main character's head stays visible. The plant on the right is also partly covered."}
+  riquadro ristretto 0.08 0
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta (confronto prima/dopo): {"copre": true, "cosa": "Characters in image 1: (1) the main character in the magenta sweater, sweating and looking tired, and (2) the laughing guest in the gray sweater on the sofa. The main character is NOT covered. The guest IS partly covered: the white card hides the outstretched right hand and forearm, and it clips the right edge of the guest's head. The card also covers the lower part of the red question mark and the tail end of the arrow. The arrow tip on the main character's head stays visible. The plant on the right is partly covered, but it is not important."}
+  riquadro ristretto 0.16 0
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta (confronto prima/dopo): {"copre": true, "cosa": "Main character (magenta sweater): nothing hidden; the head, sweat drop and body are all visible. Guest (grey sweater, laughing): the white card hides his outstretched hand and part of his forearm and shoulder, and it clips the right edge of his head slightly. Red arrow: the tip on the main character's head is visible, but the tail near the question mark is close to the card. The question mark's dot is partly covered. Background plant: its upper right part is hidden, which is not important."}
+  rifaccio l'immagine una volta: persone tutte a LEFT
+  KAO era alto il 66%: zoom 1.34x
+  personaggi a ridosso del cartoncino: 0 pixel
+  controllo finale scritta (confronto prima/dopo): {"copre": true, "cosa": "The laughing character on the right (beige sweater) is partly hidden by the white card. It covers his torso, his right arm and open hand, his legs, and the lower-right edge of his head or chin. The pink-sweater main character is not covered. The question mark and the red arrow tip at the top are also not covered."}
+  scritta in alto troppo piccola (83px): la metto grande in basso, sopra gambe e pavimento
+  scritta in basso troppo piccola (83px): allargo la fascia verso l'alto, su 2-3 righe grandi
+  provo la scritta alto sulla scena
+  personaggi a ridosso del cartoncino: 3489 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+zona libera troppo piccola: [0.345, 0.065, 0.445, 0.345]
+  provo la scritta sinistra
+  personaggi a ridosso del cartoncino: 44 pixel
+  controllo finale scritta (confronto prima/dopo): {"copre": true, "cosa": "Both characters are partly covered. The sad character in the magenta sweater loses most of his body: torso, arms, hands and legs are behind the card, and the bottom of his head/chin is cut off. The laughing character in beige loses his torso, his left hand (viewer's left) and part of his chin/lower head. The red question mark and the red arrow tip at the top stay visible, and the sofa is mostly hidden."}
+  scritta in basso troppo piccola (97px): allargo la fascia verso l'alto, su 2-3 righe grandi
+  provo la scritta basso
+  personaggi a ridosso del cartoncino: 3670 pixel
+  controllo finale scritta: il cartoncino tocca/copre un personaggio (sagoma)
+  ATTENZIONE: la scritta copre ancora parte della scena (fascia in basso, teste visibili), copertina da controllare a mano
+copertina pronta: 6U2ZUY09xPc TI STANCANO LE / VISITE?
+solo anteprima 6U2ZUY09xPc La psicologia delle persone a cui non piace avere 
+FATTO: 0 caricate su 1 | APPLICA = False
