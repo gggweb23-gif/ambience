@@ -49,5 +49,14 @@
   "genitori_narcisisti": 11581,
   "passato_troppo": 9696
  },
- "piano": "Su Amazon 10 libri italiani in tutto (i 2 pubblicati + 8 in coda; 'non_agio_gente' resta fuori, Giorgio 2 dic); poi 10 inglesi (KAO Psychology); poi 1 italiano + 1 inglese a settimana finche' una lingua vince, poi solo quella."
+ "piano": "Su Amazon 10 libri italiani in tutto (i 2 pubblicati + 8 in coda; 'non_agio_gente' resta fuori, Giorgio 2 dic); poi 10 inglesi (KAO Psychology); poi 1 italiano + 1 inglese a settimana finche' una lingua vince, poi solo quella.",
+ "_nota_collane": "7 dic 2026 (Giorgio): ogni brand ha la sua COLLANA su Amazon (non ordinata) e la crea Claude in automatico. Ogni libro nuovo del brand va aggiunto alla collana durante il caricamento (Dettagli > Collana > Aggiungi alla collana); i formati collegati (Kindle + cartaceo) entrano da soli. Libri gia' pubblicati: si aggiungono dalla Libreria KDP > Collane.",
+ "collane": {
+  "KAO Psicologia": {
+   "nome": "La psicologia di KAO",
+   "tipo": "non ordinata",
+   "stato": "da creare",
+   "libri": []
+  }
+ }
 }
