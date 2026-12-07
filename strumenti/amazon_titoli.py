@@ -11,11 +11,19 @@ for p in PAROLE:
     for rep in ('stripbooks', 'digital-text'):
         urls.append({'url': f'https://www.amazon.it/s?k={urllib.parse.quote(p)}&i={rep}'})
 inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400'))}
-u = f'https://api.apify.com/v2/acts/junglee~amazon-crawler/run-sync-get-dataset-items?token={TOK}&timeout=1500&maxTotalChargeUsd={BUD}'
+import time
+u = f'https://api.apify.com/v2/acts/junglee~amazon-crawler/runs?token={TOK}&maxTotalChargeUsd={BUD}'
 try:
-    items = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=1600).read())
+    run = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=120).read())['data']
 except urllib.error.HTTPError as e:
     print('APIFY ERRORE', e.code, e.read()[:1500].decode('utf-8', 'replace')); raise
+rid, ds = run['id'], run['defaultDatasetId']
+for _ in range(180):
+    st = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}?token={TOK}', timeout=60).read())['data']
+    if st['status'] not in ('READY', 'RUNNING'): break
+    time.sleep(10)
+print('stato', st['status'], 'costo $', st.get('usageTotalUsd'))
+items = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/datasets/{ds}/items?token={TOK}&clean=true', timeout=300).read())
 print('righe', len(items))
 lib = {}
 for a in items:
