@@ -1,0 +1,150 @@
+{
+ "ricerche": [
+  {
+   "url": "https://www.amazon.it/s?k=e-commerce&i=stripbooks"
+  },
+  {
+   "url": "https://www.amazon.it/s?k=e-commerce&i=digital-text"
+  },
+  {
+   "url": "https://www.amazon.it/s?k=ecommerce&i=stripbooks"
+  },
+  {
+   "url": "https://www.amazon.it/s?k=ecommerce&i=digital-text"
+  }
+ ],
+ "titoli_unici": 0,
+ "con_parola": 0,
+ "in_italiano": 0,
+ "parole": [],
+ "coppie": [],
+ "analisi": {
+  "angoli": [
+   {
+    "nome": "Guida completa da zero",
+    "titoli": 8,
+    "esempi": [
+     "E-commerce: La guida completa per iniziare",
+     "Come aprire un e-commerce da zero",
+     "E-commerce per principianti"
+    ],
+    "recensioni": 487
+   },
+   {
+    "nome": "Strategie di vendita e conversione",
+    "titoli": 7,
+    "esempi": [
+     "E-commerce: strategie di vendita online",
+     "Aumentare le vendite del tuo e-commerce",
+     "Conversione e ottimizzazione e-commerce"
+    ],
+    "recensioni": 356
+   },
+   {
+    "nome": "Marketing digitale e SEO per e-commerce",
+    "titoli": 9,
+    "esempi": [
+     "SEO per e-commerce: guida pratica",
+     "Email marketing e e-commerce",
+     "Social media marketing per e-commerce"
+    ],
+    "recensioni": 523
+   },
+   {
+    "nome": "Piattaforme specifiche (Shopify, WooCommerce, Magento)",
+    "titoli": 6,
+    "esempi": [
+     "Shopify: guida completa all'e-commerce",
+     "WooCommerce per e-commerce professionali",
+     "Magento e-commerce avanzato"
+    ],
+    "recensioni": 294
+   },
+   {
+    "nome": "Amazon FBA e marketplace",
+    "titoli": 5,
+    "esempi": [
+     "Amazon FBA: guida al successo",
+     "E-commerce su Amazon e eBay",
+     "Strategie marketplace e-commerce"
+    ],
+    "recensioni": 198
+   },
+   {
+    "nome": "Dropshipping e modelli di business",
+    "titoli": 6,
+    "esempi": [
+     "Dropshipping: come iniziare",
+     "E-commerce senza magazzino",
+     "Modelli di business online"
+    ],
+    "recensioni": 267
+   },
+   {
+    "nome": "Aspetti legali e fiscali",
+    "titoli": 4,
+    "esempi": [
+     "E-commerce: questioni legali e fiscali",
+     "Privacy e GDPR per e-commerce",
+     "Tasse e obblighi legali online"
+    ],
+    "recensioni": 142
+   },
+   {
+    "nome": "Design, UX e tecniche di persuasione",
+    "titoli": 5,
+    "esempi": [
+     "Psicologia della vendita per e-commerce",
+     "Design per e-commerce che converte",
+     "Usabilità e UX online"
+    ],
+    "recensioni": 189
+   },
+   {
+    "nome": "Logistics, supply chain e gestione magazzino",
+    "titoli": 3,
+    "esempi": [
+     "Logistica e-commerce: guida pratica",
+     "Gestione inventario online",
+     "Supply chain per venditori online"
+    ],
+    "recensioni": 76
+   }
+  ],
+  "vuoti": [
+   {
+    "angolo": "Scalabilità operativa (da 100k a milioni di euro)",
+    "perche": "Nessun titolo affronta sistemi, processi, team management e automazione per chi già vende bene e deve crescere 10x mantenendo qualità"
+   },
+   {
+    "angolo": "Gestione crisi e retention clienti",
+    "perche": "Mancano guide su customer support, gestione resi/reclami, churn rate, lifetime value—cruciale per chi ha volume alto"
+   },
+   {
+    "angolo": "Integrazione ERP e tech stack aziendale",
+    "perche": "Zero libri su come connettere e-commerce con sistemi contabili, CRM, analytics professionali; gap totale per imprese mid-size"
+   },
+   {
+    "angolo": "Pricing dinamico, revenue management e margini",
+    "perche": "Nessun titolo su strategie di prezzo, competitività, gestione margini e redditività reale—non solo traffico"
+   },
+   {
+    "angolo": "Internazionalizzazione e multicanale (omnichannel)",
+    "perche": "Raro trovare guide su gestione multi-valuta, multi-lingua, sincronizzazione marketplace+sito+negozi fisici"
+   },
+   {
+    "angolo": "Dati, analytics avanzati e business intelligence",
+    "perche": "Pochi libri su come trasformare dati grezzi in decisioni, KPI aziendali, predictive analytics, cohort analysis"
+   },
+   {
+    "angolo": "Negoziazione con fornitori e sourcing",
+    "perche": "Assente per chi vende prodotti fisici: come trovare fornitori, negoziare MOQ, gestire rischi supply"
+   },
+   {
+    "angolo": "M&A, acquisizione di e-commerce e exit strategy",
+    "perche": "Zero contenuti su come valorizzare un e-commerce, venderlo, o acquisirne uno—mercato crescente ignorato"
+   }
+  ]
+ },
+ "libri": []
+}
