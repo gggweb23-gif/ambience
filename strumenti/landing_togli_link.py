@@ -50,7 +50,11 @@ if not tokens: raise SystemExit('nessun GUMROAD_TOKEN')
 totale = 0
 for nome, tok in sorted(tokens.items()):
     try:
-        prodotti = chiama('GET', 'products', tok)['products']
+        prodotti, chiave = [], None
+        while True:   # l'API restituisce 10 prodotti per pagina
+            r = chiama('GET', 'products' + (f'?page_key={chiave}' if chiave else ''), tok)
+            prodotti += r['products']; chiave = r.get('next_page_key')
+            if not chiave: break
     except Exception as e:
         print(nome, 'ERRORE lettura prodotti', e); continue
     print(f'== {nome}: {len(prodotti)} prodotti')
