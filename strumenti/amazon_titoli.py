@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""7 dic 2026 (Giorgio): libri in italiano su Amazon.it con «e-commerce» nel titolo: quanti sono, parole piu' usate, angoli d'attacco.
+Apify junglee~amazon-crawler sulle ricerche amazon.it (Libri + Kindle), tetto di spesa BUDGET $. Poi Claude Haiku: lingua + raggruppamento.
+Uscita: strategia/amazon/<nome>.json"""
+import collections, json, os, re, urllib.parse, urllib.request
+E = os.environ.get
+TOK, BUD, NOME = E('APIFY_TOKEN'), E('BUDGET', '2'), E('NOME', 'ecommerce')
+PAROLE = [p.strip() for p in E('PAROLE', 'e-commerce|ecommerce').split('|')]
+urls = []
+for p in PAROLE:
+    for rep in ('stripbooks', 'digital-text'):
+        urls.append({'url': f'https://www.amazon.it/s?k={urllib.parse.quote(p)}&i={rep}'})
+inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400')), 'proxyCountry': 'IT', 'language': 'it'}
+u = f'https://api.apify.com/v2/acts/junglee~amazon-crawler/run-sync-get-dataset-items?token={TOK}&timeout=1500&maxTotalChargeUsd={BUD}'
+items = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=1600).read())
+print('righe', len(items))
+lib = {}
+for a in items:
+    t = (a.get('title') or '').strip(); asin = a.get('asin') or a.get('originalAsin')
+    if not t: continue
+    k = re.sub(r'\W+', ' ', t.lower()).strip()[:90]
+    r = lib.setdefault(k, {'titolo': t, 'link': a.get('url'), 'prezzo': (a.get('price') or {}).get('value') if isinstance(a.get('price'), dict) else a.get('price'),
+                           'stelle': a.get('stars'), 'recensioni': a.get('reviewsCount'), 'autore': a.get('author') or a.get('brand'), 'formati': set()})
+    r['formati'].add('kindle' if 'digital-text' in (a.get('input') or a.get('categoryUrl') or '') else 'libro')
+lista = [dict(v, formati=sorted(v['formati'])) for v in lib.values()]
+con = [x for x in lista if re.search(r'e[\s-]?commerce', x['titolo'], re.I)]
+print('titoli unici', len(lista), 'con e-commerce nel titolo', len(con))
+
+
+def claude(prompt, mx=4000):
+    req = urllib.request.Request('https://api.anthropic.com/v1/messages', method='POST', data=json.dumps({
+        'model': 'claude-haiku-4-5-20251001', 'max_tokens': mx, 'messages': [{'role': 'user', 'content': prompt}]}).encode(),
+        headers={'x-api-key': E('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
+    return json.loads(urllib.request.urlopen(req, timeout=300).read())['content'][0]['text']
+
+
+ita = []
+for i in range(0, len(con), 120):
+    blocco = con[i:i + 120]
+    t = claude('Per ogni titolo di libro dimmi se e\' scritto in italiano. Rispondi SOLO con un array JSON di 0/1 nello stesso ordine.\n' +
+               '\n'.join(f'{j}. {x["titolo"]}' for j, x in enumerate(blocco)), 1500)
+    v = json.loads(t[t.index('['):t.rindex(']') + 1])
+    ita += [x for x, s in zip(blocco, v) if s]
+print('in italiano', len(ita))
+STOP = set('di a da in con su per tra fra il lo la i gli le un una uno e ed o del della dei delle degli al alla ai alle dal dalla nel nella nei sul sulla come che non più tuo tua tuoi tue il tuo dal zero ecommerce commerce e-commerce'.split())
+cont = collections.Counter(w for x in ita for w in set(re.findall(r"[a-zàèéìòù0-9]+", x['titolo'].lower())) if w not in STOP and len(w) > 2)
+big = collections.Counter(b for x in ita for b in set(zip(*(lambda ws: (ws, ws[1:]))([w for w in re.findall(r"[a-zàèéìòù0-9]+", x['titolo'].lower()) if w not in STOP]))))
+analisi = claude('Sei un editor. Questi sono i titoli dei libri in italiano su Amazon.it con «e-commerce» nel titolo (con recensioni). '
+                 'Raggruppa i titoli in 6-10 ANGOLI/PROMESSE ricorrenti (es. «guida da zero», «Shopify/Amazon FBA», «dropshipping», «marketing», «aspetti legali/fiscali»...). '
+                 'Per ogni angolo: nome, quanti titoli, 2-3 esempi, recensioni totali. Poi elenca gli SPAZI VUOTI: angoli/pubblici/promesse che nessuno usa o quasi, '
+                 'adatti a un libro di chi gestisce davvero un e-commerce da 3 milioni di euro. Rispondi SOLO JSON: {"angoli":[{"nome":"","titoli":0,"esempi":[],"recensioni":0}],"vuoti":[{"angolo":"","perche":""}]}\n\n' +
+                 '\n'.join(f'- {x["titolo"]} ({x["recensioni"] or 0} rec.)' for x in ita), 6000)
+an = json.loads(analisi[analisi.index('{'):analisi.rindex('}') + 1])
+os.makedirs('strategia/amazon', exist_ok=True)
+json.dump({'ricerche': urls, 'titoli_unici': len(lista), 'con_parola': len(con), 'in_italiano': len(ita), 'parole': cont.most_common(60),
+           'coppie': [[' '.join(k), v] for k, v in big.most_common(40)], 'analisi': an,
+           'libri': sorted(ita, key=lambda x: -(x['recensioni'] or 0))}, open(f'strategia/amazon/{NOME}.json', 'w'), ensure_ascii=False, indent=1)
+print('FATTO')
