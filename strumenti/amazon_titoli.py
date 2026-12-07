@@ -2,7 +2,7 @@
 """7 dic 2026 (Giorgio): libri in italiano su Amazon.it con «e-commerce» nel titolo: quanti sono, parole piu' usate, angoli d'attacco.
 Apify junglee~amazon-crawler sulle ricerche amazon.it (Libri + Kindle), tetto di spesa BUDGET $. Poi Claude Haiku: lingua + raggruppamento.
 Uscita: strategia/amazon/<nome>.json"""
-import collections, json, os, re, urllib.parse, urllib.request
+import collections, json, os, re, urllib.error, urllib.parse, urllib.request
 E = os.environ.get
 TOK, BUD, NOME = E('APIFY_TOKEN', '').strip(), E('BUDGET', '2').strip(), E('NOME', 'ecommerce')
 PAROLE = [p.strip() for p in E('PAROLE', 'e-commerce|ecommerce').split('|')]
@@ -10,9 +10,12 @@ urls = []
 for p in PAROLE:
     for rep in ('stripbooks', 'digital-text'):
         urls.append({'url': f'https://www.amazon.it/s?k={urllib.parse.quote(p)}&i={rep}'})
-inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400')), 'proxyCountry': 'IT', 'language': 'it'}
+inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400'))}
 u = f'https://api.apify.com/v2/acts/junglee~amazon-crawler/run-sync-get-dataset-items?token={TOK}&timeout=1500&maxTotalChargeUsd={BUD}'
-items = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=1600).read())
+try:
+    items = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=1600).read())
+except urllib.error.HTTPError as e:
+    print('APIFY ERRORE', e.code, e.read()[:1500].decode('utf-8', 'replace')); raise
 print('righe', len(items))
 lib = {}
 for a in items:
