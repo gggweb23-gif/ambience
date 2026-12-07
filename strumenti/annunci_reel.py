@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """REEL PER LE SPONSORIZZATE (5 dic 2026, Giorgio): formato «personaggio fermo + scritte che compaiono + voce» (stile finthe.penguin, gia' approvato),
-15-25 s, con il personaggio del brand, la sua voce e la copertina dell'ebook alla fine con «Link qui sotto» (nelle inserzioni il pulsante porta a Gumroad).
+massimo 15 s (Meta), con il personaggio del brand, la sua voce e la copertina dell'ebook alla fine con «Link qui sotto» (nelle inserzioni il pulsante porta a Gumroad).
 Regole: pain (punto A) -> soluzione (ebook) -> risultato con il tempo dei primi risultati (punto B); tema = quello del contenuto virale da cui nasce l'ebook.
 Costo: solo la voce ElevenLabs (abbonamento). Spec in strategia/annunci_reel.json, uscita nella release 'social' (annuncio_reel_<nome>.mp4).
 Env: ELEVENLABS_API_KEY, PROGETTI (es. massimo,kao,valeria)."""
@@ -82,5 +82,7 @@ h2{{font-family:PF;font-weight:700;font-size:70px;line-height:1.1;text-align:cen
     dv = float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', usc], capture_output=True, text=True).stdout or 0)
     if abs(dv - fine) > 0.5:   # 5 dic: video piu' corto dell'audio = scritte fuori tempo e copertina tagliata: non esce
         raise SystemExit(f'{p}: video {dv:.1f} s contro audio {fine:.1f} s')
+    if fine > 15.0:   # 7 dic (Giorgio): le inserzioni video Meta devono durare al massimo 15 s: accorciare il testo «voce»
+        raise SystemExit(f'{p}: reel di {fine:.1f} s, oltre i 15 s: accorcia la voce in strategia/annunci_reel.json')
     subprocess.run(['gh', 'release', 'upload', 'social', usc, '--clobber', '-R', E('GITHUB_REPOSITORY')], check=True)
     print(p, 'REEL PRONTO', round(fine, 1), 's', flush=True)
