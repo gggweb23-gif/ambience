@@ -610,6 +610,9 @@ def scritta_cartoncino(im, frase, lato='destra', zona=None, limite=None):
     if lato == 'alto' and k < Hh * .18:   # 2 dic: soglia da 13% a 18% (Giorgio: «NON MI ADATTO» troppo piccola). 24 nov (Giorgio: "scritta nettamente piu' grande, da mobile non si vede niente"): se sopra le teste
         log(f'  scritta in alto troppo piccola ({k}px): la metto grande in basso, sopra gambe e pavimento')   # c'e' poco spazio, va in basso grande
         return scritta_cartoncino(im, frase, 'basso', None, None)
+    if lato in ('sinistra', 'destra') and zona and k < Hh * .20:   # 7 dic (Giorgio, «TI ILLUDI SUBITO?»: "da mobile non si vede niente"): la zona libera
+        log(f'  scritta di lato troppo piccola ({k}px): uso tutto il lato, riquadro alto e lettere grandi')   # non deve mai rimpicciolire la scritta
+        return scritta_cartoncino(im, frase, lato, None, limite)
     if lato == 'basso' and k < Hh * .20 and not limite:   # 2 dic: soglia alzata da 16% a 20%   # 1 dic (Giorgio: "scritte cosi' piccole non funzionano e buttiamo budget"):
         log(f'  scritta in basso troppo piccola ({k}px): allargo la fascia verso l\'alto, su 2-3 righe grandi')   # fascia piu' alta, sopra gambe/pavimento
         return scritta_cartoncino(im, frase, 'basso', None, 0.50)
