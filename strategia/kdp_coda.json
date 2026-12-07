@@ -14,11 +14,23 @@
    "data": "2026-12-02",
    "kindle": "inviato",
    "cartaceo": "inviato"
+  },
+  {
+   "nome": "litigi_continui",
+   "titolo": "Finalmente in pace in 30 giorni",
+   "data": "2026-12-07",
+   "kindle": "inviato",
+   "cartaceo": "inviato"
+  },
+  {
+   "nome": "restare_a_casa",
+   "titolo": "Il bello di stare a casa",
+   "data": "2026-12-07",
+   "kindle": "inviato",
+   "cartaceo": "inviato"
   }
  ],
  "da_caricare": [
-  "litigi_continui",
-  "restare_a_casa",
   "matrimonio_senza_sesso",
   "amano_i_gatti",
   "taglia_rapporti_famiglia",
@@ -59,5 +71,9 @@
    "libri": []
   }
  },
- "_nota_accessibilita": "7 dic 2026 (Giorgio): Kindle > Contenuto > Funzionalita' di accessibilita' = 'Nessuna delle immagini informative include testo alternativo'. La imposta sempre Claude su ogni libro, Giorgio non deve occuparsene."
+ "_nota_accessibilita": "7 dic 2026 (Giorgio): Kindle > Contenuto > Funzionalita' di accessibilita' = 'Nessuna delle immagini informative include testo alternativo'. La imposta sempre Claude su ogni libro, Giorgio non deve occuparsene.",
+ "da_fare_lunedi": [
+  "Kindle «Il bello di stare a casa» (A3H84Y9OXCG0Q1): accessibilità da «Non so» a «Nessuna delle immagini informative…» (il 7 dic era in revisione)",
+  "Creare la collana «La psicologia di KAO» (non ordinata) e aggiungere i 4 libri già pubblicati"
+ ]
 }
