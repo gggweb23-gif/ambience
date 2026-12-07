@@ -116,6 +116,7 @@ Da applicare sempre senza che Giorgio debba ripeterle.
 - Stessi colori e stessa pagina su computer e telefono, SEMPRE: niente tema scuro automatico. Chi apre da computer e compra da telefono deve ritrovare la stessa pagina.
 - Struttura: gancio con pain + risultato con tempo dei primi risultati, «Ti riconosci?», cosa ottieni e in quanto tempo, indice vero, per chi è / non è, domande frequenti, pulsante finale; barra «Lo voglio» fissa su telefono. Prezzo sempre con data-gumroad-field="price", mai scritto a mano. Niente recensioni o numeri inventati.
 - Prima anteprima a Giorgio, poi pubblicazione, poi prova dal vivo fino al checkout.
+- (7 dic, Giorgio) MAI link che portano fuori dalla landing («Vedi tutti gli ebook di …», negozio, profilo, sito): il cliente va solo nel carrello. Restano i pulsanti «Compra adesso» e il riquadro bundle. Vale per tutti i brand. Controllo/pulizia: strumenti/landing_togli_link.py (workflow landing_togli_link.yml).
 
 ## YouTube KAO: primo commento puntuale (Giorgio, 6 dic 2026: «ogni giorno deve essere preciso, puntuale»)
 - Il 6 dic GitHub non ha fatto partire i suoi orari (cron 16:35 saltato): commento mancante. Gli orari GitHub non bastano: un'attivita' pianificata esterna alle 17:05 lancia primo commento + controllo ebook (RIPARA) ogni giorno.
