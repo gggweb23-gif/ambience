@@ -4,7 +4,7 @@ Apify junglee~amazon-crawler sulle ricerche amazon.it (Libri + Kindle), tetto di
 Uscita: strategia/amazon/<nome>.json"""
 import collections, json, os, re, urllib.parse, urllib.request
 E = os.environ.get
-TOK, BUD, NOME = E('APIFY_TOKEN'), E('BUDGET', '2'), E('NOME', 'ecommerce')
+TOK, BUD, NOME = E('APIFY_TOKEN', '').strip(), E('BUDGET', '2').strip(), E('NOME', 'ecommerce')
 PAROLE = [p.strip() for p in E('PAROLE', 'e-commerce|ecommerce').split('|')]
 urls = []
 for p in PAROLE:
