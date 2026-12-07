@@ -13,18 +13,24 @@ for p in PAROLE:
 inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400'))}
 import time
 u = f'https://api.apify.com/v2/acts/junglee~amazon-crawler/runs?token={TOK}&maxTotalChargeUsd={BUD}'
-try:
-    run = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=120).read())['data']
-except urllib.error.HTTPError as e:
-    print('APIFY ERRORE', e.code, e.read()[:1500].decode('utf-8', 'replace')); raise
+if E('RIUSA', '').strip() == 'si':   # riprende l'ultima ricerca gia' pagata, senza lanciarne (e pagarne) un'altra
+    run = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/acts/junglee~amazon-crawler/runs?token={TOK}&desc=1&limit=1', timeout=60).read())['data']['items'][0]
+    print('riuso la ricerca', run['id'], run['status'])
+else:
+    try:
+        run = json.loads(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(inp).encode(), headers={'content-type': 'application/json'}), timeout=120).read())['data']
+    except urllib.error.HTTPError as e:
+        print('APIFY ERRORE', e.code, e.read()[:1500].decode('utf-8', 'replace')); raise
 rid, ds = run['id'], run['defaultDatasetId']
-for _ in range(180):
+print('ricerca Apify', rid)
+for _ in range(360):   # fino a 60 minuti
     st = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}?token={TOK}', timeout=60).read())['data']
     if st['status'] not in ('READY', 'RUNNING'): break
     time.sleep(10)
 print('stato', st['status'], 'costo $', st.get('usageTotalUsd'))
 items = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/datasets/{ds}/items?token={TOK}&clean=true', timeout=300).read())
 print('righe', len(items))
+if not items: raise SystemExit('NESSUN RISULTATO: niente analisi (mai inventare dati)')
 lib = {}
 for a in items:
     t = (a.get('title') or '').strip(); asin = a.get('asin') or a.get('originalAsin')

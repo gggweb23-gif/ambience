@@ -6,6 +6,7 @@ on:
       nome: {default: 'ecommerce', type: string}
       budget: {description: 'tetto Apify in dollari', default: '2', type: string}
       max: {default: '400', type: string}
+      riusa: {description: 'si = riprende l ultima ricerca gia pagata', default: 'no', type: string}
 permissions:
   contents: write
 jobs:
@@ -20,6 +21,7 @@ jobs:
           PAROLE: ${{ inputs.parole }}
           NOME: ${{ inputs.nome }}
           BUDGET: ${{ inputs.budget }}
+          RIUSA: ${{ inputs.riusa }}
           MAX: ${{ inputs.max }}
         run: python3 strumenti/amazon_titoli.py
       - run: |
