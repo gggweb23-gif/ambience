@@ -36,7 +36,10 @@ if st['status'] in ('READY', 'RUNNING'):   # si prende quello che ha gia' raccol
 print('stato', st['status'], 'costo $', st.get('usageTotalUsd'))
 items = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/datasets/{ds}/items?token={TOK}&clean=true', timeout=300).read())
 print('righe', len(items))
-if not items: raise SystemExit('NESSUN RISULTATO: niente analisi (mai inventare dati)')
+if not items:
+    try: print('LOG APIFY (fine):', urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}/log?token={TOK}', timeout=60).read().decode('utf-8','replace')[-3000:])
+    except Exception as e: print('log non letto', e)
+    raise SystemExit('NESSUN RISULTATO: niente analisi (mai inventare dati)')
 lib = {}
 for a in items:
     t = (a.get('title') or '').strip(); asin = a.get('asin') or a.get('originalAsin')
