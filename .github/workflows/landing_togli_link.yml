@@ -10,5 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - env: {SEGRETI: '${{ toJSON(secrets) }}'}
+      - env: {GUMROAD_TOKEN: '${{ secrets.GUMROAD_TOKEN }}'}
         run: python3 strumenti/landing_togli_link.py ${{ inputs.prova == 'si' && '--prova' || '' }}
