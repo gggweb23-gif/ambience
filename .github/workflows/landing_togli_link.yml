@@ -1,0 +1,14 @@
+name: Landing Gumroad - togli link esterni
+# 7 dic 2026 (Giorgio): nelle landing degli ebook nessun link che porti fuori (es. «Vedi tutti gli ebook di …»): solo carrello
+on:
+  workflow_dispatch:
+    inputs:
+      prova: {description: 'si = mostra soltanto, no = modifica', default: 'si'}
+permissions: {contents: read}
+jobs:
+  togli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {SEGRETI: '${{ toJSON(secrets) }}'}
+        run: python3 strumenti/landing_togli_link.py ${{ inputs.prova == 'si' && '--prova' || '' }}
