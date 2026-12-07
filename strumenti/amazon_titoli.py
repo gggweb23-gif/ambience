@@ -23,10 +23,16 @@ else:
         print('APIFY ERRORE', e.code, e.read()[:1500].decode('utf-8', 'replace')); raise
 rid, ds = run['id'], run['defaultDatasetId']
 print('ricerca Apify', rid)
-for _ in range(360):   # fino a 60 minuti
-    st = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}?token={TOK}', timeout=60).read())['data']
+for _ in range(0 if E('RIUSA', '').strip() == 'si' else 360):   # fino a 60 minuti
+    try: st = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}?token={TOK}', timeout=60).read())['data']
+    except Exception as e: print('stato non letto', e); time.sleep(10); continue
     if st['status'] not in ('READY', 'RUNNING'): break
     time.sleep(10)
+st = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}?token={TOK}', timeout=120).read())['data']
+if st['status'] in ('READY', 'RUNNING'):   # si prende quello che ha gia' raccolto e si ferma la spesa
+    urllib.request.urlopen(urllib.request.Request(f'https://api.apify.com/v2/actor-runs/{rid}/abort?token={TOK}', data=b'', method='POST'), timeout=60)
+    print('ricerca fermata (raccolto abbastanza, niente altra spesa)')
+    st = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/actor-runs/{rid}?token={TOK}', timeout=120).read())['data']
 print('stato', st['status'], 'costo $', st.get('usageTotalUsd'))
 items = json.loads(urllib.request.urlopen(f'https://api.apify.com/v2/datasets/{ds}/items?token={TOK}&clean=true', timeout=300).read())
 print('righe', len(items))
