@@ -10,7 +10,7 @@ urls = []
 for p in PAROLE:
     for rep in ('stripbooks', 'digital-text'):
         urls.append({'url': f'https://www.amazon.it/s?k={urllib.parse.quote(p)}&i={rep}'})
-inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400'))}
+inp = {'categoryOrProductUrls': urls, 'maxItemsPerStartUrl': int(E('MAX', '400')), 'scrapeProductDetails': False}  # 7 dic: le pagine prodotto vengono bloccate e la ricerca gira a vuoto; bastano i risultati di ricerca
 import time
 u = f'https://api.apify.com/v2/acts/junglee~amazon-crawler/runs?token={TOK}&maxTotalChargeUsd={BUD}'
 if E('RIUSA', '').strip() == 'si':   # riprende l'ultima ricerca gia' pagata, senza lanciarne (e pagarne) un'altra
