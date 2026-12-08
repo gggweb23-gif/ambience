@@ -1,0 +1,39 @@
+name: Risposte EBOOK (KAO, VALERIA, MASSIMO)
+# 8 dic 2026 (Giorgio: "devono assolutamente funzionare sempre"): ogni 10 minuti chi scrive EBOOK (commento o messaggio privato,
+# Instagram e Facebook, profilo pubblico o privato) riceve il link dell'ebook in privato. Testi fissi, nessuna AI: costo zero.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      prova: {description: 'SI = non invia nulla, mostra solo cosa farebbe', default: 'NO'}
+      brand: {description: 'kao,valeria,massimo', default: 'kao,valeria,massimo'}
+permissions:
+  contents: write
+concurrency:
+  group: risposte_ebook
+jobs:
+  risposte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            strumenti/risposte_ebook.py
+            privato/meta/
+            social/
+      - name: Rispondi
+        env:
+          CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+          PROVA: ${{ inputs.prova || 'NO' }}
+          BRAND: ${{ inputs.brand || 'kao,valeria,massimo' }}
+        run: python3 strumenti/risposte_ebook.py
+      - name: Salva registro
+        if: ${{ always() }}
+        run: |
+          [ -n "$(git status --porcelain social/risposte_ebook.json)" ] || exit 0
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add social/risposte_ebook.json; git commit -qm "Risposte EBOOK: registro" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep $((i * 5)); done
