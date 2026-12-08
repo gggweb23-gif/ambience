@@ -289,6 +289,8 @@ def sottotitolo(fr, parole, t):
         return
     f = ImageFont.truetype(F_SUB, int(76 * (1.15 if VERT else 1))); d = ImageDraw.Draw(fr)
     testi = [p[0] for p in grp]; tot = sum(f.getlength(x) for x in testi) + 22 * (len(testi) - 1)
+    while tot > W * .92 and f.size > 30:   # 8 dic: mai sottotitoli tagliati ai lati (parole lunghe in verticale)
+        f = ImageFont.truetype(F_SUB, f.size - 4); tot = sum(f.getlength(x) for x in testi) + 22 * (len(testi) - 1)
     x = (W - tot) / 2; y = int(H * .66) if VERT else H - 150
     for k, x_ in enumerate(testi):
         d.text((x, y), x_, font=f, fill=GIALLO if g + k == i else BIANCO, stroke_width=7, stroke_fill=NERO)
@@ -772,6 +774,8 @@ def chiusura(video, ch):
     f1 = ImageFont.truetype(F_SUB, 64); f2 = ImageFont.truetype(F_SUB, 54)
     for k, (t_, f_, col, yy) in enumerate([(ch.get('sopra', ''), f1, NERO, int(H * .08)), (ch.get('sotto', ''), f2, MAGENTA, y0 + cop.height + 70)]):
         for j, r in enumerate([x for x in t_.split('|') if x]):
+            while f_.getlength(r) > W * .9 and f_.size > 30:
+                f_ = ImageFont.truetype(F_SUB, f_.size - 4)
             d.text(((W - f_.getlength(r)) / 2, yy + j * int(f_.size * 1.2)), r, font=f_, fill=col)
     png = os.path.join(LAV, 'chiusura.png'); im.save(png)
     coda = os.path.join(LAV, 'chiusura.mp4')

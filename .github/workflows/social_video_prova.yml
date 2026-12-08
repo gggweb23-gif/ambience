@@ -34,4 +34,4 @@ jobs:
           CART=$(python3 -c "import json,os;print(json.loads(os.environ['PAYLOAD'])['cartella'])")
           for f in "$CART"/*.mp4; do [ -f "$f" ] && gh release upload social "$f" --clobber -R "$GITHUB_REPOSITORY" && git rm -q --cached "$f" 2>/dev/null; rm -f "$f"; done
           git config user.name render-bot && git config user.email render-bot@users.noreply.github.com
-          git add "$CART" personaggi/kao/luoghi 2>/dev/null; git commit -qm 'Social KAO: video di prova' && (for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done) || echo niente da salvare
+          git add "$CART" || true; git commit -qm 'Social KAO: video di prova' && (for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done) || echo niente da salvare
