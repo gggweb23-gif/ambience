@@ -29,6 +29,11 @@ LAV = '/tmp/kao_cartone'
 for d_ in (CART, LUOGHI, LAV):
     os.makedirs(d_, exist_ok=True)
 W, H, FPS = 1920, 1080, 30
+# 8 dic 2026 (Giorgio, social KAO in stile Influenza Mentale): formato verticale 9:16 per Facebook/Instagram, con titolo fisso in alto
+VERT = str(P.get('formato') or '').lower() == 'verticale'
+if VERT:
+    W, H = 1080, 1920
+UNITA = (W / 1080) if VERT else (W / 1920)   # scala delle scritte
 MAGENTA, GIALLO, NERO, BIANCO = (216, 27, 142), (242, 179, 61), (20, 20, 25), (255, 255, 255)
 CFG = json.load(open(os.path.join(PERS, 'pose.json')))
 POSE, SECONDARI = CFG['pose'], CFG['secondari']
@@ -223,10 +228,10 @@ def nuvoletta(fr, testo, t, dx_lato, centro=False, posto=None):
     s = ease(t / .22) * (1.0 if t > .22 else 1.08)
     if s <= .05:
         return
-    testo = testo.upper(); S = W / 1920   # 12 nov: il cartone si disegna a 2560x1440: misure in proporzione
+    testo = testo.upper(); S = UNITA   # 12 nov: il cartone si disegna a 2560x1440: misure in proporzione
     size = int(110 * S)
     f = ImageFont.truetype(F_NUV, size)
-    while f.getlength(testo) > W * .38 and size > 50 * S:
+    while f.getlength(testo) > W * (.8 if VERT else .38) and size > 50 * S:
         size -= 6; f = ImageFont.truetype(F_NUV, size)
     tw = int(f.getlength(testo)); th = size
     card = Image.new('RGBA', (tw + int(90 * S), th + int(80 * S)), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
@@ -241,6 +246,39 @@ def nuvoletta(fr, testo, t, dx_lato, centro=False, posto=None):
     incolla(fr, card, cx - card.width // 2, cy - card.height // 2)
 
 
+_TF = {}
+
+
+def titolo_fisso(fr, testo):
+    """Verticale: titolo grande fisso in alto, bianco con la parola chiave magenta (*parola*), su fascia scura sfumata (stile Influenza Mentale)."""
+    if 'img' not in _TF:
+        im = Image.new('RGBA', (W, int(H * .2)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for y in range(im.height):
+            d.line((0, y, W, y), fill=(10, 10, 14, int(235 * (1 - max(0, y - im.height * .62) / (im.height * .38)))))
+        size = 92; f = ImageFont.truetype(F_SUB, size)
+        parole = testo.upper().split()
+        def righe(f_):
+            out, cur = [], []
+            for w_ in parole:
+                prova = ' '.join(cur + [w_]).replace('*', '')
+                if cur and f_.getlength(prova) > W * .88:
+                    out.append(cur); cur = [w_]
+                else:
+                    cur.append(w_)
+            return out + [cur]
+        while len(righe(f)) > 3 and size > 56:
+            size -= 6; f = ImageFont.truetype(F_SUB, size)
+        rr = righe(f); y = int(im.height * .12)
+        for r in rr:
+            tot = f.getlength(' '.join(r).replace('*', '')); x = (W - tot) / 2
+            for w_ in r:
+                col = MAGENTA if w_.startswith('*') else BIANCO; w2 = w_.replace('*', '')
+                d.text((x, y), w2, font=f, fill=col, stroke_width=4, stroke_fill=NERO); x += f.getlength(w2 + ' ')
+            y += int(size * 1.12)
+        _TF['img'] = im
+    fr.alpha_composite(_TF['img'], (0, 0)) if fr.mode == 'RGBA' else fr.paste(_TF['img'], (0, 0), _TF['img'])
+
+
 def sottotitolo(fr, parole, t):
     """3 parole alla volta, la parola detta in giallo (come i sottotitoli dei video KAO)."""
     if not parole:
@@ -249,9 +287,9 @@ def sottotitolo(fr, parole, t):
     g = i // 3 * 3; grp = parole[g:g + 3]
     if t > grp[-1][2] + .4 and g + 3 >= len(parole):
         return
-    f = ImageFont.truetype(F_SUB, 76); d = ImageDraw.Draw(fr)
+    f = ImageFont.truetype(F_SUB, int(76 * (1.15 if VERT else 1))); d = ImageDraw.Draw(fr)
     testi = [p[0] for p in grp]; tot = sum(f.getlength(x) for x in testi) + 22 * (len(testi) - 1)
-    x = (W - tot) / 2; y = H - 150
+    x = (W - tot) / 2; y = int(H * .66) if VERT else H - 150
     for k, x_ in enumerate(testi):
         d.text((x, y), x_, font=f, fill=GIALLO if g + k == i else BIANCO, stroke_width=7, stroke_fill=NERO)
         x += f.getlength(x_) + 22
@@ -330,7 +368,7 @@ def monta(c):
 # altre persone), disegnata da FLUX.2 Klein partendo dall'identikit di KAO. L'immagine resta FERMA: il ritmo viene dai tagli
 # (campo largo / primo piano di KAO / dettaglio) come in un film d'animazione, dalle nuvolette e dai sottotitoli.
 RAW = 'https://raw.githubusercontent.com/' + E('GITHUB_REPOSITORY', 'gggweb23-gif/ambience') + '/main/'
-QW, QH = [int(x) for x in str(P.get('quadro_risoluzione') or '1280x720').split('x')]   # risoluzione dei quadri (spesa) - il video esce comunque a 1440p
+QW, QH = [int(x) for x in str(P.get('quadro_risoluzione') or ('720x1280' if VERT else '1280x720')).split('x')]   # risoluzione dei quadri (spesa) - il video esce comunque a 1440p
 PREZZO_QUADRO = float(P.get('prezzo_quadro') or round(0.017 * QW * QH / (1280 * 720), 4))
 # 12 nov (Giorgio: "la nitidezza non e' ancora il massimo"): ingrandimento AI x2 di ogni quadro (Real-ESRGAN per disegni, fal, ~0,002 $):
 # il quadro passa da 1280x720 a 2560x1440, poi il video lo RIMPICCIOLISCE (piu' nitido) invece di ingrandirlo. Sempre attivo (12 nov, Giorgio); colonna quadro_ingrandimento = NO per spegnerlo.
@@ -446,11 +484,12 @@ def klein_edit(prompt, refs, f):
 
 def caselle(f):
     """Dove sono KAO e l'altra persona/oggetto nel quadro (Haiku, ~0,003 $): servono per i primi piani."""
-    buf = io.BytesIO(); Image.open(f).convert('RGB').resize((960, 540)).save(buf, 'JPEG', quality=85)
+    CW_, CH_ = (540, 960) if VERT else (960, 540)
+    buf = io.BytesIO(); Image.open(f).convert('RGB').resize((CW_, CH_)).save(buf, 'JPEG', quality=85)
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps({
         'model': 'claude-haiku-4-5-20251001', 'max_tokens': 200, 'messages': [{'role': 'user', 'content': [
             {'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(buf.getvalue()).decode()}},
-            {'type': 'text', 'text': 'Image 960x540. Give the bounding box (pixels) of the bald man in the magenta shirt (head and upper body) and of the most '
+            {'type': 'text', 'text': f'Image {CW_}x{CH_}. Give the bounding box (pixels) of the bald man in the magenta shirt (head and upper body) and of the most '
                                      'important OTHER person or object. Also check: ok = true only if the bald man wears ONLY his MAGENTA long-sleeve shirt and black trousers (NO jacket, coat, hoodie, hat, costume, NOT a robot or other creature), he is the ONLY bald round-headed character (no copies of him) and NOBODY else wears magenta, pink or purple. '
                                      'scritte = true if the image contains ANY written words, letters, captions or fake text (signs, posters, screens, paper included). '
                                      'braccia = how many ARMS the bald man has (count every arm and every hand you can see, carefully, also hands resting on knees or holding things); '
@@ -463,7 +502,7 @@ def caselle(f):
         SPESA[0] += 0.0013
         t = ''.join(b.get('text', '') for b in j['content'] if b.get('type') == 'text')
         d = json.loads(t[t.find('{'): t.rfind('}') + 1])
-        sc = Image.open(f).width / 960   # 11 nov: i quadri sono 1600 px, non 1920 (prima le caselle erano spostate)
+        sc = Image.open(f).width / CW_   # 11 nov: i quadri sono 1600 px, non 1920 (prima le caselle erano spostate)
         out = {k: [v * sc for v in d[k][:4]] for k in ('kao', 'altro') if isinstance(d.get(k), list) and len(d[k]) >= 4}
         braccia_ok = str(d.get('braccia', 2)).strip() in ('2', '2.0', '') and d.get('mostri') is not True   # 15 nov (Giorgio): KAO sempre con 2 braccia, mai 3
         out['_ok'] = d.get('ok') is not False and d.get('scritte') is not True and braccia_ok   # 12 nov (Giorgio): mai parole finte nei disegni
@@ -534,9 +573,9 @@ def quadri(c):
         prompt = ('Flat 2D cartoon illustration, high quality animated film still, in exactly the drawing style of the first reference image: thick clean black '
                   'outlines, flat colours, simple rounded shapes. The main character is EXACTLY the man of the first reference image: bald round head, peach skin, '
                   'small black oval eyes, thin eyebrows, magenta long-sleeve shirt, black trousers, black shoes - same face and proportions, never change his clothes: NO jacket, coat, hoodie, hat or costume over the magenta shirt, never a robot or another creature. He is the ONLY bald character: every other person has hair and a different face. '
-                  f"Scene: {q['azione']}. Setting: {q['luogo']}.{extra} The main character is on the {lato} third of the frame, big and clearly visible "
+                  f"Scene: {q['azione']}. Setting: {q['luogo']}.{extra} The main character is " + ('in the centre of the frame' if VERT else f'on the {lato} third of the frame') + ", big and clearly visible "
                   '(at least half of the image height), his face and expression very readable. He is the ONLY person wearing magenta or pink: every other person wears completely different colours (grey, blue, green, white, brown). Rich, detailed, realistic Italian everyday environment, warm soft '
-                  'cinematic light, 16:9 composition with depth. Normal anatomy: every person has exactly two arms, two hands and two legs. No text, no letters, no numbers, no speech bubbles, no logos.')
+                  'cinematic light, ' + ('VERTICAL 9:16 portrait composition (tall image): the main character in the middle band, the setting above and below him' if VERT else '16:9 composition with depth') + '. Normal anatomy: every person has exactly two arms, two hands and two legs. No text, no letters, no numbers, no speech bubbles, no logos.')
         nuovo = not os.path.exists(f)
         if nuovo:
             for k in range(3):
@@ -576,7 +615,7 @@ def ritaglio(q, taglio):
         x0, y0, cw, ch = 0, 0, w, h
     else:
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-        cw = max(w * .64, min(w * .8, (b[2] - b[0]) * 2.6)); ch = cw * 9 / 16   # 11 nov: primo piano meno stretto (piu' nitido, si vede la scena)
+        cw = max(w * .64, min(w * .8, (b[2] - b[0]) * 2.6)); ch = cw * H / W   # 11 nov: primo piano meno stretto (piu' nitido, si vede la scena)
         terzo = .38 if cx < w / 2 else .62
         x0 = min(max(0, cx - cw * terzo), w - cw); y0 = min(max(0, cy - ch * .42), h - ch)
         kb = q['_box'].get('kao')
@@ -602,7 +641,7 @@ def ritaglio(q, taglio):
 
 def posto_nuvoletta(occ, testo, lato_kao=''):
     """Il posto per la nuvoletta che non tocca nessuna persona (soprattutto la testa); tra quelli liberi il piu' in alto."""
-    S = W / 1920; lw = min(W * .42, (60 * len(testo) + 120) * S); lh = 200 * S
+    S = UNITA; lw = min(W * (.86 if VERT else .42), (60 * len(testo) + 120) * S); lh = 200 * S
     cand = [(W * .25, H * .17), (W * .75, H * .17), (W * .5, H * .12), (W * .22, H * .42), (W * .78, H * .42), (W * .5, H * .62)]
     def sovrapp(c):
         x1, y1, x2, y2 = c[0] - lw / 2, c[1] - lh / 2, c[0] + lw / 2, c[1] + lh / 2
@@ -613,6 +652,9 @@ def posto_nuvoletta(occ, testo, lato_kao=''):
                 ix, iy = max(0, min(x2, bb[2]) - max(x1, bb[0])), max(0, min(y2, bb[3]) - max(y1, bb[1]))
                 tot += ix * iy * peso
         return tot
+    if VERT:   # verticale: nuvoletta sopra o sotto il personaggio, mai di lato
+        cand = [(W * .5, H * .26), (W * .5, H * .58), (W * .5, H * .2)]
+        lato_kao = ''
     if lato_kao in ('left', 'right'):   # 11 nov: la regia sa da che parte e' KAO: la nuvoletta va SEMPRE dall'altra parte (le caselle possono sbagliare)
         cand = [c for c in cand if (c[0] > W * .6 if lato_kao == 'left' else c[0] < W * .4)]
     return min(cand, key=lambda c: (sovrapp(c) > 0, sovrapp(c), cand.index(c)))
@@ -686,6 +728,8 @@ def monta_illustrato(c):
                 nuvoletta(fr, s['parola'], tsc - t_par, True, posto=posto_nuvoletta(occ, s['parola'], sh['quadro'].get('kao', '')))
         if not SENZA_SOTTOTITOLI:
             sottotitolo(fr, s['_parole'], tsc)
+        if VERT and P.get('titolo_fisso'):
+            titolo_fisso(fr, P['titolo_fisso'])
         ff.stdin.write(fr.convert('RGB').tobytes())
         if n % (FPS * 15) == 0:
             log(f'montaggio {int(100 * n / n_fr)}%')
@@ -701,7 +745,7 @@ def audio(c, shots, totale):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lista, '-ar', '44100', '-ac', '2', voce_f], check=True)
     popf = os.path.join(LAV, 'pop.wav')   # "pop" morbido a ogni cambio di inquadratura (fatto in codice, gratis)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', "aevalsrc='0.5*sin(2*PI*(500+900*t)*t)*exp(-28*t)':s=44100:d=0.18", '-ac', '2', popf], check=True)
-    brani = sorted(f for f in os.listdir('libreria_musica') if f.startswith('curiosita'))
+    brani = sorted(f for f in os.listdir('libreria_musica') if f.startswith(str(P.get('musica') or 'curiosita')))
     musica = os.path.join('libreria_musica', random.Random(TEMA).choice(brani)) if brani else None
     ins = ['-i', voce_f]; fl = ['[0:a]volume=1.0[v]']; mix = ['[v]']; k = 1
     if musica:
@@ -714,6 +758,29 @@ def audio(c, shots, totale):
     fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first[a]')
     out = os.path.join(LAV, 'audio.m4a')
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[a]', '-c:a', 'aac', '-b:a', '192k', out], check=True)
+    return out
+
+
+def chiusura(video, ch):
+    """Verticale: 4 s finali con la copertina dell'ebook, il titolo e l'invito (la voce ha gia' detto la call to action)."""
+    sec = float(ch.get('secondi') or 4)
+    im = Image.new('RGB', (W, H), (250, 246, 240)); d = ImageDraw.Draw(im)
+    cop = Image.open(ch['copertina']).convert('RGB'); cw = int(W * .62); cop = cop.resize((cw, int(cop.height * cw / cop.width)), Image.LANCZOS)
+    ombra = Image.new('RGBA', (cop.width + 40, cop.height + 40), (0, 0, 0, 0)); ImageDraw.Draw(ombra).rectangle((20, 26, cop.width + 20, cop.height + 26), fill=(0, 0, 0, 90))
+    ombra = ombra.filter(ImageFilter.GaussianBlur(14)); y0 = int(H * .2)
+    im.paste(ombra, ((W - ombra.width) // 2, y0 - 14), ombra); im.paste(cop, ((W - cw) // 2, y0))
+    f1 = ImageFont.truetype(F_SUB, 64); f2 = ImageFont.truetype(F_SUB, 54)
+    for k, (t_, f_, col, yy) in enumerate([(ch.get('sopra', ''), f1, NERO, int(H * .08)), (ch.get('sotto', ''), f2, MAGENTA, y0 + cop.height + 70)]):
+        for j, r in enumerate([x for x in t_.split('|') if x]):
+            d.text(((W - f_.getlength(r)) / 2, yy + j * int(f_.size * 1.2)), r, font=f_, fill=col)
+    png = os.path.join(LAV, 'chiusura.png'); im.save(png)
+    coda = os.path.join(LAV, 'chiusura.mp4')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', png, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', f'{sec}',
+                    '-vf', f"scale={W}:{H},zoompan=z='min(zoom+0.0006,1.05)':d={int(sec * FPS)}:s={W}x{H}:fps={FPS},format=yuv420p",
+                    '-c:v', 'libx264', '-crf', '17', '-c:a', 'aac', '-shortest', coda], check=True)
+    out = os.path.join(LAV, 'con_chiusura.mp4')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video, '-i', coda, '-filter_complex',
+                    '[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', out], check=True)
     return out
 
 
@@ -731,17 +798,20 @@ def main():
     a = audio(c, shots, totale)
     v1080 = os.path.join(LAV, 'kao_1080.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', muto, '-i', a, '-c:v', 'copy', '-c:a', 'copy', '-shortest', v1080], check=True)
-    fin = YT.nitido(v1080, os.path.join(LAV, 'kao_1440.mp4'))
+    fin = v1080 if VERT else YT.nitido(v1080, os.path.join(LAV, 'kao_1440.mp4'))
+    if VERT and P.get('chiusura'):
+        fin = chiusura(fin, P['chiusura'])
     nome = re.sub(r'[^a-z0-9]+', '_', TEMA.lower())[:40].strip('_')
     dest = os.path.join(CART, nome + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', fin, '-c', 'copy', '-movflags', '+faststart', dest], check=True)
     # fotogrammi di controllo
-    q = os.path.join(CART, nome + '_fotogrammi.jpg'); fot = Image.new('RGB', (4 * 480, 3 * 270))
+    TW_, TH_ = (270, 480) if VERT else (480, 270)
+    q = os.path.join(CART, nome + '_fotogrammi.jpg'); fot = Image.new('RGB', (4 * TW_, 3 * TH_))
     for k in range(12):
         tt = totale * (k + .5) / 12; f_ = os.path.join(LAV, f'f{k}.jpg')
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{tt:.2f}', '-i', v1080, '-frames:v', '1', '-vf', 'scale=480:270', f_])
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{tt:.2f}', '-i', v1080, '-frames:v', '1', '-vf', f'scale={TW_}:{TH_}', f_])
         if os.path.exists(f_):
-            fot.paste(Image.open(f_), ((k % 4) * 480, (k // 4) * 270))
+            fot.paste(Image.open(f_), ((k % 4) * TW_, (k // 4) * TH_))
     fot.save(q, quality=85)
     log('FATTO:', dest, round(totale, 1), 's |', CO.testo() if hasattr(CO, 'testo') else '')
 
