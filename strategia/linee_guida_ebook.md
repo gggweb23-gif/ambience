@@ -116,6 +116,7 @@ Da applicare sempre senza che Giorgio debba ripeterle.
 - Stessi colori e stessa pagina su computer e telefono, SEMPRE: niente tema scuro automatico. Chi apre da computer e compra da telefono deve ritrovare la stessa pagina.
 - Struttura: gancio con pain + risultato con tempo dei primi risultati, «Ti riconosci?», cosa ottieni e in quanto tempo, indice vero, per chi è / non è, domande frequenti, pulsante finale; barra «Lo voglio» fissa su telefono. Prezzo sempre con data-gumroad-field="price", mai scritto a mano. Niente recensioni o numeri inventati.
 - Prima anteprima a Giorgio, poi pubblicazione, poi prova dal vivo fino al checkout.
+- (8 dic, Giorgio) I pulsanti dei pacchetti nelle landing portano DIRETTI al carrello (link prodotto + ?wanted=true), mai alla pagina del pacchetto. Tutti i brand.
 - (7 dic) Gumroad > Settings > Third-party analytics: pixel Meta del brand e spunta «Send 'Purchase' events for free ($0) sales» SEMPRE TOLTA (gli acquisti gratis falsano la campagna). KAO: tolta il 7 dic.
 - (7 dic, Giorgio) MAI link che portano fuori dalla landing («Vedi tutti gli ebook di …», negozio, profilo, sito): il cliente va solo nel carrello. Restano i pulsanti «Compra adesso» e il riquadro bundle. Vale per tutti i brand. Controllo/pulizia: strumenti/landing_togli_link.py (workflow landing_togli_link.yml).
 
