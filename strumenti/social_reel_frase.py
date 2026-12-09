@@ -39,6 +39,8 @@ def url_file(nome):
 
 def main():
     f = f'social/reel/coda_{NOME}.json'
+    if not os.path.exists(f):
+        log(f'Nessuna coda reel per {NOME}'); return
     coda = json.load(open(f))
     salva = lambda: json.dump(coda, open(f, 'w'), ensure_ascii=False, indent=1)
     piano = json.load(open(E('PIANO', f'social/piani/{NOME}_settimana_chiodi.json')))
