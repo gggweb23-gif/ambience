@@ -10,4 +10,4 @@ jobs:
         run: python3 strumenti/foto_cdn.py
       - run: |
           git config user.name github-actions; git config user.email actions@github.com
-          git add annunci/quadrati/cdn.json && git commit -qm "cdn immagini quadrate"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          git add annunci/senza_prezzo/cdn.json && git commit -qm "cdn immagini quadrate"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
