@@ -33,7 +33,12 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 ## Immagini delle sponsorizzate (regola fissa, 9 dic 2026, Giorgio, per tutti i brand presenti e futuri)
 - Mai il prezzo («9,99 €») e mai «Compra adesso» nell'immagine né nel testo/titolo dell'inserzione: il prezzo si vede solo sulla pagina dell'ebook.
 - La copertina dell'ebook occupa il massimo spazio possibile; sopra solo barra del brand e titolo.
-- Pulsante dell'inserzione: «Scopri di più».
+- Pulsante dell'inserzione: «Scopri di più». Sull'immagine, sotto l'ebook, sempre il pulsante grande «Clicca qui e ricevi l'ebook →» nel colore del brand (9 dic 2026).
 - Formati: 1080×1080 per feed, 1080×1920 per storie e reel; tutto deve restare visibile da telefono.
 - Generatore: strumenti/sponsorizzate/crea_senza_prezzo.py (immagini in annunci/senza_prezzo/).
 - Mai il nome di Giorgio in nessun contenuto pubblico.
+
+## Post e reel organici (9 dic 2026, Giorgio)
+- Banda fissa «Scrivi EBOOK nei commenti» grande e ben leggibile (stessa per tutti i brand, colori del brand book).
+- Reel 9:16: Instagram e Facebook nel feed tagliano sopra e sotto; tutto (nome, frase, personaggio, copertina, banda) sta tra y 300 e 1600.
+- Reel: 15 s pieni, voce in un'unica registrazione stabile (niente pezzi staccati che fanno balbettare la voce).

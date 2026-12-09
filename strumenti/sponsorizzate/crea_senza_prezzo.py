@@ -18,7 +18,7 @@ for k,br,cop,hook,sub in A:
   for W,H in ((1080,1080),(1080,1350),(1080,1920)):
     big = H>1500
     q = H==1080
-    bw = 470 if q else (600 if H==1350 else 700)
+    bw = 400 if q else (520 if H==1350 else 640)
     h=f"""<html><head><meta charset="utf-8"><style>
 *{{margin:0;box-sizing:border-box}}body{{width:{W}px;height:{H}px;background:{b['bg']};font-family:Montserrat,sans-serif;color:#1d1d1f;overflow:hidden;display:flex;flex-direction:column;align-items:center}}
 .bar{{width:100%;background:{b['acc']};color:#fff;text-align:center;font-weight:800;letter-spacing:.18em;font-size:30px;padding:{'60px 0 24px' if big else '22px 0'}}}
@@ -31,6 +31,9 @@ h1 em{{font-style:italic;font-weight:400;color:{b['acc2']}}}
 .row{{display:flex;gap:26px;align-items:center;margin-top:{'50px' if big else '30px'}}}
 .price{{background:{b['acc']};color:#fff;font-weight:800;font-size:46px;border-radius:999px;padding:14px 34px}}
 .cta{{border:4px solid {b['acc2']};color:{b['acc2']};font-weight:800;font-size:36px;border-radius:999px;padding:14px 30px}}
+/* 9 dic 2026 (Giorgio): invito all'azione grande e visibile, mai prezzo */
+.go{{margin-top:{'34px' if q else ('70px' if big else '46px')};background:{b['acc']};color:#fff;font-weight:800;font-size:{44 if q else (54 if big else 48)}px;border-radius:999px;padding:{'20px 54px' if q else '26px 64px'};box-shadow:0 10px 24px rgba(0,0,0,.22);letter-spacing:.01em}}
+.go span{{display:inline-block;margin-left:14px}}
 .note{{font-size:26px;color:#666;margin-top:22px}}
-</style></head><body><div class="bar">{br}</div><h1>{hook}</h1><div class="book"><img src="{img}"></div></body></html>"""
+</style></head><body><div class="bar">{br}</div><h1>{hook}</h1><div class="book"><img src="{img}"></div><div class="go">Clicca qui e ricevi l'ebook<span>→</span></div></body></html>"""
     open(f'nuove/{k}_{W}x{H}.html','w').write(FB.applica(h, limite=5000000))
