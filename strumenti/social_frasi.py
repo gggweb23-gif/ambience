@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""POST FRASE (9 dic 2026, Giorgio): 2 immagini al giorno (13:00 e 19:00) su Instagram e Facebook.
+Le frasi vengono dal video di psicologia più virale della ricerca Apify (una settimana per video):
+piano in social/piani/<piano>.json, immagini già pronte in social/frasi/<brand>/ (strumenti/post_frase.py).
+Facebook: testo semplice che parte dal link diretto all'ebook. Instagram: «Scrivi EBOOK» (link non cliccabili).
+Ogni post si pubblica una volta sola: lo stato (ig, fb) è scritto nel piano."""
+import json, os, random, subprocess, sys, time, urllib.parse, urllib.request
+
+E = os.environ.get
+NOME = E('NOME', 'kao').strip()
+PIANO = E('PIANO', 'social/piani/kao_settimana_chiodi.json').strip()
+REPO = E('GITHUB_REPOSITORY', 'gggweb23-gif/ambience')
+G = 'https://graph.facebook.com/v21.0/'
+SB = json.load(open(f'brand/{NOME}/social.json')) if os.path.exists(f'brand/{NOME}/social.json') else {}
+HANDLE = SB.get('handle', 'kaopsicologia')
+HASHTAG = SB.get('hashtag', '#psicologia #crescitapersonale #benessere #consapevolezza #emozioni #relazioni #kaopsicologia')
+DOMANDE = ['Ti è mai successo? Raccontalo qui sotto 👇',
+           'Ti riconosci in questa frase? Scrivi SÌ o NO 👇',
+           'A chi la dedicheresti? Taggalo qui sotto 👇']
+
+
+def log(*a):
+    print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+C = json.loads(subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-pass', 'env:CIFRA', '-in',
+                               f'privato/meta/{NOME}.json.enc'], capture_output=True, check=True).stdout)
+TK = C['page_token']
+
+
+def api(path, metodo='GET', **p):
+    p['access_token'] = TK
+    dati = urllib.parse.urlencode(p).encode()
+    req = urllib.request.Request(G + path + ('?' + dati.decode() if metodo == 'GET' else ''),
+                                 data=None if metodo == 'GET' else dati, method=metodo)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read().decode() or '{}')
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'{path}: ' + json.loads(e.read().decode() or '{}').get('error', {}).get('message', str(e)))
+
+
+def carica(path):
+    subprocess.run(['gh', 'release', 'upload', 'social', path, '-R', REPO, '--clobber'], check=True, capture_output=True)
+    u = f'https://github.com/{REPO}/releases/download/social/{os.path.basename(path)}'
+    r = subprocess.run(['curl', '-sI', '-o', '/dev/null', '-w', '%{redirect_url}', u], capture_output=True, text=True).stdout.strip()
+    return r or u
+
+
+def attendi(cid):
+    for _ in range(30):
+        s = api(cid, fields='status_code')
+        if s.get('status_code') == 'FINISHED':
+            return
+        if s.get('status_code') == 'ERROR':
+            raise RuntimeError('Instagram ha rifiutato l immagine')
+        time.sleep(5)
+
+
+def main():
+    d = json.load(open(PIANO))
+    salva = lambda: json.dump(d, open(PIANO, 'w'), ensure_ascii=False, indent=1)
+    link = d['ebook'].split(' - ')[-1].strip() + f'?utm_source=facebook&utm_medium=social&utm_campaign={NOME}-frasi'
+    titolo = d['ebook'].split(' - ')[0].strip()
+    for i, p in enumerate(d['post'], 1):
+        if p.get('ig') and p.get('fb'):
+            continue
+        img = f'social/frasi/{NOME}/{NOME}_frase_{i:02d}.png'
+        url = carica(img)
+        if not p.get('ig'):
+            cap = (f"📚 Vuoi l'ebook «{titolo}»? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n"
+                   f"🔒 Profilo privato? Scrivi EBOOK in un messaggio a @{HANDLE}\n\n{HASHTAG}")
+            c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap)['id']
+            attendi(c)
+            p['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
+            log('Instagram:', api(p['ig'], fields='permalink').get('permalink', ''))
+            try:
+                api(f"{p['ig']}/comments", 'POST', message=random.choice(DOMANDE))
+            except Exception as e:
+                log('primo commento Instagram non riuscito:', str(e)[:120])
+        if not p.get('fb'):
+            testo = (f"📚 L'ebook «{titolo}» 👉 {link}\n"
+                     f"Oppure scrivi EBOOK qui sotto e ti mando il link in privato.")
+            r = api(f"{C['page_id']}/photos", 'POST', url=url, message=testo)
+            p['fb'] = r.get('post_id') or r.get('id'); salva(); log('Facebook:', p['fb'])
+        log('Pubblicato il post', i, '-', p['frase'], p.get('corsivo', ''))
+        return
+    log('Tutte le frasi del piano sono già uscite: serve il piano della settimana dopo')
+
+
+if __name__ == '__main__':
+    main()

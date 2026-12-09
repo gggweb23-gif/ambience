@@ -1,10 +1,105 @@
-{"brand": "kao",
+{
+ "brand": "kao",
  "fonte": "Apify 4/12, categoria Psicologia: video più visto in assoluto, instagram.com/p/Df8YDCxtnl5 (yassine.temime), 49,8 milioni di views, 1,76 milioni di like: «Every harsh word was a nail»",
  "ebook": "Parole che non fanno più male - https://kaopsicologia.gumroad.com/l/parole-che-non-fanno-piu-male",
  "post": [
-  {"frase": "Ogni parola dura è un chiodo.", "corsivo": "Anche se lo togli, il segno resta.", "sotto": "Scegli le parole come sceglieresti un regalo: pensando a chi le riceve.", "posa": "triste", "schema": "destra"},
-  {"frase": "Prima di parlare, chiediti:", "corsivo": "lascerà un segno o una carezza?", "sotto": "Bastano tre secondi per cambiare il modo in cui una persona si ricorderà di te.", "posa": "pensa", "schema": "sinistra"},
-  {"frase": "Le parole non si vedono.", "corsivo": "Ma restano addosso per anni.", "sotto": "Per questo una frase gentile vale più di cento scuse.", "posa": "cuore", "schema": "basso"},
-  {"frase": "Una frase detta in dieci secondi", "corsivo": "può pesare per una settimana.", "sotto": "Si può imparare a non farsi segnare. E a non segnare gli altri.", "posa": "legge", "schema": "destra"},
-  {"frase": "Chi ti ama non ti fa sentire piccolo.", "corsivo": "Ti fa sentire a casa.", "sotto": "Le parole giuste costruiscono. Quelle sbagliate si possono riparare, se impari come.", "posa": "abbraccio", "schema": "sinistra"}
- ]}
+  {
+   "frase": "Ogni parola dura è un chiodo.",
+   "corsivo": "Anche se lo togli, il segno resta.",
+   "sotto": "Scegli le parole come sceglieresti un regalo: pensando a chi le riceve.",
+   "posa": "triste",
+   "schema": "destra"
+  },
+  {
+   "frase": "Prima di parlare, chiediti:",
+   "corsivo": "lascerà un segno o una carezza?",
+   "sotto": "Bastano tre secondi per cambiare il modo in cui una persona si ricorderà di te.",
+   "posa": "pensa",
+   "schema": "sinistra"
+  },
+  {
+   "frase": "Le parole non si vedono.",
+   "corsivo": "Ma restano addosso per anni.",
+   "sotto": "Per questo una frase gentile vale più di cento scuse.",
+   "posa": "cuore",
+   "schema": "basso"
+  },
+  {
+   "frase": "Una frase detta in dieci secondi",
+   "corsivo": "può pesare per una settimana.",
+   "sotto": "Si può imparare a non farsi segnare. E a non segnare gli altri.",
+   "posa": "legge",
+   "schema": "destra"
+  },
+  {
+   "frase": "Chi ti ama non ti fa sentire piccolo.",
+   "corsivo": "Ti fa sentire a casa.",
+   "sotto": "Le parole giuste costruiscono. Quelle sbagliate si possono riparare, se impari come.",
+   "posa": "abbraccio",
+   "schema": "sinistra"
+  },
+  {
+   "frase": "Una parola gentile non costa nulla.",
+   "corsivo": "Ma resta per sempre.",
+   "sotto": "Come i chiodi, anche le carezze lasciano il segno. Scegli quale lasciare.",
+   "posa": "cuore",
+   "schema": "destra"
+  },
+  {
+   "frase": "Non sei troppo sensibile.",
+   "corsivo": "Quella frase ti ha toccato una ferita vecchia.",
+   "sotto": "Capire da dove arriva il dolore è il primo passo per farlo pesare meno.",
+   "posa": "calma",
+   "schema": "sinistra"
+  },
+  {
+   "frase": "«Stavo scherzando»",
+   "corsivo": "non cancella quello che hai sentito.",
+   "sotto": "Hai il diritto di dire: questa frase mi ha fatto male.",
+   "posa": "triste",
+   "schema": "basso"
+  },
+  {
+   "frase": "Puoi chiedere scusa",
+   "corsivo": "e cambiare le parole di domani.",
+   "sotto": "Riparare è possibile. Si comincia da una frase sola, detta meglio.",
+   "posa": "spiega",
+   "schema": "destra"
+  },
+  {
+   "frase": "La risposta perfetta arriva la sera, a letto.",
+   "corsivo": "Si può imparare ad averla prima.",
+   "sotto": "Tre frasi pronte bastano per non restare più senza parole.",
+   "posa": "pensa",
+   "schema": "sinistra"
+  },
+  {
+   "frase": "Le parole dure parlano di chi le dice.",
+   "corsivo": "Non di chi sei tu.",
+   "sotto": "Non tutto quello che ti dicono merita un posto dentro di te.",
+   "posa": "pollice",
+   "schema": "basso"
+  },
+  {
+   "frase": "Ama con le parole",
+   "corsivo": "come vorresti essere amato.",
+   "sotto": "Una frase gentile al giorno cambia il clima di una casa.",
+   "posa": "abbraccio",
+   "schema": "destra"
+  },
+  {
+   "frase": "Quello che ti dici dentro",
+   "corsivo": "conta più di quello che ti dicono fuori.",
+   "sotto": "Costruire una voce interna gentile si può. Un passo alla volta.",
+   "posa": "legge",
+   "schema": "sinistra"
+  },
+  {
+   "frase": "Puoi smettere di portarti dietro",
+   "corsivo": "le frasi degli altri.",
+   "sotto": "Non serve dimenticarle: serve dar loro il giusto peso.",
+   "posa": "saluta",
+   "schema": "basso"
+  }
+ ]
+}
