@@ -1,0 +1,23 @@
+name: Reel frase 15 secondi
+# 9 dic 2026 (Giorgio): reel da 15 s con le pose del personaggio e la voce del brand (pochi centesimi a video).
+on:
+  workflow_dispatch:
+    inputs:
+      payload: {description: 'file in social/reel/payload (es. kao_chiodo.json)', type: string}
+permissions:
+  contents: write
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow
+      - name: Monta il reel
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 strumenti/reel_frase.py social/reel/payload/${{ inputs.payload }}
+      - name: Carica il video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for f in social/reel/*/*.mp4; do gh release upload social "$f" --clobber; done
