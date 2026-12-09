@@ -29,3 +29,11 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 - Ogni brand ha la sua immagine del profilo: cerchio nel colore primario (KAO su carta), anello nel colore di accento, personaggio a mezzo busto in posa «saluta», nessuna scritta.
 - Si crea con `python3 strumenti/avatar_brand.py <brand>` (aggiungere il brand nel dizionario BRAND) → `brand/<brand>/avatar.png`.
 - Va caricata su Gumroad (Profile → Avatar) **prima** di condividere il negozio: è l'immagine che compare nell'anteprima del link su WhatsApp, Facebook, ecc. Mai lasciare l'avatar predefinito di Gumroad.
+
+## Immagini delle sponsorizzate (regola fissa, 9 dic 2026, Giorgio, per tutti i brand presenti e futuri)
+- Mai il prezzo («9,99 €») e mai «Compra adesso» nell'immagine né nel testo/titolo dell'inserzione: il prezzo si vede solo sulla pagina dell'ebook.
+- La copertina dell'ebook occupa il massimo spazio possibile; sopra solo barra del brand e titolo.
+- Pulsante dell'inserzione: «Scopri di più».
+- Formati: 1080×1080 per feed, 1080×1920 per storie e reel; tutto deve restare visibile da telefono.
+- Generatore: strumenti/sponsorizzate/crea_senza_prezzo.py (immagini in annunci/senza_prezzo/).
+- Mai il nome di Giorgio in nessun contenuto pubblico.
