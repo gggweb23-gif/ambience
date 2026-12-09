@@ -1,12 +1,13 @@
 name: Social frasi (2 immagini al giorno)
-# 9 dic 2026 (Giorgio): 2 immagini al giorno su Instagram e Facebook, alle 09:00 e alle 17:00 (ora italiana).
+# 9 dic 2026 (Giorgio): 2 immagini al giorno su Instagram e Facebook, alle 09:00 e alle 17:00 (ora italiana),
+# stessa strategia su tutti e 3 i brand. Il piano della settimana di ogni brand e' in social/piani/attivi.json.
 on:
   schedule:
     - cron: '3 8 * * *'
     - cron: '3 16 * * *'
   workflow_dispatch:
     inputs:
-      piano: {description: 'file del piano', default: 'social/piani/kao_settimana_chiodi.json'}
+      brand: {description: 'kao, valeria, massimo (vuoto = tutti)', default: ''}
 permissions:
   contents: write
 concurrency:
@@ -15,18 +16,25 @@ jobs:
   pubblica:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        brand: [kao, valeria, massimo]
     steps:
       - uses: actions/checkout@v4
       - name: Pubblica la prossima frase
+        if: ${{ !inputs.brand || inputs.brand == matrix.brand }}
         env:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
           GH_TOKEN: ${{ github.token }}
-          NOME: kao
-          PIANO: ${{ inputs.piano || 'social/piani/kao_settimana_chiodi.json' }}
-        run: python3 strumenti/social_frasi.py
+          NOME: ${{ matrix.brand }}
+        run: |
+          export PIANO=$(python3 -c "import json;print(json.load(open('social/piani/attivi.json'))['$NOME'])")
+          python3 strumenti/social_frasi.py
       - name: Salva lo stato
         if: always()
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add social/piani && git commit -qm "Social frasi: post pubblicato" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          git add social/piani && git commit -qm "Social frasi ${{ matrix.brand }}: post pubblicato" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done

@@ -1,9 +1,11 @@
 name: Social reel frase (21:00)
-# 9 dic 2026 (Giorgio): un reel da 15 s al giorno alle 21:00 su Instagram e Facebook.
+# 9 dic 2026 (Giorgio): un reel da 15 s al giorno alle 21:00 su Instagram e Facebook, su tutti e 3 i brand.
 on:
   schedule:
     - cron: '3 20 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'kao, valeria, massimo (vuoto = tutti)', default: ''}
 permissions:
   contents: write
 concurrency:
@@ -12,15 +14,23 @@ jobs:
   pubblica:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        brand: [kao, valeria, massimo]
     steps:
       - uses: actions/checkout@v4
       - name: Pubblica il prossimo reel
+        if: ${{ !inputs.brand || inputs.brand == matrix.brand }}
         env:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
-          NOME: kao
-        run: python3 strumenti/social_reel_frase.py
+          NOME: ${{ matrix.brand }}
+        run: |
+          export PIANO=$(python3 -c "import json;print(json.load(open('social/piani/attivi.json'))['$NOME'])")
+          python3 strumenti/social_reel_frase.py
       - if: always()
         run: |
           git config user.name github-actions; git config user.email actions@github.com
-          git add social/reel && git commit -qm "Social reel: pubblicato" || exit 0
-          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          git add social/reel && git commit -qm "Social reel ${{ matrix.brand }}: pubblicato" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
