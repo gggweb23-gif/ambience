@@ -24,3 +24,8 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 - Nome intero del brand + payoff in ogni contenuto. Una sola CTA: «scrivi EBOOK nei commenti» (il link arriva in privato).
 - Immagini coerenti con il punto B del cliente, personaggio identico, mai mani o corpi deformi (controllo automatico).
 - Social e YouTube sono due binari separati: nei contenuti e nelle landing dei social si parla di «post» o «contenuto», mai di YouTube.
+
+## Immagine del profilo (9 dic 2026, tutti i brand, anche i futuri)
+- Ogni brand ha la sua immagine del profilo: cerchio nel colore primario (KAO su carta), anello nel colore di accento, personaggio a mezzo busto in posa «saluta», nessuna scritta.
+- Si crea con `python3 strumenti/avatar_brand.py <brand>` (aggiungere il brand nel dizionario BRAND) → `brand/<brand>/avatar.png`.
+- Va caricata su Gumroad (Profile → Avatar) **prima** di condividere il negozio: è l'immagine che compare nell'anteprima del link su WhatsApp, Facebook, ecc. Mai lasciare l'avatar predefinito di Gumroad.
