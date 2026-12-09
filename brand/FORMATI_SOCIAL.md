@@ -42,3 +42,11 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 - Banda fissa «Scrivi EBOOK nei commenti» grande e ben leggibile (stessa per tutti i brand, colori del brand book).
 - Reel 9:16: Instagram e Facebook nel feed tagliano sopra e sotto; tutto (nome, frase, personaggio, copertina, banda) sta tra y 300 e 1600.
 - Reel: 15 s pieni, voce in un'unica registrazione stabile (niente pezzi staccati che fanno balbettare la voce).
+
+## Prezzi Gumroad (9 dic 2026, Giorgio: «un cliente non può pagare di più di quello che diciamo»)
+- Il cliente italiano deve pagare in cassa esattamente il prezzo pubblicizzato, IVA compresa: 9,99 / 24,99 / 39,99 €.
+- Prezzo di base su Gumroad: 9,60 / 24,02 / 38,45 € (Gumroad aggiunge l'IVA ebook 4%, arrotondata per eccesso).
+- Ogni prodotto deve avere spuntato «Mark product as e-publication for VAT purposes» (l'API non lo imposta: va fatto a mano), altrimenti l'IVA è 22%.
+- Sulle pagine il prezzo è scritto fisso (niente data-gumroad-field="price", che mostrerebbe il prezzo senza IVA).
+- Carrello pulito: niente mancia, niente prodotti consigliati, upsell in pausa; il pacchetto si propone solo nella pagina di vendita.
+- Prima di mandare traffico: aprire il carrello in finestra privata e controllare che Total = prezzo scritto.
