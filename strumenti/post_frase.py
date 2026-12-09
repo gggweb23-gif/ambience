@@ -42,34 +42,36 @@ def pagina(brand, p):
     frase = html.escape(p["frase"])
     corsivo = html.escape(p.get("corsivo", ""))
     sotto = html.escape(p.get("sotto", ""))
-    if lato == "basso":
+    if lato == "basso":   # 9 dic 2026: personaggio piccolo in basso spreca spazio -> sempre di lato, grande
+        lato = "destra"
+    if False:
         corpo = f"""
-        <div class="testo centro" style="top:150px;left:80px;right:80px">
+        <div class="testo centro" style="top:110px;left:56px;right:56px">
           <div class="frase">{frase} <em>{corsivo}</em></div>
           <div class="sotto">{sotto}</div>
         </div>
-        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:640px;left:50%;transform:translateX(-50%);bottom:246px">"""
+        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:700px;left:50%;transform:translateX(-50%);bottom:206px">"""
     else:
         dx = lato == "destra"
         corpo = f"""
-        <div class="testo" style="top:190px;{'left:90px' if dx else 'right:90px'};width:560px">
+        <div class="testo" style="top:120px;{'left:62px' if dx else 'right:62px'};width:620px">
           <div class="frase">{frase} <em>{corsivo}</em></div>
           <div class="linea"></div>
           <div class="sotto">{sotto}</div>
         </div>
-        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:780px;{'right:70px' if dx else 'left:70px'};bottom:250px">"""
+        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:1010px;{'right:8px' if dx else 'left:8px'};bottom:204px">"""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{font}
     *{{margin:0;padding:0;box-sizing:border-box}}
     body{{width:1080px;height:1350px;background:{b['fondo']};position:relative;overflow:hidden;font-family:Montserrat,sans-serif}}
-    .cornice{{position:absolute;inset:34px 34px 234px 34px;border:2px solid {b['oro']};opacity:.55}}
-    .occhiello{{position:absolute;top:84px;left:0;right:0;text-align:center;font-weight:600;font-size:22px;letter-spacing:.42em;color:{b['oro']}}}
+    .cornice{{position:absolute;inset:22px 22px 222px 22px;border:2px solid {b['oro']};opacity:.55}}
+    .occhiello{{position:absolute;top:50px;left:0;right:0;text-align:center;font-weight:600;font-size:22px;letter-spacing:.42em;color:{b['oro']}}}
     .testo{{position:absolute}}
     .testo.centro{{text-align:center}}
-    .frase{{font-family:PF;font-weight:700;font-size:64px;line-height:1.14;color:{b['ink']}}}
+    .frase{{font-family:PF;font-weight:700;font-size:96px;line-height:1.08;color:{b['ink']}}}
     .frase em{{font-weight:400;font-style:italic;color:{b['primario']};display:block;margin-top:6px}}
-    .linea{{width:90px;height:4px;background:{b['primario']};margin:44px 0 30px}}
-    .centro .sotto{{margin-top:30px}}
-    .sotto{{font-size:30px;line-height:1.5;color:{b['soft']};font-weight:500}}
+    .linea{{width:110px;height:6px;background:{b['primario']};margin:36px 0 26px}}
+    .centro .sotto{{margin-top:22px}}
+    .sotto{{font-size:38px;line-height:1.38;color:{b['soft']};font-weight:500}}
     .pg{{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.10))}}
     .banda{{position:absolute;left:0;right:0;bottom:0;height:200px;background:{b['primario']};color:#fff;text-align:center;padding-top:36px}}
     .banda .cta{{font-weight:800;font-size:60px;letter-spacing:.02em}}
@@ -92,6 +94,18 @@ def main(piano, cartella):
         pg = br.new_page(viewport={"width": 1080, "height": 1350})
         for i, p in enumerate(d["post"], 1):
             pg.set_content(pagina(d["brand"], p)); pg.wait_for_timeout(400)
+            pg.evaluate("""() => {
+              const t = document.querySelector('.testo'), fr = t.querySelector('.frase'), so = t.querySelector('.sotto'), img = document.querySelector('.pg');
+              const basso = t.classList.contains('centro');
+              const limite = basso ? img.getBoundingClientRect().top + img.height * 0.06 - 16 : 1350 - 222 - 40;
+              if (!basso) {   // il testo occupa tutto lo spazio libero accanto al personaggio, senza toccarlo
+                const r = img.getBoundingClientRect(), dx = t.style.left !== '';
+                t.style.width = (dx ? r.left - 62 - 30 : 1080 - 62 - r.right - 30) + 'px';
+              }
+              let f = 96, s = 38;
+              while ((t.getBoundingClientRect().bottom > limite || fr.scrollWidth > fr.clientWidth + 1) && f > 54) { f -= 3; s = Math.max(28, s - 1); fr.style.fontSize = f + 'px'; so.style.fontSize = s + 'px'; }
+            }""")
+            pg.wait_for_timeout(100)
             f = out / f"{d['brand']}_frase_{i:02d}.png"
             pg.screenshot(path=str(f)); print(f)
         br.close()
