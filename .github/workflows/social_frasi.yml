@@ -1,9 +1,9 @@
 name: Social frasi (2 immagini al giorno)
-# 9 dic 2026 (Giorgio): 2 immagini al giorno su Instagram e Facebook, alle 13:00 e alle 19:00 (ora italiana).
+# 9 dic 2026 (Giorgio): 2 immagini al giorno su Instagram e Facebook, alle 09:00 e alle 17:00 (ora italiana).
 on:
   schedule:
-    - cron: '3 12 * * *'
-    - cron: '3 18 * * *'
+    - cron: '3 8 * * *'
+    - cron: '3 16 * * *'
   workflow_dispatch:
     inputs:
       piano: {description: 'file del piano', default: 'social/piani/kao_settimana_chiodi.json'}
