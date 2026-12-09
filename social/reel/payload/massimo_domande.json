@@ -5,21 +5,21 @@
  "musica": "epico_002.mp3",
  "scene": [
   {
-   "testo": "Alla fine ti chiedono: «Ha domande?»",
+   "testo": "Alla fine del colloquio ti chiedono: «Ha domande?»",
    "posa": "pensa"
   },
   {
-   "testo": "Non rispondere mai *«no».*",
+   "testo": "Non rispondere mai *«no, grazie».*",
    "posa": "braccia"
   },
   {
-   "testo": "Chiedi cosa rende davvero eccellente",
+   "testo": "Chiedi invece cosa rende davvero eccellente",
    "posa": "spiega"
   },
   {
-   "testo": "*chi fa quel lavoro.*",
+   "testo": "*chi fa quel lavoro nella loro azienda.*",
    "posa": "pollice"
   }
  ],
- "finale": "Scrivi ebook nei commenti: ti mando il link."
+ "finale": "Scrivi ebook nei commenti e ti mando il link in privato."
 }

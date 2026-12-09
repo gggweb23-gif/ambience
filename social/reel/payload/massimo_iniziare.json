@@ -5,7 +5,7 @@
  "musica": "trionfo_002.mp3",
  "scene": [
   {
-   "testo": "Alla fine del colloquio chiedi:",
+   "testo": "Alla fine del colloquio, fai una domanda sola:",
    "posa": "indica"
   },
   {
@@ -17,9 +17,9 @@
    "posa": "pensa"
   },
   {
-   "testo": "e ti immagina *già in squadra.*",
+   "testo": "e comincia a immaginarti *già in squadra con loro.*",
    "posa": "vittoria"
   }
  ],
- "finale": "Scrivi ebook nei commenti: ti mando il link."
+ "finale": "Scrivi ebook nei commenti e ti mando il link in privato."
 }

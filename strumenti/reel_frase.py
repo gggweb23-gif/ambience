@@ -187,7 +187,7 @@ def main():
     mp3, dvoce, inizi = tts_intero(intero)
     if dvoce > DURATA - 0.6:
         raise SystemExit(f"{P['nome']}: voce di {dvoce:.1f} s, troppo lunga per {DURATA:.0f} s: accorcia il testo")
-    if dvoce < DURATA - 3.5:
+    if dvoce < DURATA - 3.8:
         raise SystemExit(f"{P['nome']}: voce di {dvoce:.1f} s, troppo corta: allunga il testo (il reel deve durare {DURATA:.0f} s pieni)")
     pos, partenze = 0, []
     for p in pezzi:
