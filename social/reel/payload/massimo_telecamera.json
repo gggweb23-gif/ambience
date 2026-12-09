@@ -1,0 +1,25 @@
+{
+ "brand": "massimo",
+ "nome": "massimo_reel_telecamera",
+ "copertina": "social/reel/copertine/massimo_colloquio.jpg",
+ "musica": "trionfo_003.mp3",
+ "scene": [
+  {
+   "testo": "Colloquio online?",
+   "posa": "telefono"
+  },
+  {
+   "testo": "Guarda la telecamera,",
+   "posa": "indica"
+  },
+  {
+   "testo": "*non lo schermo.*",
+   "posa": "spiega"
+  },
+  {
+   "testo": "Ti sentirà *vicino.*",
+   "posa": "pollice"
+  }
+ ],
+ "finale": "Scrivi ebook nei commenti: ti mando il link."
+}

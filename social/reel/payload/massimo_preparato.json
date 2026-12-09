@@ -1,0 +1,25 @@
+{
+ "brand": "massimo",
+ "nome": "massimo_reel_preparato",
+ "copertina": "social/reel/copertine/massimo_colloquio.jpg",
+ "musica": "epico_001.mp3",
+ "scene": [
+  {
+   "testo": "Al colloquio",
+   "posa": "indica"
+  },
+  {
+   "testo": "non vince *il più bravo.*",
+   "posa": "braccia"
+  },
+  {
+   "testo": "Vince",
+   "posa": "spiega"
+  },
+  {
+   "testo": "*il più preparato.*",
+   "posa": "pollice"
+  }
+ ],
+ "finale": "Scrivi ebook nei commenti: ti mando il link."
+}

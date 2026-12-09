@@ -1,0 +1,25 @@
+{
+ "brand": "massimo",
+ "nome": "massimo_reel_iniziare",
+ "copertina": "social/reel/copertine/massimo_colloquio.jpg",
+ "musica": "trionfo_002.mp3",
+ "scene": [
+  {
+   "testo": "Chiedi:",
+   "posa": "indica"
+  },
+  {
+   "testo": "*«Quando potrei iniziare?»*",
+   "posa": "spiega"
+  },
+  {
+   "testo": "E il selezionatore",
+   "posa": "pensa"
+  },
+  {
+   "testo": "ti immagina *già in squadra.*",
+   "posa": "vittoria"
+  }
+ ],
+ "finale": "Scrivi ebook nei commenti: ti mando il link."
+}

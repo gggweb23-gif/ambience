@@ -15,7 +15,9 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = json.loads(os.environ.get('PAYLOAD') or open(sys.argv[1]).read())
 BR = P.get('brand', 'kao')
 W, H, FPS = 1080, 1920, 30
-COL = {'kao': ('#C0177F', '#F7F4EF', '#24201D', '#B8892F', 'KAO PSICOLOGIA', 'glnsgBC77wt5zOYU0szz')}[BR]
+COL = {'kao': ('#C0177F', '#F7F4EF', '#24201D', '#B8892F', 'KAO PSICOLOGIA', 'glnsgBC77wt5zOYU0szz'),
+       'valeria': ('#0E9A8A', '#FFF4E6', '#1F2A2A', '#E8742A', 'VALERIA FITNESS', 'YQ36DZjvxVXPUHeSwvFK'),
+       'massimo': ('#1F3A6B', '#F4F1EA', '#1C2230', '#D4A017', 'MASSIMO LAVORO', 'PJucOeN3PPVPnud4XocS')}[BR]  # stesse voci dei reel sponsorizzati
 PRIM, FONDO, INK, ORO, NOME_BR, VOCE = COL
 F = lambda n: os.path.join(BASE, 'fonts_libreria', n)
 PF_B = lambda s: ImageFont.truetype(F('playfair-display-latin-700-normal.ttf'), s)
