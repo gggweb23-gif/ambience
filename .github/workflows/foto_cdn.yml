@@ -1,0 +1,13 @@
+name: Foto su CDN Facebook (non pubblicate)
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  cdn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {CIFRA: '${{ secrets.YT_CLIENT_SECRET }}'}
+        run: python3 strumenti/foto_cdn.py
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add annunci/quadrati/cdn.json && git commit -qm "cdn immagini quadrate" && git push -q || true
