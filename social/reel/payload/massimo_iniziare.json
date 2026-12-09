@@ -5,7 +5,7 @@
  "musica": "trionfo_002.mp3",
  "scene": [
   {
-   "testo": "Chiedi:",
+   "testo": "Alla fine del colloquio chiedi:",
    "posa": "indica"
   },
   {
@@ -13,11 +13,11 @@
    "posa": "spiega"
   },
   {
-   "testo": "E il selezionatore",
+   "testo": "Il selezionatore smette di valutarti",
    "posa": "pensa"
   },
   {
-   "testo": "ti immagina *già in squadra.*",
+   "testo": "e ti immagina *già in squadra.*",
    "posa": "vittoria"
   }
  ],

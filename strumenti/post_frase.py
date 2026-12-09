@@ -48,7 +48,7 @@ def pagina(brand, p):
           <div class="frase">{frase} <em>{corsivo}</em></div>
           <div class="sotto">{sotto}</div>
         </div>
-        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:700px;left:50%;transform:translateX(-50%);bottom:196px">"""
+        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:640px;left:50%;transform:translateX(-50%);bottom:246px">"""
     else:
         dx = lato == "destra"
         corpo = f"""
@@ -57,11 +57,11 @@ def pagina(brand, p):
           <div class="linea"></div>
           <div class="sotto">{sotto}</div>
         </div>
-        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:820px;{'right:70px' if dx else 'left:70px'};bottom:200px">"""
+        <img class="pg" src="data:image/png;base64,{b64(posa)}" style="height:780px;{'right:70px' if dx else 'left:70px'};bottom:250px">"""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{font}
     *{{margin:0;padding:0;box-sizing:border-box}}
     body{{width:1080px;height:1350px;background:{b['fondo']};position:relative;overflow:hidden;font-family:Montserrat,sans-serif}}
-    .cornice{{position:absolute;inset:34px 34px 184px 34px;border:2px solid {b['oro']};opacity:.55}}
+    .cornice{{position:absolute;inset:34px 34px 234px 34px;border:2px solid {b['oro']};opacity:.55}}
     .occhiello{{position:absolute;top:84px;left:0;right:0;text-align:center;font-weight:600;font-size:22px;letter-spacing:.42em;color:{b['oro']}}}
     .testo{{position:absolute}}
     .testo.centro{{text-align:center}}
@@ -71,10 +71,10 @@ def pagina(brand, p):
     .centro .sotto{{margin-top:30px}}
     .sotto{{font-size:30px;line-height:1.5;color:{b['soft']};font-weight:500}}
     .pg{{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.10))}}
-    .banda{{position:absolute;left:0;right:0;bottom:0;height:150px;background:{b['primario']};color:#fff;text-align:center;padding-top:30px}}
-    .banda .cta{{font-weight:800;font-size:44px;letter-spacing:.02em}}
-    .banda .cta b{{background:#fff;color:{b['primario']};padding:2px 16px;border-radius:10px;margin:0 6px}}
-    .banda .sub{{font-size:23px;margin-top:10px;opacity:.92;font-weight:500}}
+    .banda{{position:absolute;left:0;right:0;bottom:0;height:200px;background:{b['primario']};color:#fff;text-align:center;padding-top:36px}}
+    .banda .cta{{font-weight:800;font-size:60px;letter-spacing:.02em}}
+    .banda .cta b{{background:#fff;color:{b['primario']};padding:2px 18px;border-radius:12px;margin:0 8px}}
+    .banda .sub{{font-size:30px;margin-top:14px;font-weight:600}}
     </style></head><body>
     <div class="cornice"></div>
     <div class="occhiello">{b['nome']}</div>
