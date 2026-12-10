@@ -57,14 +57,28 @@ def attendi(cid):
         time.sleep(5)
 
 
+
+def uscita_di_oggi(tipo):
+    """10 dic 2026: GitHub a volte salta gli orari. Ci sono orari di riserva: questa etichetta impedisce di pubblicare due volte la stessa uscita."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ora = datetime.now(ZoneInfo('Europe/Rome'))
+    if tipo == 'reel':
+        return ora.strftime('%Y-%m-%d') + ' sera'
+    return ora.strftime('%Y-%m-%d') + (' mattina' if ora.hour < 13 else ' pomeriggio')
+
 def main():
     d = json.load(open(PIANO))
     salva = lambda: json.dump(d, open(PIANO, 'w'), ensure_ascii=False, indent=1)
+    slot = uscita_di_oggi('frase')
+    if any(p.get('uscita') == slot and p.get('ig') and p.get('fb') for p in d['post']) and not os.environ.get('FORZA'):
+        log(f'Uscita «{slot}» già pubblicata: niente da fare'); return
     link = d['ebook'].split(' - ')[-1].strip() + f'?utm_source=facebook&utm_medium=social&utm_campaign={NOME}-frasi'
     titolo = d['ebook'].split(' - ')[0].strip()
     for i, p in enumerate(d['post'], 1):
         if p.get('ig') and p.get('fb'):
             continue
+        p['uscita'] = slot
         img = f'social/frasi/{NOME}/{NOME}_frase_{i:02d}.png'
         url = carica(img)
         if not p.get('ig'):

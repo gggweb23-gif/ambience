@@ -37,6 +37,16 @@ def url_file(nome):
     return r or u
 
 
+
+def uscita_di_oggi(tipo):
+    """10 dic 2026: GitHub a volte salta gli orari. Ci sono orari di riserva: questa etichetta impedisce di pubblicare due volte la stessa uscita."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ora = datetime.now(ZoneInfo('Europe/Rome'))
+    if tipo == 'reel':
+        return ora.strftime('%Y-%m-%d') + ' sera'
+    return ora.strftime('%Y-%m-%d') + (' mattina' if ora.hour < 13 else ' pomeriggio')
+
 def main():
     f = f'social/reel/coda_{NOME}.json'
     if not os.path.exists(f):
@@ -46,7 +56,11 @@ def main():
     piano = json.load(open(E('PIANO', f'social/piani/{NOME}_settimana_chiodi.json')))
     titolo = piano['ebook'].split(' - ')[0].strip()
     link = piano['ebook'].split(' - ')[-1].strip() + f'?utm_source=facebook&utm_medium=social&utm_campaign={NOME}-reel'
+    slot = uscita_di_oggi('reel')
+    if any(y.get('uscita') == slot and y.get('ig') and y.get('fb') for y in coda) and not os.environ.get('FORZA'):
+        log(f'Reel «{slot}» già pubblicato: niente da fare'); return
     x = next((x for x in coda if not (x.get('ig') and x.get('fb'))), None)
+    if x: x['uscita'] = slot
     if not x:
         log('Nessun reel in coda'); return
     v = url_file(x['file'])

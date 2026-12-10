@@ -3,8 +3,12 @@ name: Social frasi (2 immagini al giorno)
 # stessa strategia su tutti e 3 i brand. Il piano della settimana di ogni brand e' in social/piani/attivi.json.
 on:
   schedule:
-    - cron: '3 8 * * *'
-    - cron: '3 16 * * *'
+    - cron: '3 8 * * *'    # 09:03
+    - cron: '37 8 * * *'   # riserva 09:37
+    - cron: '13 9 * * *'   # riserva 10:13
+    - cron: '3 16 * * *'   # 17:03
+    - cron: '37 16 * * *'  # riserva 17:37
+    - cron: '13 17 * * *'  # riserva 18:13
   workflow_dispatch:
     inputs:
       brand: {description: 'kao, valeria, massimo (vuoto = tutti)', default: ''}

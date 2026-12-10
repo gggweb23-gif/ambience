@@ -2,7 +2,9 @@ name: Social reel frase (21:00)
 # 9 dic 2026 (Giorgio): un reel da 15 s al giorno alle 21:00 su Instagram e Facebook, su tutti e 3 i brand.
 on:
   schedule:
-    - cron: '3 20 * * *'
+    - cron: '3 20 * * *'   # 21:03
+    - cron: '37 20 * * *'  # riserva 21:37
+    - cron: '13 21 * * *'  # riserva 22:13
   workflow_dispatch:
     inputs:
       brand: {description: 'kao, valeria, massimo (vuoto = tutti)', default: ''}
