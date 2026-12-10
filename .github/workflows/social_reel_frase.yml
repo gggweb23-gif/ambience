@@ -15,24 +15,27 @@ concurrency:
 jobs:
   pubblica:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        brand: [kao, valeria, massimo]
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Pubblica il prossimo reel
-        if: ${{ !inputs.brand || inputs.brand == matrix.brand }}
+      - name: Pubblica i reel (un brand dopo l'altro)
         env:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
-          NOME: ${{ matrix.brand }}
+          GH_TOKEN: ${{ github.token }}
+          SOLO: ${{ inputs.brand }}
         run: |
-          export PIANO=$(python3 -c "import json;print(json.load(open('social/piani/attivi.json'))['$NOME'])")
-          python3 strumenti/social_reel_frase.py
-      - if: always()
+          esito=0
+          for NOME in kao valeria massimo; do
+            if [ -n "$SOLO" ] && [ "$SOLO" != "$NOME" ]; then continue; fi
+            export NOME
+            export PIANO=$(python3 -c "import json;print(json.load(open('social/piani/attivi.json'))['$NOME'])")
+            echo "=== $NOME ==="
+            timeout 420 python3 strumenti/social_reel_frase.py || { echo "!!! $NOME non pubblicato"; esito=1; }
+          done
+          exit $esito
+      - name: Salva lo stato
+        if: always()
         run: |
-          git config user.name github-actions; git config user.email actions@github.com
-          git add social/reel && git commit -qm "Social reel ${{ matrix.brand }}: pubblicato" || exit 0
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add social/piani social/reel && git commit -qm "Social: uscita pubblicata" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done
