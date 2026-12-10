@@ -91,9 +91,11 @@ def un_brand(nome, fatte):
     # 1) commenti Instagram
     if ig:
         try:
-            io = chiama(tk, ig, fields='username').get('username')
-            for m in chiama(tk, f'{ig}/media', fields='id', limit=15).get('data', []):
-                for cm in chiama(tk, f"{m['id']}/comments", fields='id,text,username,timestamp', limit=50).get('data', []):
+            # 10 dic 2026: una sola richiesta (prima 16 per giro) per non esaurire il limite di Meta sull'account Instagram
+            r = chiama(tk, ig, fields='username,media.limit(15){id,comments.limit(50){id,text,username,timestamp}}')
+            io = r.get('username')
+            for m in (r.get('media') or {}).get('data', []):
+                for cm in (m.get('comments') or {}).get('data', []):
                     if cm.get('username') == io or not CHIAVE.search(cm.get('text') or ''):
                         continue
                     link = link_per_post(nome, m['id'], 'instagram')
