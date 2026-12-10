@@ -75,7 +75,18 @@ def main():
             if s == 'ERROR':
                 raise RuntimeError('Instagram ha rifiutato il video')
             time.sleep(10)
-        x['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
+        try:
+            x['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
+        except Exception:
+            # 10 dic 2026: Meta a volte risponde errore ma pubblica lo stesso -> controllo prima di riprovare
+            time.sleep(20)
+            ultimi = api(f"{C['ig_id']}/media", fields='id,media_type,timestamp', limit=3).get('data', [])
+            from datetime import datetime
+            gia = next((m for m in ultimi if m.get('media_type') == 'VIDEO'
+                        and datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z').timestamp() >= time.time() - 900), None)
+            if not gia:
+                raise
+            x['ig'] = gia['id']; salva(); log('Instagram: risultava errore ma il reel è uscito, non lo ripubblico')
         log('Instagram:', api(x['ig'], fields='permalink').get('permalink', ''))
     if not x.get('fb'):
         pg = C['page_id']

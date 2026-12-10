@@ -86,9 +86,21 @@ def main():
           try:
               cap = (f"📚 Vuoi l'ebook «{titolo}»? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n"
                      f"🔒 Profilo privato? Scrivi EBOOK in un messaggio a @{HANDLE}\n\n{HASHTAG}")
+              t0 = time.time() - 60
               c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap)['id']
               attendi(c)
-              p['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
+              try:
+                  p['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
+              except Exception:
+                  # 10 dic 2026: Meta a volte risponde «limite raggiunto» ma pubblica lo stesso -> controllo prima di riprovare
+                  time.sleep(20)
+                  ultimi = api(f"{C['ig_id']}/media", fields='id,caption,timestamp', limit=5).get('data', [])
+                  from datetime import datetime
+                  gia = next((m for m in ultimi if (m.get('caption') or '').startswith(cap[:60])
+                              and datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z').timestamp() >= t0), None)
+                  if not gia:
+                      raise
+                  p['ig'] = gia['id']; salva(); log('Instagram: risultava errore ma il post è uscito, non lo ripubblico')
               log('Instagram:', api(p['ig'], fields='permalink').get('permalink', ''))
               try:
                   api(f"{p['ig']}/comments", 'POST', message=random.choice(DOMANDE))
