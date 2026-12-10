@@ -81,23 +81,29 @@ def main():
         p['uscita'] = slot
         img = f'social/frasi/{NOME}/{NOME}_frase_{i:02d}.png'
         url = carica(img)
+        errore_ig = None
         if not p.get('ig'):
-            cap = (f"📚 Vuoi l'ebook «{titolo}»? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n"
-                   f"🔒 Profilo privato? Scrivi EBOOK in un messaggio a @{HANDLE}\n\n{HASHTAG}")
-            c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap)['id']
-            attendi(c)
-            p['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
-            log('Instagram:', api(p['ig'], fields='permalink').get('permalink', ''))
-            try:
-                api(f"{p['ig']}/comments", 'POST', message=random.choice(DOMANDE))
-            except Exception as e:
-                log('primo commento Instagram non riuscito:', str(e)[:120])
+          try:
+              cap = (f"📚 Vuoi l'ebook «{titolo}»? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n"
+                     f"🔒 Profilo privato? Scrivi EBOOK in un messaggio a @{HANDLE}\n\n{HASHTAG}")
+              c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap)['id']
+              attendi(c)
+              p['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
+              log('Instagram:', api(p['ig'], fields='permalink').get('permalink', ''))
+              try:
+                  api(f"{p['ig']}/comments", 'POST', message=random.choice(DOMANDE))
+              except Exception as e:
+                  log('primo commento Instagram non riuscito:', str(e)[:120])
+          except Exception as e:
+            errore_ig = str(e); log('Instagram NON pubblicato (riprovo alla prossima uscita):', errore_ig[:200])
         if not p.get('fb'):
             testo = (f"📚 L'ebook «{titolo}» 👉 {link}\n"
                      f"Oppure scrivi EBOOK qui sotto e ti mando il link in privato.")
             r = api(f"{C['page_id']}/photos", 'POST', url=url, message=testo)
             p['fb'] = r.get('post_id') or r.get('id'); salva(); log('Facebook:', p['fb'])
         log('Pubblicato il post', i, '-', p['frase'], p.get('corsivo', ''))
+        if errore_ig:
+            sys.exit(1)
         return
     log('Tutte le frasi del piano sono già uscite: serve il piano della settimana dopo')
 
