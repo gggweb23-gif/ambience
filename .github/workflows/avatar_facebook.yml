@@ -1,0 +1,10 @@
+name: Immagine profilo Facebook (solo brand)
+on: workflow_dispatch
+jobs:
+  avatar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python3 strumenti/avatar_facebook.py
