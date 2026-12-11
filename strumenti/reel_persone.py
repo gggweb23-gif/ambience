@@ -60,7 +60,7 @@ def main():
     tmp = f'/tmp/rp_{k}'; os.makedirs(tmp, exist_ok=True)
     usati = json.load(open(USATI)) if os.path.exists(USATI) else []
     mp3 = f'{tmp}/voce.mp3'; dv = voce(b, mp3); log(k, 'voce', round(dv, 1), 's')
-    if dv > DUR - 0.3:
+    if dv > DUR - 0.05:
         raise SystemExit(f'voce troppo lunga ({dv:.1f} s)')
     qs = CERCA[k][:]; random.shuffle(qs)
     clip, presi = [], []
