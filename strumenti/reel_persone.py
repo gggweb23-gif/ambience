@@ -48,7 +48,7 @@ def pexels(q, usati):
 def fotogrammi(link, dur, tmp, k):
     """Scarica la clip e la porta a 1080x1920 (riempie senza bordi), prende 'dur' secondi dal 1° secondo."""
     src = f'{tmp}/src_{k}.mp4'
-    urllib.request.urlretrieve(link, src)
+    open(src, 'wb').write(urllib.request.urlopen(urllib.request.Request(link, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read())
     d = f'{tmp}/c{k}'; os.makedirs(d, exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '1', '-i', src, '-t', f'{dur:.3f}', '-an',
                     '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}', f'{d}/%04d.jpg'], check=True)
