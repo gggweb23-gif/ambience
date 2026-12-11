@@ -59,5 +59,7 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 - Copertine ebook: stesso impianto (titolo, numeri, sigillo), cambia solo il riquadro immagine (strumenti/copertine_persone.py).
 - Post immagine delle 17:00: MAI domande aperte (la gente non si espone nei commenti). Struttura chiusa:
   1) situazione/dolore con un'emozione, 2) foto della persona, 3) «Cosa fare»: come comportarsi, 4) banda «Scrivi EBOOK nei commenti
-  e ti mando in privato come migliorare <tema>» (anche in messaggio privato). Sempre dentro il grande tema del brand.
+  e ti mando in privato come migliorare <tema>». Niente scritte tra parentesi. Sempre dentro il grande tema del brand.
+- Foto: le persone possono cambiare ogni volta; volto ben visibile e mai tagliato, al massimo mezzo busto;
+  l'espressione sempre in linea con l'emozione del messaggio (dolore = viso preoccupato/ferito, risultato = sereno).
 - Carosello 5 slide (copertina, 3 consigli, ebook); reel 15 s con video veri (Pexels), voce del brand.

@@ -16,6 +16,8 @@ POST = {
  'valeria': ('Cammini ogni giorno,', 'ma la bilancia non si muove.',
              'Alza il passo: devi riuscire a parlare, ma non a cantare. E 30 minuti, tutti i giorni.', 'come dimagrire camminando', 0),
 }
+SCENA = {'valeria': 'Half-body portrait of an Italian woman about 35 with long wavy brown hair in a ponytail, teal sportswear, standing in her bathroom '
+                      'next to a bathroom scale after a walk, frustrated and disappointed expression, looking down at the scale, morning light'}
 W, H, TOP, SOL, BAND = 1080, 1350, 330, 200, 230
 for k, (a, b_, sol, tema, nf) in POST.items():
     b = U.B[k]; out = os.path.join(U.OUT, k)
@@ -23,7 +25,10 @@ for k, (a, b_, sol, tema, nf) in POST.items():
     d.text((70, 45), b['nome'], font=U.MS(28, b'SemiBold'), fill=b['oro'])
     y = U.testo_blocco(d, 70, 95, a, U.PF_B(64), b['ink'], 940, 1.1)
     U.testo_blocco(d, 70, y, b_, U.PF_I(60), b['prim'], 940, 1.1)
-    foto = Image.open(f'{out}/foto_{nf}.jpg').convert('RGB')
+    fp = f'{out}/domanda_foto.jpg'
+    if not os.path.exists(fp) and k in SCENA and os.environ.get('FAL_KEY'):
+        U.foto(SCENA[k], 1440, 1440).save(fp, quality=92)
+    foto = Image.open(fp if os.path.exists(fp) else f'{out}/foto_{nf}.jpg').convert('RGB')
     hf = H - TOP - SOL - BAND
     s.paste(U.copri(foto, W, hf), (0, TOP))
     ys = TOP + hf
@@ -37,6 +42,5 @@ for k, (a, b_, sol, tema, nf) in POST.items():
     d.rounded_rectangle((x + w1, yb - 6, x + w1 + w2, yb + 70), 14, fill='white')
     d.text((x + w1 + 18, yb), 'EBOOK', font=f2, fill=b['prim'])
     d.text((x + w1 + w2, yb), ' nei commenti', font=f1, fill='white')
-    d.text((W // 2, H - 70), f'e ti mando in privato {tema}', font=U.MS(34, b'Medium'), fill='white', anchor='mm')
-    d.text((W // 2, H - 28), '(oppure scrivilo in un messaggio privato)', font=U.MS(26), fill='white', anchor='mm')
+    d.text((W // 2, H - 60), f'e ti mando in privato {tema}', font=U.MS(36, b'Medium'), fill='white', anchor='mm')
     s.save(f'{out}/domanda.jpg', quality=92); print(k, 'ok')

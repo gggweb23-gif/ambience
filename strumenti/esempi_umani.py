@@ -20,7 +20,10 @@ def MS(s, peso=b'Bold'):
 
 
 FOTO = ('Photorealistic editorial photograph, natural light, shot on 35mm, shallow depth of field, real people with natural skin, '
-        'Italian setting, authentic candid moment, no text, no logos, no watermark, anatomically correct hands. ')
+        'Italian setting, authentic candid moment, no text, no logos, no watermark, anatomically correct hands. '
+        # 11 dic 2026 (Giorgio): volto ben visibile, al massimo mezzo busto, emozione sempre in linea con il messaggio
+        'Framing: close-up or half-body portrait (from the waist up at most), the face large, sharp and fully visible, never cut. '
+        'The facial expression must clearly match the emotion described in the scene. ')
 B = {
  'kao': dict(nome='KAO PSICOLOGIA', prim='#C0177F', fondo='#F7F4EF', ink='#24201D', oro='#B8892F', voce='glnsgBC77wt5zOYU0szz',
    cop='social/reel/copertine/kao_parole.jpg', ebook='Parole che non fanno più male',
