@@ -94,6 +94,9 @@ def un_brand(nome, fatte):
             # 10 dic 2026: una sola richiesta (prima 16 per giro) per non esaurire il limite di Meta sull'account Instagram
             r = chiama(tk, ig, fields='username,media.limit(15){id,comments.limit(50){id,text,username,timestamp}}')
             io = r.get('username')
+            if PROVA:
+                tot = [(m.get('id'), (c.get('username'), (c.get('text') or '')[:20])) for m in (r.get('media') or {}).get('data', []) for c in (m.get('comments') or {}).get('data', [])]
+                log(f"  [PROVA] IG letti {len((r.get('media') or {}).get('data', []))} post, commenti: {tot[:20]}")
             for m in (r.get('media') or {}).get('data', []):
                 for cm in (m.get('comments') or {}).get('data', []):
                     if cm.get('username') == io or not CHIAVE.search(cm.get('text') or ''):
