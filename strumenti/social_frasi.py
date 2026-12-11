@@ -41,8 +41,13 @@ def api(path, metodo='GET', **p):
 
 
 def carica(path):
-    subprocess.run(['gh', 'release', 'upload', 'social', path, '-R', REPO, '--clobber'], check=True, capture_output=True)
-    u = f'https://github.com/{REPO}/releases/download/social/{os.path.basename(path)}'
+    # 11 dic 2026: nome UNICO nella release (brand + percorso + ora). Prima «domanda.jpg» era uguale per tutti i brand
+    # e Valeria e Massimo hanno pubblicato l'immagine di KAO. Mai piu' nomi condivisi.
+    import shutil, tempfile
+    nome = path.replace('/', '_').rsplit('.', 1)[0] + time.strftime('_%Y%m%d%H%M%S.') + path.rsplit('.', 1)[-1]
+    tmp = os.path.join(tempfile.mkdtemp(), nome); shutil.copy(path, tmp)
+    subprocess.run(['gh', 'release', 'upload', 'social', tmp, '-R', REPO, '--clobber'], check=True, capture_output=True)
+    u = f'https://github.com/{REPO}/releases/download/social/{nome}'
     r = subprocess.run(['curl', '-sI', '-o', '/dev/null', '-w', '%{redirect_url}', u], capture_output=True, text=True).stdout.strip()
     return r or u
 

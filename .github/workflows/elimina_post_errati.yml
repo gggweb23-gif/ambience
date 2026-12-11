@@ -1,0 +1,14 @@
+name: Elimina post errati
+on:
+  workflow_dispatch:
+    inputs:
+      elimina: {description: 'brand:ig|fb:id, separati da virgola', type: string}
+jobs:
+  elimina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+          ELIMINA: ${{ inputs.elimina }}
+        run: python3 strumenti/elimina_post_errati.py
