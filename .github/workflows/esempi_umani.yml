@@ -1,0 +1,26 @@
+name: Esempi stile persone vere
+# 11 dic 2026: 2 esempi per brand (carosello + reel) con foto realistiche. Parte solo a mano, non pubblica nulla. Tetto 0,70 $.
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'kao,massimo,valeria', default: 'kao,massimo,valeria'}
+permissions:
+  contents: write
+jobs:
+  esempi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      BRAND: ${{ inputs.brand }}
+      FAL_KEY: ${{ secrets.FAL_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet --break-system-packages pillow
+      - run: python3 strumenti/esempi_umani.py
+      - name: Salva
+        if: ${{ always() }}
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add social/esempi_umani && (git diff --cached --quiet || git commit -qm "Esempi stile persone vere")
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
