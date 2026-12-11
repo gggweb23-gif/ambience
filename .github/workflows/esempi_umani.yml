@@ -16,7 +16,7 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet --break-system-packages pillow
+      - run: (sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq ffmpeg >/dev/null) && pip install --quiet --break-system-packages pillow
       - run: python3 strumenti/esempi_umani.py
       - name: Salva
         if: ${{ always() }}
