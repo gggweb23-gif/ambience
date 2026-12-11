@@ -1,5 +1,5 @@
 name: Copertine ebook con persone vere
-# 11 dic 2026: solo la copertina (riquadro immagine), interno invariato. Parte solo a mano. Tetto 0,15 $.
+# 11 dic 2026: solo la copertina (riquadro immagine), interno invariato. Parte solo a mano. Tetto 0,40 $.
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   copertine:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       SOLO: ${{ inputs.solo }}
       FAL_KEY: ${{ secrets.FAL_KEY }}
