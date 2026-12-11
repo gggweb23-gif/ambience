@@ -50,3 +50,6 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 - Sulle pagine il prezzo è scritto fisso (niente data-gumroad-field="price", che mostrerebbe il prezzo senza IVA).
 - Carrello pulito: niente mancia, niente prodotti consigliati, upsell in pausa; il pacchetto si propone solo nella pagina di vendita.
 - Prima di mandare traffico: aprire il carrello in finestra privata e controllare che Total = prezzo scritto.
+
+## Foto di persone (11 dic 2026, Giorgio)
+- I volti si vedono sempre interi: mai teste o facce tagliate dal ritaglio. Il ritaglio segue i volti (strumenti/esempi_umani.py, funzione copri).

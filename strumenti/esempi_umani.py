@@ -90,9 +90,33 @@ def foto(descr, w, h):
     return Image.open(io.BytesIO(http(r['images'][0]['url'], raw=True))).convert('RGB')
 
 
+def volti(im):
+    """Riquadri dei volti (x, y, w, h); lista vuota se OpenCV non c'e'."""
+    try:
+        import cv2, numpy as np
+    except ImportError:
+        return []
+    g = cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2GRAY)
+    out = []
+    for nome in ('haarcascade_frontalface_default.xml',):
+        c = cv2.CascadeClassifier(cv2.data.haarcascades + nome)
+        out += [tuple(int(v) for v in f) for f in c.detectMultiScale(g, 1.1, 12, minSize=(im.width // 14, im.width // 14))]   # 12: niente falsi volti (foglie, sfondi)
+    return out
+
+
 def copri(im, w, h):
+    """Riempie w x h senza mai tagliare i volti (11 dic 2026, Giorgio: 'devono vedersi i volti, non tagliarle')."""
     s = max(w / im.width, h / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
-    x, y = (im.width - w) // 2, (im.height - h) // 2
+    x, y = (im.width - w) // 2, int((im.height - h) * 0.3)   # senza volti trovati: verso l'alto, dove di solito c'e' la testa
+    fs = volti(im)
+    if fs:
+        top = min(f[1] for f in fs); bot = max(f[1] + f[3] for f in fs)
+        lef = min(f[0] for f in fs); rig = max(f[0] + f[2] for f in fs)
+        aria = int(0.6 * max(f[3] for f in fs))                       # spazio sopra la testa
+        y = min(max(0, top - aria), im.height - h)
+        if bot > y + h:                                                 # volti piu' alti del riquadro: centra
+            y = max(0, min(im.height - h, (top + bot) // 2 - h // 2))
+        x = min(max(0, (lef + rig) // 2 - w // 2), im.width - w)
     return im.crop((x, y, x + w, y + h))
 
 
@@ -123,7 +147,7 @@ def carosello(k, b, ims, out):
     W, H = 1080, 1350
     # 1 copertina: foto a tutto schermo, testo sul fondo sfumato
     s = sfuma_basso(copri(ims[0], W, H), 620, 1100); d = ImageDraw.Draw(s)
-    d.text((70, 700), b['nome'], font=MS(30, b'SemiBold'), fill=b['oro'])
+    d.text((70, 60), b['nome'], font=MS(30, b'SemiBold'), fill='white', stroke_width=2, stroke_fill=(0, 0, 0))
     y = testo_blocco(d, 70, 750, b['titolo'], PF_B(84), 'white', 940)
     y = testo_blocco(d, 70, y, b['corsivo'], PF_I(78), 'white', 940)
     testo_blocco(d, 70, y + 20, b['sotto'], MS(36, b'Medium'), (235, 235, 235), 940)
@@ -131,10 +155,10 @@ def carosello(k, b, ims, out):
     s.save(f'{out}/carosello_1.jpg', quality=92)
     # 2-4 un consiglio per slide: foto in alto, testo su carta sotto
     for i, (tit, txt) in enumerate(b['punti']):
-        s = Image.new('RGB', (W, H), b['fondo']); s.paste(copri(ims[1 + i], W, 640), (0, 0)); d = ImageDraw.Draw(s)
-        d.ellipse((70, 590, 170, 690), fill=b['prim']); d.text((120, 640), str(i + 1), font=PF_B(60), fill='white', anchor='mm')
-        y = testo_blocco(d, 70, 730, tit, PF_B(66), b['ink'], 940)
-        testo_blocco(d, 70, y + 25, txt, MS(42, b'Medium'), b['ink'], 940, 1.35)
+        s = Image.new('RGB', (W, H), b['fondo']); s.paste(copri(ims[1 + i], W, 760), (0, 0)); d = ImageDraw.Draw(s)
+        d.ellipse((70, 710, 170, 810), fill=b['prim']); d.text((120, 760), str(i + 1), font=PF_B(60), fill='white', anchor='mm')
+        y = testo_blocco(d, 70, 850, tit, PF_B(62), b['ink'], 940)
+        testo_blocco(d, 70, y + 20, txt, MS(38, b'Medium'), b['ink'], 940, 1.3)
         d.text((70, 1275), b['nome'], font=MS(26, b'SemiBold'), fill=b['oro'])
         s.save(f'{out}/carosello_{i + 2}.jpg', quality=92)
     # 5 finale: copertina ebook + CTA unica
@@ -194,6 +218,9 @@ def reel(k, b, ims, out):
 def main():
     for k in (E('BRAND') or 'kao,massimo,valeria').split(','):
         b = B[k]; out = os.path.join(OUT, k); os.makedirs(out, exist_ok=True)
+        if E('RIUSA'):
+            ims = [Image.open(f'{out}/foto_{i}.jpg').convert('RGB') for i in range(4)]
+            carosello(k, b, ims, out); log(k, 'carosello rifatto (foto gia\' fatte)'); continue
         ims = [foto(b['foto'][0], 1440, 1800)] + [foto(x, 1440, 2560) for x in b['foto'][1:]]
         for i, im in enumerate(ims): im.save(f'{out}/foto_{i}.jpg', quality=90)
         carosello(k, b, ims, out); log(k, 'carosello ok')
