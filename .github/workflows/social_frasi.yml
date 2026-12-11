@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       brand: {description: 'kao, valeria, massimo (vuoto = tutti)', default: ''}
+      forza: {description: 'scrivi si solo per pubblicare fuori orario', default: ''}
 permissions:
   contents: write
 concurrency:
@@ -27,6 +28,7 @@ jobs:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
           GH_TOKEN: ${{ github.token }}
           SOLO: ${{ inputs.brand }}
+          FORZA: ${{ inputs.forza }}
         run: |
           esito=0
           for NOME in kao valeria massimo; do

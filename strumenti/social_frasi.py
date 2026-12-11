@@ -63,14 +63,23 @@ def uscita_di_oggi(tipo):
     from datetime import datetime
     from zoneinfo import ZoneInfo
     ora = datetime.now(ZoneInfo('Europe/Rome'))
+    # 11 dic 2026: GitHub ha fatto partire le immagini alle 03:16 e i reel alle 12:11.
+    # Si pubblica SOLO dentro la finestra della propria uscita (ora di Roma), altrimenti niente.
+    m = ora.hour * 60 + ora.minute
+    giorno = ora.strftime('%Y-%m-%d')
     if tipo == 'reel':
-        return ora.strftime('%Y-%m-%d') + ' sera'
-    return ora.strftime('%Y-%m-%d') + (' mattina' if ora.hour < 13 else ' pomeriggio')
+        return giorno + ' sera' if 20*60+45 <= m <= 22*60+59 else None
+    if 8*60+45 <= m <= 10*60+59: return giorno + ' mattina'
+    if 16*60+45 <= m <= 18*60+59: return giorno + ' pomeriggio'
+    return None
 
 def main():
     d = json.load(open(PIANO))
     salva = lambda: json.dump(d, open(PIANO, 'w'), ensure_ascii=False, indent=1)
     slot = uscita_di_oggi('frase')
+    if slot is None and not os.environ.get('FORZA'):
+        log('Fuori orario: non pubblico (finestre Roma 08:45-11, 16:45-19, reel 20:45-23)'); return
+    slot = slot or time.strftime('%Y-%m-%d') + ' manuale'
     if any(p.get('uscita') == slot and p.get('ig') and p.get('fb') for p in d['post']) and not os.environ.get('FORZA'):
         log(f'Uscita «{slot}» già pubblicata: niente da fare'); return
     link = d['ebook'].split(' - ')[-1].strip() + f'?utm_source=facebook&utm_medium=social&utm_campaign={NOME}-frasi'
