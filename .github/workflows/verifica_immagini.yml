@@ -1,0 +1,11 @@
+name: Verifica immagini per brand
+on: workflow_dispatch
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - env:
+          CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+        run: python3 strumenti/verifica_immagini.py
