@@ -8,10 +8,16 @@ def post(p, **f):
     f['access_token'] = T
     req = urllib.request.Request(V + p, data=urllib.parse.urlencode(f).encode())
     with urllib.request.urlopen(req) as r: return json.load(r)
-try:
-    accs = get('me/adaccounts', fields='id,name,account_status', limit=50)['data']
-except urllib.error.HTTPError as e:
-    print('ERRORE account:', e.read().decode()[:400]); raise SystemExit(1)
+accs = {}
+for fonte in ['me/adaccounts', 'me/assigned_ad_accounts', '29762510300046922/owned_ad_accounts', '29762510300046922/client_ad_accounts', '1683586906809117/owned_ad_accounts', '1683586906809117/client_ad_accounts']:
+    try:
+        for a in get(fonte, fields='id,name', limit=50)['data']: accs[a['id']] = a
+        print('OK', fonte)
+    except urllib.error.HTTPError as e:
+        print('ERRORE', fonte, e.read().decode()[:200])
+for i in ['act_980454838262549', 'act_1747842353525825']:
+    accs.setdefault(i, {'id': i, 'name': i})
+accs = list(accs.values())
 print('Account trovati:', [(a['id'], a.get('name')) for a in accs])
 for a in accs:
     try:
