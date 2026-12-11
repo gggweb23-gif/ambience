@@ -49,7 +49,7 @@ def fotogrammi(link, dur, tmp, k):
     """Scarica la clip e la porta a 1080x1920 (riempie senza bordi), prende 'dur' secondi dal 1° secondo."""
     src = f'{tmp}/src_{k}.mp4'
     open(src, 'wb').write(urllib.request.urlopen(urllib.request.Request(link, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read())
-    d = f'{tmp}/c{k}'; os.makedirs(d, exist_ok=True)
+    d = f'{tmp}/c{k}'; subprocess.run(['rm', '-rf', d]); os.makedirs(d, exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '1', '-i', src, '-t', f'{dur:.3f}', '-an',
                     '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}', f'{d}/%04d.jpg'], check=True)
     return sorted(os.path.join(d, x) for x in os.listdir(d))
@@ -67,7 +67,7 @@ def main():
         raise SystemExit(f'voce troppo lunga ({dv:.1f} s)')
     qs = CERCA[k][:]; random.shuffle(qs)
     clip, presi = [], []
-    for q in qs:
+    for q in qs * 4:   # ogni ricerca puo' dare piu' clip: si scartano quelle senza volto
         if len(clip) == 3:
             break
         try:
@@ -83,6 +83,12 @@ def main():
             log('clip', r[0], e); continue
         if len(fr) < int(dur * FPS):
             continue
+        # 11 dic 2026 (Giorgio): il volto deve vedersi bene e non essere tagliato -> serve un volto intero, non troppo in alto
+        from esempi_umani import volti
+        vs = [volti(Image.open(fr[j])) for j in (0, len(fr) // 2, len(fr) - 1)]
+        if not all(vs) or min(f[1] for v in vs for f in v) < 120:
+            log('clip scartata (volto assente o tagliato):', r[2]); presi.append(r[0]); continue
+        nuovo = f'{tmp}/ok{i}'; os.rename(os.path.dirname(fr[0]), nuovo); fr = [os.path.join(nuovo, os.path.basename(x)) for x in fr]
         clip.append(fr); presi.append(r[0]); log(k, 'clip', i + 1, q, r[2])
     if len(clip) < 3:
         raise SystemExit('Pexels: trovate solo %d clip' % len(clip))
