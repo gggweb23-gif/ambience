@@ -109,7 +109,9 @@ def main():
             fr = sfuma_basso(fr, 950, 1550, alfa=190); d = ImageDraw.Draw(fr)
             y = 1150
             for r in [r for r, tt in zip(b['righe'], righe_t) if t >= tt][-2:]:
-                f_ = PF_B(66); w_ = d.textlength(r, font=f_)
+                sz = 66
+                while d.textlength(r, font=PF_B(sz)) > W - 160 and sz > 40: sz -= 2   # la riga deve stare dentro
+                f_ = PF_B(sz); w_ = d.textlength(r, font=f_)
                 d.rounded_rectangle(((W - w_) // 2 - 30, y - 12, (W + w_) // 2 + 30, y + 88), 18, fill='white')
                 d.text((W // 2, y + 38), r, font=f_, fill=b['prim'], anchor='mm'); y += 120
             d.text((W // 2, 250), b['nome'], font=MS(34, b'SemiBold'), fill='white', stroke_width=2, stroke_fill=(0, 0, 0), anchor='mm')
