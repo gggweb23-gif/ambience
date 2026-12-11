@@ -21,8 +21,8 @@ CERCA = {
          'couple hugging reconciliation', 'woman thoughtful sofa'],
  'massimo': ['job interview candidate', 'nervous man waiting office', 'woman recruiter smiling', 'man smiling job interview',
              'young man confident office', 'woman job interview smiling'],
- 'valeria': ['woman walking in park', 'woman power walking', 'woman fitness walking outdoor', 'woman stretching park',
-             'woman walking city morning', 'woman smiling after workout'],
+ 'valeria': ['woman smiling after workout', 'woman stretching park', 'woman jogging smiling face', 'fit woman portrait outdoor',
+             'woman tired after workout', 'woman drinking water after run'],
 }
 USATI = os.path.join(BASE, 'social', 'reel', 'pexels_usati.json')
 
