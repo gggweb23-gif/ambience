@@ -1,0 +1,37 @@
+name: Reel persone vere (Pexels)
+# 11 dic 2026 (Giorgio): reel da 15 s con video veri Pexels + voce del brand; finisce in testa alla coda delle 21:00.
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'kao, massimo, valeria (vuoto = tutti)', default: ''}
+permissions:
+  contents: write
+concurrency:
+  group: reel_persone
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null && pip install -q pillow opencv-python-headless==4.10.0.84
+      - name: Monta i reel
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          SOLO: ${{ inputs.brand }}
+        run: |
+          esito=0
+          for BRAND in kao massimo valeria; do
+            if [ -n "$SOLO" ] && [ "$SOLO" != "$BRAND" ]; then continue; fi
+            export BRAND; echo "=== $BRAND ==="
+            python3 strumenti/reel_persone.py || { echo "!!! $BRAND non fatto"; esito=1; }
+          done
+          exit $esito
+      - name: Salva coda
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add social/reel/coda_*.json social/reel/pexels_usati.json && git commit -qm "Reel persone vere in coda" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done

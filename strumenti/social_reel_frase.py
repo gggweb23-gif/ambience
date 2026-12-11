@@ -57,7 +57,7 @@ def main():
     f = f'social/reel/coda_{NOME}.json'
     if os.path.exists('social/reel/PAUSA'):
         # 11 dic 2026 (Giorgio): d'ora in poi solo persone vere, niente reel a cartone finche' non sono pronti i reel nuovi
-        log('Reel in pausa (social/reel/PAUSA): niente reel a cartone'); return
+        log('Reel a cartone in pausa (social/reel/PAUSA): pubblico solo reel «persone vere»')
     if not os.path.exists(f):
         log(f'Nessuna coda reel per {NOME}'); return
     coda = json.load(open(f))
@@ -71,7 +71,9 @@ def main():
     slot = slot or time.strftime('%Y-%m-%d') + ' manuale'
     if any(y.get('uscita') == slot and y.get('ig') and y.get('fb') for y in coda) and not os.environ.get('FORZA'):
         log(f'Reel «{slot}» già pubblicato: niente da fare'); return
-    x = next((x for x in coda if not (x.get('ig') and x.get('fb'))), None)
+    solo_persone = os.path.exists('social/reel/PAUSA')
+    x = next((x for x in coda if not (x.get('ig') and x.get('fb')) and not x.get('cartone')
+              and (x.get('persone') or not solo_persone)), None)
     if x: x['uscita'] = slot
     if not x:
         log('Nessun reel in coda'); return
