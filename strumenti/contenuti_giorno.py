@@ -16,17 +16,30 @@ CT = json.load(open(os.path.join(BASE, 'social', 'contenuti', G + '.json')))
 W, H, TOP, SOL, BAND = 1080, 1350, 330, 200, 230
 
 
+def alto(d, testo, font, larg, inter):
+    return len(U.a_capo(d, testo, font, larg)) * int(font.size * inter)
+
+
 def post17(k, b, p, foto, dest):
+    """Impaginazione che si adatta: nessun testo esce dal suo spazio (11 dic 2026: testi tagliati nella prima prova)."""
     s = Image.new('RGB', (W, H), b['fondo']); d = ImageDraw.Draw(s)
+    for sz in range(64, 40, -2):                                   # titolo: al massimo 300 px
+        fa, fb = U.PF_B(sz), U.PF_I(sz - 4)
+        ht = alto(d, p['a'], fa, 940, 1.1) + alto(d, p['b'], fb, 940, 1.1)
+        if ht <= 300: break
+    for ss in range(40, 28, -2):                                   # cosa fare: al massimo 3 righe
+        fs = U.MS(ss, b'SemiBold'); hs = alto(d, p['sol'], fs, 940, 1.22)
+        if len(U.a_capo(d, p['sol'], fs, 940)) <= 3: break
+    top = 95 + ht + 35; sol = 68 + hs + 30
     d.text((70, 45), b['nome'], font=U.MS(28, b'SemiBold'), fill=b['oro'])
-    y = U.testo_blocco(d, 70, 95, p['a'], U.PF_B(64), b['ink'], 940, 1.1)
-    U.testo_blocco(d, 70, y, p['b'], U.PF_I(60), b['prim'], 940, 1.1)
-    hf = H - TOP - SOL - BAND
-    s.paste(U.copri(foto, W, hf), (0, TOP))
-    ys = TOP + hf
-    d.rectangle((0, ys, 12, ys + SOL), fill=b['prim'])
+    y = U.testo_blocco(d, 70, 95, p['a'], fa, b['ink'], 940, 1.1)
+    U.testo_blocco(d, 70, y, p['b'], fb, b['prim'], 940, 1.1)
+    hf = H - top - sol - BAND
+    s.paste(U.copri(foto, W, hf), (0, top))
+    ys = top + hf
+    d.rectangle((0, ys, 12, ys + sol), fill=b['prim'])
     d.text((70, ys + 28), 'COSA FARE', font=U.MS(26, b'SemiBold'), fill=b['oro'])
-    U.testo_blocco(d, 70, ys + 68, p['sol'], U.MS(38, b'SemiBold'), b['ink'], 940, 1.22)
+    U.testo_blocco(d, 70, ys + 68, p['sol'], fs, b['ink'], 940, 1.22)
     d.rectangle((0, H - BAND, W, H), fill=b['prim'])
     f1 = U.MS(56); f2 = U.MS(56, b'ExtraBold'); w1 = d.textlength('Scrivi ', font=f1); w2 = d.textlength('EBOOK', font=f2) + 36
     w3 = d.textlength(' nei commenti', font=f1); x = (W - w1 - w2 - w3) // 2; yb = H - BAND + 40
@@ -34,7 +47,13 @@ def post17(k, b, p, foto, dest):
     d.rounded_rectangle((x + w1, yb - 6, x + w1 + w2, yb + 70), 14, fill='white')
     d.text((x + w1 + 18, yb), 'EBOOK', font=f2, fill=b['prim'])
     d.text((x + w1 + w2, yb), ' nei commenti', font=f1, fill='white')
-    d.text((W // 2, H - 60), f"e ti mando in privato {p['tema']}", font=U.MS(36, b'Medium'), fill='white', anchor='mm')
+    riga = f"e ti mando in privato {p['tema']}"
+    for sz in range(36, 22, -1):
+        fr = U.MS(sz, b'Medium')
+        if d.textlength(riga, font=fr) <= 980: break
+    d.text((W // 2, H - 60), riga, font=fr, fill='white', anchor='mm')
+    if hf < 520:
+        raise SystemExit(f'{k}: testi troppo lunghi, la foto resterebbe di {hf}px: accorciali')
     s.save(dest, quality=92)
 
 
