@@ -26,7 +26,7 @@ FOTO = ('Photorealistic editorial photograph, natural light, shot on 35mm, shall
         'The facial expression must clearly match the emotion described in the scene. ')
 B = {
  'kao': dict(nome='KAO PSICOLOGIA', prim='#C0177F', fondo='#F7F4EF', ink='#24201D', oro='#B8892F', voce='glnsgBC77wt5zOYU0szz',
-   cop='social/reel/copertine/kao_parole.jpg', ebook='Parole che non fanno più male',
+   cop='annunci/copertine_persone/social_parole_feriscono.jpg', ebook='Parole che non fanno più male',
    foto=['A couple in their thirties at a kitchen table in the evening, the woman looks hurt and silent, the man looks at his phone, warm lamp light',
          'A woman in her thirties sitting on a sofa at night reading a message on her phone, face lit by the screen, emotional',
          'A man in his forties standing alone by a window at dusk, pensive, reflection on the glass',
@@ -39,7 +39,7 @@ B = {
               'La prossima volta prova a chiedere: cosa ti ha fatto male? Scrivi EBOOK nei commenti e ti mando la guida.',
    righe=['Dieci secondi.', 'Anni di peso.', '«Sei troppo sensibile»', 'Chiedi invece:', 'cosa ti ha fatto male?']),
  'massimo': dict(nome='MASSIMO LAVORO', prim='#1F3A6B', fondo='#F4F1EA', ink='#1C2230', oro='#D4A017', voce='PJucOeN3PPVPnud4XocS',
-   cop='social/reel/copertine/massimo_colloquio.jpg', ebook='Il colloquio perfetto',
+   cop='annunci/copertine_persone/massimo_colloquio_perfetto.jpg', ebook='Il colloquio perfetto',
    foto=['A job interview in a bright modern Italian office, a 30-year-old candidate in a navy suit facing a female recruiter across a desk, both attentive',
          'Close-up of a young professional man in a navy suit waiting outside a meeting room, holding a folder, slightly nervous',
          'A woman recruiter in her forties listening carefully and taking notes during an interview, modern office',
@@ -52,7 +52,7 @@ B = {
               'Chi sei oggi, un risultato con un numero, perché vuoi quel posto. Scrivi EBOOK nei commenti e ti mando la guida.',
    righe=['La prima domanda', 'decide quasi tutto.', 'Tre frasi:', 'chi sei, un risultato,', 'perché quel posto.']),
  'valeria': dict(nome='VALERIA FITNESS', prim='#0E9A8A', fondo='#FFF4E6', ink='#1F2A2A', oro='#E8742A', voce='YQ36DZjvxVXPUHeSwvFK',
-   cop='social/reel/copertine/valeria_cammina.jpg', ebook='Cammina e dimagrisci',
+   cop='annunci/copertine_persone/valeria_cammina_dimagrisci.jpg', ebook='Cammina e dimagrisci',
    foto=['A fit Italian woman about 35 years old with long wavy brown hair in a ponytail, teal leggings and sports top, walking briskly in a city park in the morning, natural smile',
          'The same woman, 35, long wavy brown hair ponytail, teal sportswear, walking up a gentle hill path among trees, determined',
          'Close-up of white running sneakers walking on a park path with autumn leaves, morning light',
