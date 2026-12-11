@@ -21,19 +21,28 @@
   "fb": "122100197595578184"
  },
  {
+  "file": "valeria_reel_persone_20261211_1610.mp4",
+  "persone": true,
+  "tema": "Cammina e dimagrisci"
+ },
+ {
   "payload": "valeria_lunedi.json",
-  "file": "valeria_reel_lunedi.mp4"
+  "file": "valeria_reel_lunedi.mp4",
+  "cartone": true
  },
  {
   "payload": "valeria_costanza.json",
-  "file": "valeria_reel_costanza.mp4"
+  "file": "valeria_reel_costanza.mp4",
+  "cartone": true
  },
  {
   "payload": "valeria_salita.json",
-  "file": "valeria_reel_salita.mp4"
+  "file": "valeria_reel_salita.mp4",
+  "cartone": true
  },
  {
   "payload": "valeria_acqua.json",
-  "file": "valeria_reel_acqua.mp4"
+  "file": "valeria_reel_acqua.mp4",
+  "cartone": true
  }
 ]
