@@ -56,7 +56,10 @@ def fotogrammi(link, dur, tmp, k):
 
 
 def main():
-    k = E('BRAND', 'kao'); b = B[k]
+    k = E('BRAND', 'kao'); b = dict(B[k])
+    if E('GIORNO'):   # testi del giorno (social/contenuti/<GIORNO>.json): voce, righe e ricerche Pexels
+        r = json.load(open(os.path.join(BASE, 'social', 'contenuti', E('GIORNO') + '.json')))[k]['reel']
+        b.update(voce_testo=r['voce_testo'], righe=r['righe']); CERCA[k] = r.get('cerca', CERCA[k])
     tmp = f'/tmp/rp_{k}'; os.makedirs(tmp, exist_ok=True)
     usati = json.load(open(USATI)) if os.path.exists(USATI) else []
     mp3 = f'{tmp}/voce.mp3'; dv = voce(b, mp3); log(k, 'voce', round(dv, 1), 's')

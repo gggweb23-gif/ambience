@@ -1,0 +1,40 @@
+name: Contenuti del giorno (persone vere)
+# 11 dic 2026 (Giorgio): post 17:00 + carosello 09:00 + reel 21:00 per i 3 brand, da social/contenuti/<giorno>.json
+on:
+  workflow_dispatch:
+    inputs:
+      giorno: {description: 'AAAA-MM-GG (file in social/contenuti)', type: string}
+permissions:
+  contents: write
+concurrency:
+  group: contenuti_giorno
+jobs:
+  contenuti:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GIORNO: ${{ inputs.giorno }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null; pip install --quiet --break-system-packages pillow "opencv-python-headless==4.10.0.84"
+        timeout-minutes: 8
+      - name: Immagini (post 17 e carosello)
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: python3 strumenti/contenuti_giorno.py
+      - name: Salva immagini e piani
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add social/giorno social/piani && (git diff --cached --quiet || git commit -qm "Contenuti del giorno $GIORNO")
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
+      - name: Reel 21:00 (video Pexels)
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          esito=0
+          for BRAND in kao massimo valeria; do export BRAND; python3 strumenti/reel_persone.py || { echo "!!! reel $BRAND"; esito=1; }; done
+          git add social/reel && (git diff --cached --quiet || git commit -qm "Reel $GIORNO in coda")
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
+          exit $esito
