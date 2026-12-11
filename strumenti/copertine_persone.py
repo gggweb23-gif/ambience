@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 import esempi_umani as U
 
 BOX = (135, 522, 1031, 1156)              # riquadro dell'illustrazione nella copertina B (1167x1653)
-SIGILLO = (980, 1093, 130)                # sigillo «EBOOK PRATICO»: si rimette sopra la foto
+SIGILLO = (980, 1093, 124)                # sigillo «EBOOK PRATICO»: si rimette sopra la foto
 SCENE = {
  'social_parole_feriscono': 'A serene, confident Italian woman in her thirties sitting in a bright cozy living room with plants, '
                             'soft morning light, gentle relieved smile, calm and at peace, looking slightly towards the camera, medium shot, face fully visible',

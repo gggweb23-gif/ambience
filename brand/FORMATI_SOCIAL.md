@@ -53,3 +53,11 @@ Regola di Giorgio: **sempre la stessa impostazione**, coerenza di font, colori e
 
 ## Foto di persone (11 dic 2026, Giorgio)
 - I volti si vedono sempre interi: mai teste o facce tagliate dal ritaglio. Il ritaglio segue i volti (strumenti/esempi_umani.py, funzione copri).
+
+## Stile «persone vere» (11 dic 2026, Giorgio: tutto coordinato, niente più cartone)
+- Sponsorizzate, post e copertine degli ebook con foto realistiche di persone; l'interno degli ebook resta com'e'.
+- Copertine ebook: stesso impianto (titolo, numeri, sigillo), cambia solo il riquadro immagine (strumenti/copertine_persone.py).
+- Post immagine delle 17:00: MAI domande aperte (la gente non si espone nei commenti). Struttura chiusa:
+  1) situazione/dolore con un'emozione, 2) foto della persona, 3) «Cosa fare»: come comportarsi, 4) banda «Scrivi EBOOK nei commenti
+  e ti mando in privato come migliorare <tema>» (anche in messaggio privato). Sempre dentro il grande tema del brand.
+- Carosello 5 slide (copertina, 3 consigli, ebook); reel 15 s con video veri (Pexels), voce del brand.
