@@ -106,8 +106,8 @@ def main():
             d.text((W // 2, 250), b['nome'], font=MS(34, b'SemiBold'), fill=b['oro'], anchor='mm')
         else:
             lst = clip[si]; fr = Image.open(lst[min(int((t - PER[si]) * FPS), len(lst) - 1)]).convert('RGB')
-            fr = sfuma_basso(fr, 950, 1550, alfa=190); d = ImageDraw.Draw(fr)
-            y = 1150
+            fr = sfuma_basso(fr, 1150, 1650, alfa=200); d = ImageDraw.Draw(fr)
+            y = 1420   # testo in basso: non copre mai il volto
             for r in [r for r, tt in zip(b['righe'], righe_t) if t >= tt][-2:]:
                 sz = 66
                 while d.textlength(r, font=PF_B(sz)) > W - 160 and sz > 40: sz -= 2   # la riga deve stare dentro
