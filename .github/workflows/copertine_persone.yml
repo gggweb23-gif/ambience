@@ -1,0 +1,25 @@
+name: Copertine ebook con persone vere
+# 11 dic 2026: solo la copertina (riquadro immagine), interno invariato. Parte solo a mano. Tetto 0,15 $.
+on:
+  workflow_dispatch:
+    inputs:
+      solo: {description: 'nomi separati da virgola (vuoto = tutti)', default: ''}
+permissions:
+  contents: write
+jobs:
+  copertine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOLO: ${{ inputs.solo }}
+      FAL_KEY: ${{ secrets.FAL_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet --break-system-packages pillow "opencv-python-headless==4.10.0.84"
+      - run: python3 strumenti/copertine_persone.py
+      - name: Salva
+        if: ${{ always() }}
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add annunci/copertine_persone && (git diff --cached --quiet || git commit -qm "Copertine ebook con persone vere")
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i*5)); done
