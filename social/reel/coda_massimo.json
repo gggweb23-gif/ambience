@@ -21,19 +21,28 @@
   "fb": "122109633729563692"
  },
  {
+  "file": "massimo_reel_persone_20261211_1605.mp4",
+  "persone": true,
+  "tema": "Il colloquio perfetto"
+ },
+ {
   "payload": "massimo_iniziare.json",
-  "file": "massimo_reel_iniziare.mp4"
+  "file": "massimo_reel_iniziare.mp4",
+  "cartone": true
  },
  {
   "payload": "massimo_stipendio.json",
-  "file": "massimo_reel_stipendio.mp4"
+  "file": "massimo_reel_stipendio.mp4",
+  "cartone": true
  },
  {
   "payload": "massimo_telecamera.json",
-  "file": "massimo_reel_telecamera.mp4"
+  "file": "massimo_reel_telecamera.mp4",
+  "cartone": true
  },
  {
   "payload": "massimo_difetto.json",
-  "file": "massimo_reel_difetto.mp4"
+  "file": "massimo_reel_difetto.mp4",
+  "cartone": true
  }
 ]

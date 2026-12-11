@@ -21,19 +21,28 @@
   "fb": "122109869055567680"
  },
  {
+  "file": "kao_reel_persone_20261211_1605.mp4",
+  "persone": true,
+  "tema": "Parole che non fanno più male"
+ },
+ {
   "payload": "kao_piccolo.json",
-  "file": "kao_reel_piccolo.mp4"
+  "file": "kao_reel_piccolo.mp4",
+  "cartone": true
  },
  {
   "payload": "kao_notte.json",
-  "file": "kao_reel_notte.mp4"
+  "file": "kao_reel_notte.mp4",
+  "cartone": true
  },
  {
   "payload": "kao_dentro.json",
-  "file": "kao_reel_dentro.mp4"
+  "file": "kao_reel_dentro.mp4",
+  "cartone": true
  },
  {
   "payload": "kao_zaino.json",
-  "file": "kao_reel_zaino.mp4"
+  "file": "kao_reel_zaino.mp4",
+  "cartone": true
  }
 ]
