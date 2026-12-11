@@ -19,7 +19,7 @@ COP = {'kao': 'social_parole_feriscono', 'massimo': 'massimo_colloquio_perfetto'
 CERCA = {
  'kao': ['sad woman looking at phone at night', 'couple not talking sad', 'woman crying alone', 'man sad thinking window',
          'couple hugging reconciliation', 'woman thoughtful sofa'],
- 'massimo': ['job interview candidate', 'nervous man waiting office', 'business woman listening interview', 'handshake job interview',
+ 'massimo': ['job interview candidate', 'nervous man waiting office', 'woman recruiter smiling', 'man smiling job interview',
              'young man confident office', 'woman job interview smiling'],
  'valeria': ['woman walking in park', 'woman power walking', 'woman fitness walking outdoor', 'woman stretching park',
              'woman walking city morning', 'woman smiling after workout'],
