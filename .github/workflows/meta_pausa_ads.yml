@@ -1,0 +1,10 @@
+name: meta_pausa_ads
+on: workflow_dispatch
+jobs:
+  pausa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python strumenti/meta_pausa_ads.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
