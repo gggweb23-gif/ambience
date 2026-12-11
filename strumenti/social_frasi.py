@@ -14,9 +14,9 @@ G = 'https://graph.facebook.com/v21.0/'
 SB = json.load(open(f'brand/{NOME}/social.json')) if os.path.exists(f'brand/{NOME}/social.json') else {}
 HANDLE = SB.get('handle', 'kaopsicologia')
 HASHTAG = SB.get('hashtag', '#psicologia #crescitapersonale #benessere #consapevolezza #emozioni #relazioni #kaopsicologia')
-DOMANDE = ['Ti è mai successo? Raccontalo qui sotto 👇',
-           'Ti riconosci in questa frase? Scrivi SÌ o NO 👇',
-           'A chi la dedicheresti? Taggalo qui sotto 👇']
+# 11 dic 2026 (Giorgio): niente domande aperte, la gente non si espone nei commenti. Primo commento chiuso, solo EBOOK.
+DOMANDE = ['📩 Scrivi EBOOK qui sotto (o in privato) e ti mando l\'ebook completo su questo tema.',
+           '👉 Vuoi saperne di più? Scrivi EBOOK e ti arriva tutto in privato.']
 
 
 def log(*a):
@@ -88,15 +88,24 @@ def main():
         if p.get('ig') and p.get('fb'):
             continue
         p['uscita'] = slot
-        img = f'social/frasi/{NOME}/{NOME}_frase_{i:02d}.png'
-        url = carica(img)
+        img = p.get('img') or f'social/frasi/{NOME}/{NOME}_frase_{i:02d}.png'
+        imgs = p.get('imgs')                                   # 11 dic 2026: carosello (lista di immagini)
+        url = carica(img) if not imgs else None
+        urls = [carica(x) for x in imgs] if imgs else []
         errore_ig = None
         if not p.get('ig'):
           try:
-              cap = (f"📚 Vuoi l'ebook «{titolo}»? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n"
-                     f"🔒 Profilo privato? Scrivi EBOOK in un messaggio a @{HANDLE}\n\n{HASHTAG}")
+              cap = ((p['testo'] + '\n\n' if p.get('testo') else '') +
+                     f"📚 Vuoi l'ebook «{titolo}»? Scrivi EBOOK qui sotto 👉 ti mando il link in privato\n"
+                     f"🔒 Oppure scrivi EBOOK in un messaggio a @{HANDLE}\n\n{HASHTAG}")
               t0 = time.time() - 60
-              c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap)['id']
+              if urls:
+                  figli = []
+                  for u_ in urls:
+                      f_ = api(f"{C['ig_id']}/media", 'POST', image_url=u_, is_carousel_item='true')['id']; attendi(f_); figli.append(f_)
+                  c = api(f"{C['ig_id']}/media", 'POST', media_type='CAROUSEL', children=','.join(figli), caption=cap)['id']
+              else:
+                  c = api(f"{C['ig_id']}/media", 'POST', image_url=url, caption=cap)['id']
               attendi(c)
               try:
                   p['ig'] = api(f"{C['ig_id']}/media_publish", 'POST', creation_id=c)['id']; salva()
@@ -118,11 +127,16 @@ def main():
           except Exception as e:
             errore_ig = str(e); log('Instagram NON pubblicato (riprovo alla prossima uscita):', errore_ig[:200])
         if not p.get('fb'):
-            testo = (f"📚 L'ebook «{titolo}» 👉 {link}\n"
+            testo = ((p['testo'] + '\n\n' if p.get('testo') else '') + f"📚 L'ebook «{titolo}» 👉 {link}\n"
                      f"Oppure scrivi EBOOK qui sotto e ti mando il link in privato.")
-            r = api(f"{C['page_id']}/photos", 'POST', url=url, message=testo)
+            if urls:
+                foto = [api(f"{C['page_id']}/photos", 'POST', url=u_, published='false')['id'] for u_ in urls]
+                r = api(f"{C['page_id']}/feed", 'POST', message=testo,
+                        attached_media=json.dumps([{'media_fbid': f_} for f_ in foto]))
+            else:
+                r = api(f"{C['page_id']}/photos", 'POST', url=url, message=testo)
             p['fb'] = r.get('post_id') or r.get('id'); salva(); log('Facebook:', p['fb'])
-        log('Pubblicato il post', i, '-', p['frase'], p.get('corsivo', ''))
+        log('Pubblicato il post', i, '-', p.get('frase', ''), p.get('corsivo', ''))
         if errore_ig:
             sys.exit(1)
         return

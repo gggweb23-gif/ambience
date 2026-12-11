@@ -55,6 +55,9 @@ def uscita_di_oggi(tipo):
 
 def main():
     f = f'social/reel/coda_{NOME}.json'
+    if os.path.exists('social/reel/PAUSA'):
+        # 11 dic 2026 (Giorgio): d'ora in poi solo persone vere, niente reel a cartone finche' non sono pronti i reel nuovi
+        log('Reel in pausa (social/reel/PAUSA): niente reel a cartone'); return
     if not os.path.exists(f):
         log(f'Nessuna coda reel per {NOME}'); return
     coda = json.load(open(f))
