@@ -5,10 +5,14 @@ import io, json, os, subprocess, urllib.parse, urllib.request
 from PIL import Image, ImageChops, ImageStat
 def mini(im): return im.convert('L').resize((32, 32))
 def diff(a, b): return ImageStat.Stat(ImageChops.difference(mini(a), mini(b))).mean[0]
-loc = {b: Image.open(f'social/esempi_umani/{b}/domanda.jpg') for b in ['kao', 'massimo', 'valeria']}
+IDX = int(os.environ.get('IDX', '0'))
+def rif(b):
+    x = json.load(open(f'social/piani/{b}_persone.json'))['post'][IDX]
+    return Image.open(x.get('img') or x['imgs'][0])
+loc = {b: rif(b) for b in ['kao', 'massimo', 'valeria']}
 for b in ['kao', 'massimo', 'valeria']:
     C = json.loads(subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-pass', 'env:CIFRA', '-in', f'privato/meta/{b}.json.enc'], capture_output=True, check=True).stdout)
-    p = json.load(open(f'social/piani/{b}_persone.json'))['post'][0]
+    p = json.load(open(f'social/piani/{b}_persone.json'))['post'][IDX]
     tk = C['page_token']
     def get(path, **q):
         q['access_token'] = tk

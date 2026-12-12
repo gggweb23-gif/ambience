@@ -1,5 +1,8 @@
 name: Verifica immagini per brand
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      idx: {description: 'indice del post nel piano', default: '0'}
 jobs:
   verifica:
     runs-on: ubuntu-latest
@@ -8,4 +11,5 @@ jobs:
       - run: pip install -q pillow
       - env:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
+          IDX: ${{ inputs.idx }}
         run: python3 strumenti/verifica_immagini.py
