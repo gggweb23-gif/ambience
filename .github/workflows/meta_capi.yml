@@ -1,0 +1,40 @@
+name: Vendite a Meta (API Conversions)
+# strumenti/meta_capi.py: ogni vendita Gumroad dei 3 brand arriva a Meta come "Acquisto" (anche quelle perse dal pixel).
+# Gira ogni ora: pochi secondi, solo chiamate API, nessun costo.
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+    inputs:
+      recupera:
+        description: 'Brand di cui inviare anche le vendite degli ultimi 7 giorni al primo giro (es. kao)'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: meta-capi
+  cancel-in-progress: false
+jobs:
+  invia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            strumenti
+            vendite
+      - name: Invia le vendite nuove a Meta
+        env:
+          RECUPERA: ${{ inputs.recupera }}
+          GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
+          GUMROAD_TOKEN_MASSIMO: ${{ secrets.GUMROAD_TOKEN_MASSIMO }}
+          GUMROAD_TOKEN_VALERIA: ${{ secrets.GUMROAD_TOKEN_VALERIA }}
+          META_CAPI_KAO: ${{ secrets.META_CAPI_KAO }}
+          META_CAPI_MASSIMO: ${{ secrets.META_CAPI_MASSIMO }}
+          META_CAPI_VALERIA: ${{ secrets.META_CAPI_VALERIA }}
+        run: python3 strumenti/meta_capi.py
+      - name: Salva il registro
+        run: |
+          git config user.name render-bot && git config user.email render-bot@users.noreply.github.com
+          git add vendite/capi_inviati.json 2>/dev/null && git commit -qm 'Registro vendite inviate a Meta' && git pull -q --rebase origin main && git push -q || echo niente da salvare
