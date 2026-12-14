@@ -25,3 +25,11 @@ Per ogni brand prima i 3 ebook già scritti (nati dai virali, costo di scrittura
 - Ricerca pain + parole Google Ads: ~0,45 $ a libro (Apify) + ~0,02 $ (Claude) → ~1 $ a settimana.
 - Copertine: AUGUSTO 0 $; LORENZO ~0,035 $ a foto; VALERIA/MASSIMO già fatte.
 - Aggiornare lo scraping dei virali: budget Apify per brand, da decidere.
+
+## Aggiornamento 14 dic 2026, notte (Giorgio)
+- Copertine: stile grafico dei bestseller Amazon della categoria (Apify junglee/amazon-crawler, `strumenti/amazon_bestseller.py`, provini in `strategia/amazon_bestseller/`).
+- Titoli: MAI copiare un titolo che vende (si arriva secondi). Stesso pain, angolo d'attacco nuovo che non compare nei primi 20-25 bestseller, scritto con le parole piu' cercate su Google Ads.
+- Fase 1 (macchina dei virali spenta): settimana prossima 2 libri VALERIA, poi AUGUSTO, poi LORENZO, poi MASSIMO; poi coda KAO.
+- Fase 2: ricerca virali (quanti per argomento); 1 video, il piu' virale, a settimana -> 2 ebook con 2 angoli diversi.
+- Pubblicita' Amazon solo sui libri che vendono gia', poi costante (dal caso studio Partnerkin).
+- Copertine bozza v2: `annunci/copertine_kdp/`.
