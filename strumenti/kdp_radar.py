@@ -71,6 +71,12 @@ def main():
     vecchio = json.load(open(g)) if os.path.exists(g) else []
     if E('RIUSA') and len({x.get('categoryName') for x in vecchio}) > 5:
         righe = vecchio; print('classifiche gia lette oggi: riuso, nessuna spesa')
+        lette = {x.get('categoryName') for x in vecchio}
+        manc = [c['url'] for c in json.load(open(f'{OUT}/categorie_it.json'))['categorie'] if c['nome'] not in lette]
+        if manc and not E('SOLO_CALCOLO'):
+            print('categorie mancanti, le leggo:', len(manc))
+            righe = vecchio + corri('junglee~amazon-bestsellers', {'categoryUrls': manc, 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 0.4)
+            json.dump(righe, open(g, 'w'), ensure_ascii=False)
     else:
       righe = corri('junglee~amazon-bestsellers', {'categoryUrls': cats, 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.1)
       json.dump(righe, open(g, 'w'), ensure_ascii=False)
@@ -96,25 +102,23 @@ def main():
         for l in (c['libri'][0], c['libri'][-1]):
             if l.get('url') and {'url': l['url']} not in urls:
                 urls.append({'url': l['url']})
-    det = corri('junglee~amazon-crawler', {'categoryOrProductUrls': urls, 'scrapeProductDetails': True, 'maxItemsPerStartUrl': 1,
-                                           'proxyCountry': 'AUTO_SELECT_PROXY_COUNTRY'}, 0.6)
-    json.dump(det, open(f'{OUT}/grezzo_dettagli.json', 'w'), ensure_ascii=False)
+    gd = f'{OUT}/grezzo_dettagli.json'
+    vecchi = json.load(open(gd)) if os.path.exists(gd) else []
+    noti = {x.get('asin') for x in vecchi}
+    mancano = [u for u in urls if re.search(r'/dp/(\w{10})', u['url']) and re.search(r'/dp/(\w{10})', u['url']).group(1) not in noti]
+    det = vecchi
+    if mancano and not E('SOLO_CALCOLO'):
+        det = vecchi + corri('junglee~amazon-crawler', {'categoryOrProductUrls': mancano, 'scrapeProductDetails': True, 'maxItemsPerStartUrl': 1,
+                                                       'proxyCountry': 'AUTO_SELECT_PROXY_COUNTRY'}, 0.6)
+        json.dump(det, open(gd, 'w'), ensure_ascii=False)
     D = {}
     for x in det:
-        bsr = None
-        for k in ('bestsellerRanks', 'bestSellersRank', 'salesRank'):
-            v = x.get(k)
-            if isinstance(v, list):
-                for b in v:
-                    if 'kindle' in json.dumps(b, ensure_ascii=False).lower() or not bsr:
-                        try:
-                            bsr = int(re.sub(r'\D', '', str(b.get('rank') or b.get('position') or '')) or 0) or bsr
-                        except Exception:
-                            pass
-            elif v:
-                bsr = int(re.sub(r'\D', '', str(v)) or 0) or bsr
-        D[(x.get('asin') or '')] = {'bsr': bsr, 'autore': x.get('author') or (x.get('authors') or [None])[0] if isinstance(x.get('authors'), list) else x.get('author'), 'titolo_det': x.get('title'), 'recensioni': int(x.get('reviewsCount') or 0), 'editore': x.get('manufacturer') or x.get('brand') or '',
-                                    'data': x.get('publicationDate') or x.get('date') or '', 'url': x.get('url')}
+        att = {a.get('key'): a.get('value') for a in (x.get('attributes') or [])}
+        bsr = next((int(b['rank']) for b in (x.get('bestsellerRanks') or []) if b.get('category') == 'Kindle Store' and b.get('rank')), None)
+        anno = re.search(r'(20\d\d)', att.get('Publication date') or '')
+        D[x.get('asin') or ''] = {'bsr': bsr, 'recensioni': int(x.get('reviewsCount') or 0), 'autore': x.get('author'),
+                                  'editore': att.get('Publisher') or '', 'self': not att.get('Publisher'),
+                                  'anno': int(anno.group(1)) if anno else None, 'titolo_det': x.get('title')}
     def asin(u):
         m = re.search(r'/dp/(\w{10})', u or ''); return m.group(1) if m else ''
     tab = []
@@ -130,9 +134,12 @@ def main():
         prezzi = [l['prezzo'] for l in L if l['prezzo']] or [0]
         euro = sum(c_ * royalty(l['prezzo'] or 0) for c_, l in zip(cp, L))
         rec = [v.get('recensioni', 0) for v in (a, z)]
-        entr = 1.0 if min(rec) < 50 else 0.7 if min(rec) < 300 else 0.4 if min(rec) < 2000 else 0.15
+        # entrabilita': poche recensioni, libri autopubblicati e recenti (2026) tra quelli in classifica = porta aperta
+        entr = (0.4 * (1.0 if min(rec) < 50 else 0.7 if min(rec) < 300 else 0.4 if min(rec) < 2000 else 0.15)
+                + 0.35 * sum(1 for v in (a, z) if v.get('self')) / 2 + 0.25 * sum(1 for v in (a, z) if (v.get('anno') or 0) >= 2026) / 2)
+        entr = round(entr, 2)
         c.update({'copie_giorno': round(sum(cp), 1), 'euro_giorno_top': round(euro, 2), 'prezzo_medio': round(sum(prezzi) / len(prezzi), 2),
-                  'bsr_primo': b1, 'bsr_ultimo': bn, 'recensioni_min': min(rec), 'entrabilita': entr, 'facilita': facilita(c['nome'])})
+                  'bsr_primo': b1, 'bsr_ultimo': bn, 'recensioni_min': min(rec), 'entrabilita': entr, 'autori': [(v.get('autore'), v.get('editore') or 'autopubblicato', v.get('anno')) for v in (a, z)], 'facilita': facilita(c['nome'])})
         tab.append(c)
     mx = max([c['euro_giorno_top'] for c in tab] or [1])
     for c in tab:
@@ -141,12 +148,13 @@ def main():
     oggi = time.strftime('%Y-%m-%d')
     json.dump({'data': oggi, 'spesa_usd': round(SPESO[0], 2), 'categorie': tab}, open(f'{OUT}/{oggi}.json', 'w'), ensure_ascii=False, indent=1)
     md = [f'# Radar KDP Amazon.it - {oggi}', f'Spesa: ~{SPESO[0]:.2f} $ | categorie lette: {len(cat)}, con dati completi: {len(tab)}', '',
-          '| # | Categoria | € al giorno (primi %d) | Copie al giorno | Prezzo medio | Recensioni min | Entrabilità | Facilità | Punteggio |' % N1, '|---|---|---|---|---|---|---|---|---|']
+          '| # | Categoria | € al giorno per noi (primi %d, royalty) | Copie al giorno | Prezzo medio | Recensioni min | Entrabilità | Facilità | Punteggio |' % N1, '|---|---|---|---|---|---|---|---|---|']
     for i, c in enumerate(tab, 1):
         md.append(f"| {i} | {c['nome']} | {c['euro_giorno_top']:.0f} € | {c['copie_giorno']:.0f} | {c['prezzo_medio']:.2f} € | {c['recensioni_min']} | {c['entrabilita']} | {c['facilita']} | {c['punteggio']} |")
     md += ['', '## Primi libri delle 5 categorie migliori']
     for c in tab[:5]:
         md.append(f"### {c['nome']}")
+        md.append(f"Chi firma (n.1 e n.{N1}): " + '; '.join(f'{x[0]} ({x[1]}, {x[2]})' for x in c['autori']))
         md += [f"- {l['pos']}. {l['titolo']} - {l['prezzo']:.2f} €" for l in c['libri']]
     open(f'{OUT}/{oggi}.md', 'w').write('\n'.join(md))
     print('\n'.join(md[:40]))
