@@ -12,7 +12,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - env: {BRAND: '${{ inputs.brand }}'}
+      - env:
+          BRAND: ${{ inputs.brand }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TETTO_QUERY: '0.06'
         run: pip install -q pillow && python3 strumenti/amazon_bestseller.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com

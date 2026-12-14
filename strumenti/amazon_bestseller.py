@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BESTSELLER AMAZON.IT PER COPERTINE E TITOLI (14 dic 2026, Giorgio: «guarda su Amazon i libri piu' venduti della categoria:
 stile grafico, immagini, titoli; copiamo lo stile che ha dimostrato di vincere e mescoliamo i titoli con le parole Google Ads»).
-Gratis: legge le pagine di ricerca libri di amazon.it (ordinate per rilevanza = vendite) dal runner GitHub.
+14 dic: la lettura diretta da GitHub risponde 503 -> Apify junglee/amazon-crawler (ok di Giorgio, tetto TETTO_USD, default 0,50 $ in tutto).
 Uscita: strategia/amazon_bestseller/<brand>.json (titolo, autore, recensioni, stelle, copertina) e <brand>.jpg (provino copertine)."""
 import html, io, json, os, re, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
@@ -14,11 +14,35 @@ H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 OUT = 'strategia/amazon_bestseller'; os.makedirs(OUT, exist_ok=True)
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40).read()
+TOK = (os.environ.get('APIFY_TOKEN') or '').strip()
+def apify(q, n=15):
+    u = ('https://api.apify.com/v2/acts/junglee~amazon-crawler/run-sync-get-dataset-items?token=' + TOK +
+         '&timeout=540&maxTotalChargeUsd=' + os.environ.get('TETTO_QUERY', '0.08'))
+    dati = {'categoryOrProductUrls': [{'url': 'https://www.amazon.it/s?i=stripbooks&k=' + urllib.parse.quote(q)}],
+            'maxItemsPerStartUrl': n, 'scrapeProductDetails': False, 'proxyCountry': 'AUTO_SELECT_PROXY_COUNTRY'}
+    r = json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(dati).encode(),
+                  headers={'Content-Type': 'application/json'}, method='POST'), timeout=600))
+    out = []
+    for pos, x in enumerate(r, 1):
+        out.append({'ricerca': q, 'pos': pos, 'asin': x.get('asin'), 'titolo': x.get('title'),
+                    'autore': x.get('author') or x.get('brand'), 'recensioni': int(x.get('reviewsCount') or 0),
+                    'stelle': x.get('stars'), 'prezzo': (x.get('price') or {}).get('value') if isinstance(x.get('price'), dict) else x.get('price'),
+                    'copertina': x.get('thumbnailImage') or (x.get('highResolutionImages') or [None])[0], 'url': x.get('url')})
+    return out
 for brand, qs in Q.items():
     if os.environ.get('BRAND') and brand not in os.environ['BRAND'].split(','):
         continue
     libri, visti = [], set()
     for q in qs:
+        if TOK:
+            try:
+                for l in apify(q):
+                    if l['asin'] and l['asin'] not in visti and l['titolo']:
+                        visti.add(l['asin']); libri.append(l)
+                print(brand, q, 'apify ok', len(libri))
+            except Exception as e:
+                print(brand, q, 'apify errore', str(e)[:150])
+            continue
         u = 'https://www.amazon.it/s?i=stripbooks&k=' + urllib.parse.quote(q)
         try:
             t = get(u).decode('utf-8', 'ignore')
@@ -53,4 +77,4 @@ for brand, qs in Q.items():
         except Exception as e:
             print('img', e)
     foglio.save(f'{OUT}/{brand}.jpg', quality=88)
-    print(brand, 'libri', len(libri))
+    print(brand, 'libri', len(libri)); [print('  ', l['recensioni'], '|', l['titolo'][:110]) for l in libri[:25]]
