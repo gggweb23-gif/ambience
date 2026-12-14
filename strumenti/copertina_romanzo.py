@@ -1,7 +1,8 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 W,H=1600,2560
-import sys
+import sys, os
+TIT1=os.environ.get('TIT1','La sposa'); TIT2=os.environ.get('TIT2','DEL PROFUMO'); SUB1=os.environ.get('SUB1','Un matrimonio di convenienza con il miliardario'); SUB2=os.environ.get('SUB2','che non crede nell\u2019amore'); NUM=os.environ.get('NUM','1')
 src=Image.open(sys.argv[1]).convert('RGB')
 s=max(W/src.width,H/src.height); src=src.resize((int(src.width*s),int(src.height*s)),Image.LANCZOS)
 x0=(src.width-W)//2; y0=max(0,int((src.height-H)*0.35)); img=src.crop((x0,y0,x0+W,y0+H))
@@ -35,10 +36,10 @@ def crema(txt,font,cy,col=(245,236,220),spacing=0):
         for c,w in zip(txt,ws): d.text((x,cy-(bb[3]+bb[1])/2),c,font=font,fill=col); x+=w+spacing
     else: d.text(((W-d.textlength(txt,font=font))/2,cy-(bb[3]+bb[1])/2),txt,font=font,fill=col)
 oro('SPOSE PER CONTRATTO',cz(64),150,spacing=14)
-crema('— LIBRO 1 —',cz(42,500),240,spacing=10)
-oro('La sposa',gv,1800)
-oro('DEL PROFUMO',cz(165,600),2010,spacing=6)
-crema('Un matrimonio di convenienza con il miliardario',pf,2165)
-crema('che non crede nell’amore',pf,2240)
+crema(f'— LIBRO {NUM} —',cz(42,500),240,spacing=10)
+oro(TIT1,gv,1800)
+oro(TIT2,cz(165,600),2010,spacing=6)
+crema(SUB1,pf,2165)
+crema(SUB2,pf,2240)
 oro('CAMILLE MORETTI',cz(66,600),2430,spacing=18,shadow=False)
 img.save(sys.argv[2],quality=92)
