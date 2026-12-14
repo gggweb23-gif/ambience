@@ -1,22 +1,64 @@
 {
- "_nota": "14 dic 2026 (Giorgio): video da 30 s dentro le landing degli ebook (Gumroad e sito KAO). Dà autorevolezza al brand e sicurezza a chi compra: gancio sul pain nei primi 3 s, cosa c'è dentro, primo passo e risultato con i tempi, copertina + «Compra adesso» (mai «Scrivi EBOOK»). Ogni scena: voce (letta dalla voce del brand) + righe a schermo + ricerche Pexels con persone vere.",
+ "_nota": "14 dic 2026 (Giorgio): video da 30 s dentro le landing degli ebook (Gumroad e sito KAO). Dà autorevolezza al brand e sicurezza a chi compra: gancio sul pain nei primi 3 s, cosa c'è dentro, primo passo e risultato con i tempi, copertina + «Compra adesso» (mai «Scrivi EBOOK»). Ogni scena: voce (letta dalla voce del brand) + righe a schermo + ricerche Pexels con persone vere. Le ricerche Pexels descrivono sempre l'azione della scena (es. camminare), mai solo un'emozione: altrimenti escono clip fuori tema. I tempi dei risultati sono quelli scritti sulla copertina dell'ebook.",
  "valeria_cammina_dimagrisci": {
   "brand": "valeria",
   "titolo": "Cammina e dimagrisci",
   "copertina": "annunci/copertine_persone/valeria_cammina_dimagrisci.jpg",
   "prezzo": "9,99 €",
   "scene": [
-   {"voce": "Cammini ogni giorno, ma la pancia non scende?", "righe": ["Cammini ogni giorno", "ma la pancia non scende?"],
-    "cerca": ["woman walking park tired", "woman walking alone thoughtful", "woman sad walking city"]},
-   {"voce": "Non è colpa tua. Spesso manca solo un metodo semplice da seguire.", "righe": ["Non è colpa tua", "manca solo il metodo"],
-    "cerca": ["woman thinking outdoor", "woman sitting bench thoughtful", "woman looking away calm"]},
-   {"voce": "Nell'ebook trovi come ricavare i tuoi trenta minuti, il passo e la postura giusti, e come mangiare sereno, senza diete.",
-    "righe": ["I tuoi 30 minuti al giorno", "Passo e postura giusti", "Mangiare sereno, senza diete"],
-    "cerca": ["woman power walking park smiling", "woman walking fast outdoor smiling", "fit woman walking morning"]},
-   {"voce": "Il primo passo? Stasera, dieci minuti a piedi dopo cena. In quattro settimane la camminata diventa il tuo allenamento.",
-    "righe": ["Primo passo: 10 minuti dopo cena", "In 4 settimane diventa abitudine"],
-    "cerca": ["woman walking evening street smiling", "woman smiling after walk", "happy woman portrait outdoor sunset"]},
-   {"voce": "Cammina e dimagrisci, di Valeria Fitness. Compra adesso.", "finale": true}
+   {
+    "voce": "Cammini ogni giorno, ma la pancia non scende?",
+    "righe": [
+     "Cammini ogni giorno",
+     "ma la pancia non scende?"
+    ],
+    "cerca": [
+     "woman walking alone park",
+     "woman walking sidewalk thoughtful",
+     "woman walking autumn park alone"
+    ]
+   },
+   {
+    "voce": "Non è colpa tua. Spesso manca solo un metodo semplice da seguire.",
+    "righe": [
+     "Non è colpa tua",
+     "manca solo il metodo"
+    ],
+    "cerca": [
+     "woman thinking outdoor",
+     "woman sitting bench thoughtful",
+     "woman looking away calm"
+    ]
+   },
+   {
+    "voce": "Nell'ebook trovi come ricavare i tuoi trenta minuti, il passo e la postura giusti, e come mangiare sereno, senza diete.",
+    "righe": [
+     "I tuoi 30 minuti al giorno",
+     "Passo e postura giusti",
+     "Mangiare sereno, senza diete"
+    ],
+    "cerca": [
+     "woman power walking park smiling",
+     "woman walking fast outdoor smiling",
+     "fit woman walking morning"
+    ]
+   },
+   {
+    "voce": "Il primo passo? Stasera, dieci minuti a piedi dopo cena. In due settimane vedi i primi risultati.",
+    "righe": [
+     "Primo passo: 10 minuti dopo cena",
+     "Primi risultati in 2 settimane"
+    ],
+    "cerca": [
+     "woman walking city evening",
+     "woman walking street night smiling",
+     "woman walking sidewalk sunset"
+    ]
+   },
+   {
+    "voce": "Cammina e dimagrisci, di Valeria Fitness. Compra adesso.",
+    "finale": true
+   }
   ]
  }
 }
