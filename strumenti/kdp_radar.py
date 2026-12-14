@@ -63,7 +63,7 @@ def main():
     N1 = int(E('N1', '10'))
     radice = E('RADICE', 'https://www.amazon.it/gp/bestsellers/digital-text')
     # LIVELLO 1: tutte le categorie principali Kindle, primi N1 libri ciascuna
-    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': [{'url': radice}], 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.2)
+    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': [radice], 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.2)
     json.dump(righe, open(f'{OUT}/grezzo_l1.json', 'w'), ensure_ascii=False)
     cat = {}
     for r in righe:
@@ -96,7 +96,7 @@ def main():
                             pass
             elif v:
                 bsr = int(re.sub(r'\D', '', str(v)) or 0) or bsr
-        D[(x.get('asin') or '')] = {'bsr': bsr, 'recensioni': int(x.get('reviewsCount') or 0), 'editore': x.get('manufacturer') or x.get('brand') or '',
+        D[(x.get('asin') or '')] = {'bsr': bsr, 'autore': x.get('author') or (x.get('authors') or [None])[0] if isinstance(x.get('authors'), list) else x.get('author'), 'titolo_det': x.get('title'), 'recensioni': int(x.get('reviewsCount') or 0), 'editore': x.get('manufacturer') or x.get('brand') or '',
                                     'data': x.get('publicationDate') or x.get('date') or '', 'url': x.get('url')}
     def asin(u):
         m = re.search(r'/dp/(\w{10})', u or ''); return m.group(1) if m else ''
