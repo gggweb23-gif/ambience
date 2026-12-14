@@ -40,7 +40,13 @@ Ritmo della coppia: si avvicinano, si respingono, si riavvicinano.
 29. E – Lieto fine: la bottega riaperta con il nome di tutti e due. Una notte sulla terrazza del primo bacio.
 30. L – Epilogo e gancio: nella cassaforte, una lettera per Leonardo: «Uno di voi non è un Ferrante». E in quel momento squilla il telefono di Matteo.
 
+## Ritmo del desiderio (decisione Giorgio 14 dic): tira, molla, concedi, riparti
+- TIRA: vicinanza, sguardi, mani che si sfiorano, frasi dette a metà (cap. 1-12, 14-15).
+- CONCEDI davvero (la pioggia cade): scene d'amore complete sulla pagina, lunghe, sensuali, con corpi, gesti, sensazioni e parole; la lettrice ottiene quello che aspettava. Cap. 13 (primo bacio vero, quasi oltre), 16-17 (la notte di Grasse, scena piena), 21 (ritorno di fiamma rabbioso prima della rottura), 26 (riconciliazione, la scena più intensa del libro), 29 (dolcezza).
+- MOLLA: subito dopo ogni concessione qualcuno si ritira (orgoglio, segreto, gelosia) e si riparte più in alto.
+- Livello: sensuale e passionale, la scena c'è tutta e non si stacca prima; linguaggio letterario ed elegante, niente descrizioni anatomiche crude (così il libro resta vendibile su Amazon senza finire nella sezione per soli adulti e si può sponsorizzare).
+- Ingredienti sempre presenti: amore, intrigo, sesso, rabbia, forza, dolcezza, conflitti, tradimenti, illusioni, amore eterno.
+
 ## Regole di scrittura
 - 1.800-2.200 parole a capitolo (totale circa 60.000).
-- Sensuale e passionale, scene intime intense ma mai descritte in modo esplicito: si arriva al limite e si stacca.
 - Ogni capitolo finisce con una frase che costringe a girare pagina.
