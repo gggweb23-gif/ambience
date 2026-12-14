@@ -261,8 +261,8 @@
 "gold silver investment analysis",
 "central bank meeting discussion"
 ],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UC-_LaWsEKysdZx57Vdai4Gg": {
 "esito_replica": "SCARTA",
@@ -452,6 +452,24 @@
 "argomento": "Storia americana",
 "conteggio_v": 2
 },
+"UC06OJDZzMwSpsWX9VFW6hEQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "Egittologia e archeologia antica",
+"motivo_replica": "Interviste con esperti (volti specifici di persone che parlano), contenuto documentaristico con protagonisti identificabili",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"bent pyramid Snefru architecture",
+"ancient Egypt LiDAR discovery",
+"Egyptian pyramid interior chambers"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UC084gcWYR6fdpyGBxZ_yKLQ": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -604,8 +622,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UC0_RvJaYbmilgYuax8Zbtxg": {
 "esito_replica": "POCO MATERIALE",
@@ -1057,6 +1075,24 @@
 "da_contare": false,
 "argomento": "Natura e animali",
 "conteggio_v": 2
+},
+"UC1iHLHcTCs_5hoKFwpZHPaQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia geopolitica medio oriente",
+"motivo_replica": "Contiene fotogrammi di persone reali identificabili (leader politici storici) e riprese di eventi/accordi specifici",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"middle east historical agreements",
+"israel palestine history timeline",
+"1970s diplomatic negotiations archive"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
 },
 "UC1u-YHV4QCO5K7hJnas9rfA": {
 "esito_replica": "POCO MATERIALE",
@@ -2126,9 +2162,9 @@
 "JFK Kennedy administration archive footage",
 "Cold War 1960s declassified documents"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-13",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Storia alternativa e controffattuale"
 },
 "UC40eV2IYsrWwcoodz0SIS-g": {
@@ -2215,6 +2251,24 @@
 "da_contare": false,
 "valutato_il": "2026-11-25"
 },
+"UC449CFZdcdjjoSGpliD_ASg": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "Wildlife documentari animali protagonisti",
+"motivo_replica": "Animali specifici (meerkat, jackal) protagonisti di azioni precise: caccia, inseguimento, conflitto predatore-preda",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"meerkat pup protection wildlife",
+"jackal hunting kalahari predator",
+"meerkat family survival documentary"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UC46vLHk72SRH62L9bYNZKnw": {
 "esito_replica": "SCARTA",
 "formato_replica": "",
@@ -2269,6 +2323,26 @@
 "valutato_il": "2026-11-28",
 "conteggio_v": 2,
 "argomento": "Storia militare"
+},
+"UC4EVPF2l_K6kwLPBBIT96WA": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia della Terra e estinzioni di massa",
+"motivo_replica": "Fotogrammi di rocce, fossili, ambienti preistorici e creature estinte ricostruibili con archivio e AI",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 1,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Precambrian Earth fossil rocks: 0 | snowball Earth Cryogenian ice age: 1 | mass extinction geological formations: 4",
+"ricerche": [
+"Precambrian Earth fossil rocks",
+"snowball Earth Cryogenian ice age",
+"mass extinction geological formations"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Disastri naturali"
 },
 "UC4EiIPqkUuypr7K1jAjJ7Mw": {
 "esito_replica": "COPIA",
@@ -2845,6 +2919,24 @@
 ],
 "da_contare": false
 },
+"UC5ltBrGE3nN-T0oO7Wi8MjQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "lavoro bestiame cavallo roping",
+"motivo_replica": "Video reale di evento specifico con persone e animali protagonisti azioni precise",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"cattle roping horseback",
+"working cattle brazil farm",
+"rope calves livestock"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UC5mu_h5yN_qQJ8-KxY5izgA": {
 "esito_replica": "COPIA",
 "formato_replica": "AI",
@@ -3345,6 +3437,25 @@
 "ricerche": [],
 "da_contare": false
 },
+"UC6t_yyDhUBVadN8K791Qw7A": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "divulgazione scientifica animata",
+"motivo_replica": "Infografiche 3D e illustrazioni AI su temi storici e scientifici",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"nuclear disaster animation explainer",
+"historical science visualization 3D",
+"educational infographic documentary style"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false,
+"argomento": "Disastri naturali"
+},
 "UC6tmyx95yw-FPN1vBcbWCzA": {
 "esito_replica": "SCARTA",
 "formato_replica": "AI",
@@ -3477,6 +3588,20 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
+"da_contare": false
+},
+"UC773tfgsYwClyH2Xq-T-5uQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "Wildlife documentari animali selvatici",
+"motivo_replica": "Animali specifici protagonisti di azioni precise: caccia, scontri predatore-preda",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-15",
 "da_contare": false
 },
 "UC78ReINgWtVCVJ5iIEY-huA": {
@@ -3871,8 +3996,8 @@
 "early 1900s canadian architecture",
 "british columbia gold rush mansions"
 ],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UC7wyiGXakZIq3PFszz16aJg": {
 "esito_replica": "SCARTA",
@@ -4803,8 +4928,8 @@
 "wildlife maternal care",
 "animals caring for babies"
 ],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UC9dKZpoUFf2K1vNmqsS8vtQ": {
 "esito_replica": "COPIA",
@@ -4837,6 +4962,26 @@
 "ricerche": [],
 "da_contare": false,
 "valutato_il": "2026-11-19"
+},
+"UC9knsIQdl_9zWLlhiznuqCw": {
+"esito_replica": "COPIA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia militare guerra fredda",
+"motivo_replica": "Foto storiche d'archivio generali ufficiali, mappe strategiche, testi citazioni storiche",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 239,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Cold War military strategy: 261 | Soviet invasion NATO defense 1980s: 66 | German generals military archive: 239",
+"ricerche": [
+"Cold War military strategy",
+"Soviet invasion NATO defense 1980s",
+"German generals military archive"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
 },
 "UC9p8DjsZbTuNRDeS1ouEkdQ": {
 "esito_replica": "POCO MATERIALE",
@@ -5747,6 +5892,25 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCC6pHyXPx4p7LgAiHLA3iMw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "mitologia greca educativo",
+"motivo_replica": "Illustrazioni e animazioni AI di divinità e creature mitologiche in stile cartoon",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Greek mythology goddesses illustration",
+"Ancient gods digital art animation",
+"Zeus Medusa Athena cartoon style"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false,
+"argomento": "Mitologia e storia antica"
+},
 "UCCB8TNQt-E7oEJHUCHC4CDg": {
 "esito_replica": "SCARTA",
 "formato_replica": "",
@@ -5993,6 +6157,24 @@
 "valutato_il": "2026-11-15",
 "argomento": "Spazio e astronomia"
 },
+"UCCkvQMW87vL_ZGy2qS2uflg": {
+"esito_replica": "SCARTA",
+"formato_replica": "AI",
+"nicchia": "documentari evoluzione umana preistorica",
+"motivo_replica": "Animali specifici protagonisti (dinosauro T-Rex), creature fantasy con azioni precise, scene narrative di finzione",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"early human evolution documentary",
+"prehistoric humans survival ancient times",
+"human evolution stone age period"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UCCn3tDszPcKujI-RmHP92OQ": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -6135,6 +6317,25 @@
 "valutato_il": "2026-11-16",
 "conteggio_v": 2,
 "argomento": "Storia militare"
+},
+"UCD27ynzLXAMuEgmwvrECqKQ": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "Mappe geografiche e curiosità mondiali",
+"motivo_replica": "Mappe animate, grafici interattivi, infografiche con statistiche per paese",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"animated world map graphics",
+"country statistics infographic template",
+"interactive globe visualization"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false,
+"argomento": "Geografia e curiosità"
 },
 "UCD91KlspcldjCBTzMHBFn8A": {
 "esito_replica": "POCO MATERIALE",
@@ -8323,8 +8524,8 @@
 "water level measurement visualization",
 "farm flooding climate disaster"
 ],
-"valutato_il": "2026-12-13",
 "da_contare": false,
+"valutato_il": "2026-12-13",
 "argomento": "Disastri naturali"
 },
 "UCI7RgHsnWB9OZlbvt9vmogg": {
@@ -10686,6 +10887,26 @@
 "da_contare": false,
 "argomento": "Ambiance e suoni stagionali"
 },
+"UCMot5cdQ9xgGIEiACiuh16A": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia militare guerra fredda",
+"motivo_replica": "Fotogrammi da archivi storici, basi militari, navi da guerra periodo Cold War",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 34,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Subic Bay naval base Cold War: 8 | US military bases 1960s 1970s archive: 34 | aircraft carrier operations historical footage: 786",
+"ricerche": [
+"Subic Bay naval base Cold War",
+"US military bases 1960s 1970s archive",
+"aircraft carrier operations historical footage"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
+},
 "UCMpaw0EQyBEWXNKYH275aBQ": {
 "esito_replica": "COPIA",
 "formato_replica": "AI",
@@ -11873,6 +12094,24 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCPq_r43dc3yGSDtFbrDbdZA": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "documentari naturalistici animali selvatici",
+"motivo_replica": "Protagonisti animali specifici in azioni precise (tayra vs tamarini, difesa della famiglia)",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"golden lion tamarin family Brazil",
+"tayra predator rainforest hunt",
+"wild animal documentary footage"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UCPquRCmm8UD1B9kYbQNXqkQ": {
 "esito_replica": "POCO MATERIALE",
 "formato_replica": "ARCHIVIO",
@@ -12161,6 +12400,26 @@
 "materiale_dettaglio": "",
 "ricerche": [],
 "da_contare": false
+},
+"UCQLwZCXf836bRC8iRjTim2g": {
+"esito_replica": "COPIA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "Storia militare navale mondiale",
+"motivo_replica": "Fotogrammi da documentari storici su navi guerra e equipaggi, con archivio e grafici",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 229,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "PT boat Pacific World War 2: 319 | naval history archive military ships: 229 | vintage military vessel crew documentation: 5",
+"ricerche": [
+"PT boat Pacific World War 2",
+"naval history archive military ships",
+"vintage military vessel crew documentation"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
 },
 "UCQQaOIB1wWmkJiLPJFAmioA": {
 "esito_replica": "COPIA",
@@ -15111,6 +15370,12 @@
 "nicchia": "",
 "motivo_replica": "storia con animali specifici (titolo: vs)",
 "rpm_stimato": 4.0,
+"percentuale_materiale": "",
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"da_contare": false,
 "valutato_il": "2026-12-13"
 },
 "UCXGb3TO5HVjgVX1uj5BE7Vg": {
@@ -16373,9 +16638,9 @@
 "farm tractor baling hay",
 "round hay bales storage"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-13",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Innovazione e progresso"
 },
 "UC_ejWxzRYKA3YpgFcvQB3Ng": {
@@ -16842,8 +17107,8 @@
 "dark historical illustrations AI",
 "Renaissance philosophy manipulation"
 ],
-"valutato_il": "2026-12-13",
 "da_contare": false,
+"valutato_il": "2026-12-13",
 "argomento": "Sviluppo personale e spiritualità"
 },
 "UCaya-hpXjRkHvBBsdT3O-aA": {
@@ -19002,8 +19267,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UCfykkko1Wf5MqQ5DKVGqJcQ": {
 "esito_replica": "COPIA",
@@ -20788,9 +21053,9 @@
 "cozy fireplace flames",
 "warm fire ambient"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-13",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Musica rilassante e ambiance"
 },
 "UCkI-YlyqLjBSRi80xnMEyvw": {
@@ -21585,6 +21850,25 @@
 "conteggio_v": 2,
 "argomento": "Ambiance e suoni stagionali"
 },
+"UCloM4Q2nyI8TJHA8joUiNKw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "storia alternativa scenari ipotetici",
+"motivo_replica": "Animazioni stilizzate e illustrazioni AI di scene storiche e militari",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"alternate history World War 2 animation",
+"historical scenario illustrations timeline",
+"what if historical events animated"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false,
+"argomento": "Storia alternativa e controffattuale"
+},
 "UClp5IVXlNPRpXjBkMXfbZWg": {
 "esito_replica": "SCARTA",
 "formato_replica": "ARCHIVIO",
@@ -22313,6 +22597,24 @@
 "da_contare": false,
 "argomento": "Natura e animali"
 },
+"UCnQiu9q_T_ivEcZnj6No4SA": {
+"esito_replica": "SCARTA",
+"formato_replica": "AI",
+"nicchia": "Fiction romantica villaggio indiano",
+"motivo_replica": "Illustrazioni AI di persone specifiche con narrative precise, non generiche",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 100.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Indian village couple romantic story",
+"Rural farm life illustration animation",
+"South Asian romance narrative animation"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UCnRXUdd2iboz2dQpIQJoIoA": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -22601,8 +22903,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UCoBCbsvSUh3J7AtfFnWNHFQ": {
 "esito_replica": "COPIA",
@@ -22889,9 +23191,9 @@
 "pre-columbian native american historical records",
 "ancestral puebloan mississippian culture migration"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-13",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Mitologia e storia antica"
 },
 "UCobwCC1z-pwVICB703At_gw": {
@@ -22961,6 +23263,26 @@
 "valutato_il": "2026-12-03",
 "conteggio_v": 2,
 "argomento": "Musica rilassante e ambiance"
+},
+"UCortYf3OMMo4ZziRu9IdD9A": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "Driving tour città innevate",
+"motivo_replica": "Riprese dashcam Vienna nevosa, traffico urbano, architettura. Ricreabile con stock footage PEXELS generico",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "snowy city driving winter: 8000 | urban street traffic snow 4K: 8000 | Vienna winter street scene: 8000",
+"ricerche": [
+"snowy city driving winter",
+"urban street traffic snow 4K",
+"Vienna winter street scene"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Architettura e storia urbana"
 },
 "UCorvLek7lA3i8tsMcjqMEdA": {
 "esito_replica": "SCARTA",
@@ -23307,8 +23629,8 @@
 "ACOTAR Night Court aesthetic",
 "magical starfall animation"
 ],
-"valutato_il": "2026-12-13",
 "da_contare": false,
+"valutato_il": "2026-12-13",
 "argomento": "Musica rilassante e ambiance"
 },
 "UCp_pfWqf8w5pvWqc8x7AKhQ": {
@@ -23757,6 +24079,26 @@
 "materiale_dettaglio": "",
 "ricerche": [],
 "da_contare": false
+},
+"UCqXdVZGA3URzhnVb_MzZ6rw": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "filosofia storia antica citazioni",
+"motivo_replica": "Dipinti storici, ritratti archivio, scene di vita antica con citazioni filosofiche",
+"rpm_stimato": 3.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 32,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "historical paintings philosophy: 144 | John Stuart Mill portrait archive: 32 | ancient life everyday scenes artwork: 26",
+"ricerche": [
+"historical paintings philosophy",
+"John Stuart Mill portrait archive",
+"ancient life everyday scenes artwork"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Mitologia e storia antica"
 },
 "UCqYisXeiTkfOi-hlYnMH65A": {
 "esito_replica": "COPIA",
@@ -24229,6 +24571,20 @@
 "valutato_il": "2026-11-04",
 "argomento": "Misteri e folklore"
 },
+"UCrm7_5fAOMN3cWDq6MsMlLg": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "psicologia femminile e sessualità",
+"motivo_replica": "Volto del creatore che parla in primo piano, contenuto sessuale esplicito",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UCrmZtAcpJa3O58RV9yA972Q": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -24522,6 +24878,14 @@
 "valutato_il": "2026-11-17",
 "conteggio_v": 2,
 "argomento": "Storia militare"
+},
+"UCsRbNtzFoAKcFfkuambxFig": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "",
+"motivo_replica": "storia con animali specifici (titolo: hunt)",
+"rpm_stimato": 4.0,
+"valutato_il": "2026-12-15"
 },
 "UCsRwhWNrbLGSEO0Daf8S78Q": {
 "esito_replica": "SCARTA",
@@ -25491,6 +25855,24 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCv4IxTrHXNlnMhVhisuaylw": {
+"esito_replica": "SCARTA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "Archeologia e scoperte storiche",
+"motivo_replica": "Volto del creatore protagonista, interviste dirette e presentazione personale del ricercatore",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 45.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Cheddar Man ancient skeleton",
+"Mesolithic Britain archaeological finds",
+"Stone Age human remains UK"
+],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UCv4qtdyAkZFASds2kpU3aEw": {
 "esito_replica": "POCO MATERIALE",
 "formato_replica": "ARCHIVIO",
@@ -26099,9 +26481,9 @@
 "christmas decorations cozy interior",
 "jazz ambience relaxation background"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-13",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Musica rilassante e ambiance"
 },
 "UCwblQO3akUKAAytZHWqcIOA": {
@@ -26342,8 +26724,8 @@
 "aircraft search operations ocean",
 "aviation mystery documentary footage"
 ],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UCww528CS8IGbHrqVyBydgQQ": {
 "esito_replica": "SCARTA",
@@ -26557,8 +26939,8 @@
 "bollywood cinema aesthetic footage",
 "film analysis graphics animation"
 ],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UCxGj_DgbrTRt0Tzs1hLpCHQ": {
 "esito_replica": "COPIA",
@@ -26895,8 +27277,8 @@
 "vintage television celebrities historical images",
 "1970s 1980s TV personalities archive"
 ],
-"valutato_il": "2026-12-13",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-13"
 },
 "UCxqEPjI1zHLpxPc5OXuLUoQ": {
 "esito_replica": "SCARTA",
@@ -27296,6 +27678,20 @@
 "ricerche": [],
 "da_contare": false
 },
+"UCySDE-WBYof-DbT3v2CnQ-g": {
+"esito_replica": "SCARTA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "psicologia sessuale e comportamento umano",
+"motivo_replica": "Contenuto esplicito a sfondo sessuale, utilizza statue antiche per illustrare argomenti sessuali in modo misleading",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-15",
+"da_contare": false
+},
 "UCyStAxL7PEU97KmPDyYRsoA": {
 "esito_replica": "SCARTA",
 "formato_replica": "",
@@ -27402,6 +27798,26 @@
 "da_contare": false,
 "argomento": "Spazio e astronomia",
 "conteggio_v": 2
+},
+"UCydPEGrl90g_digdvrwGDww": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "spiritualità, filosofia antica, leggi universali",
+"motivo_replica": "Dipinti, sculture, arte classica da museo e archivi storici pubblico dominio",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 5,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "classical art paintings portraits archive: 43 | renaissance sculptures museum public domain: 5 | ancient philosophy artwork historical engravings: 0",
+"ricerche": [
+"classical art paintings portraits archive",
+"renaissance sculptures museum public domain",
+"ancient philosophy artwork historical engravings"
+],
+"valutato_il": "2026-12-15",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Sviluppo personale e spiritualità"
 },
 "UCyf6gkkOUtSJYH3AmQpcc1Q": {
 "esito_replica": "POCO MATERIALE",
