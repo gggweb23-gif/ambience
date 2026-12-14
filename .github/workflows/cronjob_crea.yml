@@ -1,0 +1,16 @@
+name: cron-job.org - crea i lanci all'ora esatta
+# 14 dic 2026 (Giorgio): crea su cron-job.org i lanci di strategia/cronjob.json che mancano. Solo a mano. Gratis.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+          CRON_GH_TOKEN: ${{ secrets.CRON_GH_TOKEN }}
+        run: python3 strumenti/cronjob_crea.py

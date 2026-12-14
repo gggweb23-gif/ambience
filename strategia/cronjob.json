@@ -1,0 +1,9 @@
+{
+ "_nota": "14 dic 2026 (Giorgio): lanci all'ora esatta da cron-job.org (GitHub da solo arriva in ritardo di ore). Ogni lancio chiama il workflow GitHub, che pubblica per tutti i brand attivi. Per un nuovo orario o un nuovo workflow si aggiunge una riga qui e si rilancia «cron-job.org: crea i lanci». Ora italiana.",
+ "lanci": [
+  {"titolo": "Post 09:00", "workflow": "social_frasi.yml", "ore": [9], "minuti": [0]},
+  {"titolo": "Post 17:00", "workflow": "social_frasi.yml", "ore": [17], "minuti": [0]},
+  {"titolo": "Reel 21:00", "workflow": "social_reel_frase.yml", "ore": [21], "minuti": [0]},
+  {"titolo": "Risposte EBOOK ogni 2 minuti", "workflow": "risposte_ebook.yml", "ore": [-1], "minuti": [0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58]}
+ ]
+}
