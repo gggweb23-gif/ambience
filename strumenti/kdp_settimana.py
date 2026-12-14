@@ -48,7 +48,7 @@ def claude(prompt, max_tokens=1500):
         'model': 'claude-sonnet-5-5', 'max_tokens': max_tokens, 'messages': [{'role': 'user', 'content': prompt}]},
         {'x-api-key': E('ANTHROPIC_API_KEY', '').strip(), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}))
     u = out.get('usage', {}); costo[0] += u.get('input_tokens', 0) * 3e-6 + u.get('output_tokens', 0) * 15e-6
-    t = out['content'][0]['text']
+    t = ''.join(c.get('text', '') for c in out.get('content', []) if c.get('type') == 'text')   # 14 dic: solo i blocchi di testo
     return json.loads(t[t.find('{'):t.rfind('}') + 1])
 
 
@@ -61,8 +61,19 @@ def suggerimenti(frase):
         log('  suggest non riuscito', frase, str(e)[:80]); return []
 
 
+CACHE = P('strategia', 'kdp_volumi_cache.json')   # 14 dic: i volumi gia' pagati si salvano subito, mai pagarli due volte
+
+
 def volumi(parole):
-    """Google Ads Keyword Planner Italia via Apify (stessi attori di libreria_volumi.py)."""
+    """Google Ads Keyword Planner Italia via Apify (stessi attori di libreria_volumi.py). Usa la cache per le parole gia' lette."""
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    nuove = [w for w in parole if w.lower() not in cache]
+    if nuove:
+        cache.update(_volumi(nuove)); json.dump(cache, open(CACHE, 'w'), ensure_ascii=False, indent=0)
+    return {w.lower(): cache[w.lower()] for w in parole if w.lower() in cache}
+
+
+def _volumi(parole):
     tok = (E('APIFY_TOKEN') or '').strip()
     for att, dati in (('saliga~keyword-search-volume', {'keywords': parole, 'countries': ['IT'], 'mode': 'volume', 'language': 'it'}),
                       ('adyg~keyword-search-volume', {'keywords': parole, 'location': 'IT', 'language': 'it'})):
@@ -152,7 +163,7 @@ Scrivi solo JSON: {{"titolo": "max 60 caratteri, contiene ESATTA la parola piu' 
 "descrizione": "descrizione Amazon 150-200 parole: apre col pain, promette il risultato, elenco di 5 benefici, usa 4-5 parole cercate in modo naturale",
 "angolo_contro_competitor": "1 frase: cosa ha questo libro che i primi risultati Amazon non hanno",
 "capitoli": ["6-8 titoli di capitolo, ognuno risolve un pezzo del pain"]}}
-Mai promesse estreme. {b.get('limite', '')}""")
+Mai promesse estreme. {b.get('limite', '')}""", 3000)
     s.update(t)
     if fisso:
         s['titolo'] = fisso

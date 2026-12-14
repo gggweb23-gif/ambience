@@ -28,7 +28,8 @@ jobs:
           FONTE: ${{ inputs.fonte || 'auto' }}
           EBOOK: ${{ inputs.ebook }}
         run: python3 strumenti/kdp_settimana.py
-      - run: |
+      - if: ${{ always() }}
+        run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
-          git add strategia/kdp_settimana && git commit -qm "KDP: schede della settimana" || exit 0
+          git add strategia/kdp_settimana strategia/kdp_volumi_cache.json 2>/dev/null; git add strategia/kdp_settimana; git commit -qm "KDP: schede della settimana" || exit 0
           for i in $(seq 1 10); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
