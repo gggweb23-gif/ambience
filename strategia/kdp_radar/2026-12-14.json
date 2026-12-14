@@ -1,7 +1,183 @@
 {
  "data": "2026-12-14",
- "spesa_usd": 0.0,
+ "spesa_usd": 0.23,
  "categorie": [
+  {
+   "nome": "Romance",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338400031",
+   "percorso": "Best Sellers in Romance",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Natale sotto la neve di Copenaghen",
+     "prezzo": 6.99,
+     "url": "https://www.amazon.it/dp/B0FXCGHPPQ"
+    },
+    {
+     "pos": 2,
+     "titolo": "Il Patto",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0GTNH3KVW"
+    },
+    {
+     "pos": 3,
+     "titolo": "Effetto brava ragazza",
+     "prezzo": 0.99,
+     "url": "https://www.amazon.it/dp/B0GSCV63LK"
+    },
+    {
+     "pos": 4,
+     "titolo": "La sposa sbagliata: Un matrimonio di convenienza",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HQ2RCFDJ"
+    },
+    {
+     "pos": 5,
+     "titolo": "Il mio regalo inaspettato",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B08P2KY7GK"
+    },
+    {
+     "pos": 6,
+     "titolo": "Merry Little Trouble",
+     "prezzo": 1.99,
+     "url": "https://www.amazon.it/dp/B0HFX1GVQP"
+    },
+    {
+     "pos": 7,
+     "titolo": "Her secret game",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HTKG7V4L"
+    },
+    {
+     "pos": 8,
+     "titolo": "Scars of fire",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HTZZKZRS"
+    },
+    {
+     "pos": 9,
+     "titolo": "L’incredibile storia della centenaria che salvò il Natale",
+     "prezzo": 3.99,
+     "url": "https://www.amazon.it/dp/B0CLBJSMXB"
+    },
+    {
+     "pos": 10,
+     "titolo": "Le mie regole: Incinta del miliardario che non ho mai conosciuto (Amori Improbabili Vol. 4)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HJLCMCMY"
+    }
+   ],
+   "copie_giorno": 10230.9,
+   "euro_giorno_top": 27017.73,
+   "prezzo_medio": 3.39,
+   "bsr_primo": 1,
+   "bsr_ultimo": 17,
+   "recensioni_min": 132,
+   "entrabilita": 0.58,
+   "autori": [
+    [
+     "Karen Swan",
+     "Newton Compton Editori",
+     2025
+    ],
+    [
+     "Liz Monroe",
+     "autopubblicato",
+     2026
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 81.8
+  },
+  {
+   "nome": "Literature & Fiction",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338396031",
+   "percorso": "Best Sellers in Literature & Fiction",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Natale sotto la neve di Copenaghen",
+     "prezzo": 6.99,
+     "url": "https://www.amazon.it/dp/B0FXCGHPPQ"
+    },
+    {
+     "pos": 2,
+     "titolo": "Il Patto",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0GTNH3KVW"
+    },
+    {
+     "pos": 3,
+     "titolo": "Effetto brava ragazza",
+     "prezzo": 0.99,
+     "url": "https://www.amazon.it/dp/B0GSCV63LK"
+    },
+    {
+     "pos": 4,
+     "titolo": "La sposa sbagliata: Un matrimonio di convenienza",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HQ2RCFDJ"
+    },
+    {
+     "pos": 5,
+     "titolo": "Il mio regalo inaspettato",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B08P2KY7GK"
+    },
+    {
+     "pos": 6,
+     "titolo": "Merry Little Trouble",
+     "prezzo": 1.99,
+     "url": "https://www.amazon.it/dp/B0HFX1GVQP"
+    },
+    {
+     "pos": 7,
+     "titolo": "Her secret game",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HTKG7V4L"
+    },
+    {
+     "pos": 8,
+     "titolo": "Omicidio fuori stagione: La prima indagine sull'isola di Liten",
+     "prezzo": 7.99,
+     "url": "https://www.amazon.it/dp/B0BTN4JMJJ"
+    },
+    {
+     "pos": 9,
+     "titolo": "Scars of fire",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HTZZKZRS"
+    },
+    {
+     "pos": 10,
+     "titolo": "L’incredibile storia della centenaria che salvò il Natale",
+     "prezzo": 3.99,
+     "url": "https://www.amazon.it/dp/B0CLBJSMXB"
+    }
+   ],
+   "copie_giorno": 11706.2,
+   "euro_giorno_top": 31510.62,
+   "prezzo_medio": 3.89,
+   "bsr_primo": 1,
+   "bsr_ultimo": 10,
+   "recensioni_min": 947,
+   "entrabilita": 0.16,
+   "autori": [
+    [
+     "Karen Swan",
+     "Newton Compton Editori",
+     2025
+    ],
+    [
+     "Ali McNamara",
+     "Newton Compton Editori",
+     2023
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 73.3
+  },
   {
    "nome": "Crime, Thriller & Mystery",
    "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338387031",
@@ -88,7 +264,95 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 77.2
+   "punteggio": 55.0
+  },
+  {
+   "nome": "Sport",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338404031",
+   "percorso": "Best Sellers in Sport",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Tempting game",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HNHPJ3VT"
+    },
+    {
+     "pos": 2,
+     "titolo": "Campus Legend (The Campus)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0GQSQ6VVK"
+    },
+    {
+     "pos": 3,
+     "titolo": "La mia storia",
+     "prezzo": 12.99,
+     "url": "https://www.amazon.it/dp/B0HJCCSZF9"
+    },
+    {
+     "pos": 4,
+     "titolo": "La scommessa (Bexley U)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HNJRY77F"
+    },
+    {
+     "pos": 5,
+     "titolo": "WILL - Contract love (Serie Harper Vol. 2)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HN635XXN"
+    },
+    {
+     "pos": 6,
+     "titolo": "Oltre i Limiti: Una romance hockey universitaria tra odio e amore (Serie Università Pine Barren Vol. 1)",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0GX36T5CL"
+    },
+    {
+     "pos": 7,
+     "titolo": "Ice Shades (ICE Love)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0GNR77NNP"
+    },
+    {
+     "pos": 8,
+     "titolo": "Le regole della conquista: Uno sport romance universitario tra un giocatore di hockey e una ragazza nerd",
+     "prezzo": 3.99,
+     "url": "https://www.amazon.it/dp/B0HPVCMSG7"
+    },
+    {
+     "pos": 9,
+     "titolo": "Nessun posto dove nascondersi: Un romance universitario di hockey su ghiaccio (Serie Università di Halden Vol. 1)",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0HB3N6FTN"
+    },
+    {
+     "pos": 10,
+     "titolo": "Sexy Recall",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HRSJ61ST"
+    }
+   ],
+   "copie_giorno": 532.1,
+   "euro_giorno_top": 1340.08,
+   "prezzo_medio": 4.49,
+   "bsr_primo": 32,
+   "bsr_ultimo": 492,
+   "recensioni_min": 101,
+   "entrabilita": 0.88,
+   "autori": [
+    [
+     "Amabile Giusti",
+     "autopubblicato",
+     2026
+    ],
+    [
+     "Francesca Redeghieri",
+     "autopubblicato",
+     2026
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 51.2
   },
   {
    "nome": "Social Sciences",
@@ -176,183 +440,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 67.0
-  },
-  {
-   "nome": "Fantasy, Horror & Science Fiction",
-   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338389031",
-   "percorso": "Best Sellers in Fantasy, Horror & Science Fiction",
-   "libri": [
-    {
-     "pos": 1,
-     "titolo": "Harry Potter e la Pietra Filosofale",
-     "prezzo": 7.99,
-     "url": "https://www.amazon.it/dp/B0192CTO26"
-    },
-    {
-     "pos": 2,
-     "titolo": "Il Trono di Vetro Volume 1: Contiene Il trono di vetro, La corona di Mezzanotte, La lama dell'assassina, L'erede di Fuoco e La regina delle ombre",
-     "prezzo": 16.99,
-     "url": "https://www.amazon.it/dp/B0CM725QNQ"
-    },
-    {
-     "pos": 3,
-     "titolo": "Tornata dall'Alfa che mi ha rifiutata: Un romance di lupi mannari con compagni predestinati, tre gemelli segreti e una seconda possibilità (Gli Alfa di Timber Falls)",
-     "prezzo": 2.99,
-     "url": "https://www.amazon.it/dp/B0HSKXHYTV"
-    },
-    {
-     "pos": 4,
-     "titolo": "Ai confini della catastrofe : Un thriller (Edge of Collapse Vol. 1)",
-     "prezzo": 4.99,
-     "url": "https://www.amazon.it/dp/B0G28TJMKM"
-    },
-    {
-     "pos": 5,
-     "titolo": "Destinata all'Alfa che mi ha rifiutata: Un romance di lupi mannari con una compagna rifiutata, due gemelli in arrivo e un Alfa pentito (Gli Alfa di Timber Falls)",
-     "prezzo": 2.99,
-     "url": "https://www.amazon.it/dp/B0HTKJXQM8"
-    },
-    {
-     "pos": 6,
-     "titolo": "One Dark Window (edizione Italiana) (Il Re Pastore Vol. 1)",
-     "prezzo": 9.99,
-     "url": "https://www.amazon.it/dp/B0DJT22S8L"
-    },
-    {
-     "pos": 7,
-     "titolo": "Il Silmarillion (I libri di Tolkien)",
-     "prezzo": 8.99,
-     "url": "https://www.amazon.it/dp/B00671HXDS"
-    },
-    {
-     "pos": 8,
-     "titolo": "Le Nozze d'Ossa",
-     "prezzo": 1.99,
-     "url": "https://www.amazon.it/dp/B0HMHZRDYZ"
-    },
-    {
-     "pos": 9,
-     "titolo": "L'altra mamma",
-     "prezzo": 2.99,
-     "url": "https://www.amazon.it/dp/B0GNN5B51H"
-    },
-    {
-     "pos": 10,
-     "titolo": "Tempesta d'argento (Segnati dalle Stelle: Lama della strega Vol. 1)",
-     "prezzo": 4.99,
-     "url": "https://www.amazon.it/dp/B0HTKDLFD8"
-    }
-   ],
-   "copie_giorno": 1266.0,
-   "euro_giorno_top": 5376.35,
-   "prezzo_medio": 6.49,
-   "bsr_primo": 11,
-   "bsr_ultimo": 210,
-   "recensioni_min": 1,
-   "entrabilita": 0.53,
-   "autori": [
-    [
-     "J.K. Rowling",
-     "Pottermore Publishing",
-     2015
-    ],
-    [
-     "Michelle Madow",
-     "Dreamscape Publishing",
-     2026
-    ]
-   ],
-   "facilita": 0.5,
-   "punteggio": 61.5
-  },
-  {
-   "nome": "Health, Family & Personal development",
-   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338390031",
-   "percorso": "Best Sellers in Health, Family & Personal development",
-   "libri": [
-    {
-     "pos": 1,
-     "titolo": "Se sei qui non è per caso. Viaggio dalla mente all'anima",
-     "prezzo": 9.99,
-     "url": "https://www.amazon.it/dp/B0GFPFCVSV"
-    },
-    {
-     "pos": 2,
-     "titolo": "Prima Tu, Poi il Resto: 120 Sessioni di Verità Scomode per Smettere di farti Calpestare, Mettere Te Stessa al Primo Posto e Camminare Finalmente a Testa Alta",
-     "prezzo": 4.99,
-     "url": "https://www.amazon.it/dp/B0FY7GMLN4"
-    },
-    {
-     "pos": 3,
-     "titolo": "52 Detti Mai Detti di Gesù: Meditazioni ispirate al Vangelo per ritrovare silenzio, senso e pace interiore",
-     "prezzo": 10.9,
-     "url": "https://www.amazon.it/dp/B0HDYNB2JH"
-    },
-    {
-     "pos": 4,
-     "titolo": "Ci vuole coraggio per amare: Noi stessi, gli altri e il mondo",
-     "prezzo": 9.99,
-     "url": "https://www.amazon.it/dp/B0HJDLCBMD"
-    },
-    {
-     "pos": 5,
-     "titolo": "Ikigai: Il metodo giapponese. Trovare il senso della vita per essere felici",
-     "prezzo": 7.99,
-     "url": "https://www.amazon.it/dp/B0CW1GN74P"
-    },
-    {
-     "pos": 6,
-     "titolo": "Tigre Topo Fragola: 60 storie Zen per una vita più calma, consapevole e felice – Include riflessioni per principianti",
-     "prezzo": 9.99,
-     "url": "https://www.amazon.it/dp/B0G13K5GRF"
-    },
-    {
-     "pos": 7,
-     "titolo": "Non ho scelto io di essere così: Il potere interiore delle persone",
-     "prezzo": 9.99,
-     "url": "https://www.amazon.it/dp/B0GX35YMGF"
-    },
-    {
-     "pos": 8,
-     "titolo": "Chasing the wild (Crimson Ridge Vol. 1)",
-     "prezzo": 2.0,
-     "url": "https://www.amazon.it/dp/B0GKQFG916"
-    },
-    {
-     "pos": 9,
-     "titolo": "Dominata da Dante il Don Irresistibile (FAMIGLIA BELLUCCI Vol. 1)",
-     "prezzo": 2.69,
-     "url": "https://www.amazon.it/dp/B0HP1P5P1D"
-    },
-    {
-     "pos": 10,
-     "titolo": "Scuola di felicità per eterni ripetenti",
-     "prezzo": 8.99,
-     "url": "https://www.amazon.it/dp/B0B75QQNJ2"
-    }
-   ],
-   "copie_giorno": 1057.4,
-   "euro_giorno_top": 5408.15,
-   "prezzo_medio": 7.75,
-   "bsr_primo": 13,
-   "bsr_ultimo": 291,
-   "recensioni_min": 364,
-   "entrabilita": 0.29,
-   "autori": [
-    [
-     "Enrico Gamba",
-     "Bompiani",
-     2026
-    ],
-    [
-     "Enrico Galiano",
-     "Garzanti",
-     2022
-    ]
-   ],
-   "facilita": 0.9,
-   "punteggio": 60.4
+   "punteggio": 50.4
   },
   {
    "nome": "History",
@@ -440,7 +528,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 58.5
+   "punteggio": 50.3
   },
   {
    "nome": "Teen & Young Adult",
@@ -528,7 +616,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 55.7
+   "punteggio": 48.6
   },
   {
    "nome": "Politics & Government eBooks",
@@ -616,7 +704,95 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 54.9
+   "punteggio": 46.1
+  },
+  {
+   "nome": "Fantasy, Horror & Science Fiction",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338389031",
+   "percorso": "Best Sellers in Fantasy, Horror & Science Fiction",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Harry Potter e la Pietra Filosofale",
+     "prezzo": 7.99,
+     "url": "https://www.amazon.it/dp/B0192CTO26"
+    },
+    {
+     "pos": 2,
+     "titolo": "Il Trono di Vetro Volume 1: Contiene Il trono di vetro, La corona di Mezzanotte, La lama dell'assassina, L'erede di Fuoco e La regina delle ombre",
+     "prezzo": 16.99,
+     "url": "https://www.amazon.it/dp/B0CM725QNQ"
+    },
+    {
+     "pos": 3,
+     "titolo": "Tornata dall'Alfa che mi ha rifiutata: Un romance di lupi mannari con compagni predestinati, tre gemelli segreti e una seconda possibilità (Gli Alfa di Timber Falls)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HSKXHYTV"
+    },
+    {
+     "pos": 4,
+     "titolo": "Ai confini della catastrofe : Un thriller (Edge of Collapse Vol. 1)",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0G28TJMKM"
+    },
+    {
+     "pos": 5,
+     "titolo": "Destinata all'Alfa che mi ha rifiutata: Un romance di lupi mannari con una compagna rifiutata, due gemelli in arrivo e un Alfa pentito (Gli Alfa di Timber Falls)",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HTKJXQM8"
+    },
+    {
+     "pos": 6,
+     "titolo": "One Dark Window (edizione Italiana) (Il Re Pastore Vol. 1)",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0DJT22S8L"
+    },
+    {
+     "pos": 7,
+     "titolo": "Il Silmarillion (I libri di Tolkien)",
+     "prezzo": 8.99,
+     "url": "https://www.amazon.it/dp/B00671HXDS"
+    },
+    {
+     "pos": 8,
+     "titolo": "Le Nozze d'Ossa",
+     "prezzo": 1.99,
+     "url": "https://www.amazon.it/dp/B0HMHZRDYZ"
+    },
+    {
+     "pos": 9,
+     "titolo": "L'altra mamma",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0GNN5B51H"
+    },
+    {
+     "pos": 10,
+     "titolo": "Tempesta d'argento (Segnati dalle Stelle: Lama della strega Vol. 1)",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0HTKDLFD8"
+    }
+   ],
+   "copie_giorno": 1266.0,
+   "euro_giorno_top": 5376.35,
+   "prezzo_medio": 6.49,
+   "bsr_primo": 11,
+   "bsr_ultimo": 210,
+   "recensioni_min": 1,
+   "entrabilita": 0.53,
+   "autori": [
+    [
+     "J.K. Rowling",
+     "Pottermore Publishing",
+     2015
+    ],
+    [
+     "Michelle Madow",
+     "Dreamscape Publishing",
+     2026
+    ]
+   ],
+   "facilita": 0.5,
+   "punteggio": 46.1
   },
   {
    "nome": "Crafts, Hobbies & Home",
@@ -704,7 +880,271 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 51.4
+   "punteggio": 46.0
+  },
+  {
+   "nome": "Study Aids & Revision Guides",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338405031",
+   "percorso": "Best Sellers in Study Aids & Revision Guides",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Matematica: Non sei negato.",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HGTLN9D8"
+    },
+    {
+     "pos": 2,
+     "titolo": "Storia Facile Terza Elementare: Mappe di Ripasso, Quiz e Verifiche (Libri Giochi per Bambini Vol. 8)",
+     "prezzo": 2.69,
+     "url": "https://www.amazon.it/dp/B0HTR4MHRT"
+    },
+    {
+     "pos": 3,
+     "titolo": "Concorso MAECI 2026 – 20 Funzionari EXPORT-STAT: Manuale completo strutturato sul bando per il Ministero degli Affari Esteri: teoria chiara, schemi, tabelle, ... per Ministeri e Amministrazioni Centrali)",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0H8M6PFFH"
+    },
+    {
+     "pos": 4,
+     "titolo": "Concorso docenti 2027: La prova scritta. Il manuale visivo: teoria, schemi e sintesi",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0HR692Y4P"
+    },
+    {
+     "pos": 5,
+     "titolo": "PATENTE B: Il Manuale Anti-Bocciatura con Schemi a Colori, Quiz Commentati e Simulazioni d'Esame — Teoria Aggiornata al Nuovo Codice della Strada e Accesso al Simulatore Incluso",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0HLSZR344"
+    },
+    {
+     "pos": 6,
+     "titolo": "Imparare L’inglese per Pigri: Un corso semplice e divertente per principianti. Racconti facili, Grammatica interattiva ed Esercizi con Audio Lezioni per chi inizia da zero (A1 – B2)",
+     "prezzo": 9.9,
+     "url": "https://www.amazon.it/dp/B0G4BJ64GG"
+    },
+    {
+     "pos": 7,
+     "titolo": "Compendio di Diritto amministrativo: Teoria, schemi di sintesi, domande d'esame e 320 quiz commentati per concorsi pubblici e università. Edizione 2027 (Compendi per concorsi e università Vol. 1)",
+     "prezzo": 2.69,
+     "url": "https://www.amazon.it/dp/B0HSJLMRFB"
+    },
+    {
+     "pos": 8,
+     "titolo": "Quiz Patente B 2026/2027: Tutti i 7.020 quiz ministeriali vero/falso con risposte, divisi per argomento. Tutte le figure ridisegnate, spiegazioni semplici e 6 schede d'esame da 30 domande",
+     "prezzo": 6.99,
+     "url": "https://www.amazon.it/dp/B0HTKBVZLG"
+    },
+    {
+     "pos": 9,
+     "titolo": "Prima Guerra mondiale: Riassunto completo per diventare un esperto",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0C1GTN7J2"
+    },
+    {
+     "pos": 10,
+     "titolo": "Concorso ASL Lecce 12 Assistenti Tecnici NEA 116117: Manuale completo con 950 quiz commentati e simulazioni d'esame",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0H3QZ8V9F"
+    }
+   ],
+   "copie_giorno": 15.8,
+   "euro_giorno_top": 62.8,
+   "prezzo_medio": 6.12,
+   "bsr_primo": 3175,
+   "bsr_ultimo": 10813,
+   "recensioni_min": 0,
+   "entrabilita": 1.0,
+   "autori": [
+    [
+     "Homo Novus",
+     "autopubblicato",
+     2026
+    ],
+    [
+     "Concorsi Starter",
+     "autopubblicato",
+     2026
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 46.0
+  },
+  {
+   "nome": "School Books",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338401031",
+   "percorso": "Best Sellers in School Books",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Matematica: Non sei negato.",
+     "prezzo": 2.99,
+     "url": "https://www.amazon.it/dp/B0HGTLN9D8"
+    },
+    {
+     "pos": 2,
+     "titolo": "Storia Facile Terza Elementare: Mappe di Ripasso, Quiz e Verifiche (Libri Giochi per Bambini Vol. 8)",
+     "prezzo": 2.69,
+     "url": "https://www.amazon.it/dp/B0HTR4MHRT"
+    },
+    {
+     "pos": 3,
+     "titolo": "Prova Orale concorso OSS: 520 Domande e Risposte – Risposte modello, punti chiave e norme aggiornate al nuovo profilo OSS per affrontare il colloquio del concorso",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0HRFTQLT2"
+    },
+    {
+     "pos": 4,
+     "titolo": "Concorso Scuola Docenti 2027: Manuale Tascabile di Sintesi - Prova Scritta e Orale (Concorsi Tascabili)",
+     "prezzo": 12.99,
+     "url": "https://www.amazon.it/dp/B0HR5Z99TV"
+    },
+    {
+     "pos": 5,
+     "titolo": "L'Intelligenza Artificiale a Scuola: il Manuale Operativo per Insegnanti: Lezioni, verifiche, rubriche e didattica con ChatGPT, Claude e Gemini. Per ogni ordine e grado, anche se parti da zero",
+     "prezzo": 2.9,
+     "url": "https://www.amazon.it/dp/B0HVC25K8K"
+    },
+    {
+     "pos": 6,
+     "titolo": "Concorso Docenti PNRR3: Il metodo rapido, completo e aggiornato al bando per superare scritta e orale con teoria essenziale, quiz commentati, simulatore online e modelli di lezione simulata.",
+     "prezzo": 12.99,
+     "url": "https://www.amazon.it/dp/B0FY796KPM"
+    },
+    {
+     "pos": 7,
+     "titolo": "ProMpt per il Sostegno: Guida pratica all'AI per l'insegnante di sostegno — 165 ProMpt pronti da copiare, personalizzare e usare a scuola",
+     "prezzo": 12.99,
+     "url": "https://www.amazon.it/dp/B0HHYS3H59"
+    },
+    {
+     "pos": 8,
+     "titolo": "Il PEI passo dopo passo: Guida pratica aggiornata per la compilazione del Piano Educativo Individualizzato dall’infanzia alla secondaria di secondo grado. Modelli, esempi, checklist e casi svolti",
+     "prezzo": 3.99,
+     "url": "https://www.amazon.it/dp/B0HCVW2L6P"
+    },
+    {
+     "pos": 9,
+     "titolo": "MANUALE DI ELETTROTECNICA E IMPIANTI ELETTRICI-TECNOLOGICI: APPUNTI TECNICI DA 40 ANNI DI LAVORO",
+     "prezzo": 12.0,
+     "url": "https://www.amazon.it/dp/B0HS8SWPXW"
+    },
+    {
+     "pos": 10,
+     "titolo": "L'AORISTO E ALTRE DISGRAZIE: Tutta la grammatica greca del liceo classico spiegata senza troppi riguardi (Strumenti per la scuola – Fuori programma)",
+     "prezzo": 6.99,
+     "url": "https://www.amazon.it/dp/B0HJ6M9TNH"
+    }
+   ],
+   "copie_giorno": 15.1,
+   "euro_giorno_top": 50.09,
+   "prezzo_medio": 8.05,
+   "bsr_primo": 3175,
+   "bsr_ultimo": 12375,
+   "recensioni_min": 0,
+   "entrabilita": 1.0,
+   "autori": [
+    [
+     "Homo Novus",
+     "autopubblicato",
+     2026
+    ],
+    [
+     "Strumenti per la scuola",
+     "autopubblicato",
+     2026
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 45.7
+  },
+  {
+   "nome": "Health, Family & Personal development",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338390031",
+   "percorso": "Best Sellers in Health, Family & Personal development",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Se sei qui non è per caso. Viaggio dalla mente all'anima",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0GFPFCVSV"
+    },
+    {
+     "pos": 2,
+     "titolo": "Prima Tu, Poi il Resto: 120 Sessioni di Verità Scomode per Smettere di farti Calpestare, Mettere Te Stessa al Primo Posto e Camminare Finalmente a Testa Alta",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0FY7GMLN4"
+    },
+    {
+     "pos": 3,
+     "titolo": "52 Detti Mai Detti di Gesù: Meditazioni ispirate al Vangelo per ritrovare silenzio, senso e pace interiore",
+     "prezzo": 10.9,
+     "url": "https://www.amazon.it/dp/B0HDYNB2JH"
+    },
+    {
+     "pos": 4,
+     "titolo": "Ci vuole coraggio per amare: Noi stessi, gli altri e il mondo",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0HJDLCBMD"
+    },
+    {
+     "pos": 5,
+     "titolo": "Ikigai: Il metodo giapponese. Trovare il senso della vita per essere felici",
+     "prezzo": 7.99,
+     "url": "https://www.amazon.it/dp/B0CW1GN74P"
+    },
+    {
+     "pos": 6,
+     "titolo": "Tigre Topo Fragola: 60 storie Zen per una vita più calma, consapevole e felice – Include riflessioni per principianti",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0G13K5GRF"
+    },
+    {
+     "pos": 7,
+     "titolo": "Non ho scelto io di essere così: Il potere interiore delle persone",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0GX35YMGF"
+    },
+    {
+     "pos": 8,
+     "titolo": "Chasing the wild (Crimson Ridge Vol. 1)",
+     "prezzo": 2.0,
+     "url": "https://www.amazon.it/dp/B0GKQFG916"
+    },
+    {
+     "pos": 9,
+     "titolo": "Dominata da Dante il Don Irresistibile (FAMIGLIA BELLUCCI Vol. 1)",
+     "prezzo": 2.69,
+     "url": "https://www.amazon.it/dp/B0HP1P5P1D"
+    },
+    {
+     "pos": 10,
+     "titolo": "Scuola di felicità per eterni ripetenti",
+     "prezzo": 8.99,
+     "url": "https://www.amazon.it/dp/B0B75QQNJ2"
+    }
+   ],
+   "copie_giorno": 1057.4,
+   "euro_giorno_top": 5408.15,
+   "prezzo_medio": 7.75,
+   "bsr_primo": 13,
+   "bsr_ultimo": 291,
+   "recensioni_min": 364,
+   "entrabilita": 0.29,
+   "autori": [
+    [
+     "Enrico Gamba",
+     "Bompiani",
+     2026
+    ],
+    [
+     "Enrico Galiano",
+     "Garzanti",
+     2022
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 45.0
   },
   {
    "nome": "Arts & Photography",
@@ -792,7 +1232,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 49.2
+   "punteggio": 44.7
   },
   {
    "nome": "Humor",
@@ -880,7 +1320,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 48.7
+   "punteggio": 44.4
   },
   {
    "nome": "Computing",
@@ -968,95 +1408,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 47.4
-  },
-  {
-   "nome": "Biography & True Accounts",
-   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338380031",
-   "percorso": "Best Sellers in Biography & True Accounts",
-   "libri": [
-    {
-     "pos": 1,
-     "titolo": "Prima Tu, Poi il Resto: 120 Sessioni di Verità Scomode per Smettere di farti Calpestare, Mettere Te Stessa al Primo Posto e Camminare Finalmente a Testa Alta",
-     "prezzo": 4.99,
-     "url": "https://www.amazon.it/dp/B0FY7GMLN4"
-    },
-    {
-     "pos": 2,
-     "titolo": "Sempre troppo e mai abbastanza: Come la mia famiglia ha creato l'uomo più pericoloso al mondo",
-     "prezzo": 12.99,
-     "url": "https://www.amazon.it/dp/B0GMSK9FCW"
-    },
-    {
-     "pos": 3,
-     "titolo": "52 Detti Mai Detti di Gesù: Meditazioni ispirate al Vangelo per ritrovare silenzio, senso e pace interiore",
-     "prezzo": 10.9,
-     "url": "https://www.amazon.it/dp/B0HDYNB2JH"
-    },
-    {
-     "pos": 4,
-     "titolo": "La mia storia",
-     "prezzo": 12.99,
-     "url": "https://www.amazon.it/dp/B0HJCCSZF9"
-    },
-    {
-     "pos": 5,
-     "titolo": "Quando l'Italia rinacque. Il nostro Rinascimento",
-     "prezzo": 5.99,
-     "url": "https://www.amazon.it/dp/B0GZNHCSHX"
-    },
-    {
-     "pos": 6,
-     "titolo": "Un romanzo russo (Opere di Emmanuel Carrère)",
-     "prezzo": 3.49,
-     "url": "https://www.amazon.it/dp/B07CP1RNM9"
-    },
-    {
-     "pos": 7,
-     "titolo": "La vita s'impara",
-     "prezzo": 7.99,
-     "url": "https://www.amazon.it/dp/B0D1FFJH57"
-    },
-    {
-     "pos": 8,
-     "titolo": "Eravamo comunisti",
-     "prezzo": 11.99,
-     "url": "https://www.amazon.it/dp/B0HHN45FZF"
-    },
-    {
-     "pos": 9,
-     "titolo": "Le cose in natura semplicemente crescono",
-     "prezzo": 8.99,
-     "url": "https://www.amazon.it/dp/B0HKJQPCQW"
-    },
-    {
-     "pos": 10,
-     "titolo": "Come un fiore di ciliegio nel vento: Figlia di un samurai, sospesa tra due secoli e due mondi",
-     "prezzo": 1.99,
-     "url": "https://www.amazon.it/dp/B0CSDXVZKZ"
-    }
-   ],
-   "copie_giorno": 296.4,
-   "euro_giorno_top": 1142.81,
-   "prezzo_medio": 8.23,
-   "bsr_primo": 65,
-   "bsr_ultimo": 906,
-   "recensioni_min": 277,
-   "entrabilita": 0.45,
-   "autori": [
-    [
-     "Aurora S.",
-     "autopubblicato",
-     2025
-    ],
-    [
-     "Etsu Inagaki Sugimoto",
-     "Giunti",
-     2024
-    ]
-   ],
-   "facilita": 0.9,
-   "punteggio": 44.6
+   "punteggio": 43.6
   },
   {
    "nome": "Religion & Spirituality",
@@ -1144,7 +1496,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 43.9
+   "punteggio": 38.7
   },
   {
    "nome": "Language, Linguistics & Writing",
@@ -1232,7 +1584,95 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 42.0
+   "punteggio": 38.4
+  },
+  {
+   "nome": "Biography & True Accounts",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338380031",
+   "percorso": "Best Sellers in Biography & True Accounts",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "Prima Tu, Poi il Resto: 120 Sessioni di Verità Scomode per Smettere di farti Calpestare, Mettere Te Stessa al Primo Posto e Camminare Finalmente a Testa Alta",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0FY7GMLN4"
+    },
+    {
+     "pos": 2,
+     "titolo": "Sempre troppo e mai abbastanza: Come la mia famiglia ha creato l'uomo più pericoloso al mondo",
+     "prezzo": 12.99,
+     "url": "https://www.amazon.it/dp/B0GMSK9FCW"
+    },
+    {
+     "pos": 3,
+     "titolo": "52 Detti Mai Detti di Gesù: Meditazioni ispirate al Vangelo per ritrovare silenzio, senso e pace interiore",
+     "prezzo": 10.9,
+     "url": "https://www.amazon.it/dp/B0HDYNB2JH"
+    },
+    {
+     "pos": 4,
+     "titolo": "La mia storia",
+     "prezzo": 12.99,
+     "url": "https://www.amazon.it/dp/B0HJCCSZF9"
+    },
+    {
+     "pos": 5,
+     "titolo": "Quando l'Italia rinacque. Il nostro Rinascimento",
+     "prezzo": 5.99,
+     "url": "https://www.amazon.it/dp/B0GZNHCSHX"
+    },
+    {
+     "pos": 6,
+     "titolo": "Un romanzo russo (Opere di Emmanuel Carrère)",
+     "prezzo": 3.49,
+     "url": "https://www.amazon.it/dp/B07CP1RNM9"
+    },
+    {
+     "pos": 7,
+     "titolo": "La vita s'impara",
+     "prezzo": 7.99,
+     "url": "https://www.amazon.it/dp/B0D1FFJH57"
+    },
+    {
+     "pos": 8,
+     "titolo": "Eravamo comunisti",
+     "prezzo": 11.99,
+     "url": "https://www.amazon.it/dp/B0HHN45FZF"
+    },
+    {
+     "pos": 9,
+     "titolo": "Le cose in natura semplicemente crescono",
+     "prezzo": 8.99,
+     "url": "https://www.amazon.it/dp/B0HKJQPCQW"
+    },
+    {
+     "pos": 10,
+     "titolo": "Come un fiore di ciliegio nel vento: Figlia di un samurai, sospesa tra due secoli e due mondi",
+     "prezzo": 1.99,
+     "url": "https://www.amazon.it/dp/B0CSDXVZKZ"
+    }
+   ],
+   "copie_giorno": 296.4,
+   "euro_giorno_top": 1142.81,
+   "prezzo_medio": 8.23,
+   "bsr_primo": 65,
+   "bsr_ultimo": 906,
+   "recensioni_min": 277,
+   "entrabilita": 0.45,
+   "autori": [
+    [
+     "Aurora S.",
+     "autopubblicato",
+     2025
+    ],
+    [
+     "Etsu Inagaki Sugimoto",
+     "Giunti",
+     2024
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 37.5
   },
   {
    "nome": "Law",
@@ -1320,7 +1760,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 39.0
+   "punteggio": 37.2
   },
   {
    "nome": "Travel & Tourism",
@@ -1408,95 +1848,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 33.7
-  },
-  {
-   "nome": "Business & Investing",
-   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338381031",
-   "percorso": "Best Sellers in Business & Investing eBooks",
-   "libri": [
-    {
-     "pos": 1,
-     "titolo": "INFLUENZARE LE MASSE: Le tecniche psicologiche con cui poche persone hanno imparato a guidarne miliardi",
-     "prezzo": 9.98,
-     "url": "https://www.amazon.it/dp/B0H1DKGC8P"
-    },
-    {
-     "pos": 2,
-     "titolo": "La resa dei conti: Inchiesta sull'Italia dei potenti e degli imbrogli contro la forza degli onesti",
-     "prezzo": 11.99,
-     "url": "https://www.amazon.it/dp/B0HN56FCMM"
-    },
-    {
-     "pos": 3,
-     "titolo": "The Italian Dream: Riprendersi il futuro",
-     "prezzo": 11.99,
-     "url": "https://www.amazon.it/dp/B0GX38K6L2"
-    },
-    {
-     "pos": 4,
-     "titolo": "Qual è il tuo sogno? What's your dream?: La chiave per costruire la vita che desideri",
-     "prezzo": 10.99,
-     "url": "https://www.amazon.it/dp/B0FSD63CGR"
-    },
-    {
-     "pos": 5,
-     "titolo": "La sfida del secolo. Storia dei fratelli nemici che fondarono Adidas e Puma",
-     "prezzo": 11.99,
-     "url": "https://www.amazon.it/dp/B0F1Y7ZWB3"
-    },
-    {
-     "pos": 6,
-     "titolo": "La psicologia dei soldi: Lezioni senza tempo sulla ricchezza, l'avidità e la felicità",
-     "prezzo": 18.99,
-     "url": "https://www.amazon.it/dp/B095DBXQ6C"
-    },
-    {
-     "pos": 7,
-     "titolo": "Fotografia di un declino",
-     "prezzo": 4.99,
-     "url": "https://www.amazon.it/dp/B0H17ZMLV4"
-    },
-    {
-     "pos": 8,
-     "titolo": "Il metodo Warren Buffett: I segreti del più grande investitore del mondo (Business & technology)",
-     "prezzo": 24.99,
-     "url": "https://www.amazon.it/dp/B00K6IA6WI"
-    },
-    {
-     "pos": 9,
-     "titolo": "Claude AI per Professionisti: Come usare Claude, Claude Code, Claude Design e Cowork per lavorare meglio nel 2026: prompt, casi reali e workflow pronti all’uso",
-     "prezzo": 9.99,
-     "url": "https://www.amazon.it/dp/B0GRR549BS"
-    },
-    {
-     "pos": 10,
-     "titolo": "Padre ricco padre povero: Quello che i ricchi insegnano ai figli sul denaro",
-     "prezzo": 5.08,
-     "url": "https://www.amazon.it/dp/B00KIYFOBI"
-    }
-   ],
-   "copie_giorno": 78.7,
-   "euro_giorno_top": 394.87,
-   "prezzo_medio": 12.1,
-   "bsr_primo": 388,
-   "bsr_ultimo": 2498,
-   "recensioni_min": 589,
-   "entrabilita": 0.29,
-   "autori": [
-    [
-     "Klaus Brenner",
-     "Aternal",
-     2026
-    ],
-    [
-     "Robert T. Kiyosaki",
-     "Piero Gribaudi Editore",
-     2014
-    ]
-   ],
-   "facilita": 0.9,
-   "punteggio": 32.5
+   "punteggio": 31.1
   },
   {
    "nome": "Reference",
@@ -1584,7 +1936,95 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 32.0
+   "punteggio": 29.4
+  },
+  {
+   "nome": "Business & Investing",
+   "url": "https://www.amazon.it/gp/bestsellers/digital-text/1338381031",
+   "percorso": "Best Sellers in Business & Investing eBooks",
+   "libri": [
+    {
+     "pos": 1,
+     "titolo": "INFLUENZARE LE MASSE: Le tecniche psicologiche con cui poche persone hanno imparato a guidarne miliardi",
+     "prezzo": 9.98,
+     "url": "https://www.amazon.it/dp/B0H1DKGC8P"
+    },
+    {
+     "pos": 2,
+     "titolo": "La resa dei conti: Inchiesta sull'Italia dei potenti e degli imbrogli contro la forza degli onesti",
+     "prezzo": 11.99,
+     "url": "https://www.amazon.it/dp/B0HN56FCMM"
+    },
+    {
+     "pos": 3,
+     "titolo": "The Italian Dream: Riprendersi il futuro",
+     "prezzo": 11.99,
+     "url": "https://www.amazon.it/dp/B0GX38K6L2"
+    },
+    {
+     "pos": 4,
+     "titolo": "Qual è il tuo sogno? What's your dream?: La chiave per costruire la vita che desideri",
+     "prezzo": 10.99,
+     "url": "https://www.amazon.it/dp/B0FSD63CGR"
+    },
+    {
+     "pos": 5,
+     "titolo": "La sfida del secolo. Storia dei fratelli nemici che fondarono Adidas e Puma",
+     "prezzo": 11.99,
+     "url": "https://www.amazon.it/dp/B0F1Y7ZWB3"
+    },
+    {
+     "pos": 6,
+     "titolo": "La psicologia dei soldi: Lezioni senza tempo sulla ricchezza, l'avidità e la felicità",
+     "prezzo": 18.99,
+     "url": "https://www.amazon.it/dp/B095DBXQ6C"
+    },
+    {
+     "pos": 7,
+     "titolo": "Fotografia di un declino",
+     "prezzo": 4.99,
+     "url": "https://www.amazon.it/dp/B0H17ZMLV4"
+    },
+    {
+     "pos": 8,
+     "titolo": "Il metodo Warren Buffett: I segreti del più grande investitore del mondo (Business & technology)",
+     "prezzo": 24.99,
+     "url": "https://www.amazon.it/dp/B00K6IA6WI"
+    },
+    {
+     "pos": 9,
+     "titolo": "Claude AI per Professionisti: Come usare Claude, Claude Code, Claude Design e Cowork per lavorare meglio nel 2026: prompt, casi reali e workflow pronti all’uso",
+     "prezzo": 9.99,
+     "url": "https://www.amazon.it/dp/B0GRR549BS"
+    },
+    {
+     "pos": 10,
+     "titolo": "Padre ricco padre povero: Quello che i ricchi insegnano ai figli sul denaro",
+     "prezzo": 5.08,
+     "url": "https://www.amazon.it/dp/B00KIYFOBI"
+    }
+   ],
+   "copie_giorno": 78.7,
+   "euro_giorno_top": 394.87,
+   "prezzo_medio": 12.1,
+   "bsr_primo": 388,
+   "bsr_ultimo": 2498,
+   "recensioni_min": 589,
+   "entrabilita": 0.29,
+   "autori": [
+    [
+     "Klaus Brenner",
+     "Aternal",
+     2026
+    ],
+    [
+     "Robert T. Kiyosaki",
+     "Piero Gribaudi Editore",
+     2014
+    ]
+   ],
+   "facilita": 0.9,
+   "punteggio": 28.4
   },
   {
    "nome": "Children's eBooks",
@@ -1672,7 +2112,7 @@
     ]
    ],
    "facilita": 0.9,
-   "punteggio": 31.8
+   "punteggio": 27.8
   },
   {
    "nome": "Comics, Manga & Graphic Novels",
@@ -1760,7 +2200,7 @@
     ]
    ],
    "facilita": 0.1,
-   "punteggio": 30.6
+   "punteggio": 25.2
   },
   {
    "nome": "Sciences, Technology & Medicine",
@@ -1848,7 +2288,7 @@
     ]
    ],
    "facilita": 0.2,
-   "punteggio": 27.4
+   "punteggio": 20.9
   }
  ]
 }
