@@ -9,6 +9,7 @@ on:
       spesa: {description: 'si = usa Claude e Google Ads via Apify (~0,5 $ a libro)', default: 'no', type: string}
       brand: {description: 'forza un brand (valeria, massimo, augusto, lorenzo, kao); vuoto = ordine', default: '', type: string}
       n: {description: 'quanti libri', default: '2', type: string}
+      ebook: {description: 'ebook scelti, separati da virgola (es. valeria_cammina_dimagrisci,valeria_pilates_casa); vuoto = ordine', default: '', type: string}
       fonte: {description: 'auto | lancio (ebook gia scritti) | virali', default: 'auto', type: string}
 permissions:
   contents: write
@@ -25,6 +26,7 @@ jobs:
           BRAND: ${{ inputs.brand }}
           N: ${{ inputs.n || '2' }}
           FONTE: ${{ inputs.fonte || 'auto' }}
+          EBOOK: ${{ inputs.ebook }}
         run: python3 strumenti/kdp_settimana.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com

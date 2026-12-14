@@ -8,7 +8,18 @@ from PIL import Image, ImageDraw
 Q = {'valeria': ['dimagrire camminando', 'dimagrire'],
      'massimo': ['curriculum vitae', 'colloquio di lavoro'],
      'lorenzo': ['educazione finanziaria', 'risparmiare soldi'],
-     'augusto': ['stoicismo', 'disciplina abitudini']}   # 2 ricerche a brand: spesa ~0,05 $ l'una
+     'augusto': ['stoicismo', 'disciplina abitudini'],
+     'valeria_pilates': ['pilates a casa', 'pilates per principianti']}   # 2 ricerche a voce: spesa ~0,05 $ l'una
+# 14 dic 2026 (Giorgio: «bisogna capire sempre l'argomento e fare l'analisi su quello»): si tengono solo i libri il cui titolo
+# parla dell'argomento (via romanzi e libri fuori tema, es. «Viaggio al termine della notte» uscito per «colloquio di lavoro»).
+ARGOMENTO = {'valeria': ['dimagr', 'peso', 'dieta', 'digiuno', 'camminat', 'camminare', 'pancia', 'fitness', 'allenament', 'metabol', 'grasso', 'tai chi', 'pilates'],
+             'massimo': ['curriculum', ' cv', 'colloquio', 'lavoro', 'carriera', 'selezion', 'assun', 'linkedin', 'stipendio', 'recruit', 'concors'],
+             'lorenzo': ['soldi', 'denaro', 'risparm', 'invest', 'finanz', 'ricc', 'economi', 'budget', 'debit', 'rendit', 'borsa', 'kakebo'],
+             'augusto': ['stoic', 'disciplin', 'abitudin', 'mente', 'mindset', 'aurelio', 'seneca', 'epitteto', 'filosof', 'volont', 'habits', 'fermarti', 'pensieri', 'se stesso', 'brevità della vita', 'lucilio', 'marco aurelio'],
+             'valeria_pilates': ['pilates']}
+def in_tema(brand, titolo):
+    t = ' ' + (titolo or '').lower()
+    return any(k in t for k in ARGOMENTO.get(brand, [''])) if brand in ARGOMENTO else True
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
      'Accept-Language': 'it-IT,it;q=0.9', 'Accept': 'text/html,application/xhtml+xml'}
 OUT = 'strategia/amazon_bestseller'; os.makedirs(OUT, exist_ok=True)
@@ -66,6 +77,10 @@ for brand, qs in Q.items():
                           'recensioni': int(rec.group(1).replace('.', '')) if rec else 0, 'stelle': stel.group(1) if stel else None,
                           'copertina': img.group(1) if img else None})
         print(brand, q, len(blocchi), 'risultati'); time.sleep(3)
+    fuori = [l['titolo'] for l in libri if not in_tema(brand, l['titolo'])]
+    if fuori:
+        print(brand, 'fuori tema tolti:', len(fuori), fuori[:6])
+    libri = [l for l in libri if in_tema(brand, l['titolo'])]
     libri.sort(key=lambda x: (-x['recensioni'], x['pos']))
     json.dump(libri, open(f'{OUT}/{brand}.json', 'w'), ensure_ascii=False, indent=1)
     for l in libri:   # copertina dall'ASIN (indirizzo pubblico delle immagini Amazon), gratis

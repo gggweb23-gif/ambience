@@ -87,6 +87,9 @@ def candidati(brand):
     fonte = (E('FONTE') or 'auto').lower()
     lancio = json.load(open(P('strategia', 'libreria_lancio.json'))).get(brand, {})
     ebook = [e for e in lancio.get('ebook', []) + lancio.get('di_riserva', []) if e not in usati['ebook']]
+    scelti = [x.strip() for x in (E('EBOOK') or '').split(',') if x.strip()]
+    if scelti:   # 14 dic 2026 (Giorgio): ebook scelti da lui, in quest'ordine (es. VALERIA: camminata + pilates in casa)
+        ebook, fonte = [e for e in scelti if e.split('_', 1)[0] == brand], 'lancio'
     if fonte in ('auto', 'lancio'):
         for e in ebook:
             yield {'tipo': 'ebook_pronto', 'ebook': e,
@@ -118,6 +121,13 @@ Capisci QUALE PROBLEMA (pain) delle persone lo ha reso virale e cosa vogliono ot
 "semi": ["10 frasi brevi (2-5 parole) che queste persone scriverebbero su Google, in italiano, minuscole"]}}
 Regole del brand: {b.get('limite', '')}""")
     s.update(p)
+    # titoli gia' approvati da Giorgio (copertina fatta) e titoli dei bestseller Amazon (angoli occupati: mai somigliare)
+    fissi = json.load(open(P('strategia', 'kdp_titoli_approvati.json'))) if os.path.exists(P('strategia', 'kdp_titoli_approvati.json')) else {}
+    fisso = fissi.get(cand.get('ebook') or '')
+    try:
+        best = [x['titolo'] for x in sorted(json.load(open(P('strategia', 'amazon_bestseller', f'{brand}.json'))), key=lambda x: -(x.get('recensioni') or 0))[:25] if x.get('titolo')]
+    except Exception:
+        best = []
     # 3) Google Suggest
     frasi = set(p['semi'])
     for f in p['semi'][:10]:
@@ -133,6 +143,9 @@ Regole del brand: {b.get('limite', '')}""")
 Pain: {p['pain']}. Desiderio: {p['desiderio']}. Promessa: {p['promessa']}. Pubblico: {p['pubblico']}.
 Parole cercate su Google in Italia (volume mensile, Google Ads):
 {json.dumps([(x['parola'], x['volume']) for x in classifica[:40]], ensure_ascii=False)}
+{('TITOLO GIA DECISO (copertina approvata), usalo IDENTICO nel campo titolo: ' + fisso) if fisso else ''}
+Titoli dei bestseller Amazon della categoria (angoli gia occupati: il nostro titolo NON deve somigliare a nessuno, angolo nuovo sullo stesso pain):
+{json.dumps(best, ensure_ascii=False)}
 Scrivi solo JSON: {{"titolo": "max 60 caratteri, contiene ESATTA la parola piu' cercata coerente col pain, positivo e incuriosente",
 "sottotitolo": "max 120 caratteri, contiene altre 2 parole tra le piu' cercate e la promessa concreta",
 "parole_kdp": ["7 caselle, ognuna max 50 caratteri, frasi cercate NON gia' nel titolo, dalla piu' cercata"],
@@ -141,6 +154,8 @@ Scrivi solo JSON: {{"titolo": "max 60 caratteri, contiene ESATTA la parola piu' 
 "capitoli": ["6-8 titoli di capitolo, ognuno risolve un pezzo del pain"]}}
 Mai promesse estreme. {b.get('limite', '')}""")
     s.update(t)
+    if fisso:
+        s['titolo'] = fisso
     return s
 
 

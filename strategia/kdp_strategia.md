@@ -33,3 +33,11 @@ Per ogni brand prima i 3 ebook già scritti (nati dai virali, costo di scrittura
 - Fase 2: ricerca virali (quanti per argomento); 1 video, il piu' virale, a settimana -> 2 ebook con 2 angoli diversi.
 - Pubblicita' Amazon solo sui libri che vendono gia', poi costante (dal caso studio Partnerkin).
 - Copertine bozza v2: `annunci/copertine_kdp/`.
+
+## Decisioni 14 dic 2026, mattina (Giorgio)
+- Copertine v2 approvate: VALERIA «Camminare fa dimagrire», MASSIMO «I primi 6 secondi del tuo curriculum vitae», LORENZO «Il numero della libertà» (titoli fissati in `strategia/kdp_titoli_approvati.json`).
+- Secondo libro VALERIA (settimana dal 21 dic): **Pilates in casa** (`valeria_pilates_casa`).
+- **Niente KDP Select**: gli ebook si vendono anche fuori da Amazon (Gumroad e altri). Niente 5 giorni gratis né Countdown Deal; restano cartaceo, prezzo di lancio, Amazon Ads sui libri che vendono.
+- Ok alla spesa ~1 $ a settimana per le schede (pain + parole Google Ads).
+- Analisi bestseller sempre SULL'ARGOMENTO del libro: si tolgono romanzi e libri fuori tema (filtro `ARGOMENTO` in `strumenti/amazon_bestseller.py`); per il pilates ricerca dedicata.
+- Copertine di tutti i brand: stile dei bestseller dell'argomento senza copiare, caratteri chiari leggibilissimi su telefono e su ogni dispositivo, in linea con l'argomento, **tutto centrato**.
