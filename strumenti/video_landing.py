@@ -6,10 +6,10 @@ Formato 4:5 (1080x1350): sta nella copertina Gumroad accanto alla copertina dell
 se serve, anche nelle sponsorizzate Meta (formato consigliato per il feed).
 Ogni scena ha la sua voce: la scena dura quanto la sua frase, cosi' scritte, immagini e voce vanno sempre insieme.
 Finale: copertina dell'ebook + «Compra adesso» (mai «Scrivi EBOOK» nella landing). Testi in strategia/video_landing.json.
-Costo: solo la voce ElevenLabs (abbonamento gia' pagato, ~400 caratteri a video); Pexels gratis.
+Costo: voce ElevenLabs (abbonamento gia' pagato, ~400 caratteri a video), Pexels gratis, controllo clip Claude Haiku ~0,01 $ a video (max 24 controlli).
 Uscita: release «landing» del repository, file .mp4 (sito) e .mov (Gumroad accetta MOV come copertina).
 Uso: EBOOK=valeria_cammina_dimagrisci python3 strumenti/video_landing.py"""
-import json, os, random, subprocess, sys, time, urllib.parse, urllib.request
+import base64, io, json, os, random, subprocess, sys, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -89,6 +89,35 @@ def volto_ok(fr):
     return buoni >= 2
 
 
+CONTROLLI = [0]   # 14 dic 2026 (Giorgio, ok alla spesa ~0,01 $ a video): Claude Haiku guarda 3 fotogrammi di ogni clip
+MAX_CONTROLLI = 24
+
+
+def in_tema(fr, voce, cerca):
+    """La clip mostra davvero quello che dice la voce? (es. una donna che cammina, non al telefono). Senza chiave: si accetta."""
+    k = (E('ANTHROPIC_API_KEY') or '').strip()
+    if not k or CONTROLLI[0] >= MAX_CONTROLLI:
+        return True
+    CONTROLLI[0] += 1
+    imgs = []
+    for j in (0, len(fr) // 2, len(fr) - 1):
+        im = Image.open(fr[j]).convert('RGB'); im.thumbnail((384, 480)); b = io.BytesIO(); im.save(b, 'JPEG', quality=70)
+        imgs.append({'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg', 'data': base64.b64encode(b.getvalue()).decode()}})
+    testo = (f"Video di 30 s che vende un ebook. In questa scena la voce dice: «{voce}». Scena cercata: {cerca}.\n"
+             "Questi 3 fotogrammi mostrano una persona reale che fa in modo chiaro l'azione della scena (es. camminare all'aperto), "
+             "con un'emozione coerente con la frase? Scarta: persone al telefono o che fanno altro, pose da servizio fotografico, coppie se la scena parla di una persona, "
+             'mani o corpi deformi. Rispondi solo JSON: {"ok": true/false, "motivo": "max 10 parole"}')
+    try:
+        r = json.loads(urllib.request.urlopen(urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps({
+            'model': 'claude-haiku-5-5', 'max_tokens': 120, 'messages': [{'role': 'user', 'content': imgs + [{'type': 'text', 'text': testo}]}]}).encode(),
+            headers={'x-api-key': k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}), timeout=60).read())
+        t = ''.join(c.get('text', '') for c in r.get('content', []) if c.get('type') == 'text'); g = json.loads(t[t.find('{'):t.rfind('}') + 1])
+        log('  controllo Haiku:', 'OK' if g.get('ok') else 'SCARTATA', '-', g.get('motivo'))
+        return bool(g.get('ok'))
+    except Exception as e:
+        log('  controllo Haiku non riuscito, clip scartata:', str(e)[:120]); return False
+
+
 def riga(d, y, testo, b):
     sz = 60
     while d.textlength(testo, font=PF_B(sz)) > W - 180 and sz > 40:
@@ -128,7 +157,7 @@ def main():
                 except Exception as e:
                     log('clip non scaricata', pag, e); presi.append(vid); continue
                 presi.append(vid)
-                if len(fr) >= int(s['dur'] * FPS) and volto_ok(fr):
+                if len(fr) >= int(s['dur'] * FPS) and volto_ok(fr) and in_tema(fr, s['voce'], q):
                     s['clip'] = fr; s['fonte'] = pag; log(f'scena {i + 1}: {q} -> {pag}'); break
                 log('scartata (volto assente, tagliato o sotto le scritte):', pag)
             if 'clip' in s:

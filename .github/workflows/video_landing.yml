@@ -19,6 +19,7 @@ jobs:
       - env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           EBOOK: ${{ inputs.ebook }}
         run: python3 strumenti/video_landing.py

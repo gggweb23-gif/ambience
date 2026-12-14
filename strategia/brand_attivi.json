@@ -1,10 +1,45 @@
 {
- "_nota": "14 dic 2026 (Giorgio: «vale per i brand attuali e per quelli futuri, non ci torniamo più sopra»). Elenco unico dei brand per Meta: «pagina» = parte del nome della Pagina Facebook (serve a riconoscerla); «risposte_ebook» = true quando il brand ha l'ebook su Gumroad e chi scrive EBOOK deve ricevere il link. Nuovo brand = una riga qui. Le uscite social seguono social/piani/attivi.json.",
+ "_nota": "14 dic 2026 (Giorgio: «vale per i brand attuali e per quelli futuri, non ci torniamo più sopra»). Elenco unico dei brand per Meta: «pagina» = parte del nome della Pagina Facebook (serve a riconoscerla); «risposte_ebook» = true quando il brand ha l'ebook su Gumroad e chi scrive EBOOK deve ricevere il link. Nuovo brand = una riga qui. Le uscite social seguono social/piani/attivi.json. 14 dic: nel messaggio privato un solo link, quello dell'ebook da comprare.",
  "brand": {
-  "kao": {"pagina": "KAO", "nome": "KAO Psicologia", "emoji": "📚💜", "link": "https://kaopsicologia.gumroad.com/l/parole-che-non-fanno-piu-male", "altri": "Tutti gli altri ebook li trovi qui: https://kaopsicologia.it", "risposte_ebook": true},
-  "valeria": {"pagina": "Valeria Fitness", "nome": "VALERIA FITNESS", "emoji": "💚", "link": "https://valeriafitness.gumroad.com/l/cammina-e-dimagrisci", "altri": "", "risposte_ebook": true},
-  "massimo": {"pagina": "Massimo Lavoro", "nome": "MASSIMO LAVORO", "emoji": "📘", "link": "https://massimoweb.gumroad.com/l/il-colloquio-perfetto", "altri": "", "risposte_ebook": true},
-  "augusto": {"pagina": "Augusto Mindset", "nome": "AUGUSTO MINDSET", "emoji": "🏛️", "link": "", "altri": "", "risposte_ebook": false},
-  "lorenzo": {"pagina": "Lorenzo Soldi", "nome": "LORENZO SOLDI", "emoji": "💶", "link": "", "altri": "", "risposte_ebook": false}
+  "kao": {
+   "pagina": "KAO",
+   "nome": "KAO Psicologia",
+   "emoji": "📚💜",
+   "link": "https://kaopsicologia.gumroad.com/l/parole-che-non-fanno-piu-male",
+   "altri": "",
+   "risposte_ebook": true
+  },
+  "valeria": {
+   "pagina": "Valeria Fitness",
+   "nome": "VALERIA FITNESS",
+   "emoji": "💚",
+   "link": "https://valeriafitness.gumroad.com/l/cammina-e-dimagrisci",
+   "altri": "",
+   "risposte_ebook": true
+  },
+  "massimo": {
+   "pagina": "Massimo Lavoro",
+   "nome": "MASSIMO LAVORO",
+   "emoji": "📘",
+   "link": "https://massimoweb.gumroad.com/l/il-colloquio-perfetto",
+   "altri": "",
+   "risposte_ebook": true
+  },
+  "augusto": {
+   "pagina": "Augusto Mindset",
+   "nome": "AUGUSTO MINDSET",
+   "emoji": "🏛️",
+   "link": "",
+   "altri": "",
+   "risposte_ebook": false
+  },
+  "lorenzo": {
+   "pagina": "Lorenzo Soldi",
+   "nome": "LORENZO SOLDI",
+   "emoji": "💶",
+   "link": "",
+   "altri": "",
+   "risposte_ebook": false
+  }
  }
 }
