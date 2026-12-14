@@ -1,0 +1,27 @@
+name: Studio romanzi rosa
+# 14 dic 2026 (Giorgio): virali organici #BookTok e recensioni dei sottogeneri candidati. Solo a mano, con tetto di spesa.
+on:
+  workflow_dispatch:
+    inputs:
+      fase: {description: 'tiktok | recensioni', default: 'tiktok', type: string}
+      sonda: {description: '1 = solo schema attore recensioni (gratis)', default: '', type: string}
+      tetto: {description: 'tetto di spesa in dollari', default: '0.5', type: string}
+permissions:
+  contents: write
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          FASE: ${{ inputs.fase }}
+          SONDA: ${{ inputs.sonda }}
+          TETTO_USD: ${{ inputs.tetto }}
+        run: python3 strumenti/romance_studio.py
+      - if: always()
+        run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/romance; git commit -qm "Studio romanzi" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done
