@@ -1,0 +1,20 @@
+name: Amazon - bestseller per copertine e titoli (gratis)
+# 14 dic 2026 (Giorgio): stile grafico e titoli dei libri piu' venduti su amazon.it per ogni brand. Solo a mano.
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {description: 'brand separati da virgola, vuoto = tutti', default: '', type: string}
+permissions:
+  contents: write
+jobs:
+  amazon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env: {BRAND: '${{ inputs.brand }}'}
+        run: pip install -q pillow && python3 strumenti/amazon_bestseller.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/amazon_bestseller && git commit -qm "Amazon bestseller: titoli e copertine" || exit 0
+          for i in $(seq 1 10); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done

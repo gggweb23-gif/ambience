@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""BESTSELLER AMAZON.IT PER COPERTINE E TITOLI (14 dic 2026, Giorgio: «guarda su Amazon i libri piu' venduti della categoria:
+stile grafico, immagini, titoli; copiamo lo stile che ha dimostrato di vincere e mescoliamo i titoli con le parole Google Ads»).
+Gratis: legge le pagine di ricerca libri di amazon.it (ordinate per rilevanza = vendite) dal runner GitHub.
+Uscita: strategia/amazon_bestseller/<brand>.json (titolo, autore, recensioni, stelle, copertina) e <brand>.jpg (provino copertine)."""
+import html, io, json, os, re, time, urllib.parse, urllib.request
+from PIL import Image, ImageDraw
+Q = {'valeria': ['dimagrire camminando', 'camminata veloce dimagrire', 'dimagrire libro', 'pilates a casa'],
+     'massimo': ['colloquio di lavoro', 'curriculum vitae', 'trovare lavoro', 'lavoro da casa'],
+     'lorenzo': ['risparmiare soldi', 'educazione finanziaria', 'libertà finanziaria', 'investire per principianti'],
+     'augusto': ['stoicismo', 'marco aurelio', 'disciplina', 'abitudini']}
+H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+     'Accept-Language': 'it-IT,it;q=0.9', 'Accept': 'text/html,application/xhtml+xml'}
+OUT = 'strategia/amazon_bestseller'; os.makedirs(OUT, exist_ok=True)
+def get(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40).read()
+for brand, qs in Q.items():
+    if os.environ.get('BRAND') and brand not in os.environ['BRAND'].split(','):
+        continue
+    libri, visti = [], set()
+    for q in qs:
+        u = 'https://www.amazon.it/s?i=stripbooks&k=' + urllib.parse.quote(q)
+        try:
+            t = get(u).decode('utf-8', 'ignore')
+        except Exception as e:
+            print(brand, q, 'errore', e); continue
+        if 'captcha' in t.lower()[:5000] or 'validateCaptcha' in t:
+            print(brand, q, 'CAPTCHA'); time.sleep(5); continue
+        blocchi = t.split('data-component-type="s-search-result"')[1:]
+        for pos, b in enumerate(blocchi[:16], 1):
+            asin = re.search(r'data-asin="(\w+)"', b) or re.search(r'/dp/(\w{10})', b)
+            tit = re.search(r'<h2[^>]*aria-label="([^"]+)"', b) or re.search(r'<h2[^>]*>.*?<span[^>]*>([^<]+)</span>', b, re.S)
+            img = re.search(r'class="s-image"[^>]*src="([^"]+)"', b) or re.search(r'src="([^"]+)"[^>]*class="s-image"', b)
+            rec = re.search(r'aria-label="([\d.]+) (?:valutazioni|voti)', b) or re.search(r'>\(?([\d.]+)\)?</span></a></span>', b)
+            stel = re.search(r'([\d,]+) su 5 stelle', b)
+            if not tit or not asin or asin.group(1) in visti or 'Sponsorizzat' in b[:3000]:
+                continue
+            visti.add(asin.group(1))
+            libri.append({'ricerca': q, 'pos': pos, 'asin': asin.group(1), 'titolo': html.unescape(tit.group(1)).strip(),
+                          'recensioni': int(rec.group(1).replace('.', '')) if rec else 0, 'stelle': stel.group(1) if stel else None,
+                          'copertina': img.group(1) if img else None})
+        print(brand, q, len(blocchi), 'risultati'); time.sleep(3)
+    libri.sort(key=lambda x: (-x['recensioni'], x['pos']))
+    json.dump(libri, open(f'{OUT}/{brand}.json', 'w'), ensure_ascii=False, indent=1)
+    top = [l for l in libri if l['copertina']][:24]
+    W, Hh, c = 200, 300, 6
+    foglio = Image.new('RGB', (W * c, (Hh + 40) * ((len(top) + c - 1) // c or 1)), 'white'); d = ImageDraw.Draw(foglio)
+    for i, l in enumerate(top):
+        try:
+            im = Image.open(io.BytesIO(get(re.sub(r'\._[^.]+_\.', '._SY600_.', l['copertina'])))).convert('RGB')
+            im.thumbnail((W - 10, Hh - 10)); x, y = (i % c) * W, (i // c) * (Hh + 40)
+            foglio.paste(im, (x + (W - im.width) // 2, y + 5)); d.text((x + 6, y + Hh + 4), f"{i+1}. {l['recensioni']} rec.", fill='black')
+        except Exception as e:
+            print('img', e)
+    foglio.save(f'{OUT}/{brand}.jpg', quality=88)
+    print(brand, 'libri', len(libri))
