@@ -21,3 +21,8 @@ Collana: «Spose per contratto» – famiglia Ferrante (gruppo del lusso, Milano
 - Prezzi: libro 1 3,99 €, libri 2-3 4,99 €, cartaceo 14,90 €. KDP Select solo per questa collana.
 - Uscite: libro 1 quando MASSIMO è uscito (metà gennaio circa), poi ogni 2-3 settimane.
 - Autrice: nome d'arte femminile dal suono internazionale (da verificare libero su Amazon).
+
+## Decisioni 14 dic (sera)
+- Copertina scelta: n. 1 «Balcone» (annunci/copertine_romanzi/sposa_del_profumo_balcone_1.jpg).
+- Nome d'arte: Camille Moretti (nessuna autrice con questo nome trovata sul web; ricontrollo su Amazon prima di pubblicare).
+- Idea di Giorgio: esperimento vendita diretta fuori Amazon a 9,99 € con sponsorizzate Meta (Gumroad). Proposta in chat, da approvare: budget test e ordine Gumroad prima / Amazon dopo (KDP Select chiede esclusiva dell'ebook).
