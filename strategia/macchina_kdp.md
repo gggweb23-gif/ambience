@@ -22,3 +22,8 @@ Obiettivo di Giorgio: andare dove girano i soldi (dove ogni giorno si vende tant
 - Si fa ebook e cartaceo per ogni titolo.
 - Autore e brand: studiare nei bestseller di ogni categoria chi firma (persona con nome, brand/collana, editore) e replicare la stessa strategia: parola chiave nel nome della collana (come KAO PSICOLOGIA), identità e personaggio, nome d'autore (pseudonimo) italiano o inglese a seconda del mercato. Mai far credere che l'autore sia Giorgio.
 - Regole: pseudonimo sì (KDP lo consente); mai titoli o qualifiche inventate (es. «psicologa», «nutrizionista») e mai storie personali false nella biografia; su KDP si dichiara il contenuto generato con AI quando richiesto.
+
+## Decisioni 14 dic 2026 sera (Giorgio)
+- Binario 1 (brand) avanti: 21 dic VALERIA (Camminare + Pilates), poi AUGUSTO (copertine rifatte sullo stile dei bestseller/competitor), LORENZO, MASSIMO. La coda KAO aspetta: quando MASSIMO è uscito, si ragiona sui romanzi rosa al posto di KAO.
+- Più avanti: ricaricare i cartacei del libro e-commerce in bianco e nero (già deciso, quando arrivano le copie autore).
+- Binario 2 (romanzi rosa): si prepara in parallelo; radar livello 2 del 14 dic in strategia/kdp_radar/2026-12-14_romance.md.
