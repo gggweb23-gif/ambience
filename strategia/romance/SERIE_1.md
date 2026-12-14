@@ -31,3 +31,8 @@ Collana: «Spose per contratto» – famiglia Ferrante (gruppo del lusso, Milano
 - Non si sponsorizza un libro: si sponsorizza la SERIE. Landing/sito della collana dove si capisce che è una saga con episodi in uscita (libro 1 disponibile, 2-3-4-5 «prossimamente»).
 - Ingredienti chiesti: intrigo, sensualità, amori, famiglia, contrasti, tradimenti, ritorni (modello 50 sfumature).
 - Proposta Claude (da approvare): saga «I Ferrante», stagione 1 = 5 libri; ogni libro una coppia con lieto fine + filo della famiglia (testamento, segreto, fratello che ritorna) che lascia la voglia del successivo; landing con trailer testuale, personaggi, calendario uscite, lista d'attesa email.
+
+## Upselling (idea di Giorgio, 14 dic 19:07) – prezzi proposti, da confermare
+- Libro singolo 9,99 € · Trilogia dei fratelli (1-3) 24,99 € · Stagione completa (1-5) 34,99 €, i libri non ancora usciti arrivano via email il giorno dell'uscita.
+- Anche in pagina di pagamento: chi compra il libro 1 riceve l'offerta di passare alla stagione pagando la differenza (25 €).
+- Bozza sito: https://claude.ai/artifact/A7cd7pvdTJ7rQJwgGW1iBe (sezione «Scegli come entrare nella saga»).
