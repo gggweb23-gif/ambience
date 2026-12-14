@@ -1,191 +1,136 @@
-<!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spose per contratto · La saga dei Ferrante · Camille Moretti</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La sposa del profumo · Camille Moretti</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0b0907;color:#f4ecda;font-family:Lora,Georgia,serif;font-size:19px;line-height:1.75}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1d1b18;font-family:Lora,Georgia,serif;font-size:19px;line-height:1.7}
 a{color:inherit}
-.cz{font-family:Cinzel,serif;letter-spacing:.28em;text-transform:uppercase}
-.gv{font-family:'Great Vibes',cursive;font-weight:400}
-.oro{color:#e8c98a}
-.wrap{max-width:1180px;margin:0 auto;padding:0 6%}
-header{position:absolute;top:0;left:0;right:0;z-index:3;padding:26px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-header .marchio{font-size:14px}
-header nav{display:flex;gap:26px;flex-wrap:wrap;font-size:12px}
-header nav a{text-decoration:none;color:#e8c98a}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:#0b0907 url(https://public-files.gumroad.com/apie8hjaw7iv18ymuawzjqk2pwbh) right top/auto 100% no-repeat}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0907 0%,#0b0907 57%,rgba(11,9,7,.6) 64%,rgba(11,9,7,.08) 80%,rgba(11,9,7,.35) 100%)}
-.hero .in{position:relative;max-width:620px;padding:140px 6% 90px}
-.kick{font-size:13px;color:#cfa96a;margin:0 0 26px}
-h1{font-family:Cinzel,serif;font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.15;margin:0 0 22px;color:#f6ead0}
-.lead{font-style:italic;font-size:24px;color:#f0e2c2;margin:0 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 34px;text-decoration:none;font-family:Cinzel,serif;font-weight:600;letter-spacing:.08em;font-size:17px}
-.pieno{background:#e8c98a;color:#120c05}
-.vuoto{border:2px solid #e8c98a;color:#e8c98a}
-.azioni{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
-section{padding:110px 0}
-.sep{border-top:1px solid rgba(232,201,138,.18)}
-.centro{text-align:center}
-.testamento p{font-size:clamp(30px,4vw,46px);line-height:1.35;max-width:880px;margin:26px auto 0;color:#ecd29b}
-h2{font-family:Cinzel,serif;font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.25;margin:0 0 20px;color:#f6ead0}
-.libro{display:flex;flex-wrap:wrap;gap:64px;align-items:center;justify-content:center}
-.libro img{width:380px;max-width:100%;box-shadow:0 30px 90px rgba(0,0,0,.75)}
-.libro .t{flex:1 1 420px;max-width:600px}
-.prezzo{font-family:Cinzel,serif;font-size:44px;color:#f6ead0;margin:10px 0 6px}
-blockquote{margin:22px 0;padding:22px 26px;border-left:2px solid #e8c98a;font-style:italic;color:#f0e6d2;background:rgba(232,201,138,.05)}
-.libro-aperto{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 30px;-webkit-overflow-scrolling:touch}
-.pag{scroll-snap-align:start;flex:0 0 min(540px,88vw);min-height:760px;background:#fbf7ef;color:#1c1712;padding:54px 46px 34px;font-size:20px;line-height:1.72;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.pag p{margin:0 0 12px;text-indent:1.4em}
-.pag p.d{text-indent:0}
-.cap{text-align:center;margin-bottom:22px}
-.cap .uno{display:block;font-family:'Great Vibes',cursive;font-size:56px;line-height:1.1;color:#7a5a22}
-.cap .voce{font-family:Cinzel,serif;letter-spacing:.3em;font-size:16px}
-.num{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:15px;color:#5b4c3a}
-.hint{font-size:15px;color:#d8cbb0;margin-top:6px}
-.serie{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}
-.serie img{width:100%;display:block}
-.serie .off img{filter:brightness(.55)}
-.serie .et{font-family:Cinzel,serif;font-size:13px;letter-spacing:.2em;margin:12px 0 4px;color:#e8c98a}
-.serie .off .et{color:#d8cbb0}
-.serie p{margin:0;font-size:17px;line-height:1.45}
-.offerte{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:1100px;margin:0 auto}
-.off-c{border:1px solid rgba(232,201,138,.4);padding:40px 32px;display:flex;flex-direction:column;gap:14px}
-.off-c.top{border:2px solid #e8c98a;background:rgba(232,201,138,.07)}
-.off-c .nome{font-family:Cinzel,serif;letter-spacing:.2em;font-size:14px;color:#e8c98a}
-.off-c .cifra{font-family:Cinzel,serif;font-size:46px;color:#f6ead0;line-height:1}
-.off-c .barra{text-decoration:line-through;color:#bfb092;font-size:20px;margin-left:12px}
-.off-c p{flex:1;margin:0}
-.famiglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(232,201,138,.25);max-width:1100px;margin:0 auto}
-.famiglia div{background:#0b0907;padding:34px 30px}
-.famiglia b{display:block;font-family:Cinzel,serif;font-weight:400;letter-spacing:.14em;font-size:21px;color:#ecd29b;margin-bottom:8px}
-.famiglia i{color:#f0e6d2}
-form{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-input[type=email]{min-height:62px;width:360px;max-width:100%;padding:0 18px;background:#14100c;border:1px solid #8a7450;color:#f4ecda;font-family:Lora,serif;font-size:19px}
-button{cursor:pointer;border:0}
-footer{padding:44px 6%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:15px;color:#bfb092;border-top:1px solid rgba(232,201,138,.18)}
-@media (max-width:700px){.hero{background-size:cover;background-position:60% top}.hero:before{background:linear-gradient(180deg,rgba(11,9,7,.55),#0b0907 70%)}.hero .in{padding-top:320px}header nav{display:none}}
+.w{width:100%;max-width:1160px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:#141210;margin:0}
+.et{font-family:Lora,serif;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a6420}
+header{border-bottom:1px solid #e7e2d8;background:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .m{width:44px;height:44px;border:1.5px solid #8a6420;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:22px;color:#8a6420}
+.logo b{font-family:'Playfair Display',serif;font-size:21px;font-weight:500;letter-spacing:.04em}
+nav{display:flex;gap:28px;flex-wrap:wrap}nav a{text-decoration:none;font-size:16px;font-weight:600;color:#3a352e}
+.prod{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:64px;align-items:start;padding:56px 0 70px}
+.cover img{width:100%;display:block;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 24px 48px rgba(0,0,0,.22)}
+.cover p{text-align:center;font-size:15px;color:#6b645a;margin:14px 0 0}
+.info h1{font-size:clamp(38px,4.4vw,54px);line-height:1.1;margin:10px 0 8px}
+.autore{font-size:19px;margin:0 0 22px}.autore a{color:#8a6420;font-weight:600;text-decoration:none}
+.gancio{font-family:'Playfair Display',serif;font-style:italic;font-size:25px;line-height:1.4;margin:0 0 18px;color:#2a2620}
+.box{border:1px solid #e1dbcf;border-radius:8px;padding:26px 28px;margin:26px 0;background:#fbf9f5}
+.prezzo{font-family:'Playfair Display',serif;font-size:46px;font-weight:700;line-height:1}
+.prezzo small{font-family:Lora,serif;font-size:16px;font-weight:400;color:#6b645a;margin-left:10px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:16px;border-radius:6px;text-decoration:none;font-family:Lora,serif;font-weight:600;font-size:20px}
+.nero{background:#141210;color:#fff}.chiaro{background:#fff;color:#141210;border:2px solid #141210}
+.check{list-style:none;padding:0;margin:18px 0 0;font-size:17px}.check li{padding:3px 0}.check li:before{content:"✓";color:#2e7d32;font-weight:700;margin-right:10px}
+.scheda{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e7e2d8;border-bottom:1px solid #e7e2d8;margin-top:10px}
+.scheda div{padding:14px 10px;text-align:center;font-size:16px;border-left:1px solid #e7e2d8}.scheda div:first-child{border-left:0}
+.scheda b{display:block;font-size:13px;color:#6b645a;font-weight:400}
+section{padding:80px 0}.crema{background:#f6f2ea}.grigio{background:#efebe3}
+.centro{text-align:center}h2{font-size:clamp(30px,3.4vw,42px);line-height:1.2;margin:8px 0 18px}
+.cit{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,2.8vw,32px);line-height:1.45;max-width:860px;margin:18px auto 0;color:#2a2620}
+.libro-aperto{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 30px}
+.pag{scroll-snap-align:start;flex:0 0 min(520px,86vw);min-height:740px;background:#fff;color:#1d1b18;padding:52px 44px 34px;font-size:19.5px;line-height:1.7;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.08)}
+.pag p{margin:0 0 12px;text-indent:1.4em}.pag p.d{text-indent:0}
+.cap{text-align:center;margin-bottom:22px}.cap .uno{display:block;font-family:'Great Vibes',cursive;font-size:56px;line-height:1.1;color:#8a6420}.cap .voce{font-size:15px;letter-spacing:.3em;font-weight:600}
+.num{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:15px;color:#6b645a}
+.serie{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:40px}
+.serie img{width:100%;display:block;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.serie h3{font-size:19px;margin:14px 0 4px}.serie p{margin:0;font-size:16px;line-height:1.5;color:#3a352e}
+.serie .st{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
+.ok{color:#2e7d32}.pr{color:#8a6420}
+.offerte{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.of{background:#fff;border:1px solid #e1dbcf;border-radius:10px;padding:34px 30px;display:flex;flex-direction:column;position:relative}
+.of.top{border:2px solid #141210}.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#141210;color:#fff;font-size:13px;font-weight:600;letter-spacing:.1em;padding:5px 16px;border-radius:20px;white-space:nowrap}
+.of h3{font-size:23px}.of .p{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;margin:12px 0 4px}
+.of .p s{font-family:Lora,serif;font-size:19px;font-weight:400;color:#8b8478;margin-left:8px}.of p{flex:1;margin:6px 0 0;font-size:17px}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}.fam div{border-top:2px solid #8a6420;padding-top:16px}
+.fam h3{font-size:22px;margin-bottom:6px}.fam p{margin:0;font-size:17px}
+.aut{display:grid;grid-template-columns:200px 1fr;gap:50px;align-items:center;max-width:960px;margin:0 auto}
+.sig{width:200px;height:200px;border:1.5px solid #8a6420;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:84px;color:#8a6420}
+form{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+input[type=email]{min-height:60px;width:380px;max-width:100%;padding:0 18px;border:1.5px solid #b9b2a5;border-radius:6px;font-family:Lora,serif;font-size:19px;background:#fff}
+button{cursor:pointer;border:0;width:auto;padding:0 34px;margin:0}
+footer{border-top:1px solid #e7e2d8;padding:44px 0;font-size:16px;color:#4a443b}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{text-decoration:none;margin-right:22px}
+@media (max-width:900px){.prod{grid-template-columns:1fr;gap:36px}.cover{max-width:340px;margin:0 auto}.serie{grid-template-columns:repeat(2,1fr)}.offerte,.fam{grid-template-columns:1fr}.aut{grid-template-columns:1fr;text-align:center}.sig{margin:0 auto}nav{display:none}.scheda{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#"><span class="m">CM</span><b>Camille Moretti</b></a>
+<nav><a href="#anteprima">Leggi le prime pagine</a><a href="#stagione">La saga</a><a href="#offerte">Acquista</a><a href="#autrice">L’autrice</a></nav></div></header>
 
-.mono{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
-.mono span.m{width:46px;height:46px;border:1px solid #e8c98a;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:26px;color:#e8c98a}
-.mono span.n{font-family:Cinzel,serif;letter-spacing:.3em;font-size:14px;color:#f6ead0;line-height:1.3}
-.mono small{display:block;font-size:10px;letter-spacing:.35em;color:#cfa96a}
-.scheda{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:22px 0;border-top:1px solid rgba(232,201,138,.3)}
-.scheda div{padding:10px 0;border-bottom:1px solid rgba(232,201,138,.3);font-size:16px}
-.scheda b{display:block;font-family:Cinzel,serif;font-weight:400;letter-spacing:.2em;font-size:11px;color:#cfa96a}
-.garanzie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(232,201,138,.25);border:1px solid rgba(232,201,138,.25)}
-.garanzie div{background:#100c09;padding:28px 26px;text-align:center}
-.garanzie b{display:block;font-family:Cinzel,serif;font-weight:400;letter-spacing:.18em;font-size:14px;color:#ecd29b;margin-bottom:6px}
-.garanzie span{font-size:16px;color:#e2d6bd}
-.autrice{display:flex;flex-wrap:wrap;gap:60px;align-items:center;max-width:1000px;margin:0 auto}
-.autrice .sigillo{flex:0 0 220px;height:220px;border:1px solid #e8c98a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:96px;color:#e8c98a;margin:0 auto;outline:1px solid rgba(232,201,138,.35);outline-offset:10px}
-.autrice .t{flex:1 1 420px}
-.firma{font-family:'Great Vibes',cursive;font-size:44px;color:#ecd29b;margin-top:10px}
-footer.ed{display:block;padding:70px 6% 40px}
-footer.ed .col{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1180px;margin:0 auto 46px}
-footer.ed h4{font-family:Cinzel,serif;font-weight:400;letter-spacing:.25em;font-size:12px;color:#e8c98a;margin:0 0 14px}
-footer.ed a{display:block;text-decoration:none;color:#d8cbb0;margin-bottom:8px}
-footer.ed .fine{max-width:1180px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(232,201,138,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
-@media (max-width:800px){footer.ed .col{grid-template-columns:1fr 1fr}.scheda{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><a class="mono" href="#"><span class="m">CM</span><span class="n">Camille Moretti<small>Romanzi · Collana Notturna</small></span></a>
-<nav class="cz"><a href="#libro1">Il libro 1</a><a href="#anteprima">Leggi le prime pagine</a><a href="#stagione">La stagione</a><a href="#offerte">Acquista</a></nav></header>
-
-<section class="hero" style="padding:0">
-<div class="in">
-<p class="kick cz">La saga dei Ferrante · Stagione 1</p>
-<h1>Un testamento.<br>Tre eredi.<br>Un anno per sposarsi.</h1>
-<p class="lead">E un segreto che qualcuno ha nascosto per sessant’anni.</p>
-<p>Firenze. Una dinastia del lusso. Un nonno che, morendo, ha deciso il destino dei suoi nipoti. Matrimoni firmati come contratti, desideri che non stavano nei patti.</p>
-<div class="azioni"><a class="btn pieno" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra l’ebook · 9,99 €</a><a class="btn vuoto" href="#anteprima">Leggi le prime pagine</a></div>
-</div>
-</section>
-
-<section class="sep centro testamento"><div class="wrap">
-<p class="cz oro" style="font-size:13px">Dal testamento di Vittorio Ferrante</p>
-<p class="gv">«Erediterà solo chi si sposerà entro novanta giorni e resterà sposato un anno intero. L’ultima parte di me andrà a chi porta il mio stesso profumo.»</p>
-</div></section>
-
-<section id="libro1" class="sep"><div class="wrap libro">
-<img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="Copertina di La sposa del profumo">
-<div class="t">
-<p class="cz oro" style="font-size:13px">Libro 1 · Disponibile</p>
-<h2>La sposa del profumo</h2>
+<div class="w prod">
+<div class="cover"><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="Copertina di La sposa del profumo"><p>Ebook · ePub e PDF</p></div>
+<div class="info">
+<div class="et">Spose per contratto · Libro 1</div>
+<h1>La sposa del profumo</h1>
+<p class="autore">di <a href="#autrice">Camille Moretti</a></p>
+<p class="gancio">Un testamento. Tre eredi. Un anno per sposarsi. E un segreto nascosto per sessant’anni.</p>
 <p>Elena crea profumi in una piccola bottega di Firenze, e sta per perderla. Leonardo Ferrante, il primogenito che non crede nell’amore, ha novanta giorni per sposarsi o perderà tutto. Lui le offre un contratto: un anno da moglie, poi una nuova vita. Lei accetta. Nessuno dei due ha messo per iscritto la cosa più pericolosa: quello che succede quando la porta si chiude.</p>
-<blockquote>«Leonardo Ferrante non chiedeva mai. Comprava. Quella sera posò sul bancone un contratto e una penna d’oro. “Un anno”, disse. Avrei dovuto dirgli di no.»</blockquote>
-<div class="scheda"><div><b>Collana</b>Spose per contratto · n. 1</div><div><b>Formato</b>Ebook ePub e PDF</div><div><b>Lingua</b>Italiano</div><div><b>Lettori</b>Adulti · 18+</div></div>
-<div class="prezzo">9,99 €</div>
-<div class="azioni" style="margin-top:8px"><a class="btn pieno" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra l’ebook</a></div>
-<p class="hint">PDF ed ePub · subito nella tua email · leggibile su Kindle, telefono e tablet</p>
-</div></div></section>
-
-<section id="anteprima" class="sep"><div class="wrap">
-<div class="centro"><p class="cz oro" style="font-size:13px">Anteprima gratuita</p><h2>Entra nel libro</h2><p class="hint">Scorri le pagine →</p></div>
-<div class="libro-aperto"><div class="pag"><div class="cap"><span class="uno">Uno</span><span class="voce">ELENA</span></div><p>Il primo errore fu lasciarlo entrare.</p><p>Erano le nove passate, la serranda era già a metà e Firenze, fuori, aveva quel colore d’inchiostro che prende d’inverno, quando l’Arno smette di riflettere qualsiasi cosa. Io stavo pesando l’ultima goccia di un accordo che non tornava – gelsomino, pepe rosa, un legno che continuava a sfuggirmi – quando il campanello sopra la porta suonò una volta sola. Breve. Come chi non ha mai avuto bisogno di suonare due volte.</p><p class="d">«Siamo chiusi» dissi, senza alzare gli occhi.</p><p class="d">«Lo so.»</p><p>Fu la voce a farmi alzare la testa. Bassa, calma, con quella cortesia che è peggio di un ordine.</p><div class="num">1</div></div><div class="pag"><p>L’uomo sulla soglia doveva chinare appena il capo per non sfiorare l’architrave. Cappotto scuro, niente sciarpa nonostante il freddo, le mani in tasca come se la mia bottega fosse un posto che aveva già comprato e stesse solo controllando le misure.</p><p>Lo riconobbi, naturalmente. A Firenze tutti riconoscono un Ferrante. Leonardo, il primogenito: l’uomo di cui i giornali scrivevano molto e sapevano poco. Dal vivo era meno bello che in fotografia. Era peggio. In fotografia non ti guardava.</p><p>Avanzò tra gli scaffali senza fretta, lasciando che il suo sguardo passasse sulle boccette, sulle etichette scritte a mano da mio padre, sulla crepa nel marmo del bancone che non avevo i soldi per riparare. Si fermò a mezzo metro da me. Abbastanza vicino perché sentissi il freddo che si era portato dentro. Abbastanza lontano perché non potessi accusarlo di niente.</p><p class="d">«Gelsomino» disse. «Ma c’è qualcosa che stona.»</p><p class="d">«Il pepe. Lo sto correggendo.»</p><p class="d">«No.» Inclinò appena la testa. «Non è il pepe.»</p><div class="num">2</div></div><div class="pag"><p>Non chiese il permesso. Prese una delle mouillette dal bicchiere, la intinse nella mia prova e la portò sotto il naso. Chiuse gli occhi. Un uomo che chiude gli occhi davanti a una sconosciuta dovrebbe sembrare vulnerabile. Lui no. Sembrava uno che sta decidendo il prezzo.</p><p class="d">«Ha messo troppa paura, in questa formula» disse alla fine. «Si sente.»</p><p>Avrei dovuto ridere. Invece sentii il calore salirmi lungo il collo, e odiai il fatto che lui potesse vederlo.</p><p class="d">«Che cosa vuole, signor Ferrante?»</p><p>Dalla tasca interna del cappotto estrasse una busta color avorio e una penna d’oro. Le posò sul bancone con la stessa cura con cui si posa qualcosa di fragile. O di pericoloso.</p><p class="d">«Lei deve ottantaquattromila euro alla banca. Scadono venerdì.» Non era una domanda. «Io posso farli sparire domani mattina.»</p><p class="d">«In cambio di cosa?»</p><p class="d">«Di un anno.»</p><p class="d">«Un anno di che cosa?»</p><div class="num">3</div></div><div class="pag"><p>Mi guardò. E per la prima volta, nei suoi occhi, passò qualcosa che non riuscii a nominare. Stanchezza, forse. O rabbia tenuta al guinzaglio così a lungo da sembrare educazione.</p><p class="d">«Di matrimonio.»</p><p>Questa volta risi davvero. Una risata corta, sbagliata, che rimbalzò tra le boccette e tornò indietro più piccola. Lui aspettò che finisse, come si aspetta che passi un temporale.</p><p class="d">«Mio nonno è morto tre settimane fa» disse. «Ha lasciato un testamento. Se entro novanta giorni non sarò sposato, perderò tutto quello che porta il mio nome. Mancano sessantuno giorni.»</p><p class="d">«E fra tutte le donne di Firenze ha scelto una profumiera sull’orlo del fallimento.»</p><p class="d">«Ho scelto l’unica che non mi vuole.»</p><p>Lo disse piano. Come un complimento. Come una minaccia.</p><div class="num">4</div></div><div class="pag"><p class="d">«Stanze separate» continuò. «Nessun obbligo. Presenza agli eventi di famiglia, un anello al dito, nessuna domanda. Dopo un anno, il divorzio, la bottega salva e una somma che le permetterà di non dover più pesare la paura nelle sue formule.» Fece una pausa. «A meno che non sia lei a chiedere qualcos’altro.»</p><p class="d">«Non succederà.»</p><p class="d">«Allora non ha niente da temere.»</p><p>Si sporse appena oltre il bancone. Non mi toccò. Non ne ebbe bisogno. Sentii il suo respiro all’altezza della tempia, il fruscio della lana, e poi la sua voce, così bassa che per un istante pensai di averla immaginata.</p><p class="d">«Ci pensi stanotte, Elena. Domattina alle nove la aspetto.»</p><p>Non gli avevo detto il mio nome.</p><p>Il campanello suonò di nuovo, una volta sola, e la bottega tornò mia. Rimasi ferma a lungo, le mani piatte sul marmo, finché il cuore non smise di battere nelle dita. Poi feci quello che faccio sempre quando qualcosa mi spaventa. Respirai.</p><div class="num">5</div></div><div class="pag"><p>L’aria era piena di lui. Sotto le note costose – bergamotto, cuoio, quel vetiver che compra chi vuole sembrare irraggiungibile – c’era qualcos’altro. Un accordo scuro, di iris e di resina, con una nota di fiori d’arancio che arrivava tardi, come un pensiero che non vuoi fare.</p><p>Lo conoscevo.</p><p>Lo conoscevo perché lo avevo annusato una sola volta in vita mia, a dodici anni, da una boccetta senza etichetta che mio padre teneva chiusa a chiave nel cassetto più basso. «Questo non si vende» mi aveva detto, togliendomela dalle mani. «L’ho fatto per una persona sola.»</p><p>Quella persona, mi aveva raccontato molti anni dopo, era morta prima che io nascessi.</p><p>E adesso il suo profumo era entrato nella mia bottega, sulla pelle di un Ferrante.</p><div class="num">6</div></div>
-<div class="pag" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:22px">
-<div class="gv" style="font-size:52px;color:#7a5a22;line-height:1.15">Domattina alle nove</div>
-<p style="text-indent:0">Elena dirà sì o no?<br>E perché Leonardo porta addosso un profumo che non dovrebbe esistere?</p>
-<a class="btn" style="background:#000;color:#fff;flex-direction:column;min-height:88px;width:100%;max-width:380px" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Continua a leggere<span style="font-size:28px;color:#ffd76a">9,99 €</span></a>
+<div class="box">
+<div class="prezzo">9,99 €<small>IVA inclusa</small></div>
+<a class="btn nero" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra l’ebook · 9,99 €</a>
+<a class="btn chiaro" href="#anteprima">Leggi gratis le prime pagine</a>
+<ul class="check"><li>Arriva subito nella tua email</li><li>Leggibile su Kindle, Kobo, telefono e tablet</li><li>Pagamento sicuro: carta, PayPal, Apple Pay, Google Pay</li></ul>
+</div>
+<div class="scheda"><div><b>Collana</b>Spose per contratto</div><div><b>Formato</b>ePub · PDF</div><div><b>Lingua</b>Italiano</div><div><b>Lettori</b>Adulti 18+</div></div>
 </div></div>
+
+<section class="crema centro"><div class="w">
+<div class="et">Dal testamento di Vittorio Ferrante</div>
+<p class="cit">«Erediterà solo chi si sposerà entro novanta giorni e resterà sposato un anno intero. L’ultima parte di me andrà a chi porta il mio stesso profumo.»</p>
 </div></section>
 
-<section id="stagione" class="sep"><div class="wrap">
-<div class="centro" style="margin-bottom:54px"><p class="cz oro" style="font-size:13px">Stagione 1 · Cinque libri, un solo segreto</p><h2>Ogni libro un amore.<br>Ogni finale una porta che si apre.</h2></div>
+<section id="anteprima" class="grigio"><div class="w">
+<div class="centro"><div class="et">Anteprima gratuita</div><h2>Leggi le prime pagine</h2><p style="margin:0 0 26px">Scorri le pagine verso destra →</p></div>
+<div class="libro-aperto"><div class="pag"><div class="cap"><span class="uno">Uno</span><span class="voce">ELENA</span></div><p>Il primo errore fu lasciarlo entrare.</p><p>Erano le nove passate, la serranda era già a metà e Firenze, fuori, aveva quel colore d’inchiostro che prende d’inverno, quando l’Arno smette di riflettere qualsiasi cosa. Io stavo pesando l’ultima goccia di un accordo che non tornava – gelsomino, pepe rosa, un legno che continuava a sfuggirmi – quando il campanello sopra la porta suonò una volta sola. Breve. Come chi non ha mai avuto bisogno di suonare due volte.</p><p class="d">«Siamo chiusi» dissi, senza alzare gli occhi.</p><p class="d">«Lo so.»</p><p>Fu la voce a farmi alzare la testa. Bassa, calma, con quella cortesia che è peggio di un ordine.</p><div class="num">1</div></div><div class="pag"><p>L’uomo sulla soglia doveva chinare appena il capo per non sfiorare l’architrave. Cappotto scuro, niente sciarpa nonostante il freddo, le mani in tasca come se la mia bottega fosse un posto che aveva già comprato e stesse solo controllando le misure.</p><p>Lo riconobbi, naturalmente. A Firenze tutti riconoscono un Ferrante. Leonardo, il primogenito: l’uomo di cui i giornali scrivevano molto e sapevano poco. Dal vivo era meno bello che in fotografia. Era peggio. In fotografia non ti guardava.</p><p>Avanzò tra gli scaffali senza fretta, lasciando che il suo sguardo passasse sulle boccette, sulle etichette scritte a mano da mio padre, sulla crepa nel marmo del bancone che non avevo i soldi per riparare. Si fermò a mezzo metro da me. Abbastanza vicino perché sentissi il freddo che si era portato dentro. Abbastanza lontano perché non potessi accusarlo di niente.</p><p class="d">«Gelsomino» disse. «Ma c’è qualcosa che stona.»</p><p class="d">«Il pepe. Lo sto correggendo.»</p><p class="d">«No.» Inclinò appena la testa. «Non è il pepe.»</p><div class="num">2</div></div><div class="pag"><p>Non chiese il permesso. Prese una delle mouillette dal bicchiere, la intinse nella mia prova e la portò sotto il naso. Chiuse gli occhi. Un uomo che chiude gli occhi davanti a una sconosciuta dovrebbe sembrare vulnerabile. Lui no. Sembrava uno che sta decidendo il prezzo.</p><p class="d">«Ha messo troppa paura, in questa formula» disse alla fine. «Si sente.»</p><p>Avrei dovuto ridere. Invece sentii il calore salirmi lungo il collo, e odiai il fatto che lui potesse vederlo.</p><p class="d">«Che cosa vuole, signor Ferrante?»</p><p>Dalla tasca interna del cappotto estrasse una busta color avorio e una penna d’oro. Le posò sul bancone con la stessa cura con cui si posa qualcosa di fragile. O di pericoloso.</p><p class="d">«Lei deve ottantaquattromila euro alla banca. Scadono venerdì.» Non era una domanda. «Io posso farli sparire domani mattina.»</p><p class="d">«In cambio di cosa?»</p><p class="d">«Di un anno.»</p><p class="d">«Un anno di che cosa?»</p><div class="num">3</div></div><div class="pag"><p>Mi guardò. E per la prima volta, nei suoi occhi, passò qualcosa che non riuscii a nominare. Stanchezza, forse. O rabbia tenuta al guinzaglio così a lungo da sembrare educazione.</p><p class="d">«Di matrimonio.»</p><p>Questa volta risi davvero. Una risata corta, sbagliata, che rimbalzò tra le boccette e tornò indietro più piccola. Lui aspettò che finisse, come si aspetta che passi un temporale.</p><p class="d">«Mio nonno è morto tre settimane fa» disse. «Ha lasciato un testamento. Se entro novanta giorni non sarò sposato, perderò tutto quello che porta il mio nome. Mancano sessantuno giorni.»</p><p class="d">«E fra tutte le donne di Firenze ha scelto una profumiera sull’orlo del fallimento.»</p><p class="d">«Ho scelto l’unica che non mi vuole.»</p><p>Lo disse piano. Come un complimento. Come una minaccia.</p><div class="num">4</div></div><div class="pag"><p class="d">«Stanze separate» continuò. «Nessun obbligo. Presenza agli eventi di famiglia, un anello al dito, nessuna domanda. Dopo un anno, il divorzio, la bottega salva e una somma che le permetterà di non dover più pesare la paura nelle sue formule.» Fece una pausa. «A meno che non sia lei a chiedere qualcos’altro.»</p><p class="d">«Non succederà.»</p><p class="d">«Allora non ha niente da temere.»</p><p>Si sporse appena oltre il bancone. Non mi toccò. Non ne ebbe bisogno. Sentii il suo respiro all’altezza della tempia, il fruscio della lana, e poi la sua voce, così bassa che per un istante pensai di averla immaginata.</p><p class="d">«Ci pensi stanotte, Elena. Domattina alle nove la aspetto.»</p><p>Non gli avevo detto il mio nome.</p><p>Il campanello suonò di nuovo, una volta sola, e la bottega tornò mia. Rimasi ferma a lungo, le mani piatte sul marmo, finché il cuore non smise di battere nelle dita. Poi feci quello che faccio sempre quando qualcosa mi spaventa. Respirai.</p><div class="num">5</div></div><div class="pag"><p>L’aria era piena di lui. Sotto le note costose – bergamotto, cuoio, quel vetiver che compra chi vuole sembrare irraggiungibile – c’era qualcos’altro. Un accordo scuro, di iris e di resina, con una nota di fiori d’arancio che arrivava tardi, come un pensiero che non vuoi fare.</p><p>Lo conoscevo.</p><p>Lo conoscevo perché lo avevo annusato una sola volta in vita mia, a dodici anni, da una boccetta senza etichetta che mio padre teneva chiusa a chiave nel cassetto più basso. «Questo non si vende» mi aveva detto, togliendomela dalle mani. «L’ho fatto per una persona sola.»</p><p>Quella persona, mi aveva raccontato molti anni dopo, era morta prima che io nascessi.</p><p>E adesso il suo profumo era entrato nella mia bottega, sulla pelle di un Ferrante.</p><div class="num">6</div></div>
+<div class="pag" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px">
+<div style="font-family:'Great Vibes',cursive;font-size:50px;color:#8a6420;line-height:1.15">Domattina alle nove</div>
+<p style="text-indent:0">Elena dirà sì o no?<br>E perché Leonardo porta addosso un profumo che non dovrebbe esistere?</p>
+<a class="btn nero" style="max-width:360px" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Continua a leggere · 9,99 €</a></div>
+</div></div></section>
+
+<section id="stagione"><div class="w">
+<div class="centro"><div class="et">La saga dei Ferrante · Stagione 1</div><h2>Cinque libri, un solo segreto</h2><p style="max-width:720px;margin:0 auto">Ogni libro racconta un amore e si chiude con il suo lieto fine. Ma ogni ultima pagina apre una porta sul libro successivo.</p></div>
 <div class="serie">
-<div><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="Libro 1"><div class="et">Libro 1 · Disponibile</div><p>Elena e Leonardo. Un contratto, una bottega, una lettera che cambia tutto.</p></div>
-<div class="off"><img src="https://public-files.gumroad.com/519o9r59jjxzyfyis5fbaxugbyd9" alt="Libro 2"><div class="et">Libro 2 · Prossimamente</div><p>Giulia e Matteo, il ribelle che ha giurato di non sposarsi mai.</p></div>
-<div class="off"><img src="https://public-files.gumroad.com/tfwgqnjkhrdoddvwydjxn5mrinm8" alt="Libro 3"><div class="et">Libro 3 · Prossimamente</div><p>Un fratello creduto morto torna a Venezia. Con un altro nome.</p></div>
-<div class="off"><img src="https://public-files.gumroad.com/f73uo460ky9pjwq6avzfcdbskaxy" alt="Libro 4"><div class="et">Libro 4 · Prossimamente</div><p>La notaia del testamento e il nemico giurato della famiglia.</p></div>
-<div class="off"><img src="https://public-files.gumroad.com/r8jez7tkhqukj45s8p8t9znra2vc" alt="Libro 5"><div class="et">Libro 5 · Prossimamente</div><p>L’ultima erede. E la verità che i Ferrante hanno sepolto.</p></div>
+<div><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="La sposa del profumo"><div class="st ok">Disponibile</div><h3>La sposa del profumo</h3><p>Elena e Leonardo.</p></div>
+<div><img src="https://public-files.gumroad.com/519o9r59jjxzyfyis5fbaxugbyd9" alt="La sposa del vino"><div class="st pr">Prossimamente</div><h3>La sposa del vino</h3><p>Giulia e Matteo, il ribelle.</p></div>
+<div><img src="https://public-files.gumroad.com/tfwgqnjkhrdoddvwydjxn5mrinm8" alt="La sposa di Venezia"><div class="st pr">Prossimamente</div><h3>La sposa di Venezia</h3><p>Il fratello creduto morto.</p></div>
+<div><img src="https://public-files.gumroad.com/f73uo460ky9pjwq6avzfcdbskaxy" alt="La sposa proibita"><div class="st pr">Prossimamente</div><h3>La sposa proibita</h3><p>La notaia e il nemico.</p></div>
+<div><img src="https://public-files.gumroad.com/r8jez7tkhqukj45s8p8t9znra2vc" alt="L'ultima sposa"><div class="st pr">Prossimamente</div><h3>L’ultima sposa</h3><p>L’ultima erede.</p></div>
 </div></div></section>
 
-<section id="offerte" class="sep"><div class="wrap">
-<div class="centro" style="margin-bottom:54px"><p class="cz oro" style="font-size:13px">Scegli come entrare nella saga</p><h2>Chi inizia, non riesce a fermarsi</h2></div>
+<section id="offerte" class="crema"><div class="w">
+<div class="centro"><div class="et">Scegli come leggere la saga</div><h2>Chi inizia, non riesce a fermarsi</h2></div>
 <div class="offerte">
-<div class="off-c"><div class="nome">Il primo libro</div><div class="cifra">9,99 €</div><p>La sposa del profumo. Scopri chi sono i Ferrante.</p><a class="btn vuoto" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra l’ebook</a></div>
-<div class="off-c"><div class="nome">La trilogia dei fratelli</div><div class="cifra">24,99 €<span class="barra">29,97 €</span></div><p>Libri 1, 2 e 3. Ricevi subito il libro 1, gli altri il giorno dell’uscita.</p><a class="btn vuoto" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=Phl8E_kfavOvA1Lc8MUEug%3D%3D&amp;wanted=true">Compra la trilogia</a></div>
-<div class="off-c top"><div class="nome">La stagione completa</div><div class="cifra">34,99 €<span class="barra">49,95 €</span></div><p>Tutti e 5 i libri, fino all’ultimo segreto. Ogni nuovo libro via email il giorno dell’uscita, con un capitolo in anteprima.</p><a class="btn pieno" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=PIIdFEmvehG7oeM6C-pVfg%3D%3D&amp;wanted=true">Compra la stagione</a></div>
-</div>
-<div class="garanzie" style="max-width:1100px;margin:46px auto 0"><div><b>Consegna immediata</b><span>Il libro arriva nella tua email pochi secondi dopo l’acquisto</span></div><div><b>Pagamento sicuro</b><span>Carta, Apple Pay, Google Pay e PayPal tramite Gumroad</span></div><div><b>Leggi ovunque</b><span>Kindle, Kobo, telefono, tablet e computer</span></div></div>
-</div></section>
-
-<section class="sep"><div class="wrap">
-<div class="centro" style="margin-bottom:50px"><p class="cz oro" style="font-size:13px">La famiglia Ferrante</p><h2>Nessuno di loro dice tutta la verità</h2></div>
-<div class="famiglia">
-<div><b>Vittorio</b><i>Il patriarca. Ha scritto le regole del gioco, e ha portato con sé un nome.</i></div>
-<div><b>Leonardo</b><i>Il primogenito. Controlla tutto, tranne quello che sente.</i></div>
-<div><b>Matteo</b><i>Il ribelle. Ha giurato che nessun testamento lo porterà all’altare.</i></div>
-<div><b>Alessandro</b><i>Il fratello che tutti hanno pianto. Non è mai stato sepolto.</i></div>
+<div class="of"><h3>Il primo libro</h3><div class="p">9,99 €</div><p>La sposa del profumo.</p><a class="btn chiaro" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra il libro 1</a></div>
+<div class="of"><h3>La trilogia dei fratelli</h3><div class="p">24,99 €<s>29,97 €</s></div><p>Libri 1, 2 e 3. Il libro 1 subito, gli altri il giorno dell’uscita.</p><a class="btn chiaro" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=Phl8E_kfavOvA1Lc8MUEug%3D%3D&amp;wanted=true">Compra la trilogia</a></div>
+<div class="of top"><span class="badge">LA PIÙ SCELTA</span><h3>La stagione completa</h3><div class="p">34,99 €<s>49,95 €</s></div><p>Tutti e 5 i libri. Ogni nuovo libro nella tua email il giorno dell’uscita.</p><a class="btn nero" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=PIIdFEmvehG7oeM6C-pVfg%3D%3D&amp;wanted=true">Compra la stagione</a></div>
 </div></div></section>
 
-<section class="sep" id="autrice"><div class="wrap autrice">
-<div class="sigillo">CM</div>
-<div class="t"><p class="cz oro" style="font-size:13px">L’autrice</p><h2>Camille Moretti</h2>
-<p>Scrive romanzi d’amore ambientati nell’Italia del lusso: palazzi fiorentini, cantine di famiglia, notti veneziane. Le sue storie parlano di patti che nessuno dovrebbe firmare e di desideri che nessun contratto riesce a contenere.</p>
-<p>Con <i>Spose per contratto</i> inaugura la sua prima saga: cinque libri, una sola famiglia, un segreto custodito per sessant’anni.</p>
-<div class="firma">Camille Moretti</div></div>
+<section><div class="w">
+<div class="centro"><div class="et">I personaggi</div><h2>La famiglia Ferrante</h2></div>
+<div class="fam">
+<div><h3>Vittorio</h3><p>Il patriarca. Ha scritto le regole del gioco.</p></div>
+<div><h3>Leonardo</h3><p>Il primogenito. Controlla tutto, tranne quello che sente.</p></div>
+<div><h3>Matteo</h3><p>Il ribelle. Nessun testamento lo porterà all’altare.</p></div>
+<div><h3>Alessandro</h3><p>Il fratello che tutti hanno pianto.</p></div>
+</div></div></section>
+
+<section id="autrice" class="crema"><div class="w aut">
+<div class="sig">CM</div>
+<div><div class="et">L’autrice</div><h2>Camille Moretti</h2>
+<p>Scrive romanzi d’amore ambientati nell’Italia del lusso: palazzi fiorentini, cantine di famiglia, notti veneziane. Le sue storie parlano di patti che nessuno dovrebbe firmare e di desideri che nessun contratto riesce a contenere. Con <i>Spose per contratto</i> inaugura la sua prima saga.</p></div>
 </div></section>
 
-<section class="sep centro"><div class="wrap">
-<h2 class="gv" style="font-size:clamp(44px,6vw,66px);color:#ecd29b">Non perdere il prossimo capitolo</h2>
+<section class="centro"><div class="w">
+<h2>Non perdere il prossimo libro</h2>
 <p>Lascia la tua email: ti scriviamo solo quando esce un nuovo libro della saga.</p>
-<form data-gumroad-follow><label for="em" style="position:absolute;left:-9999px">La tua email</label><input id="em" type="email" name="email" placeholder="La tua email" required><button class="btn pieno" type="submit">Avvisami</button></form>
-<p data-gumroad-follow-message class="hint"></p>
+<form data-gumroad-follow><input type="email" name="email" placeholder="La tua email" required aria-label="La tua email"><button class="btn nero" type="submit">Avvisami</button></form>
+<p data-gumroad-follow-message></p>
 </div></section>
 
-<footer class="ed"><div class="col">
-<div><a class="mono" href="#"><span class="m">CM</span><span class="n">Camille Moretti<small>Romanzi · Collana Notturna</small></span></a><p style="margin-top:18px;color:#d8cbb0;font-size:16px;max-width:340px">Romanzi d’amore per lettori adulti, scritti per chi non riesce a smettere di girare pagina.</p></div>
-<div><h4>La saga</h4><a href="#libro1">La sposa del profumo</a><a href="#stagione">La stagione 1</a><a href="#anteprima">Leggi le prime pagine</a></div>
-<div><h4>Acquista</h4><a href="#offerte">Libro 1 · 9,99 €</a><a href="#offerte">Trilogia · 24,99 €</a><a href="#offerte">Stagione · 34,99 €</a></div>
-<div><h4>L’autrice</h4><a href="#autrice">Chi è Camille</a><a href="https://gumroad.com/library">I tuoi acquisti</a></div>
-</div>
-<div class="fine"><span class="cz" style="font-size:11px;color:#cfa96a">© 2026 Camille Moretti · Tutti i diritti riservati</span><span>Pagamenti e consegna gestiti in sicurezza da Gumroad</span></div></footer>
-</body>
-</html>
+<footer><div class="w"><div><a href="#anteprima">Leggi le prime pagine</a><a href="#offerte">Acquista</a><a href="https://gumroad.com/library">I tuoi acquisti</a></div><div>© 2026 Camille Moretti · Pagamenti sicuri con Gumroad</div></div></footer>
+</body></html>
