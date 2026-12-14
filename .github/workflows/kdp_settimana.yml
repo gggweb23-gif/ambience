@@ -1,0 +1,32 @@
+name: Libri KDP - schede della settimana (pain + parole Google Ads)
+# 14 dic 2026 (Giorgio): ogni settimana 2 libri KDP dai contenuti piu' virali; pain del virale, parole piu' cercate su
+# Google Ads (Keyword Planner via Apify) per titolo, sottotitolo, 7 parole chiave KDP e descrizione.
+# Per ora solo a mano (spesa=si dopo l'ok di Giorgio). Quando Giorgio approva la spesa fissa si aggiunge il lunedi' 07:40:
+# un giro senza spesa non serve, e GitHub non deve girare a vuoto.
+on:
+  workflow_dispatch:
+    inputs:
+      spesa: {description: 'si = usa Claude e Google Ads via Apify (~0,5 $ a libro)', default: 'no', type: string}
+      brand: {description: 'forza un brand (valeria, massimo, augusto, lorenzo, kao); vuoto = ordine', default: '', type: string}
+      n: {description: 'quanti libri', default: '2', type: string}
+      fonte: {description: 'auto | lancio (ebook gia scritti) | virali', default: 'auto', type: string}
+permissions:
+  contents: write
+jobs:
+  schede:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SPESA: ${{ inputs.spesa || 'no' }}
+          BRAND: ${{ inputs.brand }}
+          N: ${{ inputs.n || '2' }}
+          FONTE: ${{ inputs.fonte || 'auto' }}
+        run: python3 strumenti/kdp_settimana.py
+      - run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/kdp_settimana && git commit -qm "KDP: schede della settimana" || exit 0
+          for i in $(seq 1 10); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done

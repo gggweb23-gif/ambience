@@ -1,0 +1,31 @@
+name: Copertine AUGUSTO con gli stoici (gratis, pubblico dominio)
+# 14 dic 2026 (Giorgio): copertine dei libri di filosofia con i busti veri degli stoici (Wikimedia Commons, solo PD/CC0).
+# Gli ebook sono cifrati (repository pubblico): la chiave la incolla Giorgio. Il PDF dell'ebook non viene modificato.
+on:
+  workflow_dispatch:
+    inputs:
+      chiave: {description: 'chiave di cifratura degli ebook', required: true, type: string}
+      solo: {description: 'solo questi ebook (separati da virgola), vuoto = tutti e 3', default: '', type: string}
+permissions:
+  contents: write
+jobs:
+  stoici:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          K=$(jq -r '.inputs.chiave' "$GITHUB_EVENT_PATH"); echo "::add-mask::$K"; printf '%s' "$K" > /tmp/k
+          pip install -q pymupdf pillow
+          for n in augusto_dieci_abitudini augusto_disciplina_motivazione augusto_non_mollare; do
+            mkdir -p /tmp/ebook/$n && openssl enc -d -aes-256-cbc -pbkdf2 -in privato/ebook/$n.tar.enc -pass file:/tmp/k | tar x -C /tmp/ebook/$n
+          done
+          rm -f /tmp/k
+      - env:
+          SOLO: ${{ inputs.solo }}
+        run: python3 strumenti/copertine_stoici.py
+      - run: |
+          rm -rf /tmp/ebook
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add annunci/copertine_persone && git commit -qm "Copertine AUGUSTO con gli stoici" || exit 0
+          for i in $(seq 1 10); do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 10 + i*3)); done
