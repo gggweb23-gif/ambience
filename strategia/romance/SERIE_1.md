@@ -26,3 +26,8 @@ Collana: «Spose per contratto» – famiglia Ferrante (gruppo del lusso, Milano
 - Copertina scelta: n. 1 «Balcone» (annunci/copertine_romanzi/sposa_del_profumo_balcone_1.jpg).
 - Nome d'arte: Camille Moretti (nessuna autrice con questo nome trovata sul web; ricontrollo su Amazon prima di pubblicare).
 - Idea di Giorgio: esperimento vendita diretta fuori Amazon a 9,99 € con sponsorizzate Meta (Gumroad). Proposta in chat, da approvare: budget test e ordine Gumroad prima / Amazon dopo (KDP Select chiede esclusiva dell'ebook).
+
+## Idea di Giorgio (14 dic, 18:52): la collana come una serie TV
+- Non si sponsorizza un libro: si sponsorizza la SERIE. Landing/sito della collana dove si capisce che è una saga con episodi in uscita (libro 1 disponibile, 2-3-4-5 «prossimamente»).
+- Ingredienti chiesti: intrigo, sensualità, amori, famiglia, contrasti, tradimenti, ritorni (modello 50 sfumature).
+- Proposta Claude (da approvare): saga «I Ferrante», stagione 1 = 5 libri; ogni libro una coppia con lieto fine + filo della famiglia (testamento, segreto, fratello che ritorna) che lascia la voglia del successivo; landing con trailer testuale, personaggi, calendario uscite, lista d'attesa email.
