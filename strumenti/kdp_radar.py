@@ -12,6 +12,8 @@ import json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 E = os.environ.get
 TOK = (E('APIFY_TOKEN') or '').strip()
 OUT = 'strategia/kdp_radar'; os.makedirs(OUT, exist_ok=True)
+LIV = E('LIVELLO', 'it')   # it = categorie principali; romance = livello 2 sui sottogeneri
+PRE = '' if LIV == 'it' else LIV + '_'
 SPESO = [0.0]; TETTO = float(E('TETTO_USD', '2'))
 
 
@@ -66,13 +68,13 @@ def main():
     N1 = int(E('N1', '10'))
     radice = E('RADICE', 'https://www.amazon.it/gp/bestsellers/digital-text/827182031')   # Kindle eBook (non tutto il Kindle Store)
     # LIVELLO 1: tutte le categorie principali Kindle, primi N1 libri ciascuna
-    cats = [c['url'] for c in json.load(open(f'{OUT}/categorie_it.json'))['categorie']]
-    g = f'{OUT}/grezzo_l1.json'
+    cats = [c['url'] for c in json.load(open(f'{OUT}/categorie_{LIV}.json'))['categorie']]
+    g = f'{OUT}/{PRE}grezzo_l1.json'
     vecchio = json.load(open(g)) if os.path.exists(g) else []
     if E('RIUSA') and len({x.get('categoryName') for x in vecchio}) > 5:
         righe = vecchio; print('classifiche gia lette oggi: riuso, nessuna spesa')
         lette = {x.get('categoryName') for x in vecchio}
-        manc = [c['url'] for c in json.load(open(f'{OUT}/categorie_it.json'))['categorie'] if c['nome'] not in lette]
+        manc = [c['url'] for c in json.load(open(f'{OUT}/categorie_{LIV}.json'))['categorie'] if c['nome'] not in lette]
         if manc and not E('SOLO_CALCOLO'):
             print('categorie mancanti, le leggo:', len(manc))
             righe = vecchio + corri('junglee~amazon-bestsellers', {'categoryUrls': manc, 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 0.4)
@@ -102,7 +104,7 @@ def main():
         for l in (c['libri'][0], c['libri'][-1]):
             if l.get('url') and {'url': l['url']} not in urls:
                 urls.append({'url': l['url']})
-    gd = f'{OUT}/grezzo_dettagli.json'
+    gd = f'{OUT}/{PRE}grezzo_dettagli.json'
     vecchi = json.load(open(gd)) if os.path.exists(gd) else []
     noti = {x.get('asin') for x in vecchi}
     mancano = [u for u in urls if re.search(r'/dp/(\w{10})', u['url']) and re.search(r'/dp/(\w{10})', u['url']).group(1) not in noti]
@@ -146,17 +148,17 @@ def main():
         c['punteggio'] = round(100 * (0.55 * math.sqrt(c['euro_giorno_top'] / mx) + 0.30 * c['entrabilita'] + 0.15 * c['facilita']), 1)
     tab.sort(key=lambda c: -c['punteggio'])
     oggi = time.strftime('%Y-%m-%d')
-    json.dump({'data': oggi, 'spesa_usd': round(SPESO[0], 2), 'categorie': tab}, open(f'{OUT}/{oggi}.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'data': oggi, 'spesa_usd': round(SPESO[0], 2), 'categorie': tab}, open(f'{OUT}/{oggi}{"" if not PRE else "_" + LIV}.json', 'w'), ensure_ascii=False, indent=1)
     md = [f'# Radar KDP Amazon.it - {oggi}', f'Spesa: ~{SPESO[0]:.2f} $ | categorie lette: {len(cat)}, con dati completi: {len(tab)}', '',
           '| # | Categoria | € al giorno per noi (primi %d, royalty) | Copie al giorno | Prezzo medio | Recensioni min | Entrabilità | Facilità | Punteggio |' % N1, '|---|---|---|---|---|---|---|---|---|']
     for i, c in enumerate(tab, 1):
         md.append(f"| {i} | {c['nome']} | {c['euro_giorno_top']:.0f} € | {c['copie_giorno']:.0f} | {c['prezzo_medio']:.2f} € | {c['recensioni_min']} | {c['entrabilita']} | {c['facilita']} | {c['punteggio']} |")
     md += ['', '## Primi libri delle 5 categorie migliori']
-    for c in tab[:5]:
+    for c in tab[:int(E('MOSTRA', '5'))]:
         md.append(f"### {c['nome']}")
         md.append(f"Chi firma (n.1 e n.{N1}): " + '; '.join(f'{x[0]} ({x[1]}, {x[2]})' for x in c['autori']))
         md += [f"- {l['pos']}. {l['titolo']} - {l['prezzo']:.2f} €" for l in c['libri']]
-    open(f'{OUT}/{oggi}.md', 'w').write('\n'.join(md))
+    open(f'{OUT}/{oggi}{"" if not PRE else "_" + LIV}.md', 'w').write('\n'.join(md))
     print('\n'.join(md[:40]))
 
 

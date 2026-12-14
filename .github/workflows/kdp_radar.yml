@@ -5,6 +5,7 @@ on:
     inputs:
       sonda: {description: '1 = mostra solo lo schema degli attori (gratis)', default: '', type: string}
       tetto: {description: 'tetto di spesa in dollari', default: '2', type: string}
+      livello: {description: 'it = categorie principali; romance = sottogeneri romance', default: 'it', type: string}
       riusa: {description: '1 = riusa le classifiche gia lette (gratis)', default: '', type: string}
       n1: {description: 'libri letti per categoria', default: '10', type: string}
 permissions:
@@ -21,6 +22,8 @@ jobs:
           TETTO_USD: ${{ inputs.tetto }}
           N1: ${{ inputs.n1 }}
           RIUSA: ${{ inputs.riusa }}
+          LIVELLO: ${{ inputs.livello }}
+          MOSTRA: '20'
         run: python3 strumenti/kdp_radar.py
       - if: always()
         run: |
