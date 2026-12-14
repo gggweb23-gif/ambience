@@ -1,0 +1,583 @@
+{
+ "settimana": "2026-12-14",
+ "spesa_usd": 1.007,
+ "spesa_attiva": true,
+ "schede": [
+  {
+   "brand": "valeria",
+   "brand_nome": "VALERIA FITNESS",
+   "tipo": "ebook_pronto",
+   "ebook": "valeria_cammina_dimagrisci",
+   "testo": "Ebook gia scritto, nato da uno dei contenuti piu virali della nicchia, sul tema: cammina dimagrisci",
+   "pain": "Non ho tempo né voglia di andare in palestra o fare sacrifici assurdi, ho provato mille diete e allenamenti che non riesco a mantenere e il peso non scende, soprattutto la pancia.",
+   "desiderio": "Perdere peso e sgonfiare pancia e fianchi in modo semplice e sostenibile, usando solo il camminare ogni giorno, senza diete drastiche, senza palestra e senza stress.",
+   "promessa": "Un metodo graduale di camminata in 4 settimane, con piani da 20-30 minuti al giorno, per iniziare a perdere circa 2-4 kg in modo sano, ridurre il gonfiore addominale e costruire un'abitudine che dura, senza diete estreme, digiuni o conteggi aggressivi di calorie.",
+   "pubblico": "Donne italiane tra i 30 e i 60 anni, con poco tempo e vita sedentaria o lavoro d'ufficio, spesso mamme o lavoratrici, che vogliono dimagrire senza palestra, hanno già fallito con diete restrittive o allenamenti intensi e cercano una soluzione facile, a basso impatto e adatta anche a chi parte da zero o ha qualche chilo da perdere.",
+   "semi": [
+    "camminare per dimagrire",
+    "quanto camminare al giorno",
+    "cammino veloce dimagrire pancia",
+    "camminata per perdere peso",
+    "10000 passi dimagrire",
+    "piano camminata dimagrire",
+    "camminare dimagrisce davvero",
+    "dimagrire senza palestra",
+    "camminata 30 minuti al giorno",
+    "come perdere pancia camminando"
+   ],
+   "parole_google_ads": [
+    {
+     "parola": "camminare per dimagrire",
+     "volume": 1600,
+     "cpc": 0.88,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "camminare per dimagrire quanto",
+     "volume": 880,
+     "cpc": 0.39,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "quanto camminare al giorno per dimagrire",
+     "volume": 590,
+     "cpc": 0.67,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminare per dimagrire tabella",
+     "volume": 390,
+     "cpc": 0.5,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "quanto camminare al giorno",
+     "volume": 390,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminata per perdere peso",
+     "volume": 320,
+     "cpc": 0.47,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminare per dimagrire programma",
+     "volume": 210,
+     "cpc": 0.82,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "come camminare per dimagrire",
+     "volume": 210,
+     "cpc": 0.7,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "quanto camminare al giorno per stare bene",
+     "volume": 90,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "10000 passi al giorno fanno dimagrire",
+     "volume": 50,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminare per dimagrire la pancia",
+     "volume": 40,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminata tai chi per perdere peso",
+     "volume": 40,
+     "cpc": 1.22,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "10000 passi camminare per dimagrire tabella",
+     "volume": 30,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminare per dimagrire app",
+     "volume": 30,
+     "cpc": 1.89,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "dimagrire senza palestra",
+     "volume": 30,
+     "cpc": 0.43,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "piano camminata per dimagrire gratis",
+     "volume": 30,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "camminata 30 minuti al giorno",
+     "volume": 20,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminata veloce 30 minuti al giorno",
+     "volume": 20,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "come camminare in casa per dimagrire",
+     "volume": 20,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "come dimagrire senza palestra",
+     "volume": 20,
+     "cpc": 1.16,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "come iniziare a camminare per dimagrire",
+     "volume": 20,
+     "cpc": 0.72,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "quanto camminare al giorno per perdere peso",
+     "volume": 20,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "10000 passi al giorno dimagrire",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": null
+    },
+    {
+     "parola": "30 minuti di camminata al giorno calorie",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "camminare per dimagrire forum",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": null
+    },
+    {
+     "parola": "camminare per dimagrire pancia e fianchi",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "camminare per dimagrire quanti passi al giorno",
+     "volume": 10,
+     "cpc": 0.42,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "camminata giapponese per perdere peso",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "come bisogna camminare per dimagrire",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "come calcolare quanto camminare per dimagrire",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": null
+    },
+    {
+     "parola": "come camminare per dimagrire la pancia",
+     "volume": 10,
+     "cpc": 0.72,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "come camminare per dimagrire pancia e fianchi",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "come dimagrire in palestra senza mettere massa",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "come dimagrire la pancia senza palestra",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "come dimagrire senza dieta e palestra",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": null
+    },
+    {
+     "parola": "come dimagrire velocemente senza palestra",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "come si deve camminare per dimagrire",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "dieta per dimagrire senza palestra",
+     "volume": 10,
+     "cpc": 0.26,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "piano camminata per dimagrire",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "programma camminata per perdere peso",
+     "volume": 10,
+     "cpc": 1.19,
+     "concorrenza": "MEDIUM"
+    }
+   ],
+   "titolo": "Camminare fa dimagrire",
+   "sottotitolo": "Quanto camminare al giorno per perdere peso: programma di camminata in 4 settimane, 20-30 minuti, senza palestra",
+   "parole_kdp": [
+    "camminare per dimagrire quanto",
+    "camminare per dimagrire tabella programma",
+    "come camminare per dimagrire la pancia e fianchi",
+    "10000 passi al giorno fanno dimagrire",
+    "dimagrire senza palestra come iniziare",
+    "piano camminata per dimagrire gratis",
+    "camminata veloce 30 minuti al giorno"
+   ],
+   "descrizione": "Hai provato mille diete e allenamenti, ma dopo poche settimane li hai mollati? Non hai tempo né voglia di palestra e sacrifici assurdi, e la pancia resta lì? Non sei tu il problema: spesso sono i metodi a essere troppo difficili da mantenere.\n\nQuesto libro ti guida in un programma graduale di 4 settimane, basato su un gesto semplice che sai già fare: camminare. Bastano 20-30 minuti al giorno, anche a rate, con piani chiari da seguire giorno per giorno. Niente diete drastiche, niente digiuni, niente conteggi di calorie: solo una routine leggera che entra nella tua giornata. L'obiettivo è iniziare a perdere circa 2-4 kg in modo sano e costruire un'abitudine che dura.\n\nCon questo libro scoprirai:\n\n✔ quanto camminare al giorno per dimagrire, partendo anche da zero\n✔ come camminare per dimagrire pancia e fianchi, con ritmo e postura giusti\n✔ tabelle settimanali semplici da seguire, senza app né attrezzi\n✔ come ridurre il gonfiore addominale con piccoli gesti quotidiani\n✔ come inserire la camminata tra lavoro, famiglia e impegni\n\nÈ pensato per donne con poco tempo, vita sedentaria o lavoro d'ufficio, che vogliono dimagrire senza palestra e senza stress. Allaccia le scarpe e inizia oggi.",
+   "angolo_contro_competitor": "A differenza dei bestseller su diete, digiuno e tai chi, offre un piano di sola camminata, semplice e graduale, con tabelle giorno per giorno da 20-30 minuti, senza regole alimentari rigide, senza esercizi da imparare e senza palestra.",
+   "capitoli": [
+    "Perché le diete e gli allenamenti intensi non hanno funzionato (e perché non è colpa tua)",
+    "Camminare fa dimagrire: come funziona davvero, senza miti sui 10000 passi",
+    "Settimana 1: i primi 20 minuti, come iniziare a camminare partendo da zero",
+    "Settimana 2: allungare il passo e trovare il ritmo giusto senza fatica",
+    "Settimana 3: camminata veloce per pancia e fianchi, postura e respirazione",
+    "Settimana 4: 30 minuti al giorno e come sgonfiare il gonfiore addominale",
+    "Camminare anche con poco tempo: lavoro d'ufficio, famiglia, giorni no e meteo avverso",
+    "Dopo le 4 settimane: mantenere il peso e trasformare la camminata in un'abitudine che dura"
+   ]
+  },
+  {
+   "brand": "valeria",
+   "brand_nome": "VALERIA FITNESS",
+   "tipo": "ebook_pronto",
+   "ebook": "valeria_pilates_casa",
+   "testo": "Ebook gia scritto, nato da uno dei contenuti piu virali della nicchia, sul tema: pilates casa",
+   "pain": "Non ho tempo né voglia di andare in palestra, mi sento gonfia e senza forma, il mio corpo non è più tonico e ho paura di fare esercizi sbagliati da sola a casa senza farmi male alla schiena.",
+   "desiderio": "Avere un corpo più tonico, snello e armonioso, con meno gonfiore e una postura migliore, allenandosi a casa in modo semplice e senza attrezzi costosi, con costanza e senza stress.",
+   "promessa": "Un percorso di pilates a casa di 4 settimane, con sessioni da 15-20 minuti, 4 volte a settimana, per ridurre il gonfiore, rinforzare addome, glutei e schiena, migliorare la postura e sentirsi più tonica già dalle prime 2-3 settimane, in modo graduale e sostenibile, senza diete estreme.",
+   "pubblico": "Donne italiane tra i 25 e i 55 anni, alle prime armi o che hanno smesso di allenarsi, con poco tempo (lavoro, famiglia), che vogliono tonificare e dimagrire in modo sano a casa, senza palestra e senza attrezzi, spesso con mal di schiena o pancia gonfia.",
+   "semi": [
+    "pilates a casa",
+    "pilates per principianti",
+    "pilates per dimagrire",
+    "pilates pancia piatta",
+    "esercizi pilates a corpo libero",
+    "pilates 15 minuti",
+    "pilates per mal di schiena",
+    "scheda pilates casa",
+    "pilates glutei e gambe",
+    "pilates dopo i 40 anni"
+   ],
+   "parole_google_ads": [
+    {
+     "parola": "pilates a casa",
+     "volume": 1600,
+     "cpc": 1.49,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "pilates a casa per dimagrire",
+     "volume": 880,
+     "cpc": 0.95,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per dimagrire",
+     "volume": 720,
+     "cpc": 0.61,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per principianti",
+     "volume": 480,
+     "cpc": 1.03,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per mal di schiena",
+     "volume": 390,
+     "cpc": 0.43,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates a casa gratis",
+     "volume": 320,
+     "cpc": 0.96,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates a casa per principianti",
+     "volume": 320,
+     "cpc": 0.91,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per dimagrire 10 kg",
+     "volume": 260,
+     "cpc": 0.94,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per dimagrire pancia e fianchi",
+     "volume": 260,
+     "cpc": 0.82,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates a casa per la schiena",
+     "volume": 210,
+     "cpc": 0.35,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per dimagrire la pancia",
+     "volume": 210,
+     "cpc": 0.31,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates pancia piatta esercizi",
+     "volume": 170,
+     "cpc": 0.16,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per principianti a casa",
+     "volume": 170,
+     "cpc": 0.66,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates pancia piatta",
+     "volume": 140,
+     "cpc": 0.79,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per dimagrire in una settimana",
+     "volume": 140,
+     "cpc": 0.77,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "come fare pilates a casa",
+     "volume": 90,
+     "cpc": 0.59,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates a casa esercizi",
+     "volume": 90,
+     "cpc": 0.86,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "pilates a casa senza attrezzi",
+     "volume": 90,
+     "cpc": 0.99,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates glutei e gambe",
+     "volume": 90,
+     "cpc": 1.05,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates a casa app",
+     "volume": 70,
+     "cpc": 0.77,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates a casa per dimagrire gratis",
+     "volume": 70,
+     "cpc": 0.99,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per mal di schiena lombare",
+     "volume": 70,
+     "cpc": 0.38,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "pilates per principianti 20 minuti",
+     "volume": 70,
+     "cpc": 0.64,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates 15 minuti",
+     "volume": 50,
+     "cpc": 2.3,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per dimagrire prima e dopo",
+     "volume": 50,
+     "cpc": 1.6,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per principianti gratis",
+     "volume": 50,
+     "cpc": 0.46,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "scheda pilates a casa",
+     "volume": 50,
+     "cpc": 0.58,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "addominali pilates pancia piatta",
+     "volume": 30,
+     "cpc": 0.04,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates a casa 10 minuti",
+     "volume": 30,
+     "cpc": 0.26,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates parete pancia piatta",
+     "volume": 30,
+     "cpc": 0.13,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per principianti 30 minuti",
+     "volume": 30,
+     "cpc": 0.34,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates 15 minuti al giorno",
+     "volume": 20,
+     "cpc": 0.98,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates per dimagrire a casa",
+     "volume": 20,
+     "cpc": 0.61,
+     "concorrenza": "MEDIUM"
+    },
+    {
+     "parola": "come iniziare pilates a casa",
+     "volume": 10,
+     "cpc": 0.51,
+     "concorrenza": "HIGH"
+    },
+    {
+     "parola": "nikolas pilates pancia piatta",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates arese gambe e glutei",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates gambe addominali e glutei",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates gambe e glutei con elastico",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": null
+    },
+    {
+     "parola": "pilates pancia piatta in 14 giorni",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    },
+    {
+     "parola": "pilates pancia piatta prima e dopo",
+     "volume": 10,
+     "cpc": null,
+     "concorrenza": "LOW"
+    }
+   ],
+   "titolo": "Pilates a Casa: Ritrova il Tuo Corpo Tonico e Leggero",
+   "sottotitolo": "Per principianti: 4 settimane da 15-20 minuti senza attrezzi per sgonfiarti, dimagrire sano e proteggere la schiena",
+   "parole_kdp": [
+    "pilates a casa per dimagrire",
+    "pilates per dimagrire pancia e fianchi",
+    "pilates per mal di schiena",
+    "pilates a casa per la schiena",
+    "pilates pancia piatta esercizi",
+    "pilates glutei e gambe",
+    "scheda pilates 15 minuti al giorno"
+   ],
+   "descrizione": "Non hai tempo né voglia di andare in palestra? Ti senti gonfia, il tuo corpo ha perso tono e hai paura di sbagliare un esercizio e farti male alla schiena? Non sei sola, e non serve stravolgere la tua vita per stare meglio.\n\nQuesto libro ti guida in un percorso di pilates a casa di 4 settimane: 4 sessioni a settimana da 15-20 minuti, senza attrezzi costosi e senza diete estreme. Ogni esercizio è spiegato passo dopo passo, con attenzione alla posizione corretta, così puoi allenarti in sicurezza anche se sei alle prime armi o hai smesso da tempo. Il programma è graduale: molte lettrici iniziano a sentirsi più toniche e leggere già dalla seconda o terza settimana.\n\nCosa troverai:\n• Un piano chiaro da seguire, settimana per settimana, pensato per chi ha poco tempo\n• Esercizi di pilates per principianti per addome, glutei e schiena\n• Sequenze mirate per ridurre il gonfiore e lavorare sulla pancia piatta\n• Accorgimenti per il mal di schiena e per una postura migliore\n• Consigli semplici per restare costante senza stress e senza sensi di colpa\n\nÈ il pilates per dimagrire e rimodellarti in modo sano e sostenibile, dal salotto di casa tua. Inizia oggi: bastano un tappetino e 15 minuti.",
+   "angolo_contro_competitor": "A differenza dei bestseller su diete, metabolismo e Tai Chi dolce, offre un percorso di pilates a casa pensato per donne di 25-55 anni con poco tempo: sessioni brevi, esercizi sicuri per la schiena e risultati su pancia gonfia, glutei e postura.",
+   "capitoli": [
+    "Perché ti senti gonfia e senza tono (e perché non è colpa tua)",
+    "Prima di iniziare: tappetino, respirazione e postura sicura per la schiena",
+    "Settimana 1: risveglia il centro del corpo e sgonfia la pancia",
+    "Settimana 2: addome e schiena più forti, senza dolore",
+    "Settimana 3: glutei e gambe più tonici e armoniosi",
+    "Settimana 4: unisci tutto e consolida la postura",
+    "Errori comuni da evitare quando ti alleni da sola a casa",
+    "Come restare costante: organizza 15 minuti anche nelle giornate piene"
+   ]
+  }
+ ]
+}
