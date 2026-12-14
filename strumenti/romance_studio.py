@@ -16,7 +16,7 @@ TAG = {'sport': ['sportromance', 'hockeyromance'], 'fake_dating': ['fakedating',
 def tiktok():
     tags = sorted({t for v in TAG.values() for t in v})
     righe = R.corri('clockworks~tiktok-scraper', {'hashtags': tags, 'resultsPerPage': int(E('N_TAG', '25')), 'shouldDownloadVideos': False,
-                    'shouldDownloadCovers': False, 'shouldDownloadSlideshowImages': False, 'shouldDownloadSubtitles': False}, 0.45)
+                    'shouldDownloadCovers': False, 'shouldDownloadSlideshowImages': False, 'shouldDownloadSubtitles': False}, 0.5)
     json.dump(righe, open(f'{OUT}/tiktok_grezzo.json', 'w'), ensure_ascii=False)
     org = [x for x in righe if not (x.get('isAd') or x.get('isSponsored') or x.get('isPaidPartnership'))]
     print('video letti:', len(righe), '| organici:', len(org), '| sponsorizzati esclusi:', len(righe) - len(org))
