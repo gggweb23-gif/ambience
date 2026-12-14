@@ -57,6 +57,25 @@ button{cursor:pointer;border:0;width:auto;padding:0 34px;margin:0}
 footer{border-top:1px solid #e7e2d8;padding:44px 0;font-size:16px;color:#4a443b}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{text-decoration:none;margin-right:22px}
 @media (max-width:900px){.prod{grid-template-columns:1fr;gap:36px}.cover{max-width:340px;margin:0 auto}.serie{grid-template-columns:repeat(2,1fr)}.offerte,.fam{grid-template-columns:1fr}.aut{grid-template-columns:1fr;text-align:center}.sig{margin:0 auto}nav{display:none}.scheda{grid-template-columns:repeat(2,1fr)}}
+
+.prezzo,.of .p{font-family:Lora,Georgia,serif!important;font-weight:700!important;font-variant-numeric:lining-nums proportional-nums;letter-spacing:0}
+.prezzo{font-size:44px!important}.of .p{font-size:38px!important;margin:16px 0 2px!important}
+.of .p s{font-weight:400}
+.qta{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a6420;margin-top:4px}
+.mini{display:flex;justify-content:center;align-items:flex-end;height:190px;margin:0 0 20px}
+.mini img{height:170px;width:auto;border-radius:2px;box-shadow:0 8px 18px rgba(0,0,0,.25);margin:0 -14px;position:relative;border:2px solid #fff}
+.mini1 img{height:190px;margin:0}
+.mini5 img{height:118px;margin:0 -17px}
+.mini3 img{height:150px}.mini3 img:nth-child(2){height:178px;z-index:3}.mini5 img:nth-child(3){height:150px;z-index:3}
+.mini5 img:nth-child(2),.mini5 img:nth-child(4){height:134px;z-index:2}
+.incl{list-style:none;margin:14px 0 18px;padding-left:0;font-size:16px;line-height:1.6;flex:1}
+.incl li:before{content:"✓";color:#8a6420;font-weight:700;margin-right:10px}.mini{overflow:visible;max-width:100%}
+.libri{display:grid;gap:34px;margin-top:44px}
+.lb{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start;padding-bottom:34px;border-bottom:1px solid #e7e2d8}
+.lb:last-child{border-bottom:0}
+.lb img{width:150px;border-radius:2px;box-shadow:0 10px 22px rgba(0,0,0,.2)}
+.lb h3{font-size:26px;margin:4px 0 8px}.lb p{margin:0;font-size:18px}
+@media (max-width:900px){.lb{grid-template-columns:110px 1fr;gap:18px}.lb img{width:110px}.lb h3{font-size:21px}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><span class="m">CM</span><b>Camille Moretti</b></a>
 <nav><a href="#anteprima">Leggi le prime pagine</a><a href="#stagione">La saga</a><a href="#offerte">Acquista</a><a href="#autrice">L’autrice</a></nav></div></header>
@@ -82,9 +101,9 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}foo
 <section id="offerte" class="crema" style="padding:60px 0 70px"><div class="w">
 <div class="centro"><div class="et">Scegli come leggere la saga</div><h2>Chi inizia, non riesce a fermarsi</h2></div>
 <div class="offerte">
-<div class="of"><h3>Il primo libro</h3><div class="p">9,99 €</div><p>La sposa del profumo.</p><a class="btn chiaro" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra il libro 1</a></div>
-<div class="of"><h3>La trilogia dei fratelli</h3><div class="p">24,99 €<s>29,97 €</s></div><p>Libri 1, 2 e 3. Il libro 1 subito, gli altri il giorno dell’uscita.</p><a class="btn chiaro" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=Phl8E_kfavOvA1Lc8MUEug%3D%3D&amp;wanted=true">Compra la trilogia</a></div>
-<div class="of top"><span class="badge">LA PIÙ SCELTA</span><h3>La stagione completa</h3><div class="p">34,99 €<s>49,95 €</s></div><p>Tutti e 5 i libri. Ogni nuovo libro nella tua email il giorno dell’uscita.</p><a class="btn nero" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=PIIdFEmvehG7oeM6C-pVfg%3D%3D&amp;wanted=true">Compra la stagione</a></div>
+<div class="of"><div class="mini mini1"><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="La sposa del profumo"></div><h3>Il primo libro</h3><div class="qta">1 ebook</div><ol class="incl"><li>La sposa del profumo</li></ol><div class="p">9,99 €</div><p style="flex:0;margin:0 0 4px;font-size:15px;color:#6b645a">Subito nella tua email,<br>pochi secondi dopo l’acquisto.</p><a class="btn chiaro" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra il libro 1</a></div>
+<div class="of"><div class="mini mini3"><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="La sposa del profumo"><img src="https://public-files.gumroad.com/519o9r59jjxzyfyis5fbaxugbyd9" alt="La sposa del vino"><img src="https://public-files.gumroad.com/tfwgqnjkhrdoddvwydjxn5mrinm8" alt="La sposa di Venezia"></div><h3>La trilogia dei fratelli</h3><div class="qta">3 ebook · risparmi 4,98 €</div><ol class="incl"><li>La sposa del profumo</li><li>La sposa del vino</li><li>La sposa di Venezia</li></ol><div class="p">24,99 €<s>29,97 €</s></div><p style="flex:0;margin:0 0 4px;font-size:15px;color:#6b645a">Il libro 1 subito, gli altri il giorno dell’uscita.</p><a class="btn chiaro" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=Phl8E_kfavOvA1Lc8MUEug%3D%3D&amp;wanted=true">Compra la trilogia</a></div>
+<div class="of top"><span class="badge">LA PIÙ SCELTA</span><div class="mini mini5"><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="La sposa del profumo"><img src="https://public-files.gumroad.com/519o9r59jjxzyfyis5fbaxugbyd9" alt="La sposa del vino"><img src="https://public-files.gumroad.com/tfwgqnjkhrdoddvwydjxn5mrinm8" alt="La sposa di Venezia"><img src="https://public-files.gumroad.com/f73uo460ky9pjwq6avzfcdbskaxy" alt="La sposa proibita"><img src="https://public-files.gumroad.com/r8jez7tkhqukj45s8p8t9znra2vc" alt="L’ultima sposa"></div><h3>La stagione completa</h3><div class="qta">5 ebook · risparmi 14,96 €</div><ol class="incl"><li>La sposa del profumo</li><li>La sposa del vino</li><li>La sposa di Venezia</li><li>La sposa proibita</li><li>L’ultima sposa</li></ol><div class="p">34,99 €<s>49,95 €</s></div><p style="flex:0;margin:0 0 4px;font-size:15px;color:#6b645a">Il libro 1 subito, gli altri il giorno dell’uscita.</p><a class="btn nero" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=PIIdFEmvehG7oeM6C-pVfg%3D%3D&amp;wanted=true">Compra la stagione</a></div>
 </div></div></section>
 
 <section class="centro"><div class="w">
@@ -102,14 +121,9 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}foo
 </div></div></section>
 
 <section id="stagione"><div class="w">
-<div class="centro"><div class="et">La saga dei Ferrante · Stagione 1</div><h2>Cinque libri, un solo segreto</h2><p style="max-width:720px;margin:0 auto">Ogni libro racconta un amore e si chiude con il suo lieto fine. Ma ogni ultima pagina apre una porta sul libro successivo.</p></div>
-<div class="serie">
-<div><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="La sposa del profumo"><div class="st ok">Disponibile</div><h3>La sposa del profumo</h3><p>Elena e Leonardo.</p></div>
-<div><img src="https://public-files.gumroad.com/519o9r59jjxzyfyis5fbaxugbyd9" alt="La sposa del vino"><div class="st pr">Prossimamente</div><h3>La sposa del vino</h3><p>Giulia e Matteo, il ribelle.</p></div>
-<div><img src="https://public-files.gumroad.com/tfwgqnjkhrdoddvwydjxn5mrinm8" alt="La sposa di Venezia"><div class="st pr">Prossimamente</div><h3>La sposa di Venezia</h3><p>Il fratello creduto morto.</p></div>
-<div><img src="https://public-files.gumroad.com/f73uo460ky9pjwq6avzfcdbskaxy" alt="La sposa proibita"><div class="st pr">Prossimamente</div><h3>La sposa proibita</h3><p>La notaia e il nemico.</p></div>
-<div><img src="https://public-files.gumroad.com/r8jez7tkhqukj45s8p8t9znra2vc" alt="L'ultima sposa"><div class="st pr">Prossimamente</div><h3>L’ultima sposa</h3><p>L’ultima erede.</p></div>
-</div></div></section>
+<div class="centro"><div class="et">La saga dei Ferrante · Stagione 1</div><h2>I cinque libri della saga</h2><p style="max-width:720px;margin:0 auto">Ogni libro racconta un amore e si chiude con il suo lieto fine. Ma ogni ultima pagina apre una porta sul libro successivo.</p></div>
+<div class="libri"><div class="lb"><img src="https://public-files.gumroad.com/1v4xk1v6zevpyxk2ufqpc2lol0l1" alt="La sposa del profumo"><div><span class="st ok">Disponibile</span><div class="et" style="margin-top:6px">Libro 1</div><h3>La sposa del profumo</h3><p>Elena crea profumi in una bottega di Firenze che sta per chiudere. Leonardo, il primogenito che non crede nell’amore, le offre un anno da moglie in cambio della sua salvezza. Ma nessun contratto prevede quello che succede quando la porta si chiude.</p></div></div><div class="lb"><img src="https://public-files.gumroad.com/519o9r59jjxzyfyis5fbaxugbyd9" alt="La sposa del vino"><div><span class="st pr">Prossimamente</span><div class="et" style="margin-top:6px">Libro 2</div><h3>La sposa del vino</h3><p>Giulia è una sommelier delle Langhe e la vigna della sua famiglia sta per finire all’asta. Matteo Ferrante, il ribelle che ha giurato di non sposarsi mai, ha bisogno di una moglie. Lei ha bisogno di salvare la sua terra. Tra i filari, l’orgoglio di entrambi sta per cedere.</p></div></div><div class="lb"><img src="https://public-files.gumroad.com/tfwgqnjkhrdoddvwydjxn5mrinm8" alt="La sposa di Venezia"><div><span class="st pr">Prossimamente</span><div class="et" style="margin-top:6px">Libro 3</div><h3>La sposa di Venezia</h3><p>Sofia restaura palazzi a Venezia. L’uomo che la assume si fa chiamare con un altro nome, ma lei scopre presto chi è davvero: Alessandro Ferrante, il fratello che tutti credevano morto. È tornato per riprendersi qualcosa, e lei è finita nel mezzo.</p></div></div><div class="lb"><img src="https://public-files.gumroad.com/f73uo460ky9pjwq6avzfcdbskaxy" alt="La sposa proibita"><div><span class="st pr">Prossimamente</span><div class="et" style="margin-top:6px">Libro 4</div><h3>La sposa proibita</h3><p>Chiara è la notaia che custodisce il testamento dei Ferrante. Riccardo Valli è il nemico giurato della famiglia. Un amore vietato da tutti, nato tra le pieghe di un documento che qualcuno ha manomesso.</p></div></div><div class="lb"><img src="https://public-files.gumroad.com/r8jez7tkhqukj45s8p8t9znra2vc" alt="L’ultima sposa"><div><span class="st pr">Prossimamente</span><div class="et" style="margin-top:6px">Libro 5</div><h3>L’ultima sposa</h3><p>Anna non sa di essere un’erede. L’uomo pagato per trovarla non avrebbe dovuto innamorarsi di lei. Nell’ultimo libro si svela il grande amore perduto di Vittorio Ferrante e il segreto del profumo.</p></div></div></div>
+</div></section>
 
 
 <section><div class="w">
