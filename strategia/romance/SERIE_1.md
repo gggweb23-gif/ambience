@@ -1,0 +1,23 @@
+# Serie 1 – romanzi rosa «matrimonio di convenienza con il miliardario» (proposta 14 dic 2026)
+
+Scelta di Giorgio (14 dic): sottogenere matrimonio di convenienza / fake dating con il miliardario (dove girano più soldi).
+
+## Angolo nuovo (dai dati)
+- In cima solo miliardari «americani» generici: noi miliardari italiani del lusso, ambientazioni italiane vere (Firenze, Langhe, Venezia).
+- Le recensioni premiano un mestiere che dà profumi e sensi alla storia: ogni eroina ha un mestiere artigiano (profumiera, sommelier, restauratrice).
+- Le recensioni chiedono finali chiari e coerenza tra volumi: ogni libro una coppia diversa con lieto fine pieno, stessa famiglia, personaggi che tornano.
+- Doppio punto di vista lei/lui (chiesto nelle recensioni), dialoghi brillanti, conflitti risolti in modo maturo, niente umiliazioni.
+- Tono sensuale con tensione forte, scene intime non esplicite.
+
+## Collana e libri (titolo + sottotitolo con il tropo, come i primi in classifica)
+Collana: «Spose per contratto» – famiglia Ferrante (gruppo del lusso, Milano)
+1. La sposa del profumo: Un matrimonio di convenienza con il miliardario che non crede nell'amore
+   Elena, profumiera a Firenze, sta per perdere la bottega di famiglia. Leonardo Ferrante deve sposarsi entro 90 giorni per una clausola del testamento del nonno, o perde il controllo del gruppo. Contratto di un anno. Entrambi hanno un segreto.
+2. La sposa del vino: … – Matteo Ferrante e Giulia, sommelier nelle Langhe, vigna da salvare.
+3. La sposa di Venezia: … – Alessandro Ferrante e Sofia, restauratrice a Venezia.
+
+## Numeri
+- 55-65.000 parole, circa 30 capitoli per libro.
+- Prezzi: libro 1 3,99 €, libri 2-3 4,99 €, cartaceo 14,90 €. KDP Select solo per questa collana.
+- Uscite: libro 1 quando MASSIMO è uscito (metà gennaio circa), poi ogni 2-3 settimane.
+- Autrice: nome d'arte femminile dal suono internazionale (da verificare libero su Amazon).
