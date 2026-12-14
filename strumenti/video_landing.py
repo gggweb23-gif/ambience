@@ -109,8 +109,10 @@ def in_tema(fr, voce, cerca):
              'mani o corpi deformi. Rispondi solo JSON: {"ok": true/false, "motivo": "max 10 parole"}')
     try:
         r = json.loads(urllib.request.urlopen(urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps({
-            'model': 'claude-haiku-5-5', 'max_tokens': 120, 'messages': [{'role': 'user', 'content': imgs + [{'type': 'text', 'text': testo}]}]}).encode(),
+            'model': 'claude-haiku-4-5-20251001', 'max_tokens': 120, 'messages': [{'role': 'user', 'content': imgs + [{'type': 'text', 'text': testo}]}]}).encode(),
             headers={'x-api-key': k, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'}), timeout=60).read())
+        if r.get('error'):
+            raise RuntimeError(r['error'].get('message'))
         t = ''.join(c.get('text', '') for c in r.get('content', []) if c.get('type') == 'text'); g = json.loads(t[t.find('{'):t.rfind('}') + 1])
         log('  controllo Haiku:', 'OK' if g.get('ok') else 'SCARTATA', '-', g.get('motivo'))
         return bool(g.get('ok'))
