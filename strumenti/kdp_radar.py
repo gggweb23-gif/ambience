@@ -29,7 +29,7 @@ def corri(attore, dati, tetto):
     run = api(f'acts/{attore}/runs?maxTotalChargeUsd={tetto}&waitForFinish=60', dati, 'POST')['data']
     while run['status'] in ('READY', 'RUNNING'):
         time.sleep(10); run = api(f"actor-runs/{run['id']}")['data']
-    SPESO[0] += float(run.get('usageTotalUsd') or 0) if not run.get('chargedEventCounts') else float(run.get('usageTotalUsd') or tetto)
+    SPESO[0] += float(run.get('usageTotalUsd') or 0) + float((run.get('stats') or {}).get('chargedUsd') or 0) or tetto * 0.5
     print(f'{attore}: {run["status"]} | spesa finora ~{SPESO[0]:.2f} $', flush=True)
     return api(f"datasets/{run['defaultDatasetId']}/items?clean=1&limit=5000")
 
@@ -61,15 +61,21 @@ def main():
             print('==', a, json.dumps((b.get('inputSchema') and json.loads(b['inputSchema']) or b.get('actorDefinition', {}).get('input', {})).get('properties', {}), ensure_ascii=False)[:3000])
         return
     N1 = int(E('N1', '10'))
-    radice = E('RADICE', 'https://www.amazon.it/gp/bestsellers/digital-text')
+    radice = E('RADICE', 'https://www.amazon.it/gp/bestsellers/digital-text/827182031')   # Kindle eBook (non tutto il Kindle Store)
     # LIVELLO 1: tutte le categorie principali Kindle, primi N1 libri ciascuna
-    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': [radice], 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.2)
+    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': [radice], 'maxItemsPerStartUrl': N1, 'depthOfCrawl': int(E('PROFONDITA', '2'))}, 1.0)
     json.dump(righe, open(f'{OUT}/grezzo_l1.json', 'w'), ensure_ascii=False)
     cat = {}
     for r in righe:
-        c = r.get('category') or '?'
-        p = r.get('price'); p = float(p) if isinstance(p, (int, float)) else float(str(p or '0').replace(',', '.').replace('€', '').strip() or 0)
-        cat.setdefault(c, {'nome': c, 'url': r.get('categoryUrl'), 'libri': []})['libri'].append(
+        c = r.get('categoryName') or r.get('category') or '?'
+        if c in ('Kindle Store', 'Kindle eBooks', 'eBook Kindle'):
+            continue   # la classifica generale non e' una categoria
+        p = r.get('price'); p = p.get('value') if isinstance(p, dict) else p
+        try:
+            p = float(str(p).replace(',', '.').replace('€', '').strip()) if p not in (None, '') else 0.0
+        except ValueError:
+            p = 0.0
+        cat.setdefault(c, {'nome': c, 'url': r.get('categoryUrl'), 'percorso': r.get('categoryFullName'), 'libri': []})['libri'].append(
             {'pos': int(r.get('position') or 0), 'titolo': r.get('name'), 'prezzo': p, 'url': r.get('url')})
     print('categorie lette:', len(cat))
     # dettagli (rank assoluto, recensioni, data, editore) per il n.1 e il n.N1 di ogni categoria: 2 libri a categoria
