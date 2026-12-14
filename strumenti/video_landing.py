@@ -68,13 +68,25 @@ def fotogrammi(link, dur, cartella):
     return sorted(os.path.join(cartella, x) for x in os.listdir(cartella))
 
 
+def facce(im):
+    """Volti anche piccoli (persone che camminano a figura intera): soglia piu' bassa di esempi_umani.volti."""
+    import cv2, numpy as np
+    g = cv2.cvtColor(np.array(im.convert('RGB')), cv2.COLOR_RGB2GRAY)
+    c = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+    return [tuple(int(v) for v in f) for f in c.detectMultiScale(g, 1.1, 8, minSize=(W // 22, W // 22))]
+
+
 def volto_ok(fr):
-    """Volto intero visibile, non tagliato in alto, e sopra la zona delle scritte (11 dic: volti mai coperti o tagliati)."""
+    """Volto visibile in almeno 2 fotogrammi su 3, mai tagliato in alto e sempre sopra la zona delle scritte
+    (11 dic: volti mai coperti o tagliati). Un volto nella zona delle scritte scarta la clip."""
+    buoni = 0
     for j in (0, len(fr) // 2, len(fr) - 1):
-        vs = volti(Image.open(fr[j]))
-        if not vs or min(v[1] for v in vs) < 60 or max(v[1] + v[3] for v in vs) > TESTO_Y - 20:
+        vs = facce(Image.open(fr[j]))
+        if any(v[1] + v[3] > TESTO_Y - 20 for v in vs):
             return False
-    return True
+        if vs and min(v[1] for v in vs) >= 60:
+            buoni += 1
+    return buoni >= 2
 
 
 def riga(d, y, testo, b):
@@ -110,7 +122,7 @@ def main():
             continue
         qs = s['cerca'][:]; random.shuffle(qs)
         for q in qs:
-            for vid, link, pag in pexels(q, usati + presi)[:6]:
+            for vid, link, pag in pexels(q, usati + presi)[:8]:
                 try:
                     fr = fotogrammi(link, s['dur'] + 0.1, f'{tmp}/c{i}')
                 except Exception as e:
