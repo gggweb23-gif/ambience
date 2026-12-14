@@ -94,7 +94,7 @@ def main():
     for c in cat.values():
         c['libri'].sort(key=lambda x: x['pos'])
         for l in (c['libri'][0], c['libri'][-1]):
-            if l.get('url'):
+            if l.get('url') and {'url': l['url']} not in urls:
                 urls.append({'url': l['url']})
     det = corri('junglee~amazon-crawler', {'categoryOrProductUrls': urls, 'scrapeProductDetails': True, 'maxItemsPerStartUrl': 1,
                                            'proxyCountry': 'AUTO_SELECT_PROXY_COUNTRY'}, 0.6)
