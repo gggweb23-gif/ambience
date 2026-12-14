@@ -8,7 +8,7 @@ Dettagli (rank assoluto Kindle, recensioni, data, editore) solo per pochi libri 
 Punteggio: EURO AL GIORNO (copie stimate x prezzo x royalty) 55% + ENTRABILITA' 30% + FACILITA' 15%.
 Tetto di spesa: TETTO_USD (default 2 $). Uscita: strategia/kdp_radar/AAAA-MM-GG.json e .md.
 Modalita' SONDA=1: stampa solo lo schema di input degli attori (gratis)."""
-import json, math, os, re, sys, time, urllib.parse, urllib.request
+import json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 E = os.environ.get
 TOK = (E('APIFY_TOKEN') or '').strip()
 OUT = 'strategia/kdp_radar'; os.makedirs(OUT, exist_ok=True)
@@ -19,7 +19,10 @@ def api(path, dati=None, metodo='GET', timeout=900):
     u = 'https://api.apify.com/v2/' + path + ('&' if '?' in path else '?') + 'token=' + TOK
     r = urllib.request.Request(u, data=json.dumps(dati).encode() if dati is not None else None, method=metodo,
                                headers={'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(r, timeout=timeout))
+    try:
+        return json.load(urllib.request.urlopen(r, timeout=timeout))
+    except urllib.error.HTTPError as e:
+        print('Apify errore', e.code, e.read().decode()[:600], flush=True); raise
 
 
 def corri(attore, dati, tetto):
@@ -64,8 +67,13 @@ def main():
     radice = E('RADICE', 'https://www.amazon.it/gp/bestsellers/digital-text/827182031')   # Kindle eBook (non tutto il Kindle Store)
     # LIVELLO 1: tutte le categorie principali Kindle, primi N1 libri ciascuna
     cats = [c['url'] for c in json.load(open(f'{OUT}/categorie_it.json'))['categorie']]
-    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': cats, 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.1)
-    json.dump(righe, open(f'{OUT}/grezzo_l1.json', 'w'), ensure_ascii=False)
+    g = f'{OUT}/grezzo_l1.json'
+    vecchio = json.load(open(g)) if os.path.exists(g) else []
+    if E('RIUSA') and len({x.get('categoryName') for x in vecchio}) > 5:
+        righe = vecchio; print('classifiche gia lette oggi: riuso, nessuna spesa')
+    else:
+      righe = corri('junglee~amazon-bestsellers', {'categoryUrls': cats, 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.1)
+      json.dump(righe, open(g, 'w'), ensure_ascii=False)
     cat = {}
     for r in righe:
         c = r.get('categoryName') or r.get('category') or '?'
