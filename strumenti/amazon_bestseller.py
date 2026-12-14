@@ -33,6 +33,8 @@ for brand, qs in Q.items():
     if os.environ.get('BRAND') and brand not in os.environ['BRAND'].split(','):
         continue
     libri, visti = [], set()
+    if os.environ.get('SOLO_FOGLI'):   # rifa' solo i provini dai json gia' salvati (gratis)
+        libri = json.load(open(f'{OUT}/{brand}.json')); qs = []
     for q in qs:
         if TOK:
             try:
@@ -66,12 +68,16 @@ for brand, qs in Q.items():
         print(brand, q, len(blocchi), 'risultati'); time.sleep(3)
     libri.sort(key=lambda x: (-x['recensioni'], x['pos']))
     json.dump(libri, open(f'{OUT}/{brand}.json', 'w'), ensure_ascii=False, indent=1)
+    for l in libri:   # copertina dall'ASIN (indirizzo pubblico delle immagini Amazon), gratis
+        l['copertina'] = l.get('copertina') or (f"https://images-na.ssl-images-amazon.com/images/P/{l['asin']}.01.LZZZZZZZ.jpg" if l.get('asin') else None)
+    json.dump(libri, open(f'{OUT}/{brand}.json', 'w'), ensure_ascii=False, indent=1)
     top = [l for l in libri if l['copertina']][:24]
     W, Hh, c = 200, 300, 6
     foglio = Image.new('RGB', (W * c, (Hh + 40) * ((len(top) + c - 1) // c or 1)), 'white'); d = ImageDraw.Draw(foglio)
     for i, l in enumerate(top):
         try:
-            im = Image.open(io.BytesIO(get(re.sub(r'\._[^.]+_\.', '._SY600_.', l['copertina'])))).convert('RGB')
+            im = Image.open(io.BytesIO(get(l['copertina']))).convert('RGB')
+            if im.width < 20: raise ValueError('immagine vuota')
             im.thumbnail((W - 10, Hh - 10)); x, y = (i % c) * W, (i // c) * (Hh + 40)
             foglio.paste(im, (x + (W - im.width) // 2, y + 5)); d.text((x + 6, y + Hh + 4), f"{i+1}. {l['recensioni']} rec.", fill='black')
         except Exception as e:

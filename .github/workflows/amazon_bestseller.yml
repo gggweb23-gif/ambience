@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       brand: {description: 'brand separati da virgola, vuoto = tutti', default: '', type: string}
+      solo_fogli: {description: '1 = rifai solo i provini copertine dai dati salvati (gratis)', default: '', type: string}
 permissions:
   contents: write
 jobs:
@@ -16,6 +17,7 @@ jobs:
           BRAND: ${{ inputs.brand }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TETTO_QUERY: '0.06'
+          SOLO_FOGLI: ${{ inputs.solo_fogli }}
         run: pip install -q pillow && python3 strumenti/amazon_bestseller.py
       - run: |
           git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
