@@ -70,10 +70,32 @@ input[type=email]{min-height:62px;width:360px;max-width:100%;padding:0 18px;back
 button{cursor:pointer;border:0}
 footer{padding:44px 6%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:15px;color:#bfb092;border-top:1px solid rgba(232,201,138,.18)}
 @media (max-width:700px){.hero{background-size:cover;background-position:60% top}.hero:before{background:linear-gradient(180deg,rgba(11,9,7,.55),#0b0907 70%)}.hero .in{padding-top:320px}header nav{display:none}}
+
+.mono{display:inline-flex;align-items:center;gap:14px;text-decoration:none}
+.mono span.m{width:46px;height:46px;border:1px solid #e8c98a;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:26px;color:#e8c98a}
+.mono span.n{font-family:Cinzel,serif;letter-spacing:.3em;font-size:14px;color:#f6ead0;line-height:1.3}
+.mono small{display:block;font-size:10px;letter-spacing:.35em;color:#cfa96a}
+.scheda{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:22px 0;border-top:1px solid rgba(232,201,138,.3)}
+.scheda div{padding:10px 0;border-bottom:1px solid rgba(232,201,138,.3);font-size:16px}
+.scheda b{display:block;font-family:Cinzel,serif;font-weight:400;letter-spacing:.2em;font-size:11px;color:#cfa96a}
+.garanzie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(232,201,138,.25);border:1px solid rgba(232,201,138,.25)}
+.garanzie div{background:#100c09;padding:28px 26px;text-align:center}
+.garanzie b{display:block;font-family:Cinzel,serif;font-weight:400;letter-spacing:.18em;font-size:14px;color:#ecd29b;margin-bottom:6px}
+.garanzie span{font-size:16px;color:#e2d6bd}
+.autrice{display:flex;flex-wrap:wrap;gap:60px;align-items:center;max-width:1000px;margin:0 auto}
+.autrice .sigillo{flex:0 0 220px;height:220px;border:1px solid #e8c98a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:96px;color:#e8c98a;margin:0 auto;outline:1px solid rgba(232,201,138,.35);outline-offset:10px}
+.autrice .t{flex:1 1 420px}
+.firma{font-family:'Great Vibes',cursive;font-size:44px;color:#ecd29b;margin-top:10px}
+footer.ed{display:block;padding:70px 6% 40px}
+footer.ed .col{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1180px;margin:0 auto 46px}
+footer.ed h4{font-family:Cinzel,serif;font-weight:400;letter-spacing:.25em;font-size:12px;color:#e8c98a;margin:0 0 14px}
+footer.ed a{display:block;text-decoration:none;color:#d8cbb0;margin-bottom:8px}
+footer.ed .fine{max-width:1180px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(232,201,138,.18);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+@media (max-width:800px){footer.ed .col{grid-template-columns:1fr 1fr}.scheda{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="marchio cz oro">Spose per contratto</div>
+<header><a class="mono" href="#"><span class="m">CM</span><span class="n">Camille Moretti<small>Romanzi · Collana Notturna</small></span></a>
 <nav class="cz"><a href="#libro1">Il libro 1</a><a href="#anteprima">Leggi le prime pagine</a><a href="#stagione">La stagione</a><a href="#offerte">Acquista</a></nav></header>
 
 <section class="hero" style="padding:0">
@@ -98,6 +120,7 @@ footer{padding:44px 6%;display:flex;flex-wrap:wrap;justify-content:space-between
 <h2>La sposa del profumo</h2>
 <p>Elena crea profumi in una piccola bottega di Firenze, e sta per perderla. Leonardo Ferrante, il primogenito che non crede nell’amore, ha novanta giorni per sposarsi o perderà tutto. Lui le offre un contratto: un anno da moglie, poi una nuova vita. Lei accetta. Nessuno dei due ha messo per iscritto la cosa più pericolosa: quello che succede quando la porta si chiude.</p>
 <blockquote>«Leonardo Ferrante non chiedeva mai. Comprava. Quella sera posò sul bancone un contratto e una penna d’oro. “Un anno”, disse. Avrei dovuto dirgli di no.»</blockquote>
+<div class="scheda"><div><b>Collana</b>Spose per contratto · n. 1</div><div><b>Formato</b>Ebook ePub e PDF</div><div><b>Lingua</b>Italiano</div><div><b>Lettori</b>Adulti · 18+</div></div>
 <div class="prezzo">9,99 €</div>
 <div class="azioni" style="margin-top:8px"><a class="btn pieno" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra l’ebook</a></div>
 <p class="hint">PDF ed ePub · subito nella tua email · leggibile su Kindle, telefono e tablet</p>
@@ -129,7 +152,9 @@ footer{padding:44px 6%;display:flex;flex-wrap:wrap;justify-content:space-between
 <div class="off-c"><div class="nome">Il primo libro</div><div class="cifra">9,99 €</div><p>La sposa del profumo. Scopri chi sono i Ferrante.</p><a class="btn vuoto" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=xKW2QjST61AysZiJ-qdj_w%3D%3D&amp;wanted=true">Compra l’ebook</a></div>
 <div class="off-c"><div class="nome">La trilogia dei fratelli</div><div class="cifra">24,99 €<span class="barra">29,97 €</span></div><p>Libri 1, 2 e 3. Ricevi subito il libro 1, gli altri il giorno dell’uscita.</p><a class="btn vuoto" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=Phl8E_kfavOvA1Lc8MUEug%3D%3D&amp;wanted=true">Compra la trilogia</a></div>
 <div class="off-c top"><div class="nome">La stagione completa</div><div class="cifra">34,99 €<span class="barra">49,95 €</span></div><p>Tutti e 5 i libri, fino all’ultimo segreto. Ogni nuovo libro via email il giorno dell’uscita, con un capitolo in anteprima.</p><a class="btn pieno" href="https://camillemoretti.gumroad.com/l/saga-ferrante?option=PIIdFEmvehG7oeM6C-pVfg%3D%3D&amp;wanted=true">Compra la stagione</a></div>
-</div></div></section>
+</div>
+<div class="garanzie" style="max-width:1100px;margin:46px auto 0"><div><b>Consegna immediata</b><span>Il libro arriva nella tua email pochi secondi dopo l’acquisto</span></div><div><b>Pagamento sicuro</b><span>Carta, Apple Pay, Google Pay e PayPal tramite Gumroad</span></div><div><b>Leggi ovunque</b><span>Kindle, Kobo, telefono, tablet e computer</span></div></div>
+</div></section>
 
 <section class="sep"><div class="wrap">
 <div class="centro" style="margin-bottom:50px"><p class="cz oro" style="font-size:13px">La famiglia Ferrante</p><h2>Nessuno di loro dice tutta la verità</h2></div>
@@ -140,6 +165,14 @@ footer{padding:44px 6%;display:flex;flex-wrap:wrap;justify-content:space-between
 <div><b>Alessandro</b><i>Il fratello che tutti hanno pianto. Non è mai stato sepolto.</i></div>
 </div></div></section>
 
+<section class="sep" id="autrice"><div class="wrap autrice">
+<div class="sigillo">CM</div>
+<div class="t"><p class="cz oro" style="font-size:13px">L’autrice</p><h2>Camille Moretti</h2>
+<p>Scrive romanzi d’amore ambientati nell’Italia del lusso: palazzi fiorentini, cantine di famiglia, notti veneziane. Le sue storie parlano di patti che nessuno dovrebbe firmare e di desideri che nessun contratto riesce a contenere.</p>
+<p>Con <i>Spose per contratto</i> inaugura la sua prima saga: cinque libri, una sola famiglia, un segreto custodito per sessant’anni.</p>
+<div class="firma">Camille Moretti</div></div>
+</div></section>
+
 <section class="sep centro"><div class="wrap">
 <h2 class="gv" style="font-size:clamp(44px,6vw,66px);color:#ecd29b">Non perdere il prossimo capitolo</h2>
 <p>Lascia la tua email: ti scriviamo solo quando esce un nuovo libro della saga.</p>
@@ -147,6 +180,12 @@ footer{padding:44px 6%;display:flex;flex-wrap:wrap;justify-content:space-between
 <p data-gumroad-follow-message class="hint"></p>
 </div></section>
 
-<footer><div class="cz oro">Camille Moretti</div><div>Romanzi per lettori adulti · © 2026 Spose per contratto</div></footer>
+<footer class="ed"><div class="col">
+<div><a class="mono" href="#"><span class="m">CM</span><span class="n">Camille Moretti<small>Romanzi · Collana Notturna</small></span></a><p style="margin-top:18px;color:#d8cbb0;font-size:16px;max-width:340px">Romanzi d’amore per lettori adulti, scritti per chi non riesce a smettere di girare pagina.</p></div>
+<div><h4>La saga</h4><a href="#libro1">La sposa del profumo</a><a href="#stagione">La stagione 1</a><a href="#anteprima">Leggi le prime pagine</a></div>
+<div><h4>Acquista</h4><a href="#offerte">Libro 1 · 9,99 €</a><a href="#offerte">Trilogia · 24,99 €</a><a href="#offerte">Stagione · 34,99 €</a></div>
+<div><h4>L’autrice</h4><a href="#autrice">Chi è Camille</a><a href="https://gumroad.com/library">I tuoi acquisti</a></div>
+</div>
+<div class="fine"><span class="cz" style="font-size:11px;color:#cfa96a">© 2026 Camille Moretti · Tutti i diritti riservati</span><span>Pagamenti e consegna gestiti in sicurezza da Gumroad</span></div></footer>
 </body>
 </html>
