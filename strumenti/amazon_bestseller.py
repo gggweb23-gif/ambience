@@ -5,10 +5,10 @@ stile grafico, immagini, titoli; copiamo lo stile che ha dimostrato di vincere e
 Uscita: strategia/amazon_bestseller/<brand>.json (titolo, autore, recensioni, stelle, copertina) e <brand>.jpg (provino copertine)."""
 import html, io, json, os, re, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
-Q = {'valeria': ['dimagrire camminando', 'camminata veloce dimagrire', 'dimagrire libro', 'pilates a casa'],
-     'massimo': ['colloquio di lavoro', 'curriculum vitae', 'trovare lavoro', 'lavoro da casa'],
-     'lorenzo': ['risparmiare soldi', 'educazione finanziaria', 'libertà finanziaria', 'investire per principianti'],
-     'augusto': ['stoicismo', 'marco aurelio', 'disciplina', 'abitudini']}
+Q = {'valeria': ['dimagrire camminando', 'dimagrire'],
+     'massimo': ['curriculum vitae', 'colloquio di lavoro'],
+     'lorenzo': ['educazione finanziaria', 'risparmiare soldi'],
+     'augusto': ['stoicismo', 'disciplina abitudini']}   # 2 ricerche a brand: spesa ~0,05 $ l'una
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
      'Accept-Language': 'it-IT,it;q=0.9', 'Accept': 'text/html,application/xhtml+xml'}
 OUT = 'strategia/amazon_bestseller'; os.makedirs(OUT, exist_ok=True)
