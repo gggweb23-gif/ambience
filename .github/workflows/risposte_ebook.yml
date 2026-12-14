@@ -1,4 +1,4 @@
-name: Risposte EBOOK (KAO, VALERIA, MASSIMO)
+name: Risposte EBOOK (tutti i brand attivi)
 # 8 dic 2026 (Giorgio: "devono assolutamente funzionare sempre"): ogni 10 minuti chi scrive EBOOK (commento o messaggio privato,
 # Instagram e Facebook, profilo pubblico o privato) riceve il link dell'ebook in privato. Testi fissi, nessuna AI: costo zero.
 on:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       prova: {description: 'SI = non invia nulla, mostra solo cosa farebbe', default: 'NO'}
-      brand: {description: 'kao,valeria,massimo', default: 'kao,valeria,massimo'}
+      brand: {description: 'brand separati da virgola (vuoto = tutti quelli attivi in strategia/brand_attivi.json)', default: ''}
 permissions:
   contents: write
 concurrency:
@@ -22,13 +22,14 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             strumenti/risposte_ebook.py
+            strategia/brand_attivi.json
             privato/meta/
             social/
       - name: Rispondi
         env:
           CIFRA: ${{ secrets.YT_CLIENT_SECRET }}
           PROVA: ${{ inputs.prova || 'NO' }}
-          BRAND: ${{ inputs.brand || 'kao,valeria,massimo' }}
+          BRAND: ${{ inputs.brand }}
         run: python3 strumenti/risposte_ebook.py
       - name: Salva registro
         if: ${{ always() }}

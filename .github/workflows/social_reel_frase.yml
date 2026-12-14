@@ -27,7 +27,7 @@ jobs:
           FORZA: ${{ inputs.forza }}
         run: |
           esito=0
-          for NOME in kao valeria massimo; do
+          for NOME in $(python3 -c "import json;print(' '.join(json.load(open('social/piani/attivi.json'))))"); do   # 14 dic: tutti i brand con un piano attivo
             if [ -n "$SOLO" ] && [ "$SOLO" != "$NOME" ]; then continue; fi
             export NOME
             export PIANO=$(python3 -c "import json;print(json.load(open('social/piani/attivi.json'))['$NOME'])")

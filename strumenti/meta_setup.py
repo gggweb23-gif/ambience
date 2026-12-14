@@ -16,10 +16,12 @@ _m = get(str(d.get('app_id')), fields='name', access_token=UT)
 print('app:', _m)
 print('USER token: valido', d.get('is_valid'), 'scade', d.get('expires_at'), 'dati fino', d.get('data_access_expires_at'))
 print('ambiti:', d.get('scopes'))
+print('pages_messaging presente:', 'pages_messaging' in (d.get('scopes') or []), '| scade:', d.get('expires_at'), '(0 = mai)')
 acc = get('me/accounts', fields='id,name,access_token,instagram_business_account{id,username}', access_token=UT)
 if 'errore' in acc: print('ERRORE accounts:', acc['errore']); raise SystemExit(1)
 # 5 dic 2026: tutte le pagine LIBRERIA (un file cifrato per brand: privato/meta/<brand>.json.enc)
-BRAND = {'KAO': 'kao', 'Valeria Fitness': 'valeria', 'Lorenzo Soldi': 'lorenzo', 'Augusto Mindset': 'augusto', 'Massimo Lavoro': 'massimo'}
+# 14 dic 2026: elenco unico dei brand in strategia/brand_attivi.json (nuovo brand = una riga, nessuna modifica qui)
+BRAND = {v['pagina']: k for k, v in json.load(open('strategia/brand_attivi.json'))['brand'].items()}
 print('Pagine viste:', [a.get('name') for a in acc.get('data', [])])
 os.makedirs('privato/meta', exist_ok=True)
 trovate = 0

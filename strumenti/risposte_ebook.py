@@ -16,15 +16,8 @@ PROVA = E('PROVA', 'NO').strip().upper() == 'SI'
 REG = 'social/risposte_ebook.json'
 CHIAVE = re.compile(r'\be-?book\b', re.I)
 
-BRAND = {
-    'kao': {'nome': 'KAO Psicologia', 'emoji': '📚💜',
-            'link': 'https://kaopsicologia.gumroad.com/l/parole-che-non-fanno-piu-male',
-            'altri': 'Tutti gli altri ebook li trovi qui: https://kaopsicologia.it'},
-    'valeria': {'nome': 'VALERIA FITNESS', 'emoji': '💚',
-                'link': 'https://valeriafitness.gumroad.com/l/cammina-e-dimagrisci', 'altri': ''},
-    'massimo': {'nome': 'MASSIMO LAVORO', 'emoji': '📘',
-                'link': 'https://massimoweb.gumroad.com/l/il-colloquio-perfetto', 'altri': ''},
-}
+# 14 dic 2026: brand dall'elenco unico strategia/brand_attivi.json (vale anche per i brand futuri)
+BRAND = {k: v for k, v in json.load(open('strategia/brand_attivi.json'))['brand'].items() if v.get('risposte_ebook') and v.get('link')}
 
 
 def log(*a):
@@ -158,7 +151,7 @@ def un_brand(nome, fatte):
 def main():
     fatte = json.load(open(REG)) if os.path.exists(REG) else {}
     tot = 0
-    for nome in (E('BRAND') or 'kao,valeria,massimo').split(','):
+    for nome in (E('BRAND') or ','.join(BRAND)).split(','):
         nome = nome.strip()
         log('==', nome)
         try:
