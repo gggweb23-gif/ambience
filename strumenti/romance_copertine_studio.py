@@ -17,6 +17,7 @@ for i, x in enumerate(libri):
         foglio.paste(im, (px + 4, py + 4)); d.text((px + 4, py + H), f"{x['categoryName'][:12]} #{x['position']} {x['price']}"[:40], fill='black')
     except Exception as e: print('salto', x['asin'], e)
 foglio.save(f'{R}/copertine_competitor.jpg', quality=85)
+os.makedirs(f'{R}/foto_prova', exist_ok=True)
 k = os.environ['PEXELS_API_KEY']
 for q in ['elegant couple embrace evening', 'bride wedding dress back elegant', 'couple wedding suit tuxedo', 'florence italy night', 'perfume bottle luxury']:
     r = requests.get('https://api.pexels.com/v1/search', params={'query': q, 'per_page': 6, 'orientation': 'portrait'}, headers={'Authorization': k}, timeout=30).json()
