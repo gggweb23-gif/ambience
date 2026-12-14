@@ -15,3 +15,10 @@ Obiettivo di Giorgio: andare dove girano i soldi (dove ogni giorno si vende tant
 5. Ebook scritto, copertina nello stile dei bestseller della nicchia, controlli (angolo non occupato, numeri veri, leggibile a 150 px).
 6. Domenica: 2 titoli pronti (ebook + cartaceo).
 7. Misura: vendite KDP per titolo; dopo 30 giorni i vincenti generano altri titoli sullo stesso filone e la versione inglese.
+
+## Aggiunte di Giorgio, 14 dic 2026 pomeriggio
+- Recensioni: non solo 1-3 stelle. Le 4-5 stelle dicono cosa piace davvero (da replicare); le 1-3 stelle cosa manca (da migliorare). Angolo d'attacco sempre diverso.
+- Valore assoluto, non solo quantità: il punteggio usa gli EURO al giorno (copie × prezzo × royalty), non le sole copie.
+- Si fa ebook e cartaceo per ogni titolo.
+- Autore e brand: studiare nei bestseller di ogni categoria chi firma (persona con nome, brand/collana, editore) e replicare la stessa strategia: parola chiave nel nome della collana (come KAO PSICOLOGIA), identità e personaggio, nome d'autore (pseudonimo) italiano o inglese a seconda del mercato. Mai far credere che l'autore sia Giorgio.
+- Regole: pseudonimo sì (KDP lo consente); mai titoli o qualifiche inventate (es. «psicologa», «nutrizionista») e mai storie personali false nella biografia; su KDP si dichiara il contenuto generato con AI quando richiesto.
