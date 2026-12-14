@@ -1,0 +1,27 @@
+name: Radar KDP - dove girano i soldi
+# 14 dic 2026 (Giorgio): classifiche Kindle Amazon.it -> categorie con piu' euro al giorno e dove si entra. Tetto di spesa TETTO_USD.
+on:
+  workflow_dispatch:
+    inputs:
+      sonda: {description: '1 = mostra solo lo schema degli attori (gratis)', default: '', type: string}
+      tetto: {description: 'tetto di spesa in dollari', default: '2', type: string}
+      n1: {description: 'libri letti per categoria', default: '10', type: string}
+permissions:
+  contents: write
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SONDA: ${{ inputs.sonda }}
+          TETTO_USD: ${{ inputs.tetto }}
+          N1: ${{ inputs.n1 }}
+        run: python3 strumenti/kdp_radar.py
+      - if: always()
+        run: |
+          git config user.name render-bot; git config user.email render-bot@users.noreply.github.com
+          git add strategia/kdp_radar; git commit -qm "Radar KDP" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done
