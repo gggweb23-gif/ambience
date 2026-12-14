@@ -63,7 +63,8 @@ def main():
     N1 = int(E('N1', '10'))
     radice = E('RADICE', 'https://www.amazon.it/gp/bestsellers/digital-text/827182031')   # Kindle eBook (non tutto il Kindle Store)
     # LIVELLO 1: tutte le categorie principali Kindle, primi N1 libri ciascuna
-    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': [radice], 'maxItemsPerStartUrl': N1, 'depthOfCrawl': int(E('PROFONDITA', '2'))}, 1.0)
+    cats = [c['url'] for c in json.load(open(f'{OUT}/categorie_it.json'))['categorie']]
+    righe = corri('junglee~amazon-bestsellers', {'categoryUrls': cats, 'maxItemsPerStartUrl': N1, 'depthOfCrawl': 1}, 1.1)
     json.dump(righe, open(f'{OUT}/grezzo_l1.json', 'w'), ensure_ascii=False)
     cat = {}
     for r in righe:
@@ -79,6 +80,8 @@ def main():
             {'pos': int(r.get('position') or 0), 'titolo': r.get('name'), 'prezzo': p, 'url': r.get('url')})
     print('categorie lette:', len(cat))
     # dettagli (rank assoluto, recensioni, data, editore) per il n.1 e il n.N1 di ogni categoria: 2 libri a categoria
+    if not cat:
+        raise SystemExit('nessuna categoria letta: controllare grezzo_l1.json')
     urls = []
     for c in cat.values():
         c['libri'].sort(key=lambda x: x['pos'])
