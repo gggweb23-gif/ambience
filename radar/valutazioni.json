@@ -495,6 +495,12 @@
 "nicchia": "",
 "motivo_replica": "storia con animali specifici (titolo: hunt)",
 "rpm_stimato": 4.0,
+"percentuale_materiale": "",
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"da_contare": false,
 "valutato_il": "2026-12-18"
 },
 "UC0D2w4MJDTzx8ceT1YSbiTw": {
@@ -1013,6 +1019,26 @@
 "conteggio_v": 2,
 "argomento": "Turismo e paesaggi"
 },
+"UC1Kq8QZEePDrG_9Y8Pc1bNw": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia aviazione militare americana",
+"motivo_replica": "Fotogrammi da documentari storici su velivoli militari segreti anni '60",
+"rpm_stimato": 4.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 16,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "SR-71 Blackbird declassified footage: 0 | 1960s CIA spy plane archives: 16 | Cold War aircraft historical photos: 3266",
+"ricerche": [
+"SR-71 Blackbird declassified footage",
+"1960s CIA spy plane archives",
+"Cold War aircraft historical photos"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
+},
 "UC1QO49ax4K2jvS1dLRwzwWg": {
 "esito_replica": "POCO MATERIALE",
 "formato_replica": "ARCHIVIO",
@@ -1373,8 +1399,8 @@
 "AI technology infographic design",
 "computer hardware 3D visualization"
 ],
-"valutato_il": "2026-12-18",
 "da_contare": false,
+"valutato_il": "2026-12-18",
 "argomento": "Innovazione e progresso"
 },
 "UC2RJTEFGzoBMGsUU80hQcSg": {
@@ -1600,6 +1626,24 @@
 ],
 "da_contare": false,
 "conteggio_v": 2
+},
+"UC2iWAI94OGIZi6WqTbJz5JA": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "Divulgazione scientifica e filosofia",
+"motivo_replica": "Volto del creatore che parla direttamente alla camera nei fotogrammi",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Einstein physics chalkboard",
+"vintage physics laboratory",
+"universe stars mystery"
+],
+"valutato_il": "2026-12-19",
+"da_contare": false
 },
 "UC2msNySoHnesUFuKZJy4Cgg": {
 "esito_replica": "SCARTA",
@@ -1984,6 +2028,20 @@
 "valutato_il": "2026-11-21",
 "argomento": "Storia americana"
 },
+"UC3LxiRi2J-d8FYOz3sp58gg": {
+"esito_replica": "SCARTA",
+"formato_replica": "AI",
+"nicchia": "filosofia Schopenhauer citazioni",
+"motivo_replica": "Volto di attore/personaggio che parla direttamente, materiale da film o serie",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-19",
+"da_contare": false
+},
 "UC3Mi6FB3uEl-2IdOfT4JM5w": {
 "esito_replica": "COPIA",
 "formato_replica": "GRAFICI",
@@ -2203,8 +2261,8 @@
 "infographic black money white money system",
 "hawala system animated explainer graphics"
 ],
-"valutato_il": "2026-12-18",
 "da_contare": false,
+"valutato_il": "2026-12-18",
 "argomento": "Economia e finanza"
 },
 "UC3uFjB3Z87zl0WvdY9KngJg": {
@@ -2736,8 +2794,8 @@
 "wild animal encounters assistance",
 "animal human interaction stories"
 ],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UC4vvzc7eJq-XvOJgRIbRghA": {
 "esito_replica": "COPIA",
@@ -3558,8 +3616,8 @@
 "historical illustration Roman Britain",
 "animated medieval city scene"
 ],
-"valutato_il": "2026-12-18",
 "da_contare": false,
+"valutato_il": "2026-12-18",
 "argomento": "Mitologia e storia antica"
 },
 "UC6iAMxck5NWU7eqajTMPBxw": {
@@ -3590,9 +3648,9 @@
 "vintage Florida tourism photographs",
 "historical Florida attractions archive"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Architettura e storia urbana"
 },
 "UC6og0woLWLXOvAFSOMle4kg": {
@@ -4106,6 +4164,26 @@
 "conteggio_v": 2,
 "argomento": "Crimine e storia criminale"
 },
+"UC7cYTpaRRbWjhUf4LxdveKA": {
+"esito_replica": "COPIA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia contemporanea crisi geopolitica",
+"motivo_replica": "Fotogrammi da archivi storici, interviste JFK, filmati declassificati Casa Bianca",
+"rpm_stimato": 3.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 489,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Cuban Missile Crisis archival footage: 489 | JFK Kennedy declassified tapes: 2 | 1960s political history documentary: 532",
+"ricerche": [
+"Cuban Missile Crisis archival footage",
+"JFK Kennedy declassified tapes",
+"1960s political history documentary"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Geopolitica e conflitti"
+},
 "UC7hD7mZzGpPoMpeuYcJCKCg": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -4562,6 +4640,44 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-11-20"
+},
+"UC8dBd9QCEsboTRmuTXC33Mw": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "ASMR pioggia rilassamento sonno",
+"motivo_replica": "Video atmosferico con pioggia notturna, finestre bagnate, ambiente calmo per meditazione",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "rain window night: 8000 | rainy weather dark atmosphere: 8000 | peaceful rain ambience: 8000",
+"ricerche": [
+"rain window night",
+"rainy weather dark atmosphere",
+"peaceful rain ambience"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Musica rilassante e ambiance"
+},
+"UC8dYVgh3C3OJvG6yqNCki-A": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "suoni animali reali natura",
+"motivo_replica": "Animali specifici protagonisti con azioni precise, riprese reali di eventi e individui identificabili.",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"animal sounds nature wildlife",
+"zoo animals real footage",
+"wild farm animals behavior"
+],
+"valutato_il": "2026-12-19",
+"da_contare": false
 },
 "UC8dhqg-EhJwFMmFFsZx71dA": {
 "esito_replica": "COPIA",
@@ -7181,6 +7297,26 @@
 "conteggio_v": 2,
 "argomento": "Ambiance e suoni stagionali"
 },
+"UCE3U3jBdM1-6gUMCoonSUng": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "documentari natura amazzonia sopravvivenza",
+"motivo_replica": "Riprese generiche di fiume, animali selvatici, cibo e oggetti quotidiani ricreabili con stock",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "Amazon river indigenous people: 8000 | Jungle survival fishing tools: 8000 | Anaconda wildlife Amazon basin: 8000",
+"ricerche": [
+"Amazon river indigenous people",
+"Jungle survival fishing tools",
+"Anaconda wildlife Amazon basin"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Natura e animali"
+},
 "UCE46zGlSLJk3N8ptw0LQtGw": {
 "esito_replica": "COPIA",
 "formato_replica": "AI",
@@ -7211,7 +7347,25 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-18",
+"da_contare": false,
+"valutato_il": "2026-12-18"
+},
+"UCEAznqxHf8GgWxaaSv5Baeg": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "psicologia junghiana e sviluppo personale",
+"motivo_replica": "Volto di persona che parla direttamente (attributo del creatore/narratore), presunta citazione diretta Carl Jung",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"Carl Jung psychology lectures",
+"Jungian psychology archive footage",
+"shadow self psychology animated"
+],
+"valutato_il": "2026-12-19",
 "da_contare": false
 },
 "UCEDOv0xjg43sNvc4pY2MLWQ": {
@@ -7763,9 +7917,9 @@
 "Guadalcanal radio operators historical photos",
 "US Navy officers 1940s archive"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Storia militare"
 },
 "UCFSyx4pTf4-TOnXesfzqQrg": {
@@ -8056,6 +8210,26 @@
 "da_contare": false,
 "argomento": "Musica rilassante e ambiance"
 },
+"UCFxwyT1YsL5UpPTI9xiNR3A": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "Suoni rilassanti per dormire",
+"motivo_replica": "Video atmosferico con pioggia e temporale, schermo nero, audio di rilassamento",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "rain storm night atmosphere: 8000 | heavy rain dark weather: 8000 | thunderstorm rainfall ambience: 5537",
+"ricerche": [
+"rain storm night atmosphere",
+"heavy rain dark weather",
+"thunderstorm rainfall ambience"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Musica rilassante e ambiance"
+},
 "UCG-XwGw0az6qEhLXitltVLw": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -8154,6 +8328,24 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-12-04"
+},
+"UCG5Lhki8qLTjW306zcit9Cg": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "documentari naturalistici animali selvatici",
+"motivo_replica": "Protagonisti animali specifici in azioni precise: caccia badger vs prairie dog, inseguimenti sotterranei.",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"badger hunting prairie dog",
+"prairie dog burrow escape predator",
+"badger predator wildlife behavior"
+],
+"valutato_il": "2026-12-19",
+"da_contare": false
 },
 "UCG6NLt8_HUQ0KWEXXgf9aVg": {
 "esito_replica": "COPIA",
@@ -9677,6 +9869,25 @@
 "da_contare": false,
 "argomento": "Ambiance e suoni stagionali"
 },
+"UCJL_zLpTwEDTcdqdVRUcuMw": {
+"esito_replica": "COPIA",
+"formato_replica": "AI",
+"nicchia": "ambient relaxation luxury aesthetic",
+"motivo_replica": "Scene di lusso generate con AI, suoni ambientali per sonno e meditazione",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"luxury penthouse fireplace rain",
+"AI generated luxury interior ambient",
+"Christmas luxury aesthetic visualization"
+],
+"valutato_il": "2026-12-19",
+"da_contare": false,
+"argomento": "Ambiance e suoni stagionali"
+},
 "UCJOEQlMNRqQ-1e2JNjHiaqw": {
 "esito_replica": "SCARTA",
 "formato_replica": "PEXELS",
@@ -10433,6 +10644,14 @@
 "materiale_dettaglio": "",
 "ricerche": [],
 "da_contare": false
+},
+"UCKx835DO1Z2glKRptbkDbRA": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "",
+"motivo_replica": "storia con animali specifici (titolo: predator)",
+"rpm_stimato": 4.0,
+"valutato_il": "2026-12-19"
 },
 "UCKxO2VG1nboJqCqebS99vdg": {
 "esito_replica": "SCARTA",
@@ -11845,6 +12064,26 @@
 "da_contare": false,
 "conteggio_v": 2
 },
+"UCNqcRV_g73BteQT-5c4Km0A": {
+"esito_replica": "COPIA",
+"formato_replica": "PEXELS",
+"nicchia": "Suoni natura per rilassamento sonno",
+"motivo_replica": "Video rilassante con schermo nero e suoni ambientali naturali, materiale generico riproducibile",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 8000,
+"fonte_materiale": "pexels",
+"materiale_dettaglio": "rain storm clouds dark: 8000 | thunderstorm weather nature black: 8000 | heavy rain thunder atmosphere: 8000",
+"ricerche": [
+"rain storm clouds dark",
+"thunderstorm weather nature black",
+"heavy rain thunder atmosphere"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Musica rilassante e ambiance"
+},
 "UCNsDtDAzo8F6c_dym_1CMRw": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -12188,9 +12427,9 @@
 "World War 2 Pacific campaign archive",
 "Colorized historical military film"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Storia militare"
 },
 "UCOk9ZhYMSNyRJ4FOyutVzfg": {
@@ -12324,8 +12563,8 @@
 "dinosaur prehistoric animation",
 "mysterious coastal phenomena"
 ],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCP7v57JVdwG3K3X9nTSDmrg": {
 "esito_replica": "SCARTA",
@@ -13342,6 +13581,26 @@
 "conteggio_v": 2,
 "argomento": "Geografia e curiosità"
 },
+"UCRGo1HP-wr8kY22l2VQ_jdQ": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia militare e guerra mondiale",
+"motivo_replica": "Fotogrammi da archivio storico, foto ufficiali militari, navi da guerra epoca",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 5,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Gallipoli campaign 1915 archive: 20 | WWI military portraits photographs: 3 | Ottoman Empire naval warfare: 5",
+"ricerche": [
+"Gallipoli campaign 1915 archive",
+"WWI military portraits photographs",
+"Ottoman Empire naval warfare"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
+},
 "UCRH4PR8bEfDLhadjcuwFwzA": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -13559,6 +13818,26 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-11-22"
+},
+"UCS-Q0fvGzQ55LC8vcmLzpjg": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "Storia militare Seconda Guerra Mondiale",
+"motivo_replica": "Fotogrammi da filmati d'archivio storici pubblico dominio, battaglia Foy gennaio 1945",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 95.0,
+"materiale_trovato": 17,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "Band of Brothers Foy 1945 footage: 1 | World War 2 archival combat film: 1859 | 101st Airborne historical documents: 17",
+"ricerche": [
+"Band of Brothers Foy 1945 footage",
+"World War 2 archival combat film",
+"101st Airborne historical documents"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
 },
 "UCS1tlojZtuakhP_gX6p8X9w": {
 "esito_replica": "COPIA",
@@ -14976,8 +15255,8 @@
 "nation personification educational videos",
 "historical events cartoon balls"
 ],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCVBqhnM9GE4n3WeBJ90iVng": {
 "esito_replica": "COPIA",
@@ -15636,6 +15915,12 @@
 "nicchia": "",
 "motivo_replica": "storia con animali specifici (titolo: hunt)",
 "rpm_stimato": 4.0,
+"percentuale_materiale": "",
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"da_contare": false,
 "valutato_il": "2026-12-18"
 },
 "UCWdNv24W3CkR0Ys6NpJx1sw": {
@@ -16705,6 +16990,25 @@
 "da_contare": false,
 "valutato_il": "2026-11-07"
 },
+"UCZSLFSxRLQneewA0WISg1yg": {
+"esito_replica": "COPIA",
+"formato_replica": "GRAFICI",
+"nicchia": "storia militare mappe animate",
+"motivo_replica": "Mappe animate, timeline storiche, grafici geografici con annotazioni. Materiale d'archivio minimo.",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"animated historical maps WWII",
+"World War 2 military campaign maps",
+"Operation Barbarossa map timeline"
+],
+"valutato_il": "2026-12-19",
+"da_contare": false,
+"argomento": "Storia militare"
+},
 "UCZbOA024PeEZXdH3yM7RdyQ": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -16928,8 +17232,8 @@
 "paint palette digital illustration",
 "primary colors blend demonstration"
 ],
-"valutato_il": "2026-12-18",
 "da_contare": false,
+"valutato_il": "2026-12-18",
 "argomento": "Innovazione e progresso"
 },
 "UCZuSGUvKGxYOc1u85YKYbkg": {
@@ -17257,6 +17561,20 @@
 "ricerche": [],
 "da_contare": false
 },
+"UC_Zhdge-AJ7mXBGlz-uUBFA": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "storia e cultura",
+"motivo_replica": "Volto del creatore che parla in primo piano durante tutta la narrazione",
+"rpm_stimato": 0.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-19",
+"da_contare": false
+},
 "UC_bNb34Bxj9m_ifC698z3iQ": {
 "esito_replica": "COPIA",
 "formato_replica": "PEXELS",
@@ -17397,9 +17715,9 @@
 "archaeological discoveries ancient Egypt",
 "historical museum preserved remains"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Mitologia e storia antica"
 },
 "UC_mjKJH8tzYKfogrsvdQBZw": {
@@ -19552,8 +19870,8 @@
 "Animated cultivation story art",
 "Chinese fantasy anime style"
 ],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCeoGjLbcL6Ul0bW7jjgm7Tg": {
 "esito_replica": "COPIA",
@@ -19997,8 +20315,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCfagdxHuMKY4g0UzHAWSEhA": {
 "esito_replica": "COPIA",
@@ -20900,6 +21218,26 @@
 "da_contare": false,
 "valutato_il": "2026-12-16"
 },
+"UChb8XZaEZu1Jco4e6ZV5Wnw": {
+"esito_replica": "POCO MATERIALE",
+"formato_replica": "ARCHIVIO",
+"nicchia": "storia militare e basi abbandonate",
+"motivo_replica": "Fotogrammi da archivi storici, foto militari declassificate, mappe e materiale pubblico dominio",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 85.0,
+"materiale_trovato": 4,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "abandoned military bases Pennsylvania history: 4 | Cold War military installations United States: 2712 | declassified military photography archives: 3",
+"ricerche": [
+"abandoned military bases Pennsylvania history",
+"Cold War military installations United States",
+"declassified military photography archives"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Storia militare"
+},
 "UChbo02T6kf-kJ4jps3WCiAg": {
 "esito_replica": "SCARTA",
 "formato_replica": "PEXELS",
@@ -21144,6 +21482,26 @@
 ],
 "da_contare": false,
 "valutato_il": "2026-12-12"
+},
+"UCiHXnFkvN2WFO8aeGp75KRQ": {
+"esito_replica": "COPIA",
+"formato_replica": "ARCHIVIO",
+"nicchia": "documentari storici disastri naturali",
+"motivo_replica": "Fotogrammi da documentario 2004 tsunami: archivi storici, foto evento reale, scene disastro",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 75.0,
+"materiale_trovato": 164,
+"fonte_materiale": "archivio",
+"materiale_dettaglio": "2004 Indian Ocean tsunami footage: 59 | tsunami disaster documentary archive: 364 | 2004 earthquake tsunami historical footage: 164",
+"ricerche": [
+"2004 Indian Ocean tsunami footage",
+"tsunami disaster documentary archive",
+"2004 earthquake tsunami historical footage"
+],
+"valutato_il": "2026-12-19",
+"conteggio_v": 2,
+"da_contare": false,
+"argomento": "Disastri naturali"
 },
 "UCiO3ekyb-DF4Fiy2AviYB6w": {
 "esito_replica": "COPIA",
@@ -22062,9 +22420,9 @@
 "WWI generals historical photographs",
 "military strategy Switzerland neutrality"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Storia militare"
 },
 "UCkLqtjcIVYFPhAmfVh4-hZw": {
@@ -22464,6 +22822,20 @@
 "conteggio_v": 2,
 "argomento": "Storia militare"
 },
+"UCkwsyqqQexQW064ryaxHbxA": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "Film e serie TV",
+"motivo_replica": "Fotogrammi da film/serie TV con attori e trama narrativa specifica",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-19",
+"da_contare": false
+},
 "UCky7PSzxAlVK4GmihhVwVbg": {
 "esito_replica": "SCARTA",
 "formato_replica": "",
@@ -22527,8 +22899,8 @@
 "fonte_materiale": "",
 "materiale_dettaglio": "",
 "ricerche": [],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCl5tJZJPE9VOUg-NbVKfxjw": {
 "esito_replica": "SCARTA",
@@ -23153,6 +23525,24 @@
 "valutato_il": "2026-12-11",
 "argomento": "Musica rilassante e ambiance"
 },
+"UCmQvuB5YJmZPZ9KrPQ3JNwQ": {
+"esito_replica": "SCARTA",
+"formato_replica": "PEXELS",
+"nicchia": "animali depressione deprivazione",
+"motivo_replica": "Video con animali specifici protagonisti di storie precise e azioni definite",
+"rpm_stimato": 2.5,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [
+"sad lonely animals",
+"animal suffering nature",
+"depressed wildlife footage"
+],
+"valutato_il": "2026-12-19",
+"da_contare": false
+},
 "UCmRTqwbVimbvYHmeqKaCoqA": {
 "esito_replica": "COPIA",
 "formato_replica": "AI",
@@ -23319,6 +23709,20 @@
 "valutato_il": "2026-11-17",
 "conteggio_v": 2,
 "argomento": "Musica rilassante e ambiance"
+},
+"UCmelCLlLXbNkHObqqbM0Wgw": {
+"esito_replica": "SCARTA",
+"formato_replica": "",
+"nicchia": "psicologia relazioni breakup",
+"motivo_replica": "Volto del creatore che parla direttamente in microfono, contenuto di intervista/monologo",
+"rpm_stimato": 4.0,
+"percentuale_materiale": 0.0,
+"materiale_trovato": "",
+"fonte_materiale": "",
+"materiale_dettaglio": "",
+"ricerche": [],
+"valutato_il": "2026-12-19",
+"da_contare": false
 },
 "UCmjNCP2f_R5us-fragi-SHA": {
 "esito_replica": "COPIA",
@@ -23489,8 +23893,8 @@
 "World War 2 military history documentary",
 "1940s military firearms testing"
 ],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCn-8qwb-H90aMmJRXVsMyGQ": {
 "esito_replica": "SCARTA",
@@ -24270,9 +24674,9 @@
 "abandoned military airfields Britain archive",
 "Lancaster bomber Avro historical film"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Architettura e storia urbana"
 },
 "UCoZXqgRyi0QC0eN9nopikgw": {
@@ -25960,8 +26364,8 @@
 "simple illustration financial story animation",
 "minimalist stick figure educational animation"
 ],
-"valutato_il": "2026-12-18",
 "da_contare": false,
+"valutato_il": "2026-12-18",
 "argomento": "Personaggi ricchi e influenti"
 },
 "UCs92jnQIN5u8OtFPTZ0-8CQ": {
@@ -27049,8 +27453,8 @@
 "ancient human remains Peru",
 "archaeological mystery documentary"
 ],
-"valutato_il": "2026-12-18",
-"da_contare": false
+"da_contare": false,
+"valutato_il": "2026-12-18"
 },
 "UCuyKlvQhPbPKdENL8y1lDrA": {
 "esito_replica": "COPIA",
@@ -27869,9 +28273,9 @@
 "platypus monotreme animal",
 "muddy river erosion nature"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Geografia e curiosità"
 },
 "UCwjeZ_CY9NOTAJqi3cowygA": {
@@ -29415,9 +29819,9 @@
 "people dining restaurant evening",
 "nightlife dancing club interior"
 ],
+"da_contare": false,
 "valutato_il": "2026-12-18",
 "conteggio_v": 2,
-"da_contare": false,
 "argomento": "Economia e finanza"
 },
 "UCz0UxjNCc38qbrIvu-yq3Zg": {
